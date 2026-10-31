@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import sys
 import time
 from datetime import date
@@ -53,6 +54,21 @@ DATA = WEB / "data"
 DB_PATH = DATA / "master_db.json"
 BAK = DATA / f"master_db.json.bak-pre-enrich-{date.today().isoformat()}"
 LOG_FILE = WEB / "logs" / "dbd_enrich.log"
+
+
+def save(db: dict) -> None:
+    """임시 파일에 쓰고 교체한다.
+
+    master_db 는 35MB 고 이 스크립트는 50건마다 그걸 통째로 다시 쓴다. 제자리
+    쓰기 도중에 프로세스가 죽으면 (메모리 압박으로 백그라운드 셸이 회수되는
+    일이 실제로 있었다) 남는 것은 잘린 JSON 이다. 같은 디렉토리에 쓴 뒤
+    os.replace 로 바꾸면 교체가 원자적이라, 죽더라도 이전 버전이 온전히 남는다.
+    """
+    tmp = DB_PATH.with_suffix(".json.tmp")
+    tmp.write_text(
+        json.dumps(db, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8"
+    )
+    os.replace(tmp, DB_PATH)
 
 
 def setup_logging() -> logging.Logger:
@@ -189,14 +205,9 @@ def main() -> int:
                 f"rate={rate:.1f}/s eta={eta:.0f}min"
             )
             # 중간 저장 — 중단돼도 여기까지는 남는다.
-            DB_PATH.write_text(
-                json.dumps(db, ensure_ascii=False, indent=2, allow_nan=False),
-                encoding="utf-8",
-            )
+            save(db)
 
-    DB_PATH.write_text(
-        json.dumps(db, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8"
-    )
+    save(db)
     filled = sum(1 for s in suppliers if (s.get("dbd") or {}).get("registered_date"))
     log.info("=" * 56)
     log.info(f"DONE — 채움 {ok} · 실패 {failed}")

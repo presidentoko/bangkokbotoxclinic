@@ -7,6 +7,7 @@ import { concernLabel } from "@/lib/i18n";
 import Link from "next/link";
 import { getLinkHealth } from "@/lib/link-health";
 import { getLeads } from "@/lib/leads";
+import { getOemRequests } from "@/lib/oem-requests";
 import { getNoindexLocales, setNoindexLocales } from "@/lib/indexing";
 
 export const metadata = { title: "Admin — BangkokFillers", robots: "noindex" };
@@ -35,6 +36,7 @@ export default async function AdminPage() {
     .slice(0, 50);
   const lastChecked = Object.values(linkHealth)[0]?.checkedAt ?? null;
   const leads = await getLeads();
+  const oem = await getOemRequests();
   const noindexSet = await getNoindexLocales();
   const currentNoindex = Array.from(noindexSet).join(", ");
 
@@ -225,6 +227,43 @@ export default async function AdminPage() {
             <ul className="text-sm space-y-1 max-h-48 overflow-y-auto border rounded p-2 font-mono">
               {[...leads].reverse().map((l, i) => (
                 <li key={i}>{l.email} · {l.concern} · {l.skin} · {new Date(l.ts).toLocaleDateString("th-TH")}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {/* OEM 생산 요청 — 1 단계의 옥션은 사람이 돌리므로, 들어온 요청을
+            어디선가 읽을 수 있어야 한다. 텔레그램은 즉시 알림이고 여기가 대장이다.
+            둘 다 필요하다: 알림은 지나가고, 목록은 남는다. */}
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold mb-1">
+            OEM Requests <span className="text-sm font-normal text-gray-500">({oem.length} total)</span>
+          </h2>
+          {oem.length === 0 ? (
+            <p className="text-sm text-gray-500">No requests yet</p>
+          ) : (
+            <ul className="text-sm space-y-2 max-h-96 overflow-y-auto border rounded p-2">
+              {[...oem].reverse().map((r, i) => (
+                <li key={i} className="border-b last:border-0 pb-2">
+                  <div className="font-semibold">
+                    {r.brand}
+                    <span className="ml-2 font-normal text-gray-500">
+                      {new Date(r.ts).toLocaleString("th-TH")}
+                    </span>
+                  </div>
+                  <div className="font-mono text-xs text-gray-700">
+                    {r.category} · {r.volume} · {r.quantity} · {r.budget} · {r.packaging}
+                    {r.services.length > 0 && ` · ${r.services.join("/")}`}
+                  </div>
+                  <div className="font-mono text-xs text-gray-700">
+                    {r.launch} · {r.channel} · from {r.source}
+                  </div>
+                  {r.ingredients && <div className="text-xs text-gray-600">ing: {r.ingredients}</div>}
+                  {r.note && <div className="text-xs text-gray-600">note: {r.note}</div>}
+                  <div className="font-mono text-xs text-rose-700">
+                    {r.contactKind}: {r.contact}
+                  </div>
+                </li>
               ))}
             </ul>
           )}

@@ -56,7 +56,7 @@ const pick = (v: unknown, opts: Opt[]): string | null =>
  *
  * Vercel 에 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 가 없으면 조용히 건너뛴다.
  */
-async function notify(r: OemRequest): Promise<void> {
+async function notify(r: OemRequest, stored: boolean): Promise<void> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chat = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chat) return;
@@ -66,6 +66,9 @@ async function notify(r: OemRequest): Promise<void> {
 
   const lines = [
     "🧪 คำขอผลิตใหม่ / 새 OEM 요청",
+    // 저장이 실패하면 이 메시지가 유일한 기록이다. 그 사실을 메시지 안에
+    // 적어 두지 않으면, 나중에 /admin 에 없는 요청을 보고 안 온 줄 안다.
+    stored ? "" : "⚠️ KV 저장 실패 — 이 메시지가 유일한 기록이다",
     `brand: ${r.brand}`,
     `${label(r.category, CATEGORIES)} · ${r.volume} · ${label(r.quantity, QUANTITIES)}`,
     `งบ: ${label(r.budget, BUDGETS)}`,
@@ -168,8 +171,11 @@ export async function POST(req: NextRequest) {
     ts: new Date().toISOString(),
   };
 
-  await addOemRequest(record);
-  await notify(record);
+  const stored = await addOemRequest(record);
+  await notify(record, stored);
 
-  return NextResponse.json({ ok: true });
+  // 저장이 실패해도 ok 를 돌려준다 — 알림이 갔으면 사람이 요청을 받았고,
+  // 요청자 입장에서는 접수된 것이 맞다. 저장 실패는 운영 쪽 문제이고
+  // 텔레그램 메시지와 아래 플래그로 드러난다.
+  return NextResponse.json({ ok: true, stored });
 }

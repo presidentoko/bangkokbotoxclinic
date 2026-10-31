@@ -83,6 +83,25 @@ export async function kvRpush(key: string, value: string) {
   } catch {}
 }
 
+/**
+ * rPush 와 같지만 **성공했는지 알려준다.**
+ *
+ * kvRpush 는 Redis 가 없을 때 조용히 통과하고 에러도 삼킨다. 그게 맞는
+ * 경우도 있다 — 뉴스레터 리드 하나가 유실되는 것과 500 을 돌려주는 것 중에는
+ * 전자가 낫다. 하지만 "접수했습니다" 를 화면에 띄우는 쪽은 그렇지 않다.
+ * 저장이 안 됐는데 접수됐다고 말하면 그건 조용한 데이터 손실이다.
+ */
+export async function kvRpushOk(key: string, value: string): Promise<boolean> {
+  const r = await getClient();
+  if (!r) return false;
+  try {
+    await r.rPush(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function kvLrange(key: string, start: number, stop: number): Promise<string[]> {
   const r = await getClient();
   if (!r) return [];

@@ -1,4 +1,4 @@
-import { kvRpush, kvLrange, kvAvailable } from "./kv";
+import { kvRpushOk, kvLrange, kvAvailable } from "./kv";
 
 /**
  * OEM 생산 요청의 저장. lib/leads.ts 와 같은 append-only 리스트 패턴이다 —
@@ -38,8 +38,9 @@ export interface OemRequest {
 
 const LIST_KEY = "oem:requests";
 
-export async function addOemRequest(r: OemRequest): Promise<void> {
-  await kvRpush(LIST_KEY, JSON.stringify(r));
+/** 저장됐는지 돌려준다 — 호출부가 "접수했습니다" 를 말해도 되는지 알아야 한다. */
+export async function addOemRequest(r: OemRequest): Promise<boolean> {
+  return kvRpushOk(LIST_KEY, JSON.stringify(r));
 }
 
 export async function getOemRequests(): Promise<OemRequest[]> {

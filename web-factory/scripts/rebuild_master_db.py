@@ -242,9 +242,33 @@ _LEGAL = re.compile(
     r"[\s\.\,\(\)\-&'\"]",
     re.I,
 )
-# 이름이 한쪽에 포함될 때, 남는 부분이 이것뿐이면 같은 회사로 본다
-# (예: "วีที แหนมเนือง" ↔ "วีที แหนมเนือง 2023 จำกัด").
-_OK_LEFTOVER = re.compile(r"^(\d+|ไทย|thai|ส์|s|กรุ๊ป|group)$", re.I)
+# 이름이 한쪽에 포함될 때, 남는 부분이 이것뿐이면 같은 회사로 본다.
+#
+# 2026-10-31 에 이 목록을 좁혔다. 느슨한 쪽에서 36 건을 뽑아 DBD 를 다시
+# 조회해 보니 셋으로 갈렸다 — 그리고 가르는 것은 잔여물의 **종류가 아니라
+# 위치**였다:
+#
+#   뒤에 s (15건)  전부 같은 회사다. 구글맵이 영문 복수형을 뺀 것뿐이다:
+#                  Cotco Plastic ↔ COTCO PLASTICS, NPP Food ↔ NPP FOODS,
+#                  Wintech Electronic ↔ WIN TECH ELECTRONICS,
+#                  Snow Logistic ↔ SNOW LOGISTICS.
+#   앞에 글자 (4건) 전부 다른 회사다:
+#                  YS TECH ≠ SYSTECH (฿140M), B.P. Logistics ≠ S B P
+#                  LOGISTICS, H.W.Trading ≠ SHW TRADING,
+#                  Ratana Transport ≠ S.RATANA TRANSPORT.
+#   숫자 (12건)     판정할 수 없다. Nutrition ↔ 168 NUTRITION 과
+#                  GREEN8 ↔ GREEN 888 은 분명히 다른 회사고, (1990)·(2022)
+#                  류는 같은 사업의 재등록일 수도 아닐 수도 있다. 자본금이
+#                  서로 달라 확인이 안 된다.
+#
+# 숫자를 허용하던 원래 의도는 "วีที แหนมเนือง ↔ … 2023 จำกัด" 같은 연도
+# 표기였는데, 그 구멍으로 ALUCON 이 ฿5M 짜리 `อลูคอน 1990` 에 붙었다. 같은
+# 검색 결과 안에 정답(`อลูคอน จำกัด (มหาชน)`, ฿432M)이 있었는데도.
+#
+# 그래서 숫자를 뺀다. 연도 표기가 같은 회사인 경우는 놓치지만, 놓친 것은
+# unverified 로 남아 되살릴 수 있고, 틀리게 붙인 것은 남의 등록번호·자본금을
+# "DBD Verified" 로 발행한다.
+_OK_LEFTOVER = re.compile(r"^(ไทย|thai|ส์|s|กรุ๊ป|group)$", re.I)
 
 
 def _norm_company(x: str) -> str:
@@ -260,7 +284,11 @@ def dbd_name_ok(name: str, legal: str) -> bool:
     short, long_ = sorted((a, b), key=len)
     if len(short) < 4 or short not in long_:
         return False
-    return bool(_OK_LEFTOVER.match(long_.replace(short, "", 1)))
+    # 잔여물이 **뒤에** 붙은 경우만 인정한다. 앞에 글자가 더 있으면 다른
+    # 회사다 — ystech ⊂ systech 가 's' 하나로 통과하던 것이 그 경우다.
+    if not long_.startswith(short):
+        return False
+    return bool(_OK_LEFTOVER.match(long_[len(short):]))
 
 
 def reject_bad_dbd_matches(suppliers: list[dict]) -> set[str]:
