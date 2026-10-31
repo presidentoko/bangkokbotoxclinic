@@ -87,6 +87,13 @@ export function Footer({ locale }: { locale: Locale }) {
             <Link href={`/${locale}/methodology`} className="block text-xs text-[#8a7a76] hover:text-rose-500 transition-colors">
               {t(locale, "methodology")}
             </Link>
+            {/* 전 페이지에서 /oem 으로 가는 유일한 링크다. 사이트맵만으로는
+                크롤 대기열이 정해지지 않는다 — 대기열을 정하는 건 사이트맵과
+                내부 링크이고, 이 네트워크에서 측정상 효과가 확인된 일반 SEO
+                항목은 내부 링크 하나였다. */}
+            <Link href={`/${locale}/oem`} className="block text-xs text-[#8a7a76] hover:text-rose-500 transition-colors">
+              {isTh ? "สร้างแบรนด์ตัวเอง" : "Start your own brand"}
+            </Link>
             <Link href={`/${locale}/media-kit`} className="block text-xs text-[#8a7a76] hover:text-amber-600 transition-colors">
               {isTh ? "โฆษณากับเรา" : "Advertise with us"}
             </Link>

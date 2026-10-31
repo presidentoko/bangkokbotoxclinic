@@ -20,6 +20,7 @@ import compareKeep from "@/data/compare-keep.json";
 
 import { currentSaleEvent } from "@/lib/sale";
 import { hasTrendingData } from "@/lib/trending";
+import { VERTICALS } from "@/lib/oem-config";
 
 const BASE = "https://bangkokfillers.com";
 
@@ -80,6 +81,13 @@ function coreEntries(locale: Locale): MetadataRoute.Sitemap {
   out.push(entry(`${L}/brand`, 0.8, "weekly"));
   out.push(entry(`${L}/ingredient`, 0.7, "monthly"));
   out.push(entry(`${L}/methodology`, 0.6, "monthly"));
+  // OEM 견적 요청 — 이 사이트에서 유일하게 상업적 의도가 분명한 표면이다
+  // (키워드 플래너의 รับผลิตอาหารเสริม 입찰가 상한이 ฿171). 랭킹 페이지보다
+  // 우선순위를 낮게 두지 않는다.
+  out.push(entry(`${L}/oem`, 0.9, "weekly"));
+  for (const v of VERTICALS) {
+    out.push(entry(`${L}/oem/${v.slug}`, 0.85, "weekly"));
+  }
   out.push(entry(`${L}/media-kit`, 0.5, "monthly"));
   out.push(entry(`${L}/contact`, 0.6, "monthly"));
   out.push(entry(`${L}/about`, 0.5, "monthly"));
