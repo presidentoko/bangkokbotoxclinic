@@ -314,11 +314,14 @@ export default async function HomePage(
             >
               {t.ctaTop6} <span aria-hidden>↓</span>
             </a>
+            {/* 보톡스: 두 번째 버튼은 견적 경매로 (2026-10-31) — 클리닉들이 가격을 보내고 손님이 고른다. */}
             <a
-              href="#booking"
+              href={cfg.focus === "botox" ? "/quote" : "#booking"}
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white border border-[var(--border)] text-[var(--fg)] text-sm font-bold hover:border-black transition-colors"
             >
-              {t.ctaMatch}
+              {cfg.focus === "botox"
+                ? (lang === "ko" ? "클리닉 견적 받기 →" : lang === "th" ? "ขอใบเสนอราคาจากคลินิก →" : "Get quotes from clinics →")
+                : t.ctaMatch}
             </a>
           </div>
 
