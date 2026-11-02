@@ -159,8 +159,8 @@ const TEMPLATES: CriterionTemplate[] = [
   },
   {
     key: "korean-friendly",
-    scoreFn: (r) => topicHits(r, "korean_friendly") * 12 + r.language_breakdown.other * 0.5 + r.trust_score,
-    filterFn: (r) => topicHits(r, "korean_friendly") >= 1 || r.cuisines.includes("korean"),
+    scoreFn: (r) => topicHits(r, "korean_friendly") * 12 + (r.insights?.lang?.top_foreign?.includes("ko") ? 15 : 0) + r.trust_score,
+    filterFn: (r) => topicHits(r, "korean_friendly") >= 1 || r.cuisines.includes("korean") || !!r.insights?.lang?.top_foreign?.includes("ko"),
     bangkok: {
       title: "Bangkok Restaurants with Korean Menus",
       metaTitle: "Korean-Friendly Bangkok Restaurants",

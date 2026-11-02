@@ -6,6 +6,7 @@ import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { sortWithSponsored } from "@/lib/sponsored";
 import { CUISINE_LABELS } from "@/lib/types";
 import { GenericShareButton } from "@/components/ShareButton";
+import { districtFacts } from "@/lib/insights";
 import type { Metadata } from "next";
 
 // Static. app/layout.tsx calls headers() to set <html lang>, which makes
@@ -77,6 +78,7 @@ export default async function DistrictPage(
   for (const r of filtered) {
     for (const c of r.cuisines) cuisineCounts.set(c, (cuisineCounts.get(c) ?? 0) + 1);
   }
+  const facts = districtFacts(filtered);
   const cuisinesHere = [...cuisineCounts.entries()].sort((a, b) => b[1] - a[1]);
 
   return (
@@ -100,6 +102,23 @@ export default async function DistrictPage(
           label="Share this list"
         />
       </div>
+
+      {facts.length > 0 && (
+        <section className="mb-8">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)] mb-3">
+            {districtName} in numbers
+          </h2>
+          <dl className="grid gap-2 sm:grid-cols-3">
+            {facts.map((f) => (
+              <div key={f.label} className="rounded-lg border border-[var(--border)] bg-white p-3">
+                <dt className="text-xs text-[var(--muted)]">{f.label}</dt>
+                <dd className="font-semibold">{f.value}</dd>
+                <dd className="text-xs text-[var(--muted)]">{f.n}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {cuisinesHere.length > 0 && (
         <section className="mb-8">

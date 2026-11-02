@@ -235,3 +235,50 @@ export const INSIGHT_SLUGS = [
 export type InsightSlug = (typeof INSIGHT_SLUGS)[number];
 
 export { LANG_MIN_SIDE, LANG_GAP_MIN, LANG_GAP_Z, FS_GAP_MIN, FS_MIN_PAIRS, FS_Z };
+
+// ── 5. 동네 페이지용 "숫자로 본 이 동네" ───────────────────────────
+// 모든 줄은 표본 하한을 넘을 때만 나온다. 하한 미달이면 줄 자체가 없다.
+
+export const DISTRICT_MIN_SPEND = AREA_MIN_VENUES; // 지출 중앙값은 동네 비교와 같은 하한
+export const DISTRICT_MIN_PAIRS = 8;               // 구글·Wongnai 평균 격차에 필요한 쌍
+
+export type DistrictFact = { label: string; value: string; n: string };
+
+export function districtFacts(rs: Restaurant[]): DistrictFact[] {
+  const out: DistrictFact[] = [];
+  const mids = rs.map((r) => r.insights?.spend?.mid).filter((x): x is number => x != null).sort((a, b) => a - b);
+  if (mids.length >= DISTRICT_MIN_SPEND) {
+    out.push({
+      label: "Typical cost per person",
+      value: `฿${Math.round(quantile(mids, 0.5)).toLocaleString("en-US")} (middle half ฿${Math.round(quantile(mids, 0.25)).toLocaleString("en-US")}–${Math.round(quantile(mids, 0.75)).toLocaleString("en-US")})`,
+      n: `diner-reported, ${mids.length} restaurants`,
+    });
+  }
+  const gaps: number[] = [];
+  for (const r of rs) {
+    const lr = r.local_rating;
+    if (lr && lr.rating_count >= PLATFORM_MIN_N && (r.total_reviews ?? 0) >= PLATFORM_MIN_N && r.rating) gaps.push(r.rating - lr.rating);
+  }
+  if (gaps.length >= DISTRICT_MIN_PAIRS) {
+    const m = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+    out.push({
+      label: "Google vs. Wongnai",
+      value: Math.abs(m) < 0.05 ? "scores agree on average" : `Google averages ${Math.abs(m).toFixed(2)}★ ${m > 0 ? "higher" : "lower"}`,
+      n: `${gaps.length} restaurants rated on both`,
+    });
+  }
+  const shares: number[] = [];
+  for (const r of rs) {
+    const l = r.insights?.lang;
+    if (l && l.th_n + l.foreign_n >= 20) shares.push(l.foreign_n / (l.th_n + l.foreign_n));
+  }
+  if (shares.length >= DISTRICT_MIN_SPEND) {
+    shares.sort((a, b) => a - b);
+    out.push({
+      label: "Reviews written in a foreign language",
+      value: `${Math.round(quantile(shares, 0.5) * 100)}% (median restaurant)`,
+      n: `${shares.length} restaurants with 20+ text reviews`,
+    });
+  }
+  return out;
+}
