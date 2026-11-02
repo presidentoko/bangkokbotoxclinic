@@ -5,6 +5,8 @@ import { deriveLocalityFromAddress } from "@/lib/locality";
 import { getVerdict } from "@/lib/verdict";
 import { VerdictPanel } from "@/components/Verdict";
 import { LocalRating } from "@/components/LocalRating";
+import { DinerProfile } from "@/components/DinerProfile";
+import { snippetBits } from "@/lib/profile";
 import { CUISINE_LABELS, CUISINE_ICONS } from "@/lib/types";
 import type { Restaurant } from "@/lib/types";
 import { BreadcrumbJsonLd, RestaurantJsonLd } from "@/components/JsonLd";
@@ -67,7 +69,13 @@ export async function generateMetadata(
   const title = verdict.kind === "thin_data"
     ? `${r.name} — ${kind} in ${place}`
     : verdict.headline;
-  const description = `${verdict.reason} ${r.name} is a ${cuisines || "restaurant"} in ${place}. We read the reviews so you don't have to — no influencer bias, no paid placements.`;
+  // 프로필 숫자를 앞에 둔다(설명문은 앞 155자쯤만 보인다). 없으면 예전 문장 그대로.
+  const bits = snippetBits(r);
+  const lead = bits.length ? `${bits.join(" · ")}. ` : "";
+  const tail = bits.length
+    ? ""
+    : " We read the reviews so you don't have to — no influencer bias, no paid placements.";
+  const description = `${lead}${verdict.reason} ${r.name} is a ${cuisines || "restaurant"} in ${place}.${tail}`;
   return {
     title: { absolute: title },
     description,
@@ -282,6 +290,7 @@ export default async function RestaurantPage(
         <div className="mt-5">
           <VerdictPanel r={r} />
           <LocalRating r={r} />
+          <DinerProfile r={r} />
         </div>
 
         {r.cuisines.length > 0 && (

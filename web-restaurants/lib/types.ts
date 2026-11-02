@@ -51,6 +51,13 @@ export type Restaurant = {
   business_status: string;
   maps_url: string;
   photos: { url: string; alt: string }[];
+  /**
+   * 원본 리뷰를 집계해야만 나오는 식당 프로필(bangkok_reviews/insights_extract.py).
+   * 번역된 텍스트만 남긴 CSV 에는 없는 정보 — 리뷰어 원래 언어, 신고된 1인당 지출,
+   * 대기, 세부 평점 등. 모든 항목이 표본 수(n)를 달고 있고, 화면은 최소 표본
+   * 이상일 때만 보여준다. 원본이 없는 식당(구글 직접 수집분)은 undefined.
+   */
+  insights?: Insights | null;
   /** 태국 현지 플랫폼 평점. 전화번호가 일치한 곳만 채워진다. 대부분은 null. */
   local_rating?: {
     source: "wongnai";
@@ -144,4 +151,26 @@ export const TOPIC_LABELS: Record<string, string> = {
   dirty: "Cleanliness issues",
   long_lines: "Long queues",
   tourist_trap: "Tourist trap risk",
+};
+
+export type Insights = {
+  n: number;            // 집계에 쓴 리뷰 수
+  text_n: number;       // 그중 본문이 있어 언어를 알 수 있는 수
+  from?: string;
+  to?: string;
+  lang?: {
+    th_n: number; th_avg: number | null; th_sd?: number | null;
+    foreign_n: number; foreign_avg: number | null; foreign_sd?: number | null;
+    top_foreign: string[];
+  };
+  sub?: Partial<Record<"food" | "service" | "atmosphere", { avg: number; n: number }>>;
+  /** 같은 리뷰 안에서 (음식 − 서비스). 짝지은 비교라 평균 둘을 따로 비교하는 것보다 잘 잡는다. */
+  fs?: { n: number; d: number | null; sd: number | null };
+  spend?: { of: number; bands: [number, number | null, number][]; mid: number | null };
+  wait?: { v: string; n: number; of: number };
+  meal?: { v: string; n: number; of: number };
+  noise?: { v: string; n: number; of: number };
+  parking?: { v: string; n: number; of: number };
+  seat?: { v: string; n: number; of: number };
+  owner?: { replied: number; of: number; low_n: number; low_replied: number };
 };

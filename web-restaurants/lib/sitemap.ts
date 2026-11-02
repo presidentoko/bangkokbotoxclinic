@@ -24,6 +24,7 @@ import { CUISINE_LABELS } from "@/lib/types";
 import { GUIDES } from "@/lib/guides";
 import { loadAllSlugs } from "@/lib/famous-vs-good";
 import { isDifferentiated } from "@/lib/site";
+import { INSIGHT_SLUGS } from "@/lib/insights";
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.snsstopper.com";
 const CUISINES = Object.keys(CUISINE_LABELS);
@@ -118,6 +119,13 @@ export async function coreItems(db: Db): Promise<Item[]> {
   items.push({ url: `${SITE}/verdict`, lastModified: updated, changeFrequency: "weekly", priority: 0.9 });
   for (const h of VERDICT_HUBS) {
     items.push({ url: `${SITE}/verdict/${h.slug}`, lastModified: updated, changeFrequency: "weekly", priority: 0.9 });
+  }
+
+  // 데이터 읽기 — 식당 하나가 아니라 전체를 가로질러 세야만 나오는 글. 구글 패널에도,
+  // 구글 리뷰를 옮겨 적는 사이트에도 없다. 우리가 쓴 페이지이므로 core.xml 에 둔다.
+  items.push({ url: `${SITE}/insights`, lastModified: updated, changeFrequency: "weekly", priority: 0.9 });
+  for (const slug of INSIGHT_SLUGS) {
+    items.push({ url: `${SITE}/insights/${slug}`, lastModified: updated, changeFrequency: "weekly", priority: 0.9 });
   }
 
   return items;

@@ -63,6 +63,7 @@ export function ClientFooter({
 
         <div className="flex flex-wrap gap-x-8 gap-y-3 mb-4">
           <Link href="/famous-vs-good" className="hover:text-[var(--fg)] font-medium">{tr(c.snsCheck, locale)}</Link>
+          <Link href="/insights" className="hover:text-[var(--fg)] font-medium">Data reads</Link>
           <Link href="/about" className="hover:text-[var(--fg)]">{tr(c.about, locale)}</Link>
           <Link href="/contact" className="hover:text-[var(--fg)]">{tr(c.contact, locale)}</Link>
           <Link href="/for-restaurants" className="hover:text-[var(--fg)]">{tr(c.forRestaurants, locale)}</Link>

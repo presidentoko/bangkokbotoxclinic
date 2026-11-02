@@ -19,6 +19,15 @@ export function LocalRating({ r }: { r: Restaurant }) {
   if (!lr) return null;
 
   const gap = r.rating - lr.rating;
+  // 구글 리뷰어의 구성은 가정하지 않고 측정값만 말한다. 이 자리에 예전엔 "구글의
+  // 대부분 외국인 리뷰어"라고 적혀 있었는데, 원본을 언어별로 집계해 보니 구글
+  // 리뷰어는 대부분 태국어 사용자였고(외국어 비중 중앙값 8%, 확인된 175곳 중
+  // 과반이 외국인인 곳은 39곳) 문구가 약 78% 에서 틀렸다. 격차는 국적이 아니라
+  // 플랫폼 차이다.
+  const lang = r.insights?.lang;
+  const textN = lang ? lang.th_n + lang.foreign_n : 0;
+  const mixKnown = !!lang && textN >= 10;
+  const thaiPct = mixKnown ? Math.round((lang!.th_n / textN) * 100) : 0;
   const meaningful = lr.rating_count >= MIN_COUNT_FOR_GAP && Math.abs(gap) >= 0.3;
 
   return (
@@ -39,8 +48,11 @@ export function LocalRating({ r }: { r: Restaurant }) {
       {meaningful && (
         <p className="lr-note">
           {gap > 0
-            ? `Thai diners rate it ${gap.toFixed(1)} lower than Google's mostly foreign reviewers.`
-            : `Thai diners rate it ${Math.abs(gap).toFixed(1)} higher than Google's reviewers.`}
+            ? `Wongnai's Thai raters score it ${gap.toFixed(1)} lower than Google reviewers do.`
+            : `Wongnai's Thai raters score it ${Math.abs(gap).toFixed(1)} higher than Google reviewers do.`}
+          {mixKnown && (
+            <> On Google, {thaiPct}% of the {textN} reviews with text here are written in Thai.</>
+          )}
         </p>
       )}
       {!meaningful && lr.rating_count < MIN_COUNT_FOR_GAP && (

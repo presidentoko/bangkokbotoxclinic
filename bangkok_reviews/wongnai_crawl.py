@@ -137,26 +137,68 @@ def opener_for(port: int | None):
     return build_opener(SocksiPyHandler(port))
 
 
-def get(url: str, timeout: int = 25) -> tuple[str | None, str]:
+VPN_PORT_BASE = 2080
+_bad_until: dict = {}          # 출구 -> 이 시각까지 쉬게 한다
+TRANSIENT = ("rate_limited",)  # 디스크에 "완료"로 남기면 안 되는 상태
+_rot_at: dict = {}
+
+
+def request_rotation(port: int) -> None:
+    """막힌 출구의 서버 교체를 nordvpn_runner 에 요청한다(scraper.py 와 같은 규약).
+
+    쿨다운 3분: 막힌 포트가 연달아 403 을 주면 매번 신호가 쌓여 교체가 연쇄되고,
+    같은 터널을 쓰는 다른 서비스까지 흔든다.
+    """
+    now = time.time()
+    if now - _rot_at.get(port, 0) < 180:
+        return
+    _rot_at[port] = now
+    try:
+        (_TMPDIR / f"rotate_port_{port - VPN_PORT_BASE}").touch()
+    except Exception:
+        pass
+
+
+def _next_exit():
+    """쉬는 중이 아닌 출구를 돌아가며 고른다. None 은 집 IP(직접 연결).
+
+    2026-11-03 실측: 터널 8개 중 5개가 vpn_status 에선 alive 인데 실제로는
+    응답이 없었고(curl 000), 집 IP 는 200 이었다. alive 표시만 믿고 죽은
+    터널에 4번 던지면 전부 실패해 멀쩡한 페이지가 rate_limited 로 기록된다.
+    그래서 실패한 출구는 일정 시간 쉬게 하고, 집 IP 도 순환에 넣는다.
+    """
     global _port_i
-    for attempt in range(4):
-        ports = live_ports()
-        port = ports[_port_i % len(ports)] if ports else None
-        _port_i += 1
+    exits = live_ports() + [None]
+    now = time.time()
+    ok = [e for e in exits if _bad_until.get(e, 0) <= now]
+    pool = ok or exits           # 전부 쉬는 중이면 그냥 돌린다
+    e = pool[_port_i % len(pool)]
+    _port_i += 1
+    return e
+
+
+def get(url: str, timeout: int = 25) -> tuple[str | None, str]:
+    for attempt in range(8):
+        port = _next_exit()
         try:
             req = Request(url, headers=HEADERS)
-            with opener_for(port).open(req, timeout=timeout) as r:
+            # 죽은 터널은 연결 대기로 timeout 을 통째로 먹는다. 터널엔 짧게 준다.
+            with opener_for(port).open(req, timeout=(14 if port else timeout)) as r:
                 return r.read().decode("utf-8", "replace"), "ok"
         except HTTPError as e:
             if e.code == 404:
                 return None, "gone"
             if e.code in (403, 429):
-                # 이 출구가 막혔다는 뜻 — 다음 터널로 바로 넘어간다.
-                time.sleep(2)
+                # 이 출구가 막혔다 — 쉬게 하고 서버 교체를 요청한 뒤 다음 출구로.
+                _bad_until[port] = time.time() + 300
+                if port is not None:
+                    request_rotation(port)
                 continue
             return None, f"http_{e.code}"
         except Exception:
-            time.sleep(3)
+            # 연결 자체가 안 되는 출구. 기다리지 말고 바로 다음으로 넘어간다.
+            _bad_until[port] = time.time() + 120
+            continue
     return None, "rate_limited"
 
 
@@ -219,7 +261,11 @@ def fetch_details(slugs: dict, delay: float, out: Path) -> None:
     for i, slug in enumerate(todo, 1):
         html, why = get(f"{BASE}/restaurants/{slug}")
         if not html:
-            done[slug] = {"status": why}
+            # 일시 실패(rate_limited)를 기록하면 다음 실행이 그걸 "완료"로 읽는다.
+            # 2026-11-03: 치앙마이 2,692곳이 그렇게 기록돼 "이미 완료" 로 건너뛰어졌다.
+            # 영구 결과(gone/http_4xx)만 남긴다.
+            if why not in TRANSIENT:
+                done[slug] = {"status": why}
         else:
             m = RATING.search(html)
             if not m:

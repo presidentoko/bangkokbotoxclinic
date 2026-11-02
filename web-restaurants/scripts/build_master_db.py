@@ -308,6 +308,22 @@ def load_photos(photos_dir: Path, place_id: str) -> list[dict]:
     return photos
 
 
+def load_insights() -> dict[str, dict]:
+    """원본 리뷰 집계(bangkok_reviews/insights_extract.py → data/insights.json).
+
+    CSV 는 번역된 텍스트만 갖고 있어서 리뷰어 원래 언어, 신고된 1인당 지출,
+    대기 시간, 세부 평점 같은 건 여기서만 얻는다. 원본 데이터셋(Apify)이 있는
+    식당만 채워지고, 나머지는 None 이다 — 지어내서 채우지 않는다.
+    """
+    p = ROOT / "web-restaurants" / "data" / "insights.json"
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
 def load_local_ratings() -> dict[str, dict]:
     """태국 현지 플랫폼(Wongnai) 평점.
 
@@ -444,6 +460,9 @@ def main():
     lang_total = Counter()
     seen_place_ids: set[str] = set()  # place_id dedup — same Google place, multiple CSV rows
     local_ratings = load_local_ratings()
+    insights = load_insights()
+    if insights:
+        print(f"  insights: {len(insights)}")
     if local_ratings:
         print(f"  local ratings (wongnai): {len(local_ratings)}")
 
@@ -546,6 +565,7 @@ def main():
                     "maps_url": row.get("maps_url", ""),
                     "photos": load_photos(photos_dir, place_id),
                     "local_rating": local_ratings.get(place_id),
+                    "insights": insights.get(place_id),
                 })
 
     restaurants.sort(key=lambda c: (-c["trust_score"], -c["total_reviews"]))
