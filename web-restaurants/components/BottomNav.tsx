@@ -31,7 +31,7 @@ export function BottomNav() {
     <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)] border-t border-[var(--border)] pb-safe">
       <div className="flex justify-around items-stretch h-14">
         {ITEMS.map((item) => (
-          <Link
+          <Link prefetch={false}
             key={item.href}
             href={localizedHubHref(item.href, locale)}
             className={`flex-1 flex flex-col items-center justify-center gap-0.5 rounded-xl transition ${

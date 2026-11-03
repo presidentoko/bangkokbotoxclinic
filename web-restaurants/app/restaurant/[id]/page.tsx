@@ -179,13 +179,13 @@ export default async function RestaurantPage(
     <div lang={locale} className="max-w-6xl mx-auto px-4 py-8 pb-28 sm:pb-8">
       <RecentlyViewedTracker id={r.id} />
       <nav className="text-sm text-[var(--muted)] mb-4">
-        <Link href="/" className="hover:text-[var(--fg)]">Home</Link>
+        <Link prefetch={false} href="/" className="hover:text-[var(--fg)]">Home</Link>
         <span className="mx-2">›</span>
-        <Link href={`/city/${r.city}`} className="hover:text-[var(--fg)]">{r.city_label}</Link>
+        <Link prefetch={false} href={`/city/${r.city}`} className="hover:text-[var(--fg)]">{r.city_label}</Link>
         {r.district && (
           <>
             <span className="mx-2">›</span>
-            <Link
+            <Link prefetch={false}
               href={`/d/${slugify(r.district)}`}
               className="hover:text-[var(--fg)]"
             >
@@ -298,7 +298,7 @@ export default async function RestaurantPage(
         {r.cuisines.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
             {r.cuisines.map((c) => (
-              <Link
+              <Link prefetch={false}
                 key={c}
                 href={`/c/${c}`}
                 className="bg-orange-50 text-orange-800 px-3 py-1 rounded-full text-sm hover:bg-orange-100 inline-flex items-center gap-1.5"
@@ -390,7 +390,7 @@ export default async function RestaurantPage(
               </div>
               <div className="px-4 py-3 border-t border-[var(--border)] bg-[var(--bg)] text-xs text-[var(--muted)]">
                 No filter. Just numbers. —{" "}
-                <Link href={`/famous-vs-good/${seedMatch.category}`} className="text-orange-600 font-semibold hover:underline">
+                <Link prefetch={false} href={`/famous-vs-good/${seedMatch.category}`} className="text-orange-600 font-semibold hover:underline">
                   See this venue in the full ranking →
                 </Link>
               </div>
@@ -451,7 +451,7 @@ export default async function RestaurantPage(
               <div className="flex items-baseline justify-between gap-3 mb-3 flex-wrap">
                 <h2 className="text-lg font-bold">More like this</h2>
                 {r.district && r.cuisines[0] && (
-                  <Link
+                  <Link prefetch={false}
                     href={`/c/${r.cuisines[0]}/${slugify(r.district)}`}
                     className="text-sm text-[var(--accent)] font-medium hover:underline"
                   >
@@ -541,7 +541,7 @@ export default async function RestaurantPage(
           {seedMatch && (
             <div className="bg-orange-50 border border-orange-200 rounded-xl p-3">
               <p className="text-xs font-semibold text-orange-800 mb-1">In the SNS ranking</p>
-              <Link
+              <Link prefetch={false}
                 href={`/famous-vs-good/${seedMatch.category}`}
                 className="block text-center text-xs font-bold bg-[#ea580c] text-white px-3 py-2 rounded-lg hover:opacity-90 transition"
               >

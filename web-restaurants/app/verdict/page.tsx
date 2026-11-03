@@ -36,7 +36,7 @@ export default async function VerdictIndexPage() {
       />
 
       <nav className="text-sm text-[var(--muted)] mb-4">
-        <Link href="/" className="hover:text-[var(--fg)]">Home</Link>
+        <Link prefetch={false} href="/" className="hover:text-[var(--fg)]">Home</Link>
         <span className="mx-2">›</span>
         <span className="text-[var(--fg)]">Our read</span>
       </nav>
@@ -48,7 +48,7 @@ export default async function VerdictIndexPage() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         {VERDICT_HUBS.map((h) => (
-          <Link
+          <Link prefetch={false}
             key={h.slug}
             href={`/verdict/${h.slug}`}
             className="block border border-[var(--border)] rounded-3xl p-5 bg-[var(--card)] hover:border-[var(--accent)] hover:shadow-md transition"

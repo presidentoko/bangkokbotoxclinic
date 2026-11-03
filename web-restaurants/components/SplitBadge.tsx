@@ -14,7 +14,7 @@ export function SplitBadge({ r }: { r: Restaurant }) {
         Google {x.google.toFixed(1)}★ ({x.googleN.toLocaleString("en-US")}) vs Wongnai {x.local.toFixed(1)}★ (
         {x.localN.toLocaleString("en-US")}) — {higher} is {Math.abs(x.gap).toFixed(1)}★ higher.
       </span>
-      <Link href="/insights/google-vs-wongnai" className="underline text-orange-700">why?</Link>
+      <Link prefetch={false} href="/insights/google-vs-wongnai" className="underline text-orange-700">why?</Link>
     </div>
   );
 }

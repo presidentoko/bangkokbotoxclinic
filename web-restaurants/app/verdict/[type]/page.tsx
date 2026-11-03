@@ -88,9 +88,9 @@ export default async function VerdictHubPage(
       />
 
       <nav className="text-sm text-[var(--muted)] mb-4">
-        <Link href="/" className="hover:text-[var(--fg)]">Home</Link>
+        <Link prefetch={false} href="/" className="hover:text-[var(--fg)]">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/verdict" className="hover:text-[var(--fg)]">Our read</Link>
+        <Link prefetch={false} href="/verdict" className="hover:text-[var(--fg)]">Our read</Link>
         <span className="mx-2">›</span>
         <span className="text-[var(--fg)]">{hub.heading}</span>
       </nav>
@@ -133,7 +133,7 @@ export default async function VerdictHubPage(
         <h2 className="text-xl font-bold mb-3">Other reads</h2>
         <div className="flex flex-wrap gap-2">
           {VERDICT_HUBS.filter((h) => h.slug !== hub.slug).map((h) => (
-            <Link
+            <Link prefetch={false}
               key={h.slug}
               href={`/verdict/${h.slug}`}
               className="px-3 py-1.5 rounded-full border border-[var(--border)] text-sm font-medium hover:border-[var(--accent)] hover:text-[var(--accent)] transition"

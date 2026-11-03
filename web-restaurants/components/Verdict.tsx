@@ -55,7 +55,7 @@ export function VerdictPanel({ r }: { r: Restaurant }) {
           </h2>
           <p className="text-sm mt-1 text-[var(--fg)]">{v.reason}</p>
           {hub && (
-            <Link
+            <Link prefetch={false}
               href={`/verdict/${hub.slug}`}
               className="inline-block mt-2 text-xs font-semibold underline underline-offset-2"
               style={{ color: v.fg }}

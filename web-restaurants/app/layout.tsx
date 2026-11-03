@@ -127,7 +127,7 @@ export default async function RootLayout({
         <WebsiteJsonLd />
         <header className="border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-10 backdrop-blur-sm bg-white/95">
           <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
-            <Link href="/" className="flex items-center hover:opacity-80 transition">
+            <Link prefetch={false} href="/" className="flex items-center hover:opacity-80 transition">
               <Logo accent={cfg.themeAccent} />
             </Link>
             <HeaderNav />

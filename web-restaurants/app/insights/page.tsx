@@ -53,7 +53,7 @@ export default async function InsightsIndex() {
     <div className="max-w-5xl mx-auto px-4 py-8 pb-28 sm:pb-8">
       <BreadcrumbJsonLd items={[{ name: "Home", url: "/" }, { name: "Data reads", url: "/insights" }]} />
       <nav className="text-sm text-[var(--muted)] mb-4">
-        <Link href="/" className="hover:text-[var(--fg)]">Home</Link>
+        <Link prefetch={false} href="/" className="hover:text-[var(--fg)]">Home</Link>
         <span className="mx-2">›</span>
         <span className="text-[var(--fg)]">Data reads</span>
       </nav>
@@ -68,7 +68,7 @@ export default async function InsightsIndex() {
       </header>
       <div className="grid gap-4 sm:grid-cols-2">
         {cards.map((c) => (
-          <Link
+          <Link prefetch={false}
             key={c.href}
             href={c.href}
             className="block rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 hover:border-[var(--accent)] transition"

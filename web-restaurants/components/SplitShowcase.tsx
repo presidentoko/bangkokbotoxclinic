@@ -21,13 +21,13 @@ export function SplitShowcase({ restaurants, scope }: { restaurants: Restaurant[
             (checked against {p.compared} rated on both). Ratings counts shown — nothing here is a guess.
           </p>
         </div>
-        <Link href="/insights/google-vs-wongnai" className="text-sm font-semibold underline hover:text-[var(--accent)]">
+        <Link prefetch={false} href="/insights/google-vs-wongnai" className="text-sm font-semibold underline hover:text-[var(--accent)]">
           See all {total} →
         </Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((x) => (
-          <Link
+          <Link prefetch={false}
             key={x.r.id}
             href={`/restaurant/${x.r.id}`}
             className="block rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 hover:border-[var(--accent)] transition"

@@ -34,7 +34,7 @@ export function DinerProfile({ r }: { r: Restaurant }) {
               {f.href && (
                 <>
                   <br />
-                  <Link href={f.href} className="dp-link">{f.hrefLabel ?? "How we counted"} →</Link>
+                  <Link prefetch={false} href={f.href} className="dp-link">{f.hrefLabel ?? "How we counted"} →</Link>
                 </>
               )}
             </dd>

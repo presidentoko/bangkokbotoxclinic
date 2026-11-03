@@ -136,7 +136,7 @@ function Method({ children }: { children: ReactNode }) {
 
 function venueLink(id: string, name: string) {
   return (
-    <Link href={`/restaurant/${id}`} className="font-medium hover:text-[var(--accent)]">
+    <Link prefetch={false} href={`/restaurant/${id}`} className="font-medium hover:text-[var(--accent)]">
       {name}
     </Link>
   );
@@ -172,7 +172,7 @@ function Story({ slug, c }: { slug: InsightSlug; c: Computed }) {
         <p className="text-sm text-[var(--muted)] max-w-3xl">
           This is not a tourists-versus-locals effect. On Google itself the reviewers are mostly Thai-language
           writers (see{" "}
-          <Link href="/insights/thai-vs-foreign-reviewers" className="underline hover:text-[var(--accent)]">
+          <Link prefetch={false} href="/insights/thai-vs-foreign-reviewers" className="underline hover:text-[var(--accent)]">
             Thai vs. foreign reviewers
           </Link>
           ), and the two groups rate alike. The gap follows the platform, not the passport.
@@ -310,7 +310,7 @@ function Story({ slug, c }: { slug: InsightSlug; c: Computed }) {
           head={["Neighbourhood", "City", "Restaurants", "Median per person", "Middle half of restaurants"]}
           rows={rows.map((x) => [
             c.districts.has(x.area) ? (
-              <Link key={x.area} href={`/d/${slugify(x.area)}`} className="font-medium hover:text-[var(--accent)]">
+              <Link prefetch={false} key={x.area} href={`/d/${slugify(x.area)}`} className="font-medium hover:text-[var(--accent)]">
                 {x.area}
               </Link>
             ) : (
@@ -431,9 +431,9 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
       )}
 
       <nav className="text-sm text-[var(--muted)] mb-4">
-        <Link href="/" className="hover:text-[var(--fg)]">Home</Link>
+        <Link prefetch={false} href="/" className="hover:text-[var(--fg)]">Home</Link>
         <span className="mx-2">›</span>
-        <Link href="/insights" className="hover:text-[var(--fg)]">Data reads</Link>
+        <Link prefetch={false} href="/insights" className="hover:text-[var(--fg)]">Data reads</Link>
         <span className="mx-2">›</span>
         <span className="text-[var(--fg)]">{TITLES[s]}</span>
       </nav>
@@ -449,7 +449,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         <h2 className="text-xl font-bold mb-3">More data reads</h2>
         <div className="flex flex-wrap gap-2">
           {INSIGHT_SLUGS.filter((x) => x !== s).map((x) => (
-            <Link
+            <Link prefetch={false}
               key={x}
               href={`/insights/${x}`}
               className="px-3 py-1.5 rounded-full border border-[var(--border)] text-sm font-medium hover:border-[var(--accent)] hover:text-[var(--accent)] transition"

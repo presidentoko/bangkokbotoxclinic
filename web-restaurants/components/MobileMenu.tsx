@@ -47,7 +47,7 @@ export function MobileMenu() {
             </div>
             <nav className="flex flex-col px-2 py-2">
               {LINKS.map((l) => (
-                <Link
+                <Link prefetch={false}
                   key={l.href}
                   href={localizedHubHref(l.href, locale)}
                   onClick={() => setOpen(false)}

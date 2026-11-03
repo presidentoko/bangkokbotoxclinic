@@ -58,7 +58,7 @@ export function SavedListClient() {
         <p className="text-sm text-[var(--muted)] mb-5">
           Tap the heart on any restaurant card to save it for later.
         </p>
-        <Link
+        <Link prefetch={false}
           href="/"
           className="inline-flex min-h-[44px] px-5 items-center rounded-2xl bg-[var(--accent)] text-white font-bold text-sm"
         >
