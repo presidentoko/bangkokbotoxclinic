@@ -315,13 +315,19 @@ def load_insights() -> dict[str, dict]:
     대기 시간, 세부 평점 같은 건 여기서만 얻는다. 원본 데이터셋(Apify)이 있는
     식당만 채워지고, 나머지는 None 이다 — 지어내서 채우지 않는다.
     """
-    p = ROOT / "web-restaurants" / "data" / "insights.json"
-    if not p.exists():
-        return {}
-    try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
+    def _read(name: str) -> dict:
+        p = ROOT / "web-restaurants" / "data" / name
+        if not p.exists():
+            return {}
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+
+    # Apify 쪽(언어까지 있음)이 우선이고, 없는 식당만 메타 CSV 집계(insights_from_csv.py)로 채운다.
+    merged = _read("insights_csv.json")
+    merged.update(_read("insights.json"))
+    return merged
 
 
 def load_local_ratings() -> dict[str, dict]:
