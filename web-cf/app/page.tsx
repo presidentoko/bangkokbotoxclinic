@@ -14,6 +14,7 @@ import { BookingForm } from "@/components/BookingForm";
 import { HeroSearch } from "@/components/HeroSearch";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { SponsoredHero } from "@/components/SponsoredHero";
+import { ClinicAdBanners } from "@/components/ClinicAdBanners";
 import { sortWithSponsored, sponsoredTier } from "@/lib/sponsored";
 import { getSiteConfig, applySiteFilter } from "@/lib/site";
 import { formatTrustScore } from "@/lib/utils";
@@ -381,6 +382,9 @@ export default async function HomePage(
 
       <div className="max-w-5xl mx-auto px-4 py-10">
         {heroClinic ? <SponsoredHero c={heroClinic} lang={lang} /> : top[0] ? <SpotlightCard c={top[0]} accent={accent} lang={lang} /> : null}
+
+        {/* 클리닉 배너 광고 — 광고 표시가 붙은 별도 영역. 순위와 무관. */}
+        <ClinicAdBanners focus={cfg.focus} lang={lang} />
 
         {/* Ad slot — hero 직하 leaderboard */}
         <AdPlaceholder
