@@ -18,12 +18,14 @@ DB = WEB / "data" / "master_db.json"
 OUT = WEB / "data" / "clinic_instagram.json"
 
 HANDLE = re.compile(r"^[A-Za-z0-9._]{1,30}$")
+SITE_IG = re.compile(r"instagram\.com/([A-Za-z0-9._]+)", re.I)
 NOT_ACCOUNTS = {"p", "reel", "reels", "explore", "accounts", "stories", "tv"}
 
 
 def main() -> None:
     enrich = json.loads(SRC.read_text(encoding="utf-8"))
-    ids = {c["id"] for c in json.loads(DB.read_text(encoding="utf-8"))["clinics"]}
+    clinics = json.loads(DB.read_text(encoding="utf-8"))["clinics"]
+    ids = {c["id"] for c in clinics}
     out = {}
     for cid, v in enrich.items():
         if cid not in ids:
@@ -34,6 +36,39 @@ def main() -> None:
             if HANDLE.match(h) and h.lower() not in NOT_ACCOUNTS:
                 out[cid] = h
                 break
+    # 구글맵 "웹사이트" 칸에 인스타 주소를 적은 클리닉 — enrichment 는 클리닉 웹사이트를
+    # 긁는 거라 이런 곳은 못 잡는다 (보톡스 15곳, 2026-10-31).
+    from_site = 0
+    for c in clinics:
+        if c["id"] in out:
+            continue
+        m = SITE_IG.search(c.get("website") or "")
+        if m and HANDLE.match(m.group(1)) and m.group(1).lower() not in NOT_ACCOUNTS:
+            out[c["id"]] = m.group(1)
+            from_site += 1
+    print(f"  (+{from_site} from the Google website field)")
+
+    # find_clinic_instagram.py 가 클리닉 웹사이트를 직접 열어 찾은 계정.
+    found_file = WEB / "data" / "clinic_instagram_found.json"
+    from_scan = 0
+    if found_file.exists():
+        for cid, v in json.loads(found_file.read_text(encoding="utf-8")).items():
+            if cid in ids and cid not in out and HANDLE.match(v["handle"]):
+                out[cid] = v["handle"]
+                from_scan += 1
+    print(f"  (+{from_scan} from scanning clinic websites)")
+
+    # 이름으로 인스타를 검색해서 찾은 계정 (2026-10-31, 소개글의 전화번호·지점이 우리 데이터와 맞는 것).
+    # high 만 표에 넣는다. medium 은 이름만 맞고 지역이 미확인이라 DM 명단(dm_list.csv)에서만
+    # "프로필 확인" 표시를 달아 쓰고, 관리 화면의 DM 링크로는 안 나가게 한다.
+    searched_file = WEB / "data" / "clinic_instagram_searched.json"
+    from_search = 0
+    if searched_file.exists():
+        for cid, v in json.loads(searched_file.read_text(encoding="utf-8")).items():
+            if v["confidence"] == "high" and cid in ids and cid not in out and HANDLE.match(v["handle"]):
+                out[cid] = v["handle"]
+                from_search += 1
+    print(f"  (+{from_search} from name search, high confidence only)")
     OUT.write_text(json.dumps(dict(sorted(out.items())), ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     print(f"{len(out)} clinics with Instagram → {OUT.relative_to(WEB)}")
 
