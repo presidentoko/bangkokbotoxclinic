@@ -282,3 +282,13 @@ export function districtFacts(rs: Restaurant[]): DistrictFact[] {
   }
   return out;
 }
+
+/** 한 식당이 구글/Wongnai 평점이 유의하게 갈리는 곳이면 그 행, 아니면 null. platformGap 과 같은 규칙. */
+export function platformFlag(r: Restaurant): PlatformRow | null {
+  const lr = r.local_rating;
+  if (!lr || lr.rating_count < PLATFORM_MIN_N || (r.total_reviews ?? 0) < PLATFORM_MIN_N || !r.rating) return null;
+  const gap = r.rating - lr.rating;
+  const z = gap / (PLATFORM_SD * Math.sqrt(1 / r.total_reviews + 1 / lr.rating_count));
+  if (Math.abs(gap) < PLATFORM_GAP_MIN || Math.abs(z) < PLATFORM_Z) return null;
+  return { r, gap, z, google: r.rating, googleN: r.total_reviews, local: lr.rating, localN: lr.rating_count };
+}

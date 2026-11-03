@@ -18,6 +18,7 @@ import { CommunityLeaderboard } from "@/components/CommunityLeaderboard";
 import { SurpriseMeButton } from "@/components/SurpriseMeButton";
 import { RecentlyViewedStrip } from "@/components/RecentlyViewedStrip";
 import Link from "next/link";
+import { SplitShowcase } from "@/components/SplitShowcase";
 
 export const dynamic = "force-static";
 
@@ -108,6 +109,8 @@ export default async function HomePage() {
         </OnboardingTrigger>
 
         <RecentlyViewedStrip />
+
+        <SplitShowcase restaurants={db.restaurants} />
 
         {/* SNS CHECK PROMO */}
         <section className="mb-12">

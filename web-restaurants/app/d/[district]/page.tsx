@@ -7,6 +7,7 @@ import { sortWithSponsored } from "@/lib/sponsored";
 import { CUISINE_LABELS } from "@/lib/types";
 import { GenericShareButton } from "@/components/ShareButton";
 import { districtFacts } from "@/lib/insights";
+import { SplitShowcase } from "@/components/SplitShowcase";
 import type { Metadata } from "next";
 
 // Static. app/layout.tsx calls headers() to set <html lang>, which makes
@@ -119,6 +120,8 @@ export default async function DistrictPage(
           </dl>
         </section>
       )}
+
+      <SplitShowcase restaurants={filtered} scope={districtName} />
 
       {cuisinesHere.length > 0 && (
         <section className="mb-8">

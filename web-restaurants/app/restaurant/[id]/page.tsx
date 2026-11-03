@@ -6,6 +6,7 @@ import { getVerdict } from "@/lib/verdict";
 import { VerdictPanel } from "@/components/Verdict";
 import { LocalRating } from "@/components/LocalRating";
 import { DinerProfile } from "@/components/DinerProfile";
+import { SplitBadge } from "@/components/SplitBadge";
 import { snippetBits } from "@/lib/profile";
 import { CUISINE_LABELS, CUISINE_ICONS } from "@/lib/types";
 import type { Restaurant } from "@/lib/types";
@@ -232,6 +233,7 @@ export default async function RestaurantPage(
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div className="min-w-0 flex-1">
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-1">{r.name}</h1>
+            <SplitBadge r={r} />
             <p className="text-[var(--muted)] flex items-center gap-2 flex-wrap">
               <span>{r.primary_type}</span>
               {locality && (
