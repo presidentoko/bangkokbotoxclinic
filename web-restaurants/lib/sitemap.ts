@@ -25,6 +25,7 @@ import { GUIDES } from "@/lib/guides";
 import { loadAllSlugs } from "@/lib/famous-vs-good";
 import { isDifferentiated } from "@/lib/site";
 import { INSIGHT_SLUGS } from "@/lib/insights";
+import { qualifyingDistricts } from "@/lib/districtPages";
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.snsstopper.com";
 const CUISINES = Object.keys(CUISINE_LABELS);
@@ -149,6 +150,13 @@ export function hubItems(db: Db): Item[] {
     items.push({ url: `${SITE}/c/${c}`, lastModified: updated, changeFrequency: "weekly", priority: 0.9 });
     items.push({ url: `${SITE}/th/c/${c}`, lastModified: updated, changeFrequency: "weekly", priority: 0.8 });
     items.push({ url: `${SITE}/ko/c/${c}`, lastModified: updated, changeFrequency: "weekly", priority: 0.8 });
+  }
+
+  // 우리 데이터로만 쓸 수 있는 동네 페이지 — 게이트를 통과한 동네만 제출한다.
+  for (const [kind, route] of [["overrated", "overrated-on-google"], ["locals", "where-locals-eat"]] as const) {
+    for (const d of qualifyingDistricts(db.restaurants, districts, kind)) {
+      items.push({ url: `${SITE}/${route}/${slugify(d)}`, lastModified: updated, changeFrequency: "weekly", priority: 0.85 });
+    }
   }
 
   for (const c of BEST_FOR) {

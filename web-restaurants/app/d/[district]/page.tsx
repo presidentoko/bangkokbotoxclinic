@@ -8,6 +8,7 @@ import { CUISINE_LABELS } from "@/lib/types";
 import { GenericShareButton } from "@/components/ShareButton";
 import { districtFacts } from "@/lib/insights";
 import { SplitShowcase } from "@/components/SplitShowcase";
+import { overratedRows, localRows, OVERRATED_MIN_ROWS, LOCALS_MIN_ROWS } from "@/lib/districtPages";
 import type { Metadata } from "next";
 
 // Static. app/layout.tsx calls headers() to set <html lang>, which makes
@@ -122,6 +123,16 @@ export default async function DistrictPage(
       )}
 
       <SplitShowcase restaurants={filtered} scope={districtName} />
+      {(overratedRows(filtered).length >= OVERRATED_MIN_ROWS || localRows(filtered).length >= LOCALS_MIN_ROWS) && (
+        <p className="mb-8 text-sm flex flex-wrap gap-4">
+          {localRows(filtered).length >= LOCALS_MIN_ROWS && (
+            <a className="underline font-semibold" href={`/where-locals-eat/${district}`}>Where locals eat in {districtName} →</a>
+          )}
+          {overratedRows(filtered).length >= OVERRATED_MIN_ROWS && (
+            <a className="underline font-semibold" href={`/overrated-on-google/${district}`}>Overrated on Google in {districtName}? →</a>
+          )}
+        </p>
+      )}
 
       {cuisinesHere.length > 0 && (
         <section className="mb-8">
