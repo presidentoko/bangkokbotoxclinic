@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-11-04T15:04:39.606641+00:00",
-  "total_restaurants": 8625,
+  "generated_at": "2026-11-05T16:56:09.901456+00:00",
+  "total_restaurants": 8634,
   "city_counts": {
-    "bangkok": 7448,
+    "bangkok": 7457,
     "pattaya": 1177
   },
-  "with_district": 3863,
-  "with_cuisines": 7196,
-  "with_reviews_scraped": 8526,
-  "with_photos": 2058,
+  "with_district": 3872,
+  "with_cuisines": 7204,
+  "with_reviews_scraped": 8535,
+  "with_photos": 2063,
   "language_total": {
     "th": 10,
-    "en": 374794,
-    "ko": 5,
+    "en": 375579,
+    "ko": 9,
     "ja": 5,
-    "other": 1142
+    "other": 1145
   },
   "district_counts": {
     "bangkok/Watthana": 495,
-    "bangkok/Phaya Thai": 346,
-    "bangkok/Pathum Wan": 294,
+    "bangkok/Phaya Thai": 347,
+    "bangkok/Pathum Wan": 301,
     "bangkok/Chatuchak": 248,
     "bangkok/Bang Rak": 219,
     "bangkok/Huai Khwang": 211,
@@ -28,8 +28,8 @@
     "bangkok/Lat Phrao": 191,
     "bangkok/Phra Nakhon": 176,
     "bangkok/Bang Na": 148,
+    "bangkok/Phra Khanong": 98,
     "bangkok/Sathon": 97,
-    "bangkok/Phra Khanong": 97,
     "bangkok/Khlong San": 96,
     "bangkok/Don Mueang": 89,
     "bangkok/Bang Sue": 86,
@@ -50,23 +50,23 @@
     "pattaya/North Pattaya": 3
   },
   "cuisine_counts": {
-    "thai": 3184,
-    "western": 2986,
-    "seafood": 1481,
-    "vietnamese": 1406,
-    "bar_pub": 1340,
-    "japanese": 1023,
-    "cafe": 938,
+    "thai": 3187,
+    "western": 2991,
+    "seafood": 1483,
+    "vietnamese": 1407,
+    "bar_pub": 1343,
+    "japanese": 1025,
+    "cafe": 939,
     "italian": 828,
-    "dessert": 731,
+    "dessert": 732,
     "breakfast": 601,
     "street_food": 348,
     "chinese": 323,
     "korean": 281,
-    "indian": 259,
-    "fusion": 255,
-    "halal": 233,
-    "fine_dining": 188,
+    "indian": 260,
+    "fusion": 257,
+    "halal": 234,
+    "fine_dining": 190,
     "buffet": 167,
     "bakery": 90,
     "vegetarian": 56
@@ -15792,6 +15792,223 @@
       }
     },
     {
+      "id": "0x30e29f0005605ded_0x56c0e6dd8681a551",
+      "place_id": "0x30e29f0005605ded:0x56c0e6dd8681a551",
+      "name": "HITORI SHABU สาขา centralwOrld",
+      "primary_type": "Sukiyaki and Shabu Shabu restaurant",
+      "address": "\nเซ็นทรัลเวิลด์ 4,4/1-4/2,4/4 ห้องเลขที่ B332/3AT, 999/9 Rama I Rd, Pathum Wan, Bangkok 10330",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Pathum Wan",
+      "phone": "084 256 1796",
+      "website": "",
+      "menu_url": "",
+      "lat": 13.7464658,
+      "lng": 100.5383912,
+      "rating": 4.9,
+      "total_reviews": 1755,
+      "trust_score": 99.3,
+      "cuisines": [
+        "bar_pub",
+        "dessert",
+        "japanese",
+        "seafood"
+      ],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 144,
+      "local_guide_count": 58,
+      "avg_author_review_count": 45.5,
+      "language_breakdown": {
+        "th": 0,
+        "en": 112,
+        "ko": 0,
+        "ja": 0,
+        "other": 1
+      },
+      "cuisine_mentions": {
+        "thai": 1,
+        "japanese": 6,
+        "vietnamese": 1,
+        "seafood": 6,
+        "bar_pub": 5,
+        "dessert": 7
+      },
+      "mentioned_topics": [
+        {
+          "topic": "tasty",
+          "count": 45
+        },
+        {
+          "topic": "spicy",
+          "count": 9
+        },
+        {
+          "topic": "fresh",
+          "count": 7
+        },
+        {
+          "topic": "affordable",
+          "count": 5
+        },
+        {
+          "topic": "good_atmosphere",
+          "count": 5
+        },
+        {
+          "topic": "live_music",
+          "count": 4
+        },
+        {
+          "topic": "expensive",
+          "count": 3
+        },
+        {
+          "topic": "authentic",
+          "count": 2
+        },
+        {
+          "topic": "long_lines",
+          "count": 2
+        },
+        {
+          "topic": "fast_service",
+          "count": 1
+        },
+        {
+          "topic": "long_wait",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 104,
+          "avg": 4.65
+        },
+        "midterm": {
+          "count": 14,
+          "avg": 4.57
+        },
+        "old": {
+          "count": 26,
+          "avg": 4.73
+        },
+        "trend": "stable"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "Great beef, meat, veggie.\nThe Place is clean. Good decoration. T\nAs the name Hitori Shabu, there are counter bar for guest who came alone.\nI love that they adapt the concept to Thai people that usually not come alone so they separated the pot.",
+          "rating": 5,
+          "author": "Ginny S."
+        },
+        {
+          "text": "Finally, can make it. If u come alone, normally you can seat. The quality of beef is amazing with good price",
+          "rating": 5,
+          "author": "Amnahj Sahaifa"
+        },
+        {
+          "text": "All time fav shabushabu. Their Kaizen soup is the best, and this Spicy Miso Paste = SUPERBBB!! 😍 …",
+          "rating": 5,
+          "author": "Butter Lim"
+        }
+      ],
+      "business_status": "Open",
+      "maps_url": "https://www.google.com/maps/place/HITORI+SHABU+%E0%B8%AA%E0%B8%B2%E0%B8%82%E0%B8%B2+centralwOrld/data=!4m7!3m6!1s0x30e29f0005605ded:0x56c0e6dd8681a551!8m2!3d13.7464658!4d100.5383912!16s%2Fg%2F11lw77xkx4!19sChIJ7V1gBQCf4jARUaWBht3mwFY?authuser=0&hl=en&rclk=1",
+      "photos": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHwa_B6VT23O1VU8UgnUakDlYVX1SQYc08urxD2wQoRxnQMvv4RPqqJ8x0hjB_3ropc4xt-C5egh2Gh0vajD-rOCwC_pBGFQiKkiDdd0HVhPmvMTOCThaoXU9DG9WdOWIRbAIy6r7_GEv61=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAF1ge9JbR8trUQk4SLlbItF91H_dqJPY1RRCDnLR-BNupay0XIpzdFxMilv9oyAZEXG7Wt6gHNcBbdvcRwn-m-tgsRwD5cFGLgQTxOIQWYZiY47thddKr5LNia0ILHTiu0jX4vp7BxvKf7q=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG09IxXxMXwZ_eUdDbB-4k-bwZSP273RHX6StltIdQXB3OX32o_y8DZz_tg-9Zp8bO54vA10YMznpKcUmH2H0ZhpTebxGmjBSHJFbHEKWqfraorrEPYt25NRcLtUFo9OdMCmj9nB6saheMU=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHeYOeZFAoX2yKdIxevv9iBY3h5ZgmwN05uAG7q6PSyiWp1rLkuShu9cyipkAQqZLlOBDwiOPHy0QCvGeyo4EgVKR0r-mF7_2t5jxK_TzTQhfbfbVrCDLgIx4ZfDp6QgYzt2lKpClz7n-Rw=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFiVCiF9dd6GU_t4GghhzfUDxLZvPkTemRGcbiV7NazSHs5YG2iodkz_mxmeITZO0ws5slQbPLaYIvRoav4oWMrnh678XoTz1hQHo8_4z7EKdC99kFp31UsLLrdElj_jAhVFzw=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGd9PMq0bj8B87TB3WsSRUQC5Zm2Bon_w6QTSNTYejoqtOaYRO6r-t1aC_WWfsvmjVz9-NazCK5-IIZE459yZwGucE2mobRO92oB7cg_rk3ESTMTpDxlpevlf9HoXjrr7_ISpU=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFEJVtIpnRaOwfqyc-rY5GbRmABrUxJmiG_6GkWXV5bHnRhtHzcMIJwsbIqZwzlv8Cj38hG9Q_dCQncsIiMSlTTjuBuvV0-e8VwKwDUMmAaxfJbVzOqeLOywDqyNVoTVUyXEuUR=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG3l5HFjqNasdDipKuJEEvvPe0p1hCygi7Ize2B51oYISEmxU82o9DbMrLNhjewceks3gfAJolbTsiTra6-A5GisJcMBYPymSKi1j3Rw2CPR9kQqom-Md1RtYqagBV5oTcTc-A=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAE_FcUbxUFPxUR06XANAalCrOSUsiCa3HOzK6R_Jl4RJSTf8_n6zJMPkunhuoAbPhb4Pg_t3GyGeB2c6-DaUL2LXOPhO9r5GHknhNIGbNfp0Wjgeg1YOoFSx0liGMsa2Iu7bj97uA=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGAzcQbwGW96A36Yb3uNPb8lEYrUY8H_DEM2mg65kwKIkj0SxnQabiifqsaGFr9WYDeyVGsV3HnBJy0wSebSlgA4f368rv7SPpl4mVlUL1cIZhqIPmXJDefy7MswUJ_lMKlGZeubA=w800-h600-p-k-no",
+          "alt": ""
+        }
+      ],
+      "local_rating": null,
+      "insights": {
+        "n": 60,
+        "text_n": 0,
+        "sub": {
+          "food": {
+            "avg": 4.88,
+            "n": 32
+          },
+          "service": {
+            "avg": 4.76,
+            "n": 29
+          },
+          "atmosphere": {
+            "avg": 4.58,
+            "n": 26
+          }
+        },
+        "fs": {
+          "n": 28,
+          "d": 0.04,
+          "sd": 0.19
+        },
+        "spend": {
+          "of": 7,
+          "bands": [
+            [
+              1400,
+              1600,
+              2
+            ],
+            [
+              600,
+              800,
+              2
+            ],
+            [
+              800,
+              1000,
+              1
+            ]
+          ],
+          "mid": 900
+        },
+        "meal": {
+          "v": "Dinner",
+          "n": 4,
+          "of": 8
+        }
+      }
+    },
+    {
       "id": "0x30e281000f36c867_0xff989589c727cd31",
       "place_id": "0x30e281000f36c867:0xff989589c727cd31",
       "name": "Hotpot Man Shabu Mala Buffet Rangsit",
@@ -20517,6 +20734,234 @@
       "insights": null
     },
     {
+      "id": "0x30e29f58c24f42b5_0x73e2823d8f722c98",
+      "place_id": "0x30e29f58c24f42b5:0x73e2823d8f722c98",
+      "name": "SUSHI SEKI (Siam Paragon)",
+      "primary_type": "Japanese restaurant",
+      "address": "\n5th Floor, Siam Center, Rama I Rd, Pathum Wan, Bangkok 10330",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Pathum Wan",
+      "phone": "097 224 7604",
+      "website": "http://www.facebook.com/sushisekithailand",
+      "menu_url": "",
+      "lat": 13.745736,
+      "lng": 100.5347125,
+      "rating": 4.7,
+      "total_reviews": 1805,
+      "trust_score": 98.8,
+      "cuisines": [
+        "bar_pub",
+        "japanese",
+        "western"
+      ],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 160,
+      "local_guide_count": 72,
+      "avg_author_review_count": 73.3,
+      "language_breakdown": {
+        "th": 0,
+        "en": 131,
+        "ko": 0,
+        "ja": 0,
+        "other": 0
+      },
+      "cuisine_mentions": {
+        "thai": 1,
+        "japanese": 75,
+        "vietnamese": 1,
+        "bar_pub": 2,
+        "fine_dining": 1,
+        "dessert": 1,
+        "western": 2,
+        "fusion": 1
+      },
+      "mentioned_topics": [
+        {
+          "topic": "tasty",
+          "count": 53
+        },
+        {
+          "topic": "fresh",
+          "count": 42
+        },
+        {
+          "topic": "affordable",
+          "count": 10
+        },
+        {
+          "topic": "spicy",
+          "count": 7
+        },
+        {
+          "topic": "expensive",
+          "count": 6
+        },
+        {
+          "topic": "authentic",
+          "count": 2
+        },
+        {
+          "topic": "good_portion",
+          "count": 2
+        },
+        {
+          "topic": "good_atmosphere",
+          "count": 2
+        },
+        {
+          "topic": "fast_service",
+          "count": 1
+        },
+        {
+          "topic": "live_music",
+          "count": 1
+        },
+        {
+          "topic": "long_lines",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 43,
+          "avg": 3.95
+        },
+        "midterm": {
+          "count": 85,
+          "avg": 4.61
+        },
+        "old": {
+          "count": 31,
+          "avg": 4.45
+        },
+        "trend": "declining"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "We ordered different kinds of sushi and everything was very delicious.  Best blue fin tuna.",
+          "rating": 5,
+          "author": "Juraj Holec"
+        },
+        {
+          "text": "All food are in the premium quality. Good atmosphere with a nice service mind. The restaurant is located in the entrance of the theater on the 5th floor of Siam Paragon. The price is quite expensive, btw the taste is outstanding. Here is …",
+          "rating": 5,
+          "author": "Suchanet “Ton”"
+        },
+        {
+          "text": "Best sushi at a reasonable price. Love the presentation. It had cold ice and smoke but I started eating before taking the picture",
+          "rating": 5,
+          "author": "K"
+        }
+      ],
+      "business_status": "Open",
+      "maps_url": "https://www.google.com/maps/place/SUSHI+SEKI+%28Siam+Paragon%29/data=!4m7!3m6!1s0x30e29f58c24f42b5:0x73e2823d8f722c98!8m2!3d13.745736!4d100.5347125!16s%2Fg%2F11fps9k2x_!19sChIJtUJPwlif4jARmCxyjz2C4nM?authuser=0&hl=en&rclk=1",
+      "photos": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHEe9Et5NP0uJ7RfzbjBf2PykYMUI8yeikfb_PF1G3Wf_ssLmaA8gzJeBWwiP36qQXzaWU-5HjnY0zbhhpI83gFx1obsCIxB399Z2y9xbq3kdFkEijevHIDMHC81y4q8MybWsTEyg=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHRV8NBPVwCghBE3FEolxeUQxJmV4IsnaE6U2uvL_KdlJKqFkOrV3_2l1FQtfQL2dbn02busSNix3NndQmJJQm7A5LVer5ITJoOC8IHj_JP6Nv2So2NeYufM6mkI_Nic_bjICzhOg=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG7qlzwK1yRvwSoxHbcIVqK_F1BQ6awGlnqo8XHeCM2zIdQMufFZ1l4g5bqXdRq73S7dNy4pIf1KLfrLzu7iKPdzc-Al3BZYJtFl3-2fv_MdYxLcoGnYdwUNu70_RL1UlTZBOF_firT8go=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEKI8gP1u7nMLAxRT9HeIY08T83424ivpSsL7G6c-XsnsHMAVBfCH_gJU1Z1f_lze7gBaXfzg9dEYkSpTBOstEQ5KtS89Uc7dH7BGrSsVl9_yAEaozgIVlZHD8j58OeKP6mlTGO=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGdh9VBi1P4osnd4m21_XjuCfE4EoU3IujkmnjtryVrzruh8iCeD191LFccyX8KqBrbekQ3BOe_470m0C2HFtD8IoTof2wd1tXycQW9agnKlwuNebeVE4dbUMsCfASoOpZjIfiiZQ=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAH54tyoq6r7CjGb6oMCaKqYVaxbEyakmtIVrnnibdc9mHHTyCpCUAOe4kuqKTqJ3Vay2ws39_fOihq5jQnOVVgLx8noBXv2HUbmX2DkfQNeokt9dDC2Id3YYMHIXgzBFODVhPc470jMpR1Y=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGildiE99XEZf792PH7pOpKgIrWCTHuBtHcG-cAeVt9Ix6nL_hmk_KKPHtZsa53GEhqB92uQzS1qNtVSp35db-DhhI0tOvQ4K0wsdSFTq9JY3ghkJWlpl3TwaxPucjuwo4J8Hbv=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAH_55egci_-G0bsSRwvzPOIRRQo9B1YxTQBzSv1T86Ic6VUXIqqJGINNdX4QPFSq0fTFsb221CN0zxng8eU9Gq9L1q8QD9N7_aAdwvSld--1YGDzRt88DccILW62fJGIWjLqL91=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGixucGu6giJ0c0ALN06V8nRaPwJOmNc1VwHczeLbOksMiWx5_vGGfp02qiRbk5zw0VCxOb5QUEDY0EjqZUD1nHD-iXwGkNoxCvRPsCc-NrTwX9uD3Xj5PohFaiD4srdRwt3XBPIQ=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFqkn5D8gzCYz3DsCU8KhS--f42zCO_WEjra64Ll0YxtU_uJr7MxttNhcaWTjqy2k4jeda4r-8B3jvYXGGGh_z82RCrrzdMwGyha2rLw0LcnN7CT0hXCQpWtmXkaLAgu0NGzSsg=w800-h600-p-k-no",
+          "alt": ""
+        }
+      ],
+      "local_rating": null,
+      "insights": {
+        "n": 68,
+        "text_n": 0,
+        "sub": {
+          "food": {
+            "avg": 4.35,
+            "n": 48
+          },
+          "service": {
+            "avg": 4.14,
+            "n": 43
+          },
+          "atmosphere": {
+            "avg": 4.17,
+            "n": 41
+          }
+        },
+        "fs": {
+          "n": 43,
+          "d": 0.14,
+          "sd": 0.91
+        },
+        "spend": {
+          "of": 25,
+          "bands": [
+            [
+              800,
+              1000,
+              5
+            ],
+            [
+              600,
+              800,
+              4
+            ],
+            [
+              1200,
+              1400,
+              3
+            ]
+          ],
+          "mid": 900
+        },
+        "wait": {
+          "v": "No wait",
+          "n": 8,
+          "of": 9
+        },
+        "meal": {
+          "v": "Dinner",
+          "n": 15,
+          "of": 26
+        },
+        "group": {
+          "v": "3-4 people",
+          "n": 4,
+          "of": 10
+        }
+      }
+    },
+    {
       "id": "0x30e283c3cc3673d9_0xd1c37b8c7cfe29ee",
       "place_id": "0x30e283c3cc3673d9:0xd1c37b8c7cfe29ee",
       "name": "PATA PLANTATION - ORIGINAL TIWANON",
@@ -20704,6 +21149,205 @@
           "of": 78,
           "low_n": 5,
           "low_replied": 0
+        }
+      }
+    },
+    {
+      "id": "0x30e29ed276d17ef7_0x17370b0404b31b3d",
+      "place_id": "0x30e29ed276d17ef7:0x17370b0404b31b3d",
+      "name": "White Flower Factory - ครัวดอกไม้ขาว",
+      "primary_type": "Thai restaurant",
+      "address": "\nUnit #SS 4009, 388 Rama I Rd, Pathum Wan, Bangkok 10330",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Pathum Wan",
+      "phone": "099 002 0897",
+      "website": "https://lin.ee/apXJZm3",
+      "menu_url": "https://whiteflowerbkk.net/menus/recommended.pdf",
+      "lat": 13.7453304,
+      "lng": 100.5337883,
+      "rating": 4.6,
+      "total_reviews": 1553,
+      "trust_score": 98.8,
+      "cuisines": [
+        "thai",
+        "western"
+      ],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 54,
+      "local_guide_count": 43,
+      "avg_author_review_count": 176.0,
+      "language_breakdown": {
+        "th": 0,
+        "en": 46,
+        "ko": 0,
+        "ja": 0,
+        "other": 0
+      },
+      "cuisine_mentions": {
+        "thai": 17,
+        "cafe": 1,
+        "bar_pub": 1,
+        "dessert": 1,
+        "western": 2
+      },
+      "mentioned_topics": [
+        {
+          "topic": "tasty",
+          "count": 16
+        },
+        {
+          "topic": "spicy",
+          "count": 4
+        },
+        {
+          "topic": "fresh",
+          "count": 2
+        },
+        {
+          "topic": "good_atmosphere",
+          "count": 2
+        },
+        {
+          "topic": "authentic",
+          "count": 1
+        },
+        {
+          "topic": "affordable",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 21,
+          "avg": 4.14
+        },
+        "midterm": {
+          "count": 32,
+          "avg": 4.41
+        },
+        "old": {
+          "count": 1,
+          "avg": 5.0
+        },
+        "trend": "declining"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "We recently dined at White Flower Factory, and overall, it was a very pleasant experience. This restaurant is a solid choice if you are looking for a comfortable atmosphere and a wide variety of dishes. …",
+          "rating": 5,
+          "author": "Kate Rosita"
+        },
+        {
+          "text": "This isn’t really my go-to spot when I’m in Siam but it’s the place I often bring foreign friends or friends who aren’t very familiar with Thai food. If you want standard Thai dishes in a clean setting right in the city center this is a …",
+          "rating": 5,
+          "author": "Chen E."
+        },
+        {
+          "text": "Had a great lunch here. I love the food, tastes good with good presentation. So many options to choose from, it mainly serves local delicacies. Price is also okay. Nice ambience too, very comfy here. Staffs were also very friendly and …",
+          "rating": 5,
+          "author": "Reyner Gunawan"
+        }
+      ],
+      "business_status": "Open",
+      "maps_url": "https://www.google.com/maps/place/White+Flower+Factory+-+%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%A7%E0%B8%94%E0%B8%AD%E0%B8%81%E0%B9%84%E0%B8%A1%E0%B9%89%E0%B8%82%E0%B8%B2%E0%B8%A7/data=!4m7!3m6!1s0x30e29ed276d17ef7:0x17370b0404b31b3d!8m2!3d13.7453304!4d100.5337883!16s%2Fg%2F1q67c2qkf!19sChIJ937RdtKe4jARPRuzBAQLNxc?authuser=0&hl=en&rclk=1",
+      "photos": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGYWszktyZbcg3VMJMwaHdVudMctesGI8S3ZKmmxabgDr5JOrKHbcN67gI-N-gsYVAKIJ56A5suuXYZHteTSj2L6REtJUgmdYenOhect7BMjeTTbCf2-gPlQQKCQpuDykp6iyEmOg=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHwkdmTv3ehHXsVDuziILzclGZC425P5UUy-jLfUD_heQvW14E3Ub_Ph9P7yncVNcGZYLw46v1c3RSwU9gXRsuiTjp9KtBqALYC5bREdMo6oZYpFiM_T2q6z9NxwZEYnRaqQM4S=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGuvIA8_AjFvrX9Ub-k7y-iotGL48h6Q2KcEiYRpD05JqJODoZ3Rbsfz7NaVUwEyQYxFf4e26blLwbSh0lkz6QqXjVSiVv-3Sn35SM296WNEQpwr3QWj8uwWKP26quKP9nwvFz6=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHWffNMgDdYiYuIz4en0XTBq8mzcGH-6cfuNwtz4jKcmktRukgw4OK1e3HzKocdeI-6Y4wA1j0AHAWHg3UVuHq7d95_4Iqle0K3YHvhjT2ObXY04Co6VJXtOeElFc7b9NrzQhA=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFZZ3mbkwouF8OdKy1fWvWUhETKxgiknT0VXlGeqTrmC3MHTmK6lJBWzzt_BvKbse39ygD5GfAyErk_sG3f4T1kV-KPTINqy77GpCjlG3XHL2GJMHp_bR1M5OzWqvb6Zxi_XqqF=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFPkM97rDIWnuKAPXEivRVX9Kwy_jzpvenr2_t57Z1egYmLr2k6PNSGu_Qf4NJSFhDELN0g4VcDa-wWbC9_UTRtQRUGB7IOP-AKhgtSkq87SRgp87NqwbGaM6_UbHQkqlXyiidV06uCmKk=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFOizNDAxIPEs2kdyd2Bpos2l7EijXnH4jdA35LOh5d9QQX1Ywp6t_3DbhHTqMvEEs_hgFO8NtFa6YWY5tI9B73tRMaZ7-GpYypTn-rkzgP31vvquaKU2JtQ5kvm5wT-u0Xplw=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHbvV-kqS7ZGtnjwPzfiVI3xIwMLCo0iFLkk-zv7fkX_pO2HEiT5wUcHA9K31066PoKK77tNXAuPlJcBcXNohq_Co3a2oTN01MNAH0zv2DLb3JRybpuGbfBD6DVuAmc_pG64u4=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEAIgaop5CSgVlQ00OJcdvbNWJMJ8Gfls6ZAwzR9Wv3fN1DwXDjnswIhCeumqvqph5BApYzSSnHSlfafswbcNZXHvjAs-oBrQyZXso0ZW1w_0cxda5LdmTA_pNUNYz2S55RF9XVhQ=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHgiiaAZP9r2WVPmROsOTd1IImyDKYTvh-9ikBaKNsPIOISvD3ex7IhXbC4kx6qcNt6rKJpEj_agL1fbONdQVdEhcYQA8jYV1RWqbGIPbt8HrXzCDCJNtFggHBJNrIpznDsuJblAg=w800-h600-p-k-no",
+          "alt": ""
+        }
+      ],
+      "local_rating": null,
+      "insights": {
+        "n": 54,
+        "text_n": 0,
+        "sub": {
+          "food": {
+            "avg": 4.07,
+            "n": 27
+          },
+          "service": {
+            "avg": 4.3,
+            "n": 23
+          },
+          "atmosphere": {
+            "avg": 4.23,
+            "n": 22
+          }
+        },
+        "fs": {
+          "n": 23,
+          "d": -0.17,
+          "sd": 0.83
+        },
+        "spend": {
+          "of": 15,
+          "bands": [
+            [
+              200,
+              400,
+              8
+            ],
+            [
+              400,
+              600,
+              3
+            ],
+            [
+              600,
+              800,
+              3
+            ]
+          ],
+          "mid": 300
+        },
+        "meal": {
+          "v": "Lunch",
+          "n": 7,
+          "of": 19
+        },
+        "group": {
+          "v": "Suitable for all group sizes",
+          "n": 5,
+          "of": 9
         }
       }
     },
@@ -41745,6 +42389,180 @@
           "of": 79,
           "low_n": 7,
           "low_replied": 4
+        }
+      }
+    },
+    {
+      "id": "0x30e29f70e66c6105_0x4a8e29386687398c",
+      "place_id": "0x30e29f70e66c6105:0x4a8e29386687398c",
+      "name": "FOWLMOUTH x Crackhouse - Cloud 11",
+      "primary_type": "Fast food restaurant",
+      "address": "\ntheCOMMONS Market, 888 Sukhumvit Rd, Bang Chak, Phra Khanong, Bangkok 10260",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Phra Khanong",
+      "phone": "097 047 9457",
+      "website": "https://linktr.ee/fowlmouthbkk",
+      "menu_url": "https://drive.google.com/drive/folders/1efUJI1YtdeAwsl-kKFq0dbECZu06np_E",
+      "lat": 13.7426531,
+      "lng": 100.5486092,
+      "rating": 4.7,
+      "total_reviews": 1056,
+      "trust_score": 97.3,
+      "cuisines": [
+        "thai",
+        "western"
+      ],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 119,
+      "local_guide_count": 65,
+      "avg_author_review_count": 106.3,
+      "language_breakdown": {
+        "th": 0,
+        "en": 104,
+        "ko": 0,
+        "ja": 0,
+        "other": 0
+      },
+      "cuisine_mentions": {
+        "thai": 3,
+        "italian": 1,
+        "western": 49,
+        "fusion": 1,
+        "breakfast": 1
+      },
+      "mentioned_topics": [
+        {
+          "topic": "spicy",
+          "count": 80
+        },
+        {
+          "topic": "tasty",
+          "count": 39
+        },
+        {
+          "topic": "fresh",
+          "count": 7
+        },
+        {
+          "topic": "authentic",
+          "count": 7
+        },
+        {
+          "topic": "fast_service",
+          "count": 3
+        },
+        {
+          "topic": "expensive",
+          "count": 3
+        },
+        {
+          "topic": "affordable",
+          "count": 3
+        },
+        {
+          "topic": "english_menu",
+          "count": 1
+        },
+        {
+          "topic": "good_atmosphere",
+          "count": 1
+        },
+        {
+          "topic": "live_music",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 23,
+          "avg": 4.65
+        },
+        "midterm": {
+          "count": 57,
+          "avg": 4.75
+        },
+        "old": {
+          "count": 39,
+          "avg": 4.59
+        },
+        "trend": "stable"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "Best traditional wings I have had in Bangkok. Pretty decent menu with lots of options. Not many places have Ranch for dipping. Was very good and creamy.\n\nThe only thing I would add is an option would be for an extra spicy but very good the way they come.\n\nGreat service and atmosphere.",
+          "rating": 5,
+          "author": "Geo Martinez"
+        },
+        {
+          "text": "Super juicy fried chicken with a perfectly crispy crust.\nNot dry at all, full of flavor, and honestly hard to stop eating.\nOne of the better American-style fried chicken spots I’ve tried.",
+          "rating": 5,
+          "author": "kyle Chang"
+        },
+        {
+          "text": "The place, server, and food was a nice experience. I ordered the chicken and waffle and it was delicious. If you are in the area, definitely try it out. It will now be one of my go tos when in Bangkok.",
+          "rating": 5,
+          "author": "C P"
+        }
+      ],
+      "business_status": "Open",
+      "maps_url": "https://www.google.com/maps/place/FOWLMOUTH+Mahatun+Ploenchit/data=!4m7!3m6!1s0x30e29f70e66c6105:0x4a8e29386687398c!8m2!3d13.7426531!4d100.5486092!16s%2Fg%2F11fj7rc2tb!19sChIJBWFs5nCf4jARjDmHZjgpjko?authuser=0&hl=en&rclk=1",
+      "photos": [],
+      "local_rating": null,
+      "insights": {
+        "n": 119,
+        "text_n": 0,
+        "sub": {
+          "food": {
+            "avg": 4.74,
+            "n": 74
+          },
+          "service": {
+            "avg": 4.6,
+            "n": 68
+          },
+          "atmosphere": {
+            "avg": 4.71,
+            "n": 62
+          }
+        },
+        "fs": {
+          "n": 67,
+          "d": 0.09,
+          "sd": 0.51
+        },
+        "spend": {
+          "of": 50,
+          "bands": [
+            [
+              200,
+              400,
+              17
+            ],
+            [
+              400,
+              600,
+              12
+            ],
+            [
+              200,
+              300,
+              6
+            ]
+          ],
+          "mid": 350
+        },
+        "wait": {
+          "v": "No wait",
+          "n": 5,
+          "of": 5
+        },
+        "meal": {
+          "v": "Dinner",
+          "n": 31,
+          "of": 54
         }
       }
     },
@@ -96316,6 +97134,225 @@
           "of": 80,
           "low_n": 7,
           "low_replied": 0
+        }
+      }
+    },
+    {
+      "id": "0x30e29f185998a4f3_0xa781885cd8957748",
+      "place_id": "0x30e29f185998a4f3:0xa781885cd8957748",
+      "name": "Ping's Thai Teochew Seafood Restaurant",
+      "primary_type": "Chinese restaurant",
+      "address": "\n444 Phaya Thai Rd, Wang Mai, Pathum Wan, Bangkok 10330",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Pathum Wan",
+      "phone": "02 048 4755",
+      "website": "http://www.facebook.com/pingsrestaurant",
+      "menu_url": "https://online.fliphtml5.com/etzdt/ngqp/",
+      "lat": 13.7433574,
+      "lng": 100.5296122,
+      "rating": 4.7,
+      "total_reviews": 762,
+      "trust_score": 94.5,
+      "cuisines": [
+        "chinese",
+        "seafood"
+      ],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 114,
+      "local_guide_count": 52,
+      "avg_author_review_count": 81.9,
+      "language_breakdown": {
+        "th": 0,
+        "en": 96,
+        "ko": 1,
+        "ja": 0,
+        "other": 0
+      },
+      "cuisine_mentions": {
+        "chinese": 5,
+        "italian": 1,
+        "seafood": 8
+      },
+      "mentioned_topics": [
+        {
+          "topic": "tasty",
+          "count": 34
+        },
+        {
+          "topic": "fresh",
+          "count": 12
+        },
+        {
+          "topic": "good_atmosphere",
+          "count": 11
+        },
+        {
+          "topic": "spicy",
+          "count": 9
+        },
+        {
+          "topic": "authentic",
+          "count": 7
+        },
+        {
+          "topic": "affordable",
+          "count": 2
+        },
+        {
+          "topic": "expensive",
+          "count": 1
+        },
+        {
+          "topic": "good_portion",
+          "count": 1
+        },
+        {
+          "topic": "live_music",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 47,
+          "avg": 4.89
+        },
+        "midterm": {
+          "count": 36,
+          "avg": 4.92
+        },
+        "old": {
+          "count": 31,
+          "avg": 4.52
+        },
+        "trend": "improving"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "I had a great meal here! 😋 The food was great, and I especially loved the shrimp cake, it's a definite must-try. 🍤 Can't wait to come back for more! ✨",
+          "rating": 5,
+          "author": "Klive Goh"
+        },
+        {
+          "text": "Enjoyed the lunch so much we came back for dinner too! Ordered crab vermicelli claypot, fish maw & prawn, sharks fin with chicken stock soup. All the dishes were authentic Teochew dishes & fresh. The crab was as a standout. Finished the meal with a refreshing coconut jelly desert.",
+          "rating": 5,
+          "author": "Lena T"
+        },
+        {
+          "text": "I ordered fish maw soup. This dish is outrageously delicious. The rich soup is multi- level and my mind was blown away.\nGarlic prawns were very fresh and the dessert is so old school. Reminds me of my childhood days and my mother’s cooking.",
+          "rating": 5,
+          "author": "James NG"
+        }
+      ],
+      "business_status": "Open",
+      "maps_url": "https://www.google.com/maps/place/Ping%27s+Thai+Teochew+Seafood+Restaurant/data=!4m7!3m6!1s0x30e29f185998a4f3:0xa781885cd8957748!8m2!3d13.7433574!4d100.5296122!16s%2Fg%2F11bzs24phk!19sChIJ86SYWRif4jARSHeV2FyIgac?authuser=0&hl=en&rclk=1",
+      "photos": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG3FryXYGOBR42aR-EXfF2RersES4vvWabbQMGiIVRsNqqog_U9lA7D_GCQVFu3alWtJceYYn6oygFxb4nB5A-gqljxtYX0vQnfX5g_Mn0IWDyvB7t1j7oVJWG-aw3zccNDwfHKyv381wc=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG6fUVOfe4EfBhyLDxIPgfsqfX4gs3KUiXbwgPmixNOY5o4Bj8a1l6OIg4PE-mnWKJtGwjusrc1tlNtf4_dRu1v122vxv9yKqSTIwzVWYXDVBqPaX4zzrF0Ctbyg1f7Gvk9nz53x0N4Nt-w=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFZtf4I77L3dieXN4Af_R3egser_2SRHnzpM16o3Oi9EQKprEMKUFj-Lj__9U1PuVYvTmXKkKd2GxXs6BuC7KrNV_7QCrLETtt2osG4tzRk35VGNi184C4L8alpOePdBuTMc_Uz=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAF8qZGlDqPb4piChJA8_dGm_1vNarHdGlZy59VFVXlP-me-0r5LnLKJIrLzoI2FqH3zVsJtfVl7VpZEfpYckrypsi3EMT2_jVx6QhkDjH9cTNIX1BTDxDCfnnU_3mBw17Qk1XyF=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEUTYylcw3LtE7KTF42vgwE3zk0H4ED17kvcA12sBikvnwH_Kz5tQze1PjDTJJ7uBDx8ztGfu43WCg-n9bI3Y8M_dGTkQBJ0wMx0IV35alfhuBNqnftsew3yILGuasgWH6n4FX54A=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHoPqiHwB9JetWQVX9sg_47fH9h-0cCK37XZqLs85qRLVfEFLvdLW7W1qxJJVoFfxjEbBAT7BWgXjWQY0fEUlzHy2x8zrWiRHKdiIvkKvdWevOVephPkdcl6gxrKHSIqSjnm1OLCg=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAE1-Pbqoe3jjmCC4YvnssW_j0oa_BQayHsUN3FIOZBVtsYeVodPfNEdC2fRDqEhEPn7XVVYqdbZHrUKpGZ8GtKPStWbEVcQH-Y3poEagDESvxsi9awdeZXuEvaOlFI7D2F4GNfoAQ=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHPHkgWnrLb7_G3ozq-J288M6dQ1H9e8jRM1c7Q-BBui4rHXL0JvLcNlb8TToW1nNCGGQJOUtbEXgPgDfD8DjkDO4UVdTbsOcgesSDkV2apVMnl0_rNGgxGU1Dvc3jH6mf2jncA=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFtklkAeau-m_8EZ1nHDTp_tHToxzFpnL3sHE4vgdf9aXAVCzqaJgCo-qnJw7oVusvf71ERztn5PgvHZvTv5Ok_LGCGINZuOKnsgONW59B6F4g7HiNl3Hhmp8pPSg2EP4NcHLJh=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG9IkgCdR0oV2_poPmHgJUTpNnCzicVQ2VeETx2-qzrnUY6kR9ylNAMR7NB7EmV0b5pHCl6glkt35q-QY1T6eTCzhUWZEoG-3dn8YDP-fwRKofrReP4s2kkhwHhafGhCBejATMv=w800-h600-p-k-no",
+          "alt": ""
+        }
+      ],
+      "local_rating": {
+        "source": "wongnai",
+        "rating": 4.1,
+        "rating_count": 10,
+        "url": "https://www.wongnai.com/restaurants/185499OK-ping-s-thai-teochew-restaurant-pathumwan-princess-hotel"
+      },
+      "insights": {
+        "n": 29,
+        "text_n": 0,
+        "sub": {
+          "food": {
+            "avg": 4.86,
+            "n": 22
+          },
+          "service": {
+            "avg": 4.86,
+            "n": 22
+          },
+          "atmosphere": {
+            "avg": 4.77,
+            "n": 22
+          }
+        },
+        "fs": {
+          "n": 22,
+          "d": 0.0,
+          "sd": 0.53
+        },
+        "spend": {
+          "of": 19,
+          "bands": [
+            [
+              800,
+              1000,
+              4
+            ],
+            [
+              600,
+              800,
+              4
+            ],
+            [
+              2000,
+              null,
+              3
+            ]
+          ],
+          "mid": 700
+        },
+        "wait": {
+          "v": "No wait",
+          "n": 5,
+          "of": 7
+        },
+        "meal": {
+          "v": "Dinner",
+          "n": 14,
+          "of": 19
+        },
+        "group": {
+          "v": "5-8 people",
+          "n": 2,
+          "of": 8
         }
       }
     },
@@ -205081,212 +206118,6 @@
       }
     },
     {
-      "id": "0x30e29f185998a4f3_0xa781885cd8957748",
-      "place_id": "0x30e29f185998a4f3:0xa781885cd8957748",
-      "name": "Ping's Thai Teochew Seafood Restaurant",
-      "primary_type": "Chinese restaurant",
-      "address": "\n444 Phaya Thai Rd, Wang Mai, Pathum Wan, Bangkok 10330, Thailand",
-      "city": "bangkok",
-      "city_label": "Bangkok",
-      "district": "Pathum Wan",
-      "phone": "+66 2 048 4755",
-      "website": "http://www.facebook.com/pingsrestaurant",
-      "menu_url": "https://online.fliphtml5.com/etzdt/ngqp/",
-      "lat": 13.7433574,
-      "lng": 100.5296122,
-      "rating": 4.7,
-      "total_reviews": 740,
-      "trust_score": 91.3,
-      "cuisines": [
-        "chinese",
-        "seafood"
-      ],
-      "price_level": "",
-      "price_symbol": "",
-      "scraped_review_count": 29,
-      "local_guide_count": 10,
-      "avg_author_review_count": 31.4,
-      "language_breakdown": {
-        "th": 0,
-        "en": 25,
-        "ko": 0,
-        "ja": 0,
-        "other": 0
-      },
-      "cuisine_mentions": {
-        "chinese": 3,
-        "seafood": 5
-      },
-      "mentioned_topics": [
-        {
-          "topic": "tasty",
-          "count": 9
-        },
-        {
-          "topic": "fresh",
-          "count": 6
-        },
-        {
-          "topic": "authentic",
-          "count": 4
-        },
-        {
-          "topic": "good_atmosphere",
-          "count": 3
-        },
-        {
-          "topic": "spicy",
-          "count": 2
-        },
-        {
-          "topic": "affordable",
-          "count": 2
-        }
-      ],
-      "rating_trend": {
-        "recent": {
-          "count": 22,
-          "avg": 4.91
-        },
-        "midterm": {
-          "count": 7,
-          "avg": 4.86
-        },
-        "old": {
-          "count": 0,
-          "avg": null
-        },
-        "trend": "stable"
-      },
-      "sample_reviews_th": [],
-      "sample_reviews_en": [
-        {
-          "text": "I had a great meal here! 😋 The food was great, and I especially loved the shrimp cake, it's a definite must-try. 🍤 Can't wait to come back for more! ✨",
-          "rating": 5,
-          "author": "Klive Goh"
-        },
-        {
-          "text": "Ping’s at Pathumwan Princess\n\nHaven’t been to Ping’s for a long time since I last had it few years ago in …",
-          "rating": 5,
-          "author": "Neo Stephen"
-        },
-        {
-          "text": "Enjoyed the lunch so much we came back for dinner too! Ordered crab vermicelli claypot, fish maw & prawn, sharks fin with chicken stock soup. All the dishes were authentic Teochew dishes & fresh. The crab was as a standout. Finished the meal with a refreshing coconut jelly desert.",
-          "rating": 5,
-          "author": "Lena T"
-        }
-      ],
-      "business_status": "Open",
-      "maps_url": "https://www.google.com/maps/place/Ping%27s+Thai+Teochew+Seafood+Restaurant/data=!4m7!3m6!1s0x30e29f185998a4f3:0xa781885cd8957748!8m2!3d13.7433574!4d100.5296122!16s%2Fg%2F11bzs24phk!19sChIJ86SYWRif4jARSHeV2FyIgac?authuser=0&hl=en&rclk=1",
-      "photos": [
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG3FryXYGOBR42aR-EXfF2RersES4vvWabbQMGiIVRsNqqog_U9lA7D_GCQVFu3alWtJceYYn6oygFxb4nB5A-gqljxtYX0vQnfX5g_Mn0IWDyvB7t1j7oVJWG-aw3zccNDwfHKyv381wc=w800-h600-p-k-no",
-          "alt": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG6fUVOfe4EfBhyLDxIPgfsqfX4gs3KUiXbwgPmixNOY5o4Bj8a1l6OIg4PE-mnWKJtGwjusrc1tlNtf4_dRu1v122vxv9yKqSTIwzVWYXDVBqPaX4zzrF0Ctbyg1f7Gvk9nz53x0N4Nt-w=w800-h600-p-k-no",
-          "alt": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFZtf4I77L3dieXN4Af_R3egser_2SRHnzpM16o3Oi9EQKprEMKUFj-Lj__9U1PuVYvTmXKkKd2GxXs6BuC7KrNV_7QCrLETtt2osG4tzRk35VGNi184C4L8alpOePdBuTMc_Uz=w800-h600-p-k-no",
-          "alt": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAF8qZGlDqPb4piChJA8_dGm_1vNarHdGlZy59VFVXlP-me-0r5LnLKJIrLzoI2FqH3zVsJtfVl7VpZEfpYckrypsi3EMT2_jVx6QhkDjH9cTNIX1BTDxDCfnnU_3mBw17Qk1XyF=w800-h600-p-k-no",
-          "alt": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEUTYylcw3LtE7KTF42vgwE3zk0H4ED17kvcA12sBikvnwH_Kz5tQze1PjDTJJ7uBDx8ztGfu43WCg-n9bI3Y8M_dGTkQBJ0wMx0IV35alfhuBNqnftsew3yILGuasgWH6n4FX54A=w800-h600-p-k-no",
-          "alt": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHoPqiHwB9JetWQVX9sg_47fH9h-0cCK37XZqLs85qRLVfEFLvdLW7W1qxJJVoFfxjEbBAT7BWgXjWQY0fEUlzHy2x8zrWiRHKdiIvkKvdWevOVephPkdcl6gxrKHSIqSjnm1OLCg=w800-h600-p-k-no",
-          "alt": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAE1-Pbqoe3jjmCC4YvnssW_j0oa_BQayHsUN3FIOZBVtsYeVodPfNEdC2fRDqEhEPn7XVVYqdbZHrUKpGZ8GtKPStWbEVcQH-Y3poEagDESvxsi9awdeZXuEvaOlFI7D2F4GNfoAQ=w800-h600-p-k-no",
-          "alt": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHPHkgWnrLb7_G3ozq-J288M6dQ1H9e8jRM1c7Q-BBui4rHXL0JvLcNlb8TToW1nNCGGQJOUtbEXgPgDfD8DjkDO4UVdTbsOcgesSDkV2apVMnl0_rNGgxGU1Dvc3jH6mf2jncA=w800-h600-p-k-no",
-          "alt": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFtklkAeau-m_8EZ1nHDTp_tHToxzFpnL3sHE4vgdf9aXAVCzqaJgCo-qnJw7oVusvf71ERztn5PgvHZvTv5Ok_LGCGINZuOKnsgONW59B6F4g7HiNl3Hhmp8pPSg2EP4NcHLJh=w800-h600-p-k-no",
-          "alt": ""
-        },
-        {
-          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAG9IkgCdR0oV2_poPmHgJUTpNnCzicVQ2VeETx2-qzrnUY6kR9ylNAMR7NB7EmV0b5pHCl6glkt35q-QY1T6eTCzhUWZEoG-3dn8YDP-fwRKofrReP4s2kkhwHhafGhCBejATMv=w800-h600-p-k-no",
-          "alt": ""
-        }
-      ],
-      "local_rating": {
-        "source": "wongnai",
-        "rating": 4.1,
-        "rating_count": 10,
-        "url": "https://www.wongnai.com/restaurants/185499OK-ping-s-thai-teochew-restaurant-pathumwan-princess-hotel"
-      },
-      "insights": {
-        "n": 29,
-        "text_n": 0,
-        "sub": {
-          "food": {
-            "avg": 4.86,
-            "n": 22
-          },
-          "service": {
-            "avg": 4.86,
-            "n": 22
-          },
-          "atmosphere": {
-            "avg": 4.77,
-            "n": 22
-          }
-        },
-        "fs": {
-          "n": 22,
-          "d": 0.0,
-          "sd": 0.53
-        },
-        "spend": {
-          "of": 19,
-          "bands": [
-            [
-              800,
-              1000,
-              4
-            ],
-            [
-              600,
-              800,
-              4
-            ],
-            [
-              2000,
-              null,
-              3
-            ]
-          ],
-          "mid": 700
-        },
-        "wait": {
-          "v": "No wait",
-          "n": 5,
-          "of": 7
-        },
-        "meal": {
-          "v": "Dinner",
-          "n": 14,
-          "of": 19
-        },
-        "group": {
-          "v": "5-8 people",
-          "n": 2,
-          "of": 8
-        }
-      }
-    },
-    {
       "id": "0x30e29b0cdfede425_0x5542e6dc4be83ea7",
       "place_id": "0x30e29b0cdfede425:0x5542e6dc4be83ea7",
       "name": "Suankulab Restaurant Rama 5",
@@ -300480,6 +301311,185 @@
           "of": 76,
           "low_n": 11,
           "low_replied": 0
+        }
+      }
+    },
+    {
+      "id": "0x30e2912cc0f40231_0x38f5f4c8a63f6068",
+      "place_id": "0x30e2912cc0f40231:0x38f5f4c8a63f6068",
+      "name": "Diyalo Griha",
+      "primary_type": "Nepalese restaurant",
+      "address": "\n86/5 Ratchaprarop Rd, Thanon Phaya Thai, Ratchathewi, Bangkok 10400",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Phaya Thai",
+      "phone": "094 883 3601",
+      "website": "",
+      "menu_url": "https://facebook.com/pg/diyalogriharestaurant/menu/",
+      "lat": 13.755818,
+      "lng": 100.5421354,
+      "rating": 4.5,
+      "total_reviews": 359,
+      "trust_score": 89.5,
+      "cuisines": [
+        "bar_pub",
+        "fusion",
+        "halal",
+        "indian",
+        "thai"
+      ],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 95,
+      "local_guide_count": 69,
+      "avg_author_review_count": 82.7,
+      "language_breakdown": {
+        "th": 0,
+        "en": 74,
+        "ko": 3,
+        "ja": 0,
+        "other": 0
+      },
+      "cuisine_mentions": {
+        "thai": 5,
+        "korean": 1,
+        "indian": 3,
+        "vietnamese": 1,
+        "bar_pub": 2,
+        "halal": 2,
+        "fusion": 2
+      },
+      "mentioned_topics": [
+        {
+          "topic": "tasty",
+          "count": 26
+        },
+        {
+          "topic": "fresh",
+          "count": 9
+        },
+        {
+          "topic": "spicy",
+          "count": 8
+        },
+        {
+          "topic": "authentic",
+          "count": 7
+        },
+        {
+          "topic": "affordable",
+          "count": 2
+        },
+        {
+          "topic": "halal_certified",
+          "count": 2
+        },
+        {
+          "topic": "long_wait",
+          "count": 1
+        },
+        {
+          "topic": "expensive",
+          "count": 1
+        },
+        {
+          "topic": "vegetarian_friendly",
+          "count": 1
+        },
+        {
+          "topic": "good_atmosphere",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 8,
+          "avg": 3.75
+        },
+        "midterm": {
+          "count": 21,
+          "avg": 4.29
+        },
+        "old": {
+          "count": 66,
+          "avg": 4.76
+        },
+        "trend": "declining"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "The best Nepali restaurant in all of Bangkok!! Their Thalis are great portions and their momos are ridiculously good.\nService is a bit slow, but restaurant is cozy, so I personally don't mind the wait too much.\nIf you're craving Nepali food in Bangkok, I strongly recommend Diyalo Griha!!",
+          "rating": 5,
+          "author": "Banana Princess"
+        },
+        {
+          "text": "Nepali thali set was really good! the portion was perfect and the food was delicious. The Burmese salad and Choila set came\nquickly but had to wait a bit for the Thaliset.",
+          "rating": 5,
+          "author": "Dipesh Poudel"
+        },
+        {
+          "text": "The place was a little quiet when I visited but the service was slow. However, the food was worth it. Loved the momo and tandoori chicken as well as spicy choilas. Well worth the price.\n\nUpdate: Place was packed on a Saturday night. TV had Nepali channels going. Good vibes.",
+          "rating": 5,
+          "author": "Sirikit Joshi"
+        }
+      ],
+      "business_status": "Open",
+      "maps_url": "https://www.google.com/maps/place/Diyalo+Griha/data=!4m7!3m6!1s0x30e2912cc0f40231:0x38f5f4c8a63f6068!8m2!3d13.755818!4d100.5421354!16s%2Fg%2F11h0t6ncpp!19sChIJMQL0wCyR4jARaGA_psj09Tg?authuser=0&hl=en&rclk=1",
+      "photos": [],
+      "local_rating": null,
+      "insights": {
+        "n": 87,
+        "text_n": 0,
+        "sub": {
+          "food": {
+            "avg": 4.62,
+            "n": 50
+          },
+          "service": {
+            "avg": 4.39,
+            "n": 46
+          },
+          "atmosphere": {
+            "avg": 4.37,
+            "n": 43
+          }
+        },
+        "fs": {
+          "n": 46,
+          "d": 0.22,
+          "sd": 0.84
+        },
+        "spend": {
+          "of": 34,
+          "bands": [
+            [
+              200,
+              300,
+              12
+            ],
+            [
+              200,
+              400,
+              7
+            ],
+            [
+              300,
+              400,
+              5
+            ]
+          ],
+          "mid": 300
+        },
+        "wait": {
+          "v": "No wait",
+          "n": 7,
+          "of": 9
+        },
+        "meal": {
+          "v": "Dinner",
+          "n": 18,
+          "of": 31
         }
       }
     },
@@ -633559,6 +634569,210 @@
       }
     },
     {
+      "id": "0x30e29f41aad3fb13_0x136fdbe5ce79196d",
+      "place_id": "0x30e29f41aad3fb13:0x136fdbe5ce79196d",
+      "name": "Underhound",
+      "primary_type": "Fusion restaurant",
+      "address": "\n1st Floor Siam Paragon, 991 Rama I Rd, Khwaeng Pathum Wan, Pathum Wan, Bangkok 10330",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Pathum Wan",
+      "phone": "080 072 3473",
+      "website": "",
+      "menu_url": "",
+      "lat": 13.7474973,
+      "lng": 100.5344006,
+      "rating": 4.8,
+      "total_reviews": 70,
+      "trust_score": 84.6,
+      "cuisines": [
+        "cafe",
+        "fine_dining",
+        "fusion",
+        "seafood",
+        "vietnamese",
+        "western"
+      ],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 70,
+      "local_guide_count": 62,
+      "avg_author_review_count": 162.2,
+      "language_breakdown": {
+        "th": 0,
+        "en": 59,
+        "ko": 0,
+        "ja": 0,
+        "other": 0
+      },
+      "cuisine_mentions": {
+        "italian": 1,
+        "vietnamese": 2,
+        "seafood": 3,
+        "cafe": 6,
+        "fine_dining": 5,
+        "western": 4,
+        "fusion": 3
+      },
+      "mentioned_topics": [
+        {
+          "topic": "tasty",
+          "count": 40
+        },
+        {
+          "topic": "fresh",
+          "count": 14
+        },
+        {
+          "topic": "expensive",
+          "count": 5
+        },
+        {
+          "topic": "spicy",
+          "count": 2
+        },
+        {
+          "topic": "authentic",
+          "count": 2
+        },
+        {
+          "topic": "affordable",
+          "count": 2
+        },
+        {
+          "topic": "dirty",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 4,
+          "avg": 5.0
+        },
+        "midterm": {
+          "count": 7,
+          "avg": 4.86
+        },
+        "old": {
+          "count": 59,
+          "avg": 4.76
+        },
+        "trend": "stable"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "Highly recommended ! Peaceful atmosphere with top tier food quality. Lobster is a must !",
+          "rating": 5,
+          "author": "Tuu A"
+        },
+        {
+          "text": "Live the setting and cleanliness, food is decent with modern dishware, fresh ingredients, service is top notch.",
+          "rating": 5,
+          "author": "Chavy Tha"
+        },
+        {
+          "text": "Exceptional dining experience at Under Hound! The service was impeccable, with thoughtful recommendations that truly enhanced the meal. The French dishes are crafted with remarkable attention to detail and beautifully presented. Highly recommended!",
+          "rating": 5,
+          "author": "Mighty Thor"
+        }
+      ],
+      "business_status": "Open",
+      "maps_url": "https://www.google.com/maps/place/Underhound/data=!4m7!3m6!1s0x30e29f41aad3fb13:0x136fdbe5ce79196d!8m2!3d13.7474973!4d100.5344006!16s%2Fg%2F11s9zn2n92!19sChIJE_vTqkGf4jARbRl5zuXbbxM?authuser=0&hl=en&rclk=1",
+      "photos": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFXrO-UCxaIDvA0LQKnKerbNfB3kdliA1ostk4FT46TyLsLW4iWDJyDg52_E8PETqKRpHbBwSlGvsJ37dvztZu4ElDN3PuIYASp0tjmaxZeB1-jGTFldulH1UJYsp-NtwISojV3wg=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGbzZsjHjdPGxrhPTr5rmFNCmv5WVZLpZRkYdkgF7wHr5j2iyjqmCmGQiltZGc5tBtIcpTqXP6iFQwWu4Wp4h_E9nZKISB9AWAouxu8Tty6gVMO0J6NHbGBa7Ye45YnZHgkUJc=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGZRSfRDqIrcf4YY5fI_07rQJJip-IcsyRgIYzJRZ1U5rxG08BB80p1UzSBDot873NyQyUqOcwggv6NrM5YoRjicDyp8U3H83KUBCwZ_L-T5T2d7u1V-Si2-9Pb2NJA51JgkoG8Hg=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFTaExiTHCrDfWYDiaowLWXmOeNtaawl9q9ailx_bTvZa3lFf2yQZ2-Ox3Vv1HEHwUZSlNjeJByfKjG0-ihwTxHP0HwW-yijOtqpVZHpG2DpYN_Evtd966G5pYE7gxcCgOwIqFkgw=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGyZi-BkngM_xDd316vaYUYjgbnn8jB1_6Gq3FWWmdXal_YkKoin2o-U5vSf1EulEhTn_CA5E6m_u9WZVXndD_C9TmeNHQTTO2so4VomOhSoFGN2yHgpSElKOBAkGS_B9Xbfa74=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAE0Gg27y19OjaQa5jJZZ_BnaotCFTtqXcjPwGq7l7ddSCPQgh8r1s_OClDNwS0viZJT_7Hw1LnPlvGr_rK5nbBV8JSWf40tYvQoRQHb7r7bYSUU3f1QU1AHympKi6q1PF8KOeS9=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEkln4RLfpw1bC2ZQpDfroq1lU34sSPK1afa2qE8jQPc8aaFdWXHXSlVZHo1wm0BSvu6J4CS7xD0dXW7vdSwuf4G_2WLBhxhs39GmfLMnhJy0TiNB-MVPhsmkiprL_fsc7O4s1j8g=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEK1bEE6uNGKL1ewEE1tEpWRxfTfypfUbjUdTDknRmXWE-hPl38HkPpmcu3wr25qKOMMwPDmdjufu0aFPyLYFNxSZddi8RmhW34dLa3aAniSAfgGW29Dau79PPpuCZiyrUwXasu=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEEoBYSU-NphkmNJs2hrTe2zApKv3xxugEP4hdFgNy2VNmVm-7X2XbWnybXXY7FVOuDrbNoRjmzP_Vh9WpIy8EKttRE35DeA7OAJLGACfaQZAfOTrPlTwgv-JQo9PJC4TwGQuNL=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAEtpiaQD-n8Fnkkas2KhP3b8Bf37H55WkVaYK2jp1uXVH7x7lP9uUwln4mETkBOXvF9uGr_LGzX3ZUXps0AYMOBM3aF_b-UApMDCIKQSww8I48TyE__dPham8m4jXaaYl1BCrUT=w800-h600-p-k-no",
+          "alt": ""
+        }
+      ],
+      "local_rating": null,
+      "insights": {
+        "n": 63,
+        "text_n": 0,
+        "sub": {
+          "food": {
+            "avg": 4.73,
+            "n": 41
+          },
+          "service": {
+            "avg": 4.95,
+            "n": 40
+          },
+          "atmosphere": {
+            "avg": 4.75,
+            "n": 40
+          }
+        },
+        "fs": {
+          "n": 40,
+          "d": -0.23,
+          "sd": 0.48
+        },
+        "spend": {
+          "of": 33,
+          "bands": [
+            [
+              1000,
+              null,
+              21
+            ],
+            [
+              900,
+              1000,
+              2
+            ],
+            [
+              500,
+              600,
+              2
+            ]
+          ],
+          "mid": 750
+        },
+        "meal": {
+          "v": "Lunch",
+          "n": 15,
+          "of": 32
+        }
+      }
+    },
+    {
       "id": "0x30e29934a90c1aaf_0xacadc95d83fa14ad",
       "place_id": "0x30e29934a90c1aaf:0xacadc95d83fa14ad",
       "name": "ก๋วยเตี๋ยวหมูตุ๋นเจ๊ปู",
@@ -665693,6 +666907,107 @@
           "of": 27
         }
       }
+    },
+    {
+      "id": "0x30e29f0001b02423_0x98e858716864c7fc",
+      "place_id": "0x30e29f0001b02423:0x98e858716864c7fc",
+      "name": "Cheung Hing Kee เชิง เฮง เก - Gourmet Eats Siam Paragon",
+      "primary_type": "Shanghainese restaurant",
+      "address": "\nชั้น G Siam Paragon, Gourmet Eats, 991 Rama I Rd, Khwaeng Pathum Wan, Pathum Wan, Bangkok 10330",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Pathum Wan",
+      "phone": "090 981 1001",
+      "website": "https://www.facebook.com/share/1CRCbGyfNr/?mibextid=wwXIfr",
+      "menu_url": "",
+      "lat": 13.7460042,
+      "lng": 100.5353961,
+      "rating": 4.8,
+      "total_reviews": 76,
+      "trust_score": 84.2,
+      "cuisines": [
+        "fine_dining"
+      ],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 71,
+      "local_guide_count": 38,
+      "avg_author_review_count": 65.2,
+      "language_breakdown": {
+        "th": 0,
+        "en": 52,
+        "ko": 0,
+        "ja": 0,
+        "other": 0
+      },
+      "cuisine_mentions": {
+        "chinese": 1,
+        "fine_dining": 4
+      },
+      "mentioned_topics": [
+        {
+          "topic": "tasty",
+          "count": 31
+        },
+        {
+          "topic": "spicy",
+          "count": 9
+        },
+        {
+          "topic": "michelin",
+          "count": 7
+        },
+        {
+          "topic": "authentic",
+          "count": 3
+        },
+        {
+          "topic": "fresh",
+          "count": 1
+        },
+        {
+          "topic": "expensive",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 24,
+          "avg": 4.96
+        },
+        "midterm": {
+          "count": 47,
+          "avg": 4.62
+        },
+        "old": {
+          "count": 0,
+          "avg": null
+        },
+        "trend": "improving"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "Had gao shrimp and Sui mai shrimp super fresh ingredient. Taste so authentic. Worth to waiting for cooking time.",
+          "rating": 5,
+          "author": "o U m zhang"
+        },
+        {
+          "text": "Really enjoyed these! Soft, fluffy, and perfectly pan-fried with a nice chewy texture. Would definitely order them again!",
+          "rating": 5,
+          "author": "Kanyarat Sae-ue"
+        },
+        {
+          "text": "The food is delicious and reasonably priced. The staff provides good service and is polite. The restaurant is clean.",
+          "rating": 5,
+          "author": "Mingkwan Anantawatchakorn"
+        }
+      ],
+      "business_status": "Open",
+      "maps_url": "https://www.google.com/maps/place/Cheung+Hing+Kee+%E0%B9%80%E0%B8%8A%E0%B8%B4%E0%B8%87+%E0%B9%80%E0%B8%AE%E0%B8%87+%E0%B9%80%E0%B8%81+-+Gourmet+Eats+Siam+Paragon/data=!4m7!3m6!1s0x30e29f0001b02423:0x98e858716864c7fc!8m2!3d13.7460042!4d100.5353961!16s%2Fg%2F11nc7gz55s!19sChIJIySwAQCf4jAR_MdkaHFY6Jg?authuser=0&hl=en&rclk=1",
+      "photos": [],
+      "local_rating": null,
+      "insights": null
     },
     {
       "id": "0x311d6386af4da659_0xc7124f3d7b38d09e",
@@ -713765,6 +715080,185 @@
           "v": "Lunch",
           "n": 5,
           "of": 10
+        }
+      }
+    },
+    {
+      "id": "0x30e29f272c596f51_0x3866616454bf845e",
+      "place_id": "0x30e29f272c596f51:0x3866616454bf845e",
+      "name": "Tiew Copper Craft",
+      "primary_type": "Noodle shop",
+      "address": "\n991 Siam Paragon, Floor 5 (Nextopia Zone, Rama I Rd, Pathumwan, Pathum Wan, Bangkok 10330",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Pathum Wan",
+      "phone": "082 172 8988",
+      "website": "https://www.facebook.com/tiewcoppercraft",
+      "menu_url": "",
+      "lat": 13.7473648,
+      "lng": 100.5344925,
+      "rating": 4.4,
+      "total_reviews": 284,
+      "trust_score": 83.5,
+      "cuisines": [],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 100,
+      "local_guide_count": 35,
+      "avg_author_review_count": 33.0,
+      "language_breakdown": {
+        "th": 0,
+        "en": 83,
+        "ko": 0,
+        "ja": 0,
+        "other": 1
+      },
+      "cuisine_mentions": {},
+      "mentioned_topics": [
+        {
+          "topic": "tasty",
+          "count": 39
+        },
+        {
+          "topic": "affordable",
+          "count": 5
+        },
+        {
+          "topic": "spicy",
+          "count": 4
+        },
+        {
+          "topic": "authentic",
+          "count": 3
+        },
+        {
+          "topic": "fast_service",
+          "count": 2
+        },
+        {
+          "topic": "expensive",
+          "count": 2
+        },
+        {
+          "topic": "good_atmosphere",
+          "count": 2
+        },
+        {
+          "topic": "good_portion",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 62,
+          "avg": 4.9
+        },
+        "midterm": {
+          "count": 38,
+          "avg": 4.79
+        },
+        "old": {
+          "count": 0,
+          "avg": null
+        },
+        "trend": "stable"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "Taste of foods is excellent. The waiter and waitress show great service mind. They serve food quite fast than expected.",
+          "rating": 5,
+          "author": "Job Ungkusonmongkon"
+        },
+        {
+          "text": "Best Truffle Cream  Soup with French Croissant in town. S-Pure Braised Pork Rib Boat Noodles are so tendered. Must come.",
+          "rating": 5,
+          "author": "ongsakul Weerakorn"
+        },
+        {
+          "text": "Another best boat noofle in the town, quick, easy, delicious and love staff! Recommended!",
+          "rating": 5,
+          "author": "Chanoknan Oungkaew"
+        }
+      ],
+      "business_status": "Open",
+      "maps_url": "https://www.google.com/maps/place/Tiew+Copper+Craft/data=!4m7!3m6!1s0x30e29f272c596f51:0x3866616454bf845e!8m2!3d13.7473648!4d100.5344925!16s%2Fg%2F11yrp0ggj4!19sChIJUW9ZLCef4jARXoS_VGRhZjg?authuser=0&hl=en&rclk=1",
+      "photos": [
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAHTmwBxSXN3vZtXZXlZtXwPF-17SzJtSdPlDzaCR-SeEUFWqAr-tUyE5JIUI6FCZTK8tj5RNc3qf1nF8SxdeApY4n77Mp__jjOh0zTmMkf1KKkEuGoZ0epWM24eeS_0Hce1etD-qjgZ-v7z=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAH9M6l69JwHcZFpWEO90owepiRBSWlJ2QFQ8cQzfGJQFitEtBcosukxLp0790mArkOIZI25dTal7BfE2XeDI1CQ-_7qGiwmsHPVSVfRMp2RgB8th60Xz6GWG2B7eberOqG1fQr83gcww69y=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAGxLXtfG5kDOKuqovSozT-bx3MKxxvDLEbNyioIAuDO1tOhGHHvqLRzZDbLQg8pbKtUR-YE1MoZX1Q5OqcWqWURc7U2tsjL_1LKlIeF2BPapGoaSAMKgNf4Kxwd4wnHXS2ECsbv6bk4U8_k=w800-h600-p-k-no",
+          "alt": ""
+        },
+        {
+          "url": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAFOA4LfYWDVrB4WcRovc5kTaX8EKMx1uXBBagAzDySZ7PWhmx-KE1oZj0pAMHm3WvffnFLUlwinCpXanOVz3Y82QMO7rdM3P6KJ42Vt_9_lEoTQFhlofUXhP-6kfXel17yE3Isr1S7MOgB0=w800-h600-p-k-no",
+          "alt": ""
+        }
+      ],
+      "local_rating": null,
+      "insights": {
+        "n": 100,
+        "text_n": 0,
+        "sub": {
+          "food": {
+            "avg": 4.86,
+            "n": 83
+          },
+          "service": {
+            "avg": 4.88,
+            "n": 81
+          },
+          "atmosphere": {
+            "avg": 4.83,
+            "n": 78
+          }
+        },
+        "fs": {
+          "n": 81,
+          "d": -0.02,
+          "sd": 0.5
+        },
+        "spend": {
+          "of": 51,
+          "bands": [
+            [
+              200,
+              400,
+              30
+            ],
+            [
+              400,
+              600,
+              8
+            ],
+            [
+              1,
+              200,
+              6
+            ]
+          ],
+          "mid": 300
+        },
+        "wait": {
+          "v": "No wait",
+          "n": 36,
+          "of": 42
+        },
+        "meal": {
+          "v": "Lunch",
+          "n": 23,
+          "of": 53
+        },
+        "group": {
+          "v": "2 people",
+          "n": 9,
+          "of": 28
         }
       }
     },
@@ -1220359,6 +1221853,110 @@
           "of": 27
         }
       }
+    },
+    {
+      "id": "0x30e29f0023c18487_0xe64581af9c29460e",
+      "place_id": "0x30e29f0023c18487:0xe64581af9c29460e",
+      "name": "Five Star",
+      "primary_type": "Chicken restaurant",
+      "address": "\nห้อง 501, ชั้น 14, รถไฟฟ้า BTS ชิดลม ทางออก 4, ชั้น 5 เลขที่ 540 อาคารเมอร์คิวรี่ ทาวเวอร์, Phloen Chit Rd, Lumphini, Pathum Wan, Bangkok 10330",
+      "city": "bangkok",
+      "city_label": "Bangkok",
+      "district": "Pathum Wan",
+      "phone": "",
+      "website": "",
+      "menu_url": "",
+      "lat": 13.7433056,
+      "lng": 100.5442012,
+      "rating": 4.7,
+      "total_reviews": 111,
+      "trust_score": 76.6,
+      "cuisines": [
+        "western"
+      ],
+      "price_level": "",
+      "price_symbol": "",
+      "scraped_review_count": 85,
+      "local_guide_count": 12,
+      "avg_author_review_count": 12.7,
+      "language_breakdown": {
+        "th": 0,
+        "en": 53,
+        "ko": 0,
+        "ja": 0,
+        "other": 1
+      },
+      "cuisine_mentions": {
+        "western": 5
+      },
+      "mentioned_topics": [
+        {
+          "topic": "tasty",
+          "count": 27
+        },
+        {
+          "topic": "fresh",
+          "count": 3
+        },
+        {
+          "topic": "fast_service",
+          "count": 1
+        },
+        {
+          "topic": "long_wait",
+          "count": 1
+        },
+        {
+          "topic": "affordable",
+          "count": 1
+        },
+        {
+          "topic": "good_atmosphere",
+          "count": 1
+        },
+        {
+          "topic": "long_lines",
+          "count": 1
+        }
+      ],
+      "rating_trend": {
+        "recent": {
+          "count": 78,
+          "avg": 4.9
+        },
+        "midterm": {
+          "count": 7,
+          "avg": 2.43
+        },
+        "old": {
+          "count": 0,
+          "avg": null
+        },
+        "trend": "improving"
+      },
+      "sample_reviews_th": [],
+      "sample_reviews_en": [
+        {
+          "text": "The Five Star grilled chicken is reasonably priced, sold in sets.\nThere's unlimited refillable drinks, which is great value. The seating is comfortable.\nThe restaurant is clean and bright.",
+          "rating": 5,
+          "author": "Walairat Jiranuwattanakul"
+        },
+        {
+          "text": "The service was good and fast. The restaurant was clean.\nThe food was delicious.",
+          "rating": 5,
+          "author": "Sonderland"
+        },
+        {
+          "text": "The restaurant is clean and all the food is delicious, especially the chicken nuggets, which are incredibly tasty!",
+          "rating": 5,
+          "author": "Darunee Kow"
+        }
+      ],
+      "business_status": "",
+      "maps_url": "https://www.google.com/maps/place/%E0%B9%84%E0%B8%81%E0%B9%88%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87+5+%E0%B8%94%E0%B8%B2%E0%B8%A7+%28Five+Star%29/data=!4m7!3m6!1s0x30e29f0023c18487:0xe64581af9c29460e!8m2!3d13.7433056!4d100.5442012!16s%2Fg%2F11nbn2fcvx!19sChIJh4TBIwCf4jARDkYpnK-BReY?authuser=0&hl=en&rclk=1",
+      "photos": [],
+      "local_rating": null,
+      "insights": null
     },
     {
       "id": "0x30e29f5f5e00c84d_0x7d6e7e9fcdd1a377",
