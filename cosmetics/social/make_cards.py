@@ -230,6 +230,16 @@ def cta_slide(concern_path: str, lead: str) -> str:
 <div class="lead" style="font-size:28px;margin-bottom:34px">คะแนน = ส่วนผสม 45% + รีวิวจริง 45% + ความคุ้มค่า 10%<br>ราคาและยอดขายจาก Konvy ณ {DATE_TH} ราคาอาจเปลี่ยนแปลง</div>"""
 
 
+CAPTIONS = {
+    '05_budget': 'ของดีราคาหลักสิบ แต่คะแนนติดท็อป 💸\nไม่ได้ดูแค่ราคาถูก เช็กส่วนผสม + รีวิวจริงแล้วทุกตัว\n\nราคาจาก Konvy วันที่ 5 พ.ย. 69 ราคาอาจเปลี่ยน\nตัวไหนเคยใช้แล้ว เม้นบอกหน่อย 👇\nอันดับเต็มทุกหมวด ค้นหา bangkokfillers.com\n\n#สกินแคร์ #ของดีบอกต่อ #สกินแคร์ราคาถูก #รีวิวสกินแคร์ #ของถูกและดี #มาส์กหน้า #skincarethailand #lemon8\n',
+    '01_acne': 'สิว: 3 ตัวที่คะแนนสูงสุดจาก 518 ตัว 🔍\nคะแนน = ส่วนผสม 45% + รีวิวจริง 45% + ความคุ้มค่า 10%\n\nทั้ง 3 ตัวมี Salicylic Acid (BHA) + Niacinamide\nตัวไหนเหมาะกับผิวเรา เม้นถามได้ 👇\nอันดับเต็ม + ตัวกรองราคา ค้นหา bangkokfillers.com\n\n#สิว #รักษาสิว #สกินแคร์สิว #BHA #Niacinamide #รีวิวสกินแคร์ #skincarethailand #lemon8\n',
+    '06_read_inci': 'ชื่อบนขวดเขียนว่า "Vitamin C" แต่ใส่จริงเท่าไหร่? 🤔\nวิธีอ่านฉลากง่าย ๆ ด้วย "เส้น 1%"\n\nเซฟไว้ก่อนช้อปรอบหน้า 📌\n\n#อ่านฉลาก #ส่วนผสมสกินแคร์ #สกินแคร์ #ความรู้สกินแคร์ #skincaretips #skincarethailand #lemon8\n',
+    '02_whitening': 'หน้าใส · จุดด่างดำ: 3 ตัวคะแนนสูงสุดจาก 632 ตัว ✨\nส่วนผสมที่เจอบ่อยในท็อป: Tranexamic Acid, Alpha-Arbutin, Niacinamide\n\nอย่าลืมกันแดดทุกวัน ไม่งั้นทาอะไรก็ไม่ช่วย ☀️\nอันดับเต็ม ค้นหา bangkokfillers.com\n\n#หน้าใส #ฝ้า #จุดด่างดำ #เซรั่มหน้าใส #รีวิวสกินแคร์ #skincarethailand #lemon8\n',
+    '04_sensitive': 'ผิวแพ้ง่าย: 3 ตัวคะแนนสูงสุด 🌿\nทุกตัวในอันดับนี้ไม่มีน้ำหอม และไม่มีสารที่มักระคายเคือง (กรด, เรตินอล, แอลกอฮอล์)\n\n#ผิวแพ้ง่าย #ผิวบอบบาง #ไม่มีน้ำหอม #Ceramide #ใบบัวบก #รีวิวสกินแคร์ #skincarethailand #lemon8\n',
+    '03_antiaging': 'ริ้วรอย · ชะลอวัย: 3 ตัวคะแนนสูงสุด + เรตินอลอันดับ 1 ⏳\nอันดับนี้ตัดตัวที่ชื่อเขียนว่าเรตินอลแต่ใส่นิดเดียวออกแล้ว\n\nเริ่มเรตินอลครั้งแรก: ทากลางคืน สัปดาห์ละ 2–3 ครั้ง + กันแดดตอนเช้า\n\n#ชะลอวัย #ริ้วรอย #เรตินอล #retinol #antiaging #รีวิวสกินแคร์ #skincarethailand #lemon8\n',
+}
+
+
 SETS: dict[str, list[tuple[str, str]]] = {}
 
 
@@ -338,6 +348,8 @@ def main(only: "list[str] | None" = None) -> None:
                 pg.set_content(page(body, i, len(slides), cls), wait_until="networkidle")
                 pg.evaluate("document.fonts.ready")
                 pg.screenshot(path=str(d / f"{i:02d}.png"))
+            if name in CAPTIONS:
+                (d / "caption.txt").write_text(CAPTIONS[name], encoding="utf-8")
             print(name, len(slides), "slides ->", d)
         # profile photo: square, safe inside the circular crop
         pg.set_viewport_size({"width": 1080, "height": 1080})
