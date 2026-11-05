@@ -13,7 +13,7 @@ import { ClientFooter } from "@/components/ClientFooter";
 import { BackToTop } from "@/components/BackToTop";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { loadMasterDb } from "@/lib/data";
+import siteCounts from "@/data/site_counts.json";
 
 const dmSerif = DM_Serif_Display({
   subsets: ["latin"],
@@ -91,7 +91,8 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const db = await loadMasterDb();
+  // Counts only — a static import keeps the 40 MB master_db out of the layout (Workers has no fs).
+  const db = siteCounts as { cuisine_counts: Record<string, number>; district_counts: Record<string, number> };
   const hdrs = await headers();
   const htmlLang = hdrs.get("x-locale") ?? "en";
   const topCuisines = Object.entries(db.cuisine_counts)

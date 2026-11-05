@@ -592,6 +592,9 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
+    # app/layout.tsx imports only these two maps (the Cloudflare Worker has no filesystem).
+    with open(Path(out_path).parent / "site_counts.json", "w", encoding="utf-8") as _f:
+        json.dump({k: payload[k] for k in ("cuisine_counts", "district_counts")}, _f, ensure_ascii=False, separators=(",", ":"))
     print(f"[OK] wrote {out_path}")
     print(f"  restaurants: {len(restaurants)}")
     print(f"  by city: {dict(city_counter.most_common())}")

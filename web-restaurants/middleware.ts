@@ -34,6 +34,13 @@ function getLocaleFromAcceptLanguage(req: NextRequest): Locale | null {
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  // apex -> www (308). Was done by Vercel domain config; now the Cloudflare Worker serves both hosts.
+  if (req.nextUrl.hostname === "snsstopper.com") {
+    const u = req.nextUrl.clone();
+    u.hostname = "www.snsstopper.com";
+    u.port = "";
+    return NextResponse.redirect(u, 308);
+  }
 
   // www unification is handled at the Vercel domain level (apex -> www, 308) —
   // do not duplicate it here, it would cost a Fluid Function invocation on
