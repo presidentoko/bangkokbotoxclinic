@@ -37,6 +37,16 @@ const config: NextConfig = {
         destination: "https://www.thailandgolfguide.com/:path*",
         permanent: true,
       },
+      {
+        // 2026-11-05: the xiaomi team was soft-blocked (Fast Origin Transfer
+        // 20.6/10 GB, unpause 12-05) and the site moved to the chillanel team,
+        // where the project's open alias is web-golf-psi.vercel.app. Same
+        // reason as above: it bypasses Cloudflare.
+        source: "/:path*",
+        has: [{ type: "host", value: "web-golf-psi.vercel.app" }],
+        destination: "https://www.thailandgolfguide.com/:path*",
+        permanent: true,
+      },
       // 여기 있던 /city/pattaya -> /city/chon_buri 리다이렉트는 제거했다.
       // 붙일 당시엔 맞는 판단이었다 — 파타야 페이지에 코스가 18개뿐이었고 촌부리와
       // 목록이 거의 겹쳐서 중복 콘텐츠였다. lib/cityAliases 의 배타 배정이 들어간 뒤로는

@@ -61,10 +61,28 @@ def extract_data():
     return True
 
 
+def _vercel_token() -> str | None:
+    # 2026-11-05: web-thaigle moved from the xiaomi team (soft-blocked for
+    # Fast Origin Transfer) to chillanel22-6095s-projects. The CLI's own login
+    # is still the xiaomi account, which cannot see the new project, so the
+    # deploy has to carry that team's token explicitly.
+    env_file = ROOT / ".env"
+    if not env_file.exists():
+        return None
+    for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if line.startswith("VERCEL_TOKEN_CLINICS="):
+            return line.split("=", 1)[1].strip().strip('"') or None
+    return None
+
+
 def deploy():
     print(f"[refresh] 🚀 Running vercel --prod...")
+    cmd = ["vercel", "--prod", "--archive=tgz"]
+    token = _vercel_token()
+    if token:
+        cmd += ["--token", token]
     result = subprocess.run(
-        ["vercel", "--prod", "--archive=tgz"],
+        cmd,
         cwd=THAIGLE,
         check=False,
     )

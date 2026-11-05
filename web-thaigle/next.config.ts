@@ -57,6 +57,15 @@ const config: NextConfig = {
         destination: "https://www.thaigle.com/:path*",
         permanent: true,
       },
+      {
+        // 2026-11-05: moved to the chillanel team after the xiaomi team was
+        // soft-blocked (Fast Origin Transfer 20.6/10 GB). The new project's
+        // open alias is web-thaigle-gamma.vercel.app — same bypass, same fix.
+        source: "/:path*",
+        has: [{ type: "host", value: "web-thaigle-gamma.vercel.app" }],
+        destination: "https://www.thaigle.com/:path*",
+        permanent: true,
+      },
     ];
   },
   async headers() {
