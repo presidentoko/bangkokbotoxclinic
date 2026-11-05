@@ -29,7 +29,7 @@ const byAspect = (aspect: ClinicAspect, topic: string, weight: number) => (c: Cl
 const hasAspect = (aspect: ClinicAspect, topic: string) => (c: Clinic) =>
   topicHits(c, topic) >= 1 || aspectScore(c.id, aspect) >= 0.5;
 
-export const BEST_FOR: Criterion[] = [
+const RAW_BEST_FOR: Criterion[] = [
   {
     slug: "english-speaking",
     title: "Best Bangkok Clinics for English-Speaking Staff",
@@ -154,6 +154,24 @@ export const BEST_FOR: Criterion[] = [
       (c.service_mentions?.hair_transplant ?? 0) >= 3,
   },
 ];
+
+// 치과 사이트(dental)에서는 보톡스·미용 문구가 제목·설명에 그대로 나갔다 — "Genuine Brand Verified (Botox / Filler)",
+// "Professional Bangkok Aesthetic Clinics" 같은 것이 치과 클리닉 목록 위에 붙어 색인되고 있었다 (2026-11-05 감사).
+// 기준(slug)과 URL 은 그대로 두고 문구만 치과에 맞게 바꾼다. 다른 사이트 빌드는 건드리지 않는다.
+const DENTAL_REWRITES: [RegExp, string | ((m: string) => string)][] = [
+  [/\(Botox \/ Filler\)/g, "(Authentic Materials)"],
+  [/Botox, Filler, HIFU/g, "Dental Care"],
+  [/botox and filler safety/gi, "treatment safety"],
+  [/Aesthetic Treatments/g, "Dental Treatments"],
+  [/aesthetic clinics/gi, (m) => (m[0] === "A" ? "Dental Clinics" : "dental clinics")],
+  [/Aesthetic/g, "Dental"],
+];
+function forDental(c: Criterion): Criterion {
+  const fix = (t: string) => DENTAL_REWRITES.reduce((acc, [re, to]) => acc.replace(re, to as never), t);
+  return { ...c, title: fix(c.title), metaTitle: fix(c.metaTitle), metaDescription: fix(c.metaDescription), intro: fix(c.intro) };
+}
+export const BEST_FOR: Criterion[] =
+  process.env.NEXT_PUBLIC_SITE_FOCUS === "dental" ? RAW_BEST_FOR.map(forDental) : RAW_BEST_FOR;
 
 export function findBestFor(slug: string): Criterion | null {
   return BEST_FOR.find((c) => c.slug === slug) ?? null;
