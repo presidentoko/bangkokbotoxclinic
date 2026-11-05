@@ -389,6 +389,8 @@ def build_db(products: list[dict], reviews_by_id: dict,
         rec.pop("_dose_inci", None)
         rec["ingredient_filters"] = concern_fit.ingredient_filters(p.get("name", ""), ing_list)
         rec["_irritant_for_sensitive"] = concern_fit.irritant_for_sensitive(ing_list)
+        # web strips sorted by sales/reviews dedupe size variants with this key
+        rec["variant_key"] = concern_fit.variant_key(p.get("brand", ""), p.get("name", ""))
         rec.update({"ingredient_analysis": analysis, "ingredient_score": ing,
                     "review_score": rev, "value_score": val,
                     "total_score": tot, "review_summary": rsum,

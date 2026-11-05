@@ -347,6 +347,21 @@ export function topPicks(concern: string, limit = 8): Product[] {
 }
 
 /**
+ * Keep the first (best-sorted) product of each variant_key, so a 40ml tube and
+ * its 7ml sachet don't take two slots of the same strip. Mirrors the collapse
+ * the pipeline applies to the score rankings (cosmetics/concern_fit.py).
+ */
+function oneVariantEach(sorted: Product[]): Product[] {
+  const seen = new Set<string>();
+  return sorted.filter((p) => {
+    const k = p.variant_key ?? p.product_id;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+/**
  * Products in the concern pool sorted by sold_count descending.
  * Concern pool = products whose concern_seeds includes the concern.
  * Falls back to all products if the pool is empty.
@@ -355,10 +370,7 @@ export function topPicks(concern: string, limit = 8): Product[] {
 export function bestSellers(concern: string, limit = 8): Product[] {
   let pool = allProducts().filter((p) => productHasConcern(p, concern));
   if (pool.length === 0) pool = allProducts();
-  return pool
-    .slice()
-    .sort((a, b) => b.sold_count - a.sold_count)
-    .slice(0, limit);
+  return oneVariantEach(pool.slice().sort((a, b) => b.sold_count - a.sold_count)).slice(0, limit);
 }
 
 /**
@@ -371,11 +383,11 @@ export function mostLoved(concern: string, limit = 8): Product[] {
   let pool = allProducts().filter((p) => productHasConcern(p, concern));
   if (pool.length === 0) pool = allProducts();
 
-  const sorted = pool.slice().sort((a, b) => {
+  const sorted = oneVariantEach(pool.slice().sort((a, b) => {
     if (b.konvy_review_count !== a.konvy_review_count)
       return b.konvy_review_count - a.konvy_review_count;
     return b.konvy_rating - a.konvy_rating;
-  });
+  }));
 
   const qualified = sorted.filter((p) => p.konvy_review_count >= 20);
   if (qualified.length >= limit) return qualified.slice(0, limit);
@@ -414,10 +426,7 @@ export function siteStats(): { products: number; reviews: number; sold: number }
  * For the homepage trending strip. Capped to `limit`.
  */
 export function bestSellersAllConcerns(limit = 8): Product[] {
-  return allProducts()
-    .slice()
-    .sort((a, b) => b.sold_count - a.sold_count)
-    .slice(0, limit);
+  return oneVariantEach(allProducts().slice().sort((a, b) => b.sold_count - a.sold_count)).slice(0, limit);
 }
 
 /**

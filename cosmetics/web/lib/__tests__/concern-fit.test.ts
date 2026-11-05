@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CONCERNS, CONCERN_FILTER_SLUGS, getRanking, getProduct, filterRanking } from "../data";
+import { CONCERNS, CONCERN_FILTER_SLUGS, getRanking, getProduct, filterRanking, bestSellers, mostLoved, bestSellersAllConcerns } from "../data";
 import type { Product } from "../types";
 
 // Regression guard for the 2026-11-05 concern-fit rebuild (cosmetics/concern_fit.py).
@@ -46,6 +46,14 @@ describe("concern fit", () => {
     for (const c of CONCERNS) {
       const keys = top(c, 20).map((p) => `${p.brand.toLowerCase()}|${sizeless(p)}`);
       expect(new Set(keys).size, c).toBe(keys.length);
+    }
+  });
+
+  it("gives each product one slot in the bestseller and most-loved strips", () => {
+    const strips = [bestSellersAllConcerns(20), ...CONCERNS.flatMap((c) => [bestSellers(c, 20), mostLoved(c, 20)])];
+    for (const s of strips) {
+      const keys = s.map((p) => p.variant_key ?? p.product_id);
+      expect(new Set(keys).size, s.map((p) => p.name).join(" | ")).toBe(keys.length);
     }
   });
 

@@ -19,6 +19,8 @@ export interface Product {
    * from the INCI list: the active must be named on the product or sit above
    * the 1% line, not merely appear somewhere in the list. */
   ingredient_filters?: string[];
+  /** brand + name with sizes stripped; size variants of one product share it */
+  variant_key?: string;
   konvy_rating: number; konvy_review_count: number; sold_count: number;
   /** ISO timestamp of the scrape this row's price came from. Present on every
    * row in master_db.json; the sale pages publish the latest one so a stale
