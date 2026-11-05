@@ -237,6 +237,7 @@ class ReviewItem:
     relative_date: str = ""
     spent_amount: str = ""
     sort_source: str = ""      # "relevant" | "newest"
+    orig_lang: str = ""        # 카드의 "See original (Thai)" 에서 읽은 원문 언어. 버튼 없으면 "English"
 
 
 @dataclass
@@ -989,6 +990,7 @@ def _parse_cards(
                 author_photo_uri=a_photo, author_is_local_guide=a_lg,
                 author_review_count=a_rc, author_photo_count=a_pc,
                 relative_date=rel_date, spent_amount=spent, sort_source=sort_source,
+                orig_lang=_orig_lang_from_card_text(card_text),
             ))
             metas.append(parse_review_metadata(rid, place_id, card_text))
         except Exception:
@@ -1358,6 +1360,18 @@ def _merge_csv(path, header: list, incoming: list, is_better) -> tuple:
         return len(order), added, improved
 
 
+LANG_HEADER = ["review_id", "orig_lang"]
+
+
+def _orig_lang_from_card_text(card_text: str) -> str:
+    """hl=en 이면 구글이 비영어 리뷰를 번역해 보여주고 "See original (Thai)" 를 단다.
+    그 버튼의 괄호가 원문 언어. 버튼이 없으면 이미 영어 원문이다."""
+    m = re.search(r"See original \(([^)]{2,30})\)", card_text or "")
+    if m:
+        return m.group(1).strip()
+    return "English" if card_text else ""
+
+
 def save_reviews_csv(reviews: list[ReviewItem], path: Path):
     """기존 파일과 **합집합**으로 저장한다.
 
@@ -1376,6 +1390,11 @@ def save_reviews_csv(reviews: list[ReviewItem], path: Path):
         path, REVIEW_HEADER, [_review_row(r) for r in reviews], review_row_is_better)
     if added or improved:
         log.info(f"    {path.name}: 총 {total}건 (신규 {added}, 개선 {improved})")
+    # 언어는 헤더를 건드리지 않으려고 옆 파일(*_lang.csv)에 따로 합집합 저장
+    lang_rows = [[r.review_id, r.orig_lang] for r in reviews if r.orig_lang]
+    if lang_rows:
+        _merge_csv(path.with_name(path.stem + "_lang.csv"), LANG_HEADER, lang_rows,
+                   lambda new, old: bool(new[1]) and not old[1])
 
 
 def save_metas_csv(metas: list[ReviewMeta], path: Path):
