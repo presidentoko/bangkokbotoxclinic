@@ -18,7 +18,7 @@ export default function PriceMatchPromise() {
             <li className="flex gap-2"><span>✓</span><span>Same procedure + same doctor seniority</span></li>
             <li className="flex gap-2"><span>✓</span><span>Quote must be written (PDF, email, photo) — not just verbal</span></li>
           </ul>
-          <a href="mailto:hello@bkkclinics.com?subject=Price-match request"
+          <a href="/en/contact/"
             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm font-black hover:bg-emerald-700">
             Submit a quote →
           </a>

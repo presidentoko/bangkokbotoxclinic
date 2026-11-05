@@ -47,8 +47,7 @@ export default function MethodologyPage() {
         <section>
           <h2 className="text-xl font-bold mb-2">Signal breakdown</h2>
           <p className="text-sm leading-relaxed mb-3">
-            The score is derived from four publicly available signals. Weights below are approximate and subject
-            to ongoing calibration:
+            The score is derived from four publicly available Google Maps signals, added together with the fixed formula below:
           </p>
           {/* overflow-x-auto safety net — same class of bug fixed on
               about/trust-score's table (2026-07-28 감사): a table with no
@@ -59,35 +58,58 @@ export default function MethodologyPage() {
             <thead>
               <tr className="border-b border-[var(--border)]">
                 <th className="text-left py-2 pr-4 font-semibold">Signal</th>
-                <th className="text-left py-2 pr-4 font-semibold">Weight</th>
+                <th className="text-left py-2 pr-4 font-semibold">Points</th>
                 <th className="text-left py-2 font-semibold">What it reflects</th>
               </tr>
             </thead>
             <tbody className="text-[var(--muted)]">
               <tr className="border-b border-[var(--border)]">
                 <td className="py-2 pr-4">Average star rating</td>
-                <td className="py-2 pr-4">~45%</td>
-                <td className="py-2">Raw Google Maps rating (1–5 stars)</td>
+                <td className="py-2 pr-4">up to 50 points</td>
+                <td className="py-2">Google Maps rating divided by 5, times 50</td>
               </tr>
               <tr className="border-b border-[var(--border)]">
                 <td className="py-2 pr-4">Review volume</td>
-                <td className="py-2 pr-4">~35%</td>
-                <td className="py-2">Total number of reviews (log-scaled)</td>
+                <td className="py-2 pr-4">up to 40 points</td>
+                <td className="py-2">log10(total reviews) times 12. Reaches the 40-point maximum at about 2,150 reviews</td>
               </tr>
               <tr className="border-b border-[var(--border)]">
-                <td className="py-2 pr-4">Local Guide ratio</td>
-                <td className="py-2 pr-4">~15%</td>
-                <td className="py-2">Fraction of reviews by Google Local Guides</td>
+                <td className="py-2 pr-4">Local Guide share</td>
+                <td className="py-2 pr-4">up to 10 points</td>
+                <td className="py-2">Share of the reviews we read that were written by Google Local Guides, times 20 (maximum reached at 50%)</td>
               </tr>
               <tr>
-                <td className="py-2 pr-4">Rating consistency</td>
-                <td className="py-2 pr-4">~5%</td>
-                <td className="py-2">Stability of rating over recent vs. older periods</td>
+                <td className="py-2 pr-4">Reviewer experience</td>
+                <td className="py-2 pr-4">up to 5 points</td>
+                <td className="py-2">log10(average number of reviews the reviewers have written) times 2</td>
               </tr>
             </tbody>
           </table>
           </div>
-          <p className="text-xs text-[var(--muted)] mt-2">Weights sum to 100%. Subject to change.</p>
+          <p className="text-xs text-[var(--muted)] mt-2">The four parts add up to at most 105 points and the total is capped at 100. Nothing else enters the score: no photos, no other websites, and nothing a clinic pays us.</p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold mb-2">How lists are ordered</h2>
+          <p className="text-sm leading-relaxed">
+            Lists are sorted by Trust Score, highest first. On the home page we add a small adjustment for the
+            treatment the site is about: up to 20 extra points for clinics whose reviews mention it often (2 points
+            per mention), and 5 more if the clinic is tagged for it. That adjustment only changes the order. It never
+            changes the Trust Score shown. Nobody edits a clinic&apos;s score by hand.
+          </p>
+          <p className="text-sm leading-relaxed mt-2">
+            Clinics marked Sponsored or Featured can be pinned above the others. They always carry a badge, and their
+            Trust Score is calculated exactly like everyone else&apos;s.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold mb-2">How we make money</h2>
+          <p className="text-sm leading-relaxed">
+            We make money from advertising. Clinics can advertise on this site, and every ad is labelled &quot;Ad&quot;
+            or &quot;Sponsored&quot;. Advertising does not change a clinic&apos;s Trust Score, and we do not write, edit
+            or sell reviews.
+          </p>
         </section>
 
         <section>

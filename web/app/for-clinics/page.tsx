@@ -264,7 +264,7 @@ export default async function ForClinicsPage() {
           <Why
             icon="⚡"
             title="Fresh data, fresh leads"
-            body="Listings refresh every 30 minutes from continuous scraping. New patient reviews on your Google profile show up here within an hour, increasing your relevance."
+            body="Listings are refreshed in batches from public Google Maps data. New patient reviews on your Google profile show up here after the next update."
           />
         </div>
       </section>
@@ -329,7 +329,7 @@ export default async function ForClinicsPage() {
         </div>
         <BookingForm />
         <p className="text-xs text-[var(--muted)] mt-4 text-center">
-          Or message us directly · LINE: <strong>@405zhjqb</strong> · Email: <strong>partners@bangkokbotoxclinic.com</strong>
+          Questions? Use the form above or our <a href="/contact" className="underline">contact form</a> and we will reply.
         </p>
       </section>
 

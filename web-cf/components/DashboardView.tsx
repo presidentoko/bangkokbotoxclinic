@@ -1379,8 +1379,8 @@ export function DashboardView({
         </section>
 
         <footer className="text-xs text-[var(--muted)] text-center py-4">
-          Dashboard refreshes ~30 min after each Google review scrape. Data: {SITE_DOMAIN}.{" "}
-          Questions: <strong>partners@{SITE_DOMAIN}</strong> · LINE <strong>@405zhjqb</strong>
+          Dashboard data is refreshed in batches, not live. Data: {SITE_DOMAIN}.{" "}
+          Questions: <a href="/contact" className="underline">contact form</a>
         </footer>
       </div>
     </div>

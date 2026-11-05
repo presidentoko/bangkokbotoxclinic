@@ -46,7 +46,6 @@ export default async function ClinicDashboardPage(
   const accessOk = staff || (k ? await verifyAccess(id, k) : false);
   if (!accessOk) {
     const cfg = getSiteConfig();
-    const partnerEmail = `partners@${cfg.domain}`;
     return (
       <div className="max-w-xl mx-auto px-4 py-20">
         <div className="text-xs font-black uppercase tracking-widest mb-2" style={{ color: "var(--accent)" }}>
@@ -68,10 +67,10 @@ export default async function ClinicDashboardPage(
           </ul>
         </div>
         <a
-          href={`mailto:${partnerEmail}?subject=${safeEncodeURIComponent(`Dashboard access request — ${c.name}`)}&body=${safeEncodeURIComponent(`Hi,\n\nI am the owner of ${c.name} and would like the secure dashboard link.\n\nClinic ID: ${c.id}\nMaps: ${c.maps_url || ""}\n\nThank you.`)}`}
+          href="/contact"
           className="inline-block bg-[var(--accent)] text-white font-bold px-5 py-3 rounded-xl"
         >
-          Email {partnerEmail} to request access →
+          Send an access request through the contact form →
         </a>
         <p className="text-xs text-[var(--muted)] mt-6">
           Already have the link? Make sure it includes <code>?k=...</code> at the end.

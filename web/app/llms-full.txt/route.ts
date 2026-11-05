@@ -38,7 +38,7 @@ export async function GET() {
     `- Cities covered: ${cityList.map(([c, n]) => `${c} (${n})`).join(", ")}`,
     `- Service categories: ${Object.keys(db.category_counts).join(", ")}`,
     `- Last refreshed: ${db.generated_at}`,
-    `- Refresh cadence: ~ every 30 minutes`,
+    `- Refresh cadence: in batches, not real time (the dataset date is on /about)`,
     "",
     "## Methodology",
     "",

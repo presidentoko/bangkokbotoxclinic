@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 export default async function DashboardIndexPage() {
   const db = await loadMasterDb();
   const cfg = getSiteConfig();
-  const partnerEmail = `partners@${cfg.domain}`;
   const entities = db.clinics.map((c) => ({
     id: c.id,
     name: c.name,
@@ -88,8 +87,8 @@ export default async function DashboardIndexPage() {
       </div>
 
       <p className="text-xs text-[var(--muted)] mt-8 text-center">
-        Can't find your clinic? Email{" "}
-        <strong>{partnerEmail}</strong> — we'll generate a report within 24h.
+        Can't find your clinic? Use our{" "}
+        <a href="/contact" className="underline">contact form</a> — we'll generate a report within 24h.
       </p>
     </div>
   );

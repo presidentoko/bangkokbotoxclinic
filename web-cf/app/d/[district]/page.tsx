@@ -141,7 +141,7 @@ export default async function DistrictPage(
             q: `Which clinic in ${districtName} scores highest?`,
             a: `${topClinic.name} — ${topClinic.rating}★ from ${topClinic.total_reviews.toLocaleString()} reviews, Trust Score ${Math.round(
               topClinic.trust_score,
-            )}/100. The score weighs review volume, rating consistency and reviewer credibility, so a handful of fake reviews moves it very little.`,
+            )}/100. The score weighs star rating, review volume and reviewer credibility, so a handful of fake reviews moves it very little.`,
           },
         ]
       : []),

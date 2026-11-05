@@ -61,7 +61,7 @@ export default function QnaCommunity({ focus }: { focus: SiteFocus }) {
           <div className="text-xs font-black uppercase tracking-widest text-[rgb(var(--muted))]">Community Q&amp;A</div>
           <h3 className="text-lg sm:text-xl font-black mt-0.5">Patients ask · we answer</h3>
         </div>
-        <a href="mailto:hello@bkkclinics.com?subject=Question for the community"
+        <a href="/en/contact/"
           className="text-xs font-bold text-emerald-700 hover:underline whitespace-nowrap">
           Submit a question →
         </a>

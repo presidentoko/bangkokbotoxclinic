@@ -77,7 +77,7 @@ const FAQS = [
   },
   {
     q: "Can I see my data before signing?",
-    a: "Yes — every hair-transplant clinic in our database already has a free intelligence report. Email partners@thaifacialclinic.com with your clinic name and we'll send the private dashboard link within 24h.",
+    a: "Yes — every hair-transplant clinic in our database already has a free intelligence report. Send us a message through the contact form with your clinic name and we'll send the private dashboard link within 24h.",
   },
   {
     q: "What if I want to cancel?",
@@ -89,7 +89,6 @@ const FAQS = [
   },
 ];
 
-const partnerEmail = `partners@${new URL(SITE.origin).hostname}`;
 
 export default function ForClinicsPage() {
   const { clinics, total, avg_trust } = loadClinics();
@@ -251,7 +250,7 @@ export default function ForClinicsPage() {
               Fill the form. We'll send your private intelligence report + onboarding details within 24 hours.
             </p>
             <p className="mt-1 text-[11px] muted">
-              Prefer email? Write to <a href={`mailto:${partnerEmail}`} className="font-bold text-gold-700 underline">{partnerEmail}</a>
+              Questions? Use our <a href="/en/contact/" className="font-bold text-gold-700 underline">contact form</a>
             </p>
           </div>
           <PartnerInquiryForm />

@@ -54,7 +54,7 @@ export function weeklyDigestHtml({
     </div>
     <div style="background:#fafafa;padding:14px 24px;font-size:11px;color:#737373;line-height:1.5;border-top:1px solid #e5e5e5;">
       You're receiving this because your clinic has an active dashboard with BKK Clinics.
-      <br>To stop these emails, contact us at billing@bkkclinics.com.
+      <br>To stop these emails, use the contact form on our website.
     </div>
   </div>
 </body></html>`;

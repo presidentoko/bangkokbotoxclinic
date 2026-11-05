@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 export const dynamic = "force-static";
 
 const BUILD_DATE = "2026-06-23";
-const CONTACT_EMAIL = "[CONTACT_EMAIL]";
 
 export default function CorrectionsPage() {
   const cfg = getSiteConfig();
@@ -70,7 +69,7 @@ export default function CorrectionsPage() {
         <section>
           <h2 className="text-xl font-bold mb-2">How to submit a request</h2>
           <p className="text-sm leading-relaxed mb-3">
-            Email <strong>{CONTACT_EMAIL}</strong> with the subject line
+            Send us a message through the <a href="/contact" className="underline">contact form</a> with the subject line
             &quot;[Corrections] — [Clinic Name]&quot; and include:
           </p>
           <ol className="list-decimal pl-5 text-sm space-y-1">
@@ -86,7 +85,7 @@ export default function CorrectionsPage() {
           <h2 className="text-xl font-bold mb-2">Copyright / Notice &amp; Takedown</h2>
           <p className="text-sm leading-relaxed">
             If you believe content on our site infringes your copyright, please submit a notice to{" "}
-            {CONTACT_EMAIL} including:
+            <a href="/contact" className="underline">our contact form</a> including:
           </p>
           <ol className="list-decimal pl-5 text-sm space-y-1 mt-2">
             <li>Identification of the copyrighted work you claim is infringed.</li>
@@ -111,11 +110,11 @@ export default function CorrectionsPage() {
         <section>
           <h2 className="text-xl font-bold mb-3">Quick contact</h2>
           <a
-            href={`mailto:${CONTACT_EMAIL}?subject=[Corrections] — Clinic Name&body=Clinic name:%0APage URL:%0ARequest type:%0ADescription:%0AEvidence:`}
+            href="/contact"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-white text-sm font-bold shadow-md"
             style={{ background: "var(--accent, #2563eb)" }}
           >
-            Email us a correction request →
+            Send us a correction request →
           </a>
         </section>
       </div>

@@ -25,12 +25,13 @@ const STEPS: Record<Lang, { t: string; d: string; mins: string }[]> = {
 };
 
 const COPY: Record<Lang, { eyebrow: string; heading: string; footer: string }> = {
-  en: { eyebrow: "After you submit", heading: "What happens after you book a consult", footer: "If 24 hours pass with no contact, email {email} — we'll personally chase the clinic." },
-  ko: { eyebrow: "신청 후", heading: "상담 신청 후 진행 과정", footer: "24시간이 지나도 연락이 없으면 {email}로 이메일 주세요 — 저희가 직접 클리닉에 확인하겠습니다." },
-  th: { eyebrow: "หลังส่งคำขอ", heading: "เกิดอะไรขึ้นหลังจากคุณจองคำปรึกษา", footer: "หากผ่านไป 24 ชั่วโมงแล้วยังไม่มีการติดต่อ อีเมลมาที่ {email} — เราจะติดตามคลินิกให้เป็นการส่วนตัว" },
+  en: { eyebrow: "After you submit", heading: "What happens after you book a consult", footer: "If 24 hours pass with no contact, message us through the {email} — we'll personally chase the clinic." },
+  ko: { eyebrow: "신청 후", heading: "상담 신청 후 진행 과정", footer: "24시간이 지나도 연락이 없으면 {email}으로 알려 주세요 — 저희가 직접 클리닉에 확인하겠습니다." },
+  th: { eyebrow: "หลังส่งคำขอ", heading: "เกิดอะไรขึ้นหลังจากคุณจองคำปรึกษา", footer: "หากผ่านไป 24 ชั่วโมงแล้วยังไม่มีการติดต่อ แจ้งเราผ่าน{email} — เราจะติดตามคลินิกให้เป็นการส่วนตัว" },
 };
 
-export default function AfterSubmitFlow({ contactEmail = "hello@bkkclinics.com", lang = "en" }: { contactEmail?: string; lang?: Lang }) {
+const FORM_LABEL: Record<Lang, string> = { en: "contact form", ko: "문의 폼", th: "แบบฟอร์มติดต่อ" };
+export default function AfterSubmitFlow({ lang = "en" }: { lang?: Lang }) {
   const t = COPY[lang] ?? COPY.en;
   const steps = STEPS[lang] ?? STEPS.en;
   const [before, after] = t.footer.split("{email}");
@@ -57,7 +58,7 @@ export default function AfterSubmitFlow({ contactEmail = "hello@bkkclinics.com",
         ))}
       </ol>
       <p className="mt-6 text-center text-xs text-[var(--muted)]">
-        {before}<a href={`mailto:${contactEmail}`} className="underline font-semibold">{contactEmail}</a>{after}
+        {before}<a href="/contact" className="underline font-semibold">{FORM_LABEL[lang] ?? FORM_LABEL.en}</a>{after}
       </p>
     </section>
   );

@@ -157,7 +157,7 @@ export default function ProcedureExplainer({ lang }: { lang: Lang }) {
               Questions before you book
             </h2>
             <p className="mt-3 text-sm muted leading-relaxed">
-              Answers to what international patients ask us most often. Still unsure? Email us at <a href="mailto:hello@thaifacialclinic.com" className="font-bold underline">hello@thaifacialclinic.com</a> — real humans, not chatbots.
+              Answers to what international patients ask us most often. Still unsure? Use our <a href="/en/contact/" className="font-bold underline">contact form</a> — real humans, not chatbots.
             </p>
           </div>
           <dl className="grid gap-2">

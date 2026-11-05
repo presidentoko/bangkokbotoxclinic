@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 export const dynamic = "force-static";
 
 const BUILD_DATE = "2026-06-23";
-const CONTACT_EMAIL = "[CONTACT_EMAIL]";
 
 export default function DisclaimerPage() {
   const cfg = getSiteConfig();
@@ -79,7 +78,7 @@ export default function DisclaimerPage() {
           <p className="text-sm leading-relaxed">
             Any clinic, business, or individual may request review, correction, reply, or removal of information
             about them. Contact us at{" "}
-            <a href="/corrections" className="underline">{CONTACT_EMAIL} / Corrections page</a>.
+            <a href="/corrections" className="underline">Corrections page</a>.
             We take all requests seriously and respond in good faith.
           </p>
         </section>

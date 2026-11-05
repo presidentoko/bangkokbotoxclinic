@@ -107,10 +107,7 @@ export default async function ClinicDashboardPage({
   const sovValues = sovPool.map((x) => Math.round((x.trust_score / sovTotal) * 100 * 10) / 10);
   const sovLabels = sovPool.map((_, i) => (i === 0 ? "YOU" : `Comp ${String.fromCharCode(64 + i)}`));
 
-  const partnerEmail = `partners@${new URL(SITE.origin).hostname}`;
-  const claimMailto = `mailto:${partnerEmail}?subject=${encodeURIComponent(`Dashboard access — ${c.name}`)}&body=${encodeURIComponent(
-    `Hi,\n\nI'd like the secure dashboard link for ${c.name}.\nClinic ID: ${c.id}\n\nThanks.`
-  )}`;
+  const claimMailto = "/en/contact/"; // 문의 폼 (예전엔 partners@ 메일 링크)
 
   const noFouc = `(function(){try{var s=localStorage.getItem('theme');var d=s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
 

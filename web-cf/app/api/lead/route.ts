@@ -95,7 +95,12 @@ export async function POST(req: Request) {
   // 방문자가 멀쩡히 접수된 문의를 다시 넣거나 경쟁 사이트로 간다.
   // 대신 채널 전멸은 눈에 띄는 한 줄로 남겨 추적/알림을 걸 수 있게 한다.
   const results = await Promise.allSettled(tasks);
-  const delivered = results.some((r) => r.status === "fulfilled");
+  // 2026-11-05: sendEmail/sendTelegram 은 실패해도 throw 하지 않고 false 를 돌려줘서 위 조건은 늘 참이었다
+  // (notified:true 가 아무것도 증명하지 못했다). 값이 true 인 채널(또는 ok 인 webhook 응답)이 하나라도 있어야 전달로 센다.
+  const sent = (r: PromiseSettledResult<unknown>) =>
+    r.status === "fulfilled" && (r.value === true || (r.value instanceof Response && r.value.ok));
+  const delivered = results.some(sent);
+  const telegramOk = results[1] ? sent(results[1]) : false; // tasks[1] = sendTelegram
   if (!delivered) {
     console.error(
       `[lead][NOTIFY-ALL-FAILED] ${lead.id} clinic=${clinicId || "(none)"} email=${recipientEmail} — ` +
@@ -105,7 +110,10 @@ export async function POST(req: Request) {
   }
 
   console.log(`[lead] ${lead.id} clinic=${clinicId || "(none)"} → ${recipientEmail}${partner ? " (partner)" : ""}${delivered ? "" : " [NOTIFY FAILED]"}`);
-  return Response.json({ ok: true, lead_id: lead.id, notified: delivered });
+  if (!telegramOk) {
+    console.error(`[lead][TELEGRAM-FAILED] ${lead.id} — TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID 가 없거나 전송 실패`);
+  }
+  return Response.json({ ok: true, lead_id: lead.id, notified: delivered, telegram: telegramOk });
 }
 
 function formatTextSummary(l: LeadRecord): string {

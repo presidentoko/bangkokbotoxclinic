@@ -15,7 +15,7 @@ export default function EmergencyContactsBar() {
         </div>
       </div>
 
-      <ul className="grid sm:grid-cols-3 gap-3 mt-4">
+      <ul className="grid sm:grid-cols-2 gap-3 mt-4">
         <li className="rounded-lg bg-white border border-rose-200 p-3">
           <div className="text-[10px] font-bold uppercase tracking-wider text-rose-700">Bangkok ambulance</div>
           <div className="font-black text-base mt-0.5">1669</div>
@@ -25,11 +25,6 @@ export default function EmergencyContactsBar() {
           <div className="text-[10px] font-bold uppercase tracking-wider text-rose-700">Tourist police</div>
           <div className="font-black text-base mt-0.5">1155</div>
           <div className="text-[10px] text-[rgb(var(--muted))]">English/Chinese/Korean operators</div>
-        </li>
-        <li className="rounded-lg bg-white border border-rose-200 p-3">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-rose-700">bkkclinics concierge</div>
-          <div className="font-black text-base mt-0.5">LINE @405zhjqb</div>
-          <div className="text-[10px] text-[rgb(var(--muted))]">Reach us 9am–9pm ICT, &lt;1h reply</div>
         </li>
       </ul>
 

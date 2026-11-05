@@ -17,7 +17,6 @@ export default function DashboardIndexPage() {
     .filter((c) => c.is_hair_relevant && c.city && c.city !== "nan")
     .sort((a, b) => b.trust_score - a.trust_score)
     .slice(0, 12);
-  const partnerEmail = `partners@${new URL(SITE.origin).hostname}`;
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16">
@@ -57,7 +56,7 @@ export default function DashboardIndexPage() {
       <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 rounded-xl p-4 mb-8 text-sm">
         <div className="font-bold mb-1">Don't see your clinic?</div>
         <p>
-          Email <a href={`mailto:${partnerEmail}`} className="font-bold underline">{partnerEmail}</a> with your clinic name and we'll send your private dashboard link.
+          Use our <a href="/en/contact/" className="font-bold underline">contact form</a> with your clinic name and we'll send your private dashboard link.
         </p>
       </div>
 

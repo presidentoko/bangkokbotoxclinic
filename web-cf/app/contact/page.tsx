@@ -2,7 +2,6 @@ import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { BookingForm } from "@/components/BookingForm";
 import type { Metadata } from "next";
 
-const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "umma@xx.gg";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -50,7 +49,7 @@ export default function ContactPage() {
       <BookingForm defaultService="consult" />
 
       <p className="text-xs text-[var(--muted)] mt-6 text-center">
-        Prefer email? <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-black">{CONTACT_EMAIL}</a>
+        Your message goes straight to our team.
       </p>
 
       <BreadcrumbJsonLd items={[

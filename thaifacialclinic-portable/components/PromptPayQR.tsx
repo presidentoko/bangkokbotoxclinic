@@ -72,7 +72,7 @@ export default function PromptPayQR({
           <li className="flex gap-2"><span className="font-black text-emerald-700">2.</span>Tap &quot;Scan QR&quot; or &quot;PromptPay&quot;</li>
           <li className="flex gap-2"><span className="font-black text-emerald-700">3.</span>Scan this code — beneficiary auto-fills as <strong>MR YUNMIN SHIN</strong></li>
           <li className="flex gap-2"><span className="font-black text-emerald-700">4.</span>Type amount: <strong>฿{amountTHB.toLocaleString()}</strong></li>
-          <li className="flex gap-2"><span className="font-black text-emerald-700">5.</span>Send screenshot to <a href="https://line.me/R/ti/p/@405zhjqb" target="_blank" rel="noopener noreferrer" className="underline font-bold">our LINE</a> or <a href="mailto:billing@thaifacialclinic.com" className="underline font-bold">billing@thaifacialclinic.com</a></li>
+          <li className="flex gap-2"><span className="font-black text-emerald-700">5.</span>Tell us you have paid through our <a href="/en/contact/" className="underline font-bold">contact form</a>, with your clinic name and the payment reference</li>
         </ol>
       </div>
 

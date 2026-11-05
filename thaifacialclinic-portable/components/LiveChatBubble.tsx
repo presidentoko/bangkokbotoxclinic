@@ -6,8 +6,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Msg = { role: "bot" | "user"; text: string; t: number };
 
-const LINE_URL = "https://line.me/R/ti/p/@405zhjqb";
-const EMAIL = "hello@bkkclinics.com";
+const CONTACT_URL = "/en/contact/";
 
 const QUICK_REPLIES = [
   { v: "match",    label: "Get matched with a clinic" },
@@ -59,7 +58,7 @@ export default function LiveChatBubble() {
     setTimeout(() => {
       const reply = key && BOT_REPLIES[key]
         ? BOT_REPLIES[key]
-        : `Thanks! For complex questions, please message us on LINE @405zhjqb or email ${EMAIL} — a real human will reply within an hour during Bangkok working hours.`;
+        : "Thanks! For complex questions, please send us a message through our contact form and a real person will reply.";
       setMsgs((m) => [...m, { role: "bot", text: reply, t: Date.now() }]);
     }, 700);
   }
@@ -126,13 +125,9 @@ export default function LiveChatBubble() {
 
             {/* Fallback actions */}
             <div className="border-t bg-white px-3 py-2.5 flex items-center gap-2" style={{ borderColor: "rgb(var(--border))" }}>
-              <a href={LINE_URL} target="_blank" rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#06c755] text-white text-xs font-bold px-3 py-2 hover:opacity-90">
-                💬 LINE
-              </a>
-              <a href={`mailto:${EMAIL}`}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-white border border-[rgb(var(--border))] text-xs font-bold px-3 py-2 hover:bg-slate-50">
-                📧 Email
+              <a href={CONTACT_URL}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold px-3 py-2 hover:bg-emerald-700">
+                ✉️ Send us a message
               </a>
             </div>
           </div>

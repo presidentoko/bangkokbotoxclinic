@@ -10,9 +10,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-static";
 
 const BUILD_DATE = "2026-06-23";
-const ENTITY_NAME = "[ENTITY_NAME]";
-const CONTACT_EMAIL = "[CONTACT_EMAIL]";
-const JURISDICTION = "[JURISDICTION / arbitration clause — 변호사 결정]";
+const ENTITY_NAME = "Yunmin Shin";
+const JURISDICTION = "These terms are governed by the laws of the Kingdom of Thailand.";
 
 export default function TermsPage() {
   const cfg = getSiteConfig();
@@ -76,7 +75,7 @@ export default function TermsPage() {
           <h2 className="text-xl font-bold mb-2">6. Listings &amp; corrections</h2>
           <p className="text-sm leading-relaxed">
             Businesses may request review, correction, reply to a score, or removal of information via{" "}
-            <a href="/corrections" className="underline">{CONTACT_EMAIL} / Corrections page</a>. We aim to respond
+            <a href="/corrections" className="underline">Corrections page</a>. We aim to respond
             within a reasonable time and will review all requests in good faith.
           </p>
         </section>
@@ -115,13 +114,12 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-bold mb-2">11. Contact</h2>
           <p className="text-sm leading-relaxed">
-            Questions about these terms: <a href="/contact" className="underline">{CONTACT_EMAIL}</a>
+            Questions about these terms: <a href="/contact" className="underline">contact form</a>
           </p>
         </section>
 
         <p className="text-xs text-[var(--muted)] pt-4 border-t border-[var(--border)]">
-          This is a template pending legal review. ENTITY_NAME, CONTACT_EMAIL, and JURISDICTION placeholders
-          must be confirmed by qualified counsel before relying on this document.
+          Last updated 5 November 2026.
         </p>
       </div>
     </div>

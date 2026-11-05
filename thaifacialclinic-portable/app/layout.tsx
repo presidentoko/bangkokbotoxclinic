@@ -23,7 +23,6 @@ const plusJakarta = Plus_Jakarta_Sans({
 import { ToastProvider } from "@/components/Toast";
 import { CurrencyProvider } from "@/components/CurrencyConverter";
 import LiveChatBubble from "@/components/LiveChatBubble";
-import WhatsAppCTA from "@/components/WhatsAppCTA";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import AccessibilityToolbar from "@/components/AccessibilityToolbar";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
@@ -115,7 +114,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <CompareProvider><div className="pb-20 sm:pb-0">{children}</div></CompareProvider>
             <SisterSites />
             <LiveChatBubble />
-            <WhatsAppCTA />
             <MobileBottomNav />
             <AccessibilityToolbar />
             <ScrollToTopButton />

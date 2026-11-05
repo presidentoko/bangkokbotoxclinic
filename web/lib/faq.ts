@@ -181,7 +181,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "How is the Trust Score calculated?",
-    a: "Trust Score (0-100) combines: clinic rating (~45% weight), review volume on logarithmic scale (~35%), Local Guide reviewer ratio (~15%), and rating consistency over time (~5%). Weights sum to 100%. It's an automated opinion metric — not a Google ranking and not a verified finding about any clinic. We update it every 30 minutes. See /methodology for full details.",
+    a: "Trust Score (0-100) is a fixed formula on public Google Maps data. Up to 50 points come from the clinic's star rating (rating / 5 x 50), up to 40 from how many reviews it has (log scale, full marks at about 2,150 reviews), up to 10 from the share of the reviews we read that were written by Google Local Guides, and up to 5 from how many reviews the reviewers themselves have written. The total is capped at 100. It is an automated opinion metric, not a Google ranking and not a verified finding about any clinic. It is recalculated each time we refresh our data. See /methodology for details.",
   },
   {
     q: "Are these clinic listings sponsored?",
@@ -189,7 +189,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "How fresh is this data?",
-    a: "Listings and Trust Scores rebuild approximately every 30 minutes from continuous multi-platform scraping. Sample reviews shown on each clinic page are real, recent excerpts with full attribution to their source platform.",
+    a: "In batches, not live. We re-collect public Google Maps reviews and rebuild the data periodically, then publish the update. A new review on a clinic's Google profile may not appear here until the next update. Sample reviews shown on each clinic page are real excerpts, attributed to their source platform.",
   },
   {
     q: "Can I trust the reviews shown here?",

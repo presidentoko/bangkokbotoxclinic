@@ -132,7 +132,7 @@ export default async function PartnerOnboardingPage({
       </section>
 
       <footer className="text-center text-xs text-[var(--muted)] border-t border-[var(--border)] pt-6">
-        <p>Questions? <a href={`mailto:partners@${cfg.domain}`} className="underline">partners@{cfg.domain}</a> · LINE <strong>@{cfg.brand.toLowerCase().replace(/\s/g, "")}</strong></p>
+        <p>Questions? Use our <a href="/contact" className="underline">contact form</a>.</p>
         <p className="mt-2 text-[var(--muted)]">
           We never charge upfront. We never lock you in. We never sell your data.
         </p>

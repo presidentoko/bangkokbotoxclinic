@@ -56,7 +56,7 @@ export default function PrivacyPage() {
             <li>Opt out of any future contact.</li>
           </ul>
           <p className="mt-3 muted">
-            Email <a href="mailto:hello@thaifacialclinic.com" className="font-bold underline">hello@thaifacialclinic.com</a> with subject "Privacy request" — we respond within 7 days.
+            Send a message through our <a href="/en/contact/" className="font-bold underline">contact form</a> with subject "Privacy request" — we respond within 7 days.
           </p>
         </section>
 
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-display text-xl font-bold">Contact</h2>
           <p className="mt-2 muted">
-            Operated by the Thai Facial Clinic group. Questions: <a href="mailto:hello@thaifacialclinic.com" className="font-bold underline">hello@thaifacialclinic.com</a>
+            Operated by Yunmin Shin. Questions: <a href="/en/contact/" className="font-bold underline">contact form</a>
           </p>
         </section>
       </div>

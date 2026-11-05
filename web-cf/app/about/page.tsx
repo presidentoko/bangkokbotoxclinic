@@ -3,6 +3,7 @@
 import { loadMasterDb } from "@/lib/data";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { applySiteFilter, getSiteConfig } from "@/lib/site";
+import { CONTACT } from "@/lib/contact";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -98,6 +99,19 @@ export default async function AboutPage() {
         </div>
       </div>
 
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-3">Who runs this site</h2>
+        <div className="flex items-start gap-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/about-owner-sm.jpg" alt="Yunmin Shin" width={64} height={64} className="h-16 w-16 shrink-0 rounded-full object-cover" />
+        <p className="text-sm leading-relaxed">
+          {CONTACT.owner.name}, founder. Korean-born, based in Bangkok. {cfg.brand} is not owned by, or affiliated with,
+          any clinic. We make money from advertising: clinics can advertise here, every ad is labelled
+          &quot;Ad&quot; or &quot;Sponsored&quot;, and advertising never changes a clinic&apos;s Trust Score.
+        </p>
+        </div>
+      </section>
+
       <section className="space-y-3 mb-12">
         <h2 className="text-2xl font-bold">Editorial principles</h2>
         <Principle
@@ -109,12 +123,12 @@ export default async function AboutPage() {
           body="All reviews shown are excerpted from real Google Maps reviews with attribution. We do not write, edit, or commission reviews. We do not accept payment to remove or hide reviews."
         />
         <Principle
-          title="Continuous, automated"
-          body="No human curation in ranking. Data refreshes from scrapers every 5 minutes, the master dataset rebuilds, and the site redeploys. This removes editorial bias and keeps freshness."
+          title="Automated, not curated"
+          body="Scores come from a fixed formula applied to public Google Maps data (see Methodology). Nobody adjusts a clinic's score by hand. The data is refreshed in batches, not live."
         />
         <Principle
           title="Patient first"
-          body="Trust Score weights are tuned for patient safety — high Local Guide ratio (less likely to be fake), strong recent ratings (active operation), large review volume (statistical confidence)."
+          body="The Trust Score rewards a high star rating, a large number of reviews (statistical confidence) and reviews written by experienced Google reviewers, including Local Guides."
         />
       </section>
 

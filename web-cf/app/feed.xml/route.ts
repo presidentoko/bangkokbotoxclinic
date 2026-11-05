@@ -45,7 +45,7 @@ export async function GET() {
     <title>Bangkok Clinics — Top by Trust Score</title>
     <link>${SITE}</link>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Top Bangkok aesthetic and medical clinics ranked by Trust Score from real Google review analysis. Refreshed every 30 minutes.</description>
+    <description>Top Bangkok aesthetic and medical clinics ranked by Trust Score from real Google review analysis.</description>
     <language>en-US</language>
     <lastBuildDate>${updated}</lastBuildDate>
     ${items}

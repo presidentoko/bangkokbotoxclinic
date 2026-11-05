@@ -87,7 +87,7 @@ export default function TermsPage() {
         <section>
           <h2 className="font-display text-xl font-bold">Contact</h2>
           <p className="mt-2 muted">
-            Questions: <a href="mailto:hello@thaifacialclinic.com" className="font-bold underline">hello@thaifacialclinic.com</a>
+            Questions: <a href="/en/contact/" className="font-bold underline">contact form</a>
           </p>
         </section>
       </div>

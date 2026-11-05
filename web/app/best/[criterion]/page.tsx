@@ -94,7 +94,7 @@ export default async function BestForPage(
       </p>
 
       {filtered.length === 0 ? (
-        <p className="text-[var(--muted)]">No clinics matched this criterion yet. Data refreshes every 30 minutes.</p>
+        <p className="text-[var(--muted)]">No clinics matched this criterion yet. Data is refreshed in batches.</p>
       ) : (
         <>
           {/* PODIUM — top 3 with medals + photos. Visual hook before data-dense list. */}

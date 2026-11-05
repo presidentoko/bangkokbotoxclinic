@@ -33,9 +33,9 @@ export default async function OnboardingSuccessPage({
         </ul>
       </div>
       <p className="text-sm text-[var(--muted)] mb-6">
-        Questions? Email{" "}
-        <a href="mailto:hello@bkkclinics.com" className="font-bold underline">
-          hello@bkkclinics.com
+        Questions? Use our{" "}
+        <a href="/contact" className="font-bold underline">
+          contact form
         </a>
       </p>
       <a

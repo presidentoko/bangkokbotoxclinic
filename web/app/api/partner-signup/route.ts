@@ -3,7 +3,7 @@
 // admin 이 수동으로 clinic_partners.json 에 추가 (production filesystem 은 read-only).
 // 향후 Upstash 에 pending 저장하고 admin dashboard 에서 approve 하는 방식 가능.
 
-import { sendEmail, getFallbackEmail } from "@/lib/notify";
+import { sendEmail, sendTelegram, getFallbackEmail } from "@/lib/notify";
 import { rateLimitOk } from "@/lib/leadStore";
 import { loadMasterDb, getClinicById } from "@/lib/data";
 import { getSiteUrl } from "@/lib/site";
@@ -114,7 +114,16 @@ ${notes ? `<p><strong>Notes:</strong><br>${escapeHtml(notes).replace(/\n/g, "<br
 <a href="${SITE}/dashboard/${clinic.id}">${SITE}/dashboard/${clinic.id}</a></p>
 </div></body></html>`;
 
-  await sendEmail(adminEmail, subject, html, text);
+  // Telegram 이 주 알림 채널이다. 보톡스엔 Resend 키가 없어 이메일만으론 가입 신청이 아무에게도 가지 않았다.
+  await Promise.allSettled([
+    sendEmail(adminEmail, subject, html, text),
+    sendTelegram(
+      `🤝 Partner signup\n${clinic.name} (${clinic.id})\nContact: ${contactName} <${contactEmail}>` +
+        (phone ? `\nPhone: ${phone}` : "") +
+        (lineUserId ? `\nLINE: ${lineUserId}` : "") +
+        `\nPlan: ${planTier}\n${SITE}/dashboard/${clinic.id}`,
+    ),
+  ]);
 
   console.log(`[partner-signup] ${clinic.name} (${clinic.id}) → ${contactEmail}`);
   return Response.json({ ok: true, clinic_name: clinic.name });

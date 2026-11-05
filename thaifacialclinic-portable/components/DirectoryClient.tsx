@@ -260,10 +260,10 @@ function Interstitial({ idx, totalShown, totalAll, lang }: { idx: number; totalS
       <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/40 border-2 border-emerald-200 dark:border-emerald-800 p-6 sm:p-8 text-center">
         <div className="text-xs font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">💬 Found a clinic that interests you?</div>
         <h3 className="mt-2 font-display text-2xl font-bold tracking-tighter-display">Get a personal quote in 24h</h3>
-        <p className="mt-1 text-sm muted">No call, no pressure. Just an honest comparison via LINE.</p>
-        <a href="https://line.me/R/ti/p/@405zhjqb" target="_blank" rel="noopener noreferrer"
+        <p className="mt-1 text-sm muted">No call, no pressure. Just an honest comparison.</p>
+        <a href="/en/contact/"
           className="mt-4 inline-block rounded-full bg-emerald-600 text-white px-6 py-2.5 text-sm font-black hover:bg-emerald-700">
-          Chat on LINE →
+          Send us a message →
         </a>
       </div>
     );

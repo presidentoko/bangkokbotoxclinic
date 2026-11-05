@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import type { Lang } from "@/lib/types";
 import { SUPPORTED_LANGS, SITE } from "@/lib/i18n";
-import { CONTACT, fullAddress } from "@/lib/contact";
+import { CONTACT } from "@/lib/contact";
 import Header from "@/components/Header";
-import ContactBlock from "@/components/ContactBlock";
 import CertificationsBar from "@/components/CertificationsBar";
 import PartnerLogosWall from "@/components/PartnerLogosWall";
 import TransparencyBadge from "@/components/TransparencyBadge";
@@ -18,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   const { lang } = await params;
   return {
     title: `About — ${SITE.name}`,
-    description: `${SITE.name} aggregates verified clinic data from 6+ public sources. We never delete reviews. ${fullAddress() || "Bangkok, Thailand"}.`,
+    description: `${SITE.name} aggregates verified clinic data from 6+ public sources. We never delete reviews. Based in Bangkok, Thailand.`,
     alternates: {
       canonical: `${SITE.origin}/${lang}/about/`,
       languages: {
@@ -31,7 +30,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 
 export default async function AboutPage({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
-  const addr = fullAddress();
 
   return (
     <>
@@ -48,31 +46,19 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: La
           </p>
         </header>
 
-        {/* Owner profile card */}
+        {/* Who runs this site — 이름만 공개 (2026-11-05) */}
         <section className="mb-10 rounded-3xl border-2 bg-[rgb(var(--bg-elev))] p-5 sm:p-7" style={{ borderColor: "rgb(var(--border))" }}>
-          <div className="grid sm:grid-cols-[auto_1fr] gap-5 items-start">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={CONTACT.owner.photo}
-              alt={CONTACT.owner.name}
-              className="h-32 w-32 sm:h-36 sm:w-36 rounded-2xl object-cover ring-2 ring-gold-400/40 shadow-md mx-auto sm:mx-0"
-            />
-            <div>
-              <div className="text-xs font-black uppercase tracking-widest text-gold-700 dark:text-gold-400">Meet the founder</div>
-              <h2 className="mt-1 font-display text-2xl font-bold tracking-tighter-display">{CONTACT.owner.name}</h2>
-              <p className="text-sm text-[rgb(var(--muted))]">{CONTACT.owner.title}</p>
-              <p className="mt-3 text-sm leading-relaxed">{CONTACT.owner.bio}</p>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                <a href={CONTACT.line.url} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#06c755] text-white px-3 py-1.5 font-bold hover:opacity-90">💬 LINE {CONTACT.line.id}</a>
-                <a href={`https://wa.me/${CONTACT.whatsapp.number}`} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#25d366] text-white px-3 py-1.5 font-bold hover:opacity-90">📱 WhatsApp</a>
-                {CONTACT.instagram && (
-                  <a href={`https://instagram.com/${CONTACT.instagram}`} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-br from-purple-600 to-pink-600 text-white px-3 py-1.5 font-bold hover:opacity-90">📷 Instagram @{CONTACT.instagram}</a>
-                )}
-              </div>
-            </div>
+          <div className="flex items-start gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/about-owner-sm.jpg" alt="Yunmin Shin" width={64} height={64} className="h-16 w-16 shrink-0 rounded-full object-cover" />
+          <div>
+          <div className="text-xs font-black uppercase tracking-widest text-gold-700 dark:text-gold-400">Who runs this site</div>
+          <h2 className="mt-1 font-display text-2xl font-bold tracking-tighter-display">{CONTACT.owner.name}</h2>
+          <p className="text-sm text-[rgb(var(--muted))]">{CONTACT.owner.title}</p>
+          <p className="mt-3 text-sm leading-relaxed">
+            Korean-born, based in Bangkok. We make money from advertising: clinics can advertise here, every ad is labelled, and advertising never changes a clinic&apos;s Trust Score.
+          </p>
+          </div>
           </div>
         </section>
 
@@ -113,15 +99,9 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: La
         {/* Contact */}
         <section className="mb-12">
           <h2 className="font-display text-2xl font-bold tracking-tighter-display mb-4">Reach us</h2>
-          <ContactBlock />
+          <p className="text-sm"><a href={`/${lang}/contact/`} className="font-bold underline">Send us a message</a></p>
         </section>
 
-        {/* Address line */}
-        {addr && CONTACT.address.line1 && (
-          <p className="text-xs text-[rgb(var(--muted))] text-center">
-            📍 {addr}
-          </p>
-        )}
       </main>
     </>
   );

@@ -10,8 +10,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-static";
 
 const BUILD_DATE = "2026-06-23";
-const ENTITY_NAME = "[ENTITY_NAME]";
-const CONTACT_EMAIL = "[CONTACT_EMAIL]";
+const ENTITY_NAME = "Yunmin Shin";
 
 export default function PrivacyPage() {
   const cfg = getSiteConfig();
@@ -30,7 +29,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-xl font-bold mb-2">1. Who we are</h2>
           <p className="text-sm leading-relaxed">
-            {ENTITY_NAME}, operating {cfg.brand}. Contact: {CONTACT_EMAIL}.
+            {ENTITY_NAME}, operating {cfg.brand}. Contact: <a href="/contact" className="underline">contact form</a>.
           </p>
         </section>
 
@@ -102,7 +101,7 @@ export default function PrivacyPage() {
             <li>Lodge a complaint with the relevant supervisory authority.</li>
           </ul>
           <p className="text-sm leading-relaxed mt-2">
-            To exercise these rights, email <strong>{CONTACT_EMAIL}</strong> with your name and the email
+            To exercise these rights, send a message through our <a href="/contact" className="underline">contact form</a> with your name and the email
             address you used. We respond within 7 business days.
           </p>
         </section>
@@ -111,7 +110,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-bold mb-2">8. Reviewer &amp; business data requests</h2>
           <p className="text-sm leading-relaxed">
             If you appear in aggregated content on this site (as a reviewer display name or as a listed business)
-            and wish to request correction or removal, contact {CONTACT_EMAIL} or use our{" "}
+            and wish to request correction or removal, use our <a href="/contact" className="underline">contact form</a> or our{" "}
             <a href="/corrections" className="underline">Corrections page</a>. We will review promptly.
           </p>
         </section>
@@ -134,8 +133,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="text-xs text-[var(--muted)] pt-4 border-t border-[var(--border)]">
-          ENTITY_NAME and CONTACT_EMAIL placeholders must be confirmed by qualified counsel before
-          relying on this document.
+          Last updated 5 November 2026.
         </p>
       </div>
     </div>

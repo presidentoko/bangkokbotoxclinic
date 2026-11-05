@@ -2,7 +2,8 @@
 
 import { loadMasterDb } from "@/lib/data";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
-import { getSiteConfig } from "@/lib/site";
+import { applySiteFilter, getSiteConfig } from "@/lib/site";
+import { CONTACT } from "@/lib/contact";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ const FAQS = [
   },
   {
     q: "How fresh is the data?",
-    a: "Continuously. Our scrapers run 24/7, the master dataset rebuilds every 5 minutes, and the website redeploys when data changes. Any new public review of a listed clinic typically appears here within 30 minutes.",
+    a: "We re-collect public Google reviews in batches and rebuild the site when a batch is finished, so new reviews appear here days to weeks after they are posted, not in real time. The date of the current dataset is shown in the 'At a glance' box above.",
   },
   {
     q: "What are 'mentioned topics'?",
@@ -54,6 +55,10 @@ const FAQS = [
 export default async function AboutPage() {
   const cfg = getSiteConfig();
   const db = await loadMasterDb();
+  const scoped = applySiteFilter(db.clinics, cfg);
+  const analysed = scoped.filter((c) => c.scraped_review_count > 0).length;
+  const districts = new Set(scoped.map((c) => c.district).filter(Boolean)).size;
+  const updated = new Date(db.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
@@ -74,23 +79,36 @@ export default async function AboutPage() {
         <h2 className="text-lg font-bold mb-3">At a glance</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
           <div>
-            <div className="text-2xl font-bold tabular-nums">{db.total_clinics.toLocaleString()}</div>
+            <div className="text-2xl font-bold tabular-nums">{scoped.length.toLocaleString()}</div>
             <div className="text-xs text-[var(--muted)] uppercase tracking-wide">Clinics</div>
           </div>
           <div>
-            <div className="text-2xl font-bold tabular-nums">{db.with_reviews_scraped.toLocaleString()}</div>
+            <div className="text-2xl font-bold tabular-nums">{analysed.toLocaleString()}</div>
             <div className="text-xs text-[var(--muted)] uppercase tracking-wide">Full review analysis</div>
           </div>
           <div>
-            <div className="text-2xl font-bold tabular-nums">{Object.keys(db.district_counts).length}</div>
+            <div className="text-2xl font-bold tabular-nums">{districts}</div>
             <div className="text-xs text-[var(--muted)] uppercase tracking-wide">Districts covered</div>
           </div>
           <div>
-            <div className="text-2xl font-bold tabular-nums">30 min</div>
-            <div className="text-xs text-[var(--muted)] uppercase tracking-wide">Refresh cycle</div>
+            <div className="text-2xl font-bold tabular-nums">{updated}</div>
+            <div className="text-xs text-[var(--muted)] uppercase tracking-wide">Data updated</div>
           </div>
         </div>
       </div>
+
+      <section className="mb-12">
+        <h2 className="text-2xl font-bold mb-3">Who runs this site</h2>
+        <div className="flex items-start gap-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/about-owner-sm.jpg" alt="Yunmin Shin" width={64} height={64} className="h-16 w-16 shrink-0 rounded-full object-cover" />
+        <p className="text-sm leading-relaxed">
+          {CONTACT.owner.name}, founder. Korean-born, based in Bangkok. {cfg.brand} is not owned by, or affiliated with,
+          any clinic. We make money from advertising: clinics can advertise here, every ad is labelled
+          &quot;Ad&quot; or &quot;Sponsored&quot;, and advertising never changes a clinic&apos;s Trust Score.
+        </p>
+        </div>
+      </section>
 
       <section className="space-y-3 mb-12">
         <h2 className="text-2xl font-bold">Editorial principles</h2>
@@ -103,12 +121,12 @@ export default async function AboutPage() {
           body="All reviews shown are excerpted from real Google Maps reviews with attribution. We do not write, edit, or commission reviews. We do not accept payment to remove or hide reviews."
         />
         <Principle
-          title="Continuous, automated"
-          body="No human curation in ranking. Data refreshes from scrapers every 5 minutes, the master dataset rebuilds, and the site redeploys. This removes editorial bias and keeps freshness."
+          title="Automated, not curated"
+          body="Scores come from a fixed formula applied to public Google Maps data (see Methodology). Nobody adjusts a clinic's score by hand. The data is refreshed in batches, not live."
         />
         <Principle
           title="Patient first"
-          body="Trust Score weights are tuned for patient safety — high Local Guide ratio (less likely to be fake), strong recent ratings (active operation), large review volume (statistical confidence)."
+          body="The Trust Score rewards a high star rating, a large number of reviews (statistical confidence) and reviews written by experienced Google reviewers, including Local Guides."
         />
       </section>
 

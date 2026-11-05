@@ -83,7 +83,7 @@ export default async function PayPage({
       />
 
       <div className="mt-6 text-center text-xs text-[var(--muted)]">
-        Questions? Email <a href="mailto:billing@bkkclinics.com" className="font-bold underline">billing@bkkclinics.com</a>
+        Questions? Use our <a href="/contact" className="font-bold underline">contact form</a>
       </div>
     </div>
   );
