@@ -3,7 +3,7 @@
 import { loadMasterDb } from "@/lib/data";
 import { BookingForm } from "@/components/BookingForm";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
-import { getSiteConfig } from "@/lib/site";
+import { applySiteFilter, getSiteConfig } from "@/lib/site";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import type { Metadata } from "next";
 
@@ -44,7 +44,11 @@ const FAQS = [
 export default async function ForClinicsPage() {
   const cfg = getSiteConfig();
   const db = await loadMasterDb();
-  const totalReviews = db.clinics.reduce((s, c) => s + c.total_reviews, 0);
+  // 이 사이트가 실제로 싣는 클리닉 기준 (예전엔 전 도메인 합산값을 그대로 보여줬다).
+  const scoped = applySiteFilter(db.clinics, cfg);
+  const scopedClinics = scoped.length;
+  const scopedReviews = scoped.reduce((s, c) => s + c.total_reviews, 0);
+  const updated = new Date(db.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
@@ -77,12 +81,12 @@ export default async function ForClinicsPage() {
           For clinic owners
         </span>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-3 text-balance">
-          Bangkok&apos;s most credible aesthetic directory.
+          Bangkok&apos;s independent {cfg.focus === "dental" ? "dental" : "aesthetic"} clinic directory.
           <br />
           <span style={{ color: cfg.themeAccent }}>And it sends you customers.</span>
         </h1>
         <p className="text-base md:text-lg text-[var(--muted)] max-w-2xl mx-auto text-balance mb-6">
-          {db.total_clinics.toLocaleString()} clinics tracked across Bangkok with {totalReviews.toLocaleString()} verified Google reviews. Patients searching &quot;Bangkok botox&quot; or &quot;Bangkok filler&quot; land here, ready to book.
+          {scopedClinics.toLocaleString()} clinics tracked across Bangkok with {scopedReviews.toLocaleString()} Google reviews analysed. {cfg.focus === "dental" ? "Patients comparing dental clinics in Bangkok land here." : "Patients searching Bangkok botox or filler land here."}
         </p>
         <div className="flex items-center justify-center gap-3 flex-wrap">
           <a
@@ -107,12 +111,7 @@ export default async function ForClinicsPage() {
           <span className="text-2xl">📊</span>
           <div>
             <p className="font-semibold text-emerald-900">
-              {/* 2.3x = estimated avg monthly visits per indexed clinic, based on Q2 site traffic */}
-              This month: {Math.round(db.total_clinics * 2.3).toLocaleString()}+ visitors searched {cfg.brand}
-            </p>
-            <p className="text-sm text-emerald-700">
-              Top searches: &quot;{cfg.focus === "dental" ? "dental implant clinic Bangkok" : "botox clinic Bangkok"}&quot;,{" "}
-              &quot;{cfg.focus === "dental" ? "veneers Bangkok price" : "filler Bangkok price"}&quot;
+              {scopedReviews.toLocaleString()} Google reviews analysed across {scopedClinics.toLocaleString()} clinics
             </p>
           </div>
         </div>
@@ -121,9 +120,9 @@ export default async function ForClinicsPage() {
 
       {/* Stats grid */}
       <section className="grid sm:grid-cols-3 gap-4 mb-12">
-        <Stat n={db.total_clinics.toLocaleString()} label="Clinics indexed" />
-        <Stat n={totalReviews.toLocaleString()} label="Reviews analyzed" />
-        <Stat n="< 30 min" label="From scrape to live" />
+        <Stat n={scopedClinics.toLocaleString()} label="Clinics indexed" />
+        <Stat n={scopedReviews.toLocaleString()} label="Reviews analysed" />
+        <Stat n={updated} label="Data updated" />
       </section>
 
       {/* Sample lead notification — show what clinic actually gets */}
@@ -131,10 +130,10 @@ export default async function ForClinicsPage() {
         <h2 className="text-2xl font-bold mb-2">What you actually receive</h2>
         <p className="text-sm text-[var(--muted)] mb-4">A sample lead notification — pushed to your LINE OA or webhook within seconds of form submission.</p>
         <div className="bg-[#0a0a0a] text-white rounded-2xl p-6 font-mono text-sm leading-relaxed shadow-md">
-          <div className="text-emerald-400 mb-2">[NEW LEAD] · bangkokbotoxclinic.com · 14:32 ICT</div>
+          <div className="text-emerald-400 mb-2">[NEW LEAD] · {cfg.domain} · 14:32 ICT</div>
           <div className="space-y-1 text-gray-200">
             <div><span className="text-gray-500">Clinic:</span>     {`<your clinic name>`}</div>
-            <div><span className="text-gray-500">Service:</span>    Botox (forehead + crow&apos;s feet)</div>
+            <div><span className="text-gray-500">Service:</span>    {cfg.focus === "dental" ? "Dental implant (single tooth)" : "Botox (forehead + crow's feet)"}</div>
             <div><span className="text-gray-500">Preferred:</span>  Saturday afternoon, 14:00–17:00</div>
             <div><span className="text-gray-500">Patient:</span>    Sarah K. · 32 · Singapore</div>
             <div><span className="text-gray-500">Budget:</span>     ฿8,000–15,000</div>
@@ -155,7 +154,7 @@ export default async function ForClinicsPage() {
           title="Pre-qualified bookings, paid per lead"
           price="฿50 / lead · or ฿5,000 / month flat"
           mostPopular
-          body="The simplest start. Lead arrives via the booking form, we relay to you instantly. Pay per result. ฿50/lead is roughly 1/40th of a typical Bangkok botox bill — you make money on the first lead even if your conversion is single-digit."
+          body="The simplest start. Lead arrives via the booking form, we relay to you instantly. Pay per result."
           bullets={[
             "Real Google reviews are the source of truth — high search intent",
             "Each lead includes service, preferred date, time slot, and notes",
@@ -169,12 +168,12 @@ export default async function ForClinicsPage() {
           tag="02 — Featured Placement"
           title="Editor's Pick & Recommended slots"
           price="From ฿5,000 / mo · max 3 per category"
-          body="Permanent ranked-first position on the relevant category page (e.g. /c/botox, /c/filler) with a clearly labelled coloured badge. Real organic listings appear below — we never delete or downrank them. Top slots see 3-5x baseline CTR in the same district."
+          body="Permanent ranked-first position on the relevant category page with a clearly labelled coloured badge. Real organic listings appear below — we never delete or downrank them."
           bullets={[
             "Editor's Pick — gold accent, top of every list (฿15,000/mo, 1 per category)",
             "Recommended — blue accent, between organic positions (฿10,000/mo)",
             "Featured — neutral accent, in top group (฿5,000/mo)",
-            "District targeting available — pay only for /c/botox/sukhumvit if that's your area",
+            "District targeting available — pay only for the district you serve",
           ]}
           accent="#7c3aed"
         />
@@ -241,7 +240,7 @@ export default async function ForClinicsPage() {
           <Why
             icon="🎯"
             title="High intent traffic"
-            body="Visitors arrive after Googling specific procedures (Bangkok botox, Bangkok HIFU). They are ready to book — they just need to choose between you and 3-5 alternatives. We make that comparison favorable for paying partners."
+            body="Visitors arrive after Googling specific procedures and compare a few clinics before they book. Paid placements are clearly labelled and never change a clinic's Trust Score."
           />
           <Why
             icon="📊"
@@ -251,7 +250,7 @@ export default async function ForClinicsPage() {
           <Why
             icon="🇰🇷"
             title="Korean & international tourist focus"
-            body="bangkokbotoxclinic.com is positioned for medical tourists who can't read Thai-only sites. Higher willingness to pay and book larger packages."
+            body="The site is written in English, Thai and Korean for medical tourists who can't read Thai-only sites."
           />
           <Why
             icon="⚡"

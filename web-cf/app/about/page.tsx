@@ -74,7 +74,7 @@ export default async function AboutPage() {
         About {cfg.brand}
       </h1>
       <p className="text-base text-[var(--muted)] mb-8 leading-relaxed">
-        We are an independent directory of Bangkok aesthetic and medical clinics. Our value comes from one thing: applying consistent analysis to public Google review data so patients can compare clinics on objective signals — not just star ratings.
+        We are an independent directory of Bangkok dental clinics. Our value comes from one thing: applying consistent analysis to public Google review data so patients can compare clinics on objective signals — not just star ratings.
       </p>
 
       <div className="bg-white border border-[var(--border)] rounded-xl p-6 mb-10">

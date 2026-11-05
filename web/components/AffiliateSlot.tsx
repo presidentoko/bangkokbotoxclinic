@@ -36,6 +36,8 @@ export function AffiliateInline({ category, district, lang = "en" }: {
   district?: string;
   lang?: Lang;
 }) {
+  // 제휴 ID(NEXT_PUBLIC_KLOOK_AID)가 없으면 수수료를 받을 수 없다 — 그런데 박스는 "수수료를 받을 수 있다"고 적고 있었다. 없으면 숨긴다.
+  if (!process.env.NEXT_PUBLIC_KLOOK_AID) return null;
   const t = COPY[lang] ?? COPY.en;
   const query = [category, district, "Bangkok"].filter(Boolean).join(" ");
   const klook = klookSearchLink(query);
