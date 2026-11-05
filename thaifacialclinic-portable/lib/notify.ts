@@ -9,6 +9,7 @@
 // are caught + logged, never crash the lead route.
 
 import type { LeadRecord } from "./leadStore";
+import { CONTACT } from "./contact";
 import { sendEmail } from "./sendEmail";
 
 const NOTIFY_EMAIL = process.env.NOTIFY_EMAIL || "happyfacethai@gmail.com";
@@ -49,7 +50,7 @@ async function notifyTelegram(text: string): Promise<void> {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text,
+        text: `[${CONTACT.brand}] ${text}`,
         disable_web_page_preview: true,
       }),
     });

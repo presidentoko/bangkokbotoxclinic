@@ -130,7 +130,7 @@ export async function sendTelegram(text: string, buttons?: TelegramButton[]): Pr
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: TELEGRAM_CHAT_ID,
-        text: text.slice(0, 4000),
+        text: `[${getSiteConfig().brand}] ${text}`.slice(0, 4000),
         ...(buttons?.length ? { reply_markup: { inline_keyboard: buttons.map((b) => [b]) } } : {}),
       }),
       signal: AbortSignal.timeout(8000),

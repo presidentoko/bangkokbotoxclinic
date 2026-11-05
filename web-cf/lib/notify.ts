@@ -124,7 +124,7 @@ export async function sendTelegram(text: string): Promise<boolean> {
     const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text }),
+      body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: `[${getSiteConfig().brand}] ${text}` }),
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) {
