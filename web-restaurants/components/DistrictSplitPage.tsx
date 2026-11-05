@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Restaurant } from "@/lib/types";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
-import { overratedRows, localRows } from "@/lib/districtPages";
+import { overratedRows, localRows, whyLines, type DistrictGap } from "@/lib/districtPages";
 import { platformGap } from "@/lib/insights";
 
 type Kind = "overrated" | "locals";
@@ -18,12 +18,21 @@ export function districtSplitMeta(kind: Kind, d: string, n: number) {
       };
 }
 
+function Why({ r }: { r: Restaurant }) {
+  const w = whyLines(r);
+  if (!w.length) return null;
+  return <ul className="mt-1 text-xs text-[var(--muted)] list-disc pl-4">{w.map((t) => <li key={t}>{t}</li>)}</ul>;
+}
+
 const card = "flex items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-white p-4 hover:border-[var(--accent)]";
 
-export function DistrictSplitPage({ kind, district, slug, restaurants }: { kind: Kind; district: string; slug: string; restaurants: Restaurant[] }) {
+export function DistrictSplitPage({ kind, district, slug, restaurants, gaps }: { kind: Kind; district: string; slug: string; restaurants: Restaurant[]; gaps: DistrictGap[] }) {
   const p = platformGap(restaurants);
   const over = overratedRows(restaurants);
   const loc = localRows(restaurants);
+  const mine = gaps.find((g) => g.name === district) ?? null;
+  const rank = mine ? gaps.indexOf(mine) + 1 : 0;
+  const cityMean = gaps.reduce((a, g) => a + g.meanGap * g.pairs, 0) / Math.max(1, gaps.reduce((a, g) => a + g.pairs, 0));
   const here = kind === "overrated" ? `/overrated-on-google/${slug}` : `/where-locals-eat/${slug}`;
   const otherHref = kind === "overrated" ? `/where-locals-eat/${slug}` : `/overrated-on-google/${slug}`;
   const faqs =
@@ -65,6 +74,22 @@ export function DistrictSplitPage({ kind, district, slug, restaurants }: { kind:
           than Thai diners. Where we have at least 20 text reviews, we show how many were written in a foreign language.
         </p>
       )}
+      {mine && (
+        <section className="mb-8 rounded-xl border border-[var(--border)] bg-white p-4">
+          <h2 className="font-bold mb-2">{district} vs the rest of the city</h2>
+          <p className="text-sm text-[var(--muted)]">
+            Across the {mine.pairs} {district} restaurants with ratings on both platforms, Google averages{" "}
+            <b className="text-[var(--fg)]">{Math.abs(mine.meanGap).toFixed(2)}★ {mine.meanGap >= 0 ? "higher" : "lower"}</b> than Wongnai.
+            The citywide figure is {Math.abs(cityMean).toFixed(2)}★ {cityMean >= 0 ? "higher" : "lower"}, so {district} ranks{" "}
+            <b className="text-[var(--fg)]">#{rank} of {gaps.length}</b> neighbourhoods for how much more generous Google is than Thai diners
+            ({mine.flagged} restaurants clear the statistical bar for a real split).
+            {mine.foreignMedian != null && <> The median restaurant here has {Math.round(mine.foreignMedian * 100)}% of its text reviews in a foreign language.</>}
+          </p>
+          <p className="text-xs text-[var(--muted)] mt-2">
+            <Link prefetch={false} className="underline" href="/overrated-on-google">Compare all {gaps.length} neighbourhoods →</Link>
+          </p>
+        </section>
+      )}
       <div className="grid gap-3">
         {kind === "overrated"
           ? over.slice(0, 30).map((x, i) => (
@@ -72,6 +97,7 @@ export function DistrictSplitPage({ kind, district, slug, restaurants }: { kind:
                 <div>
                   <div className="text-xs text-[var(--muted)]">#{i + 1}</div>
                   <div className="font-bold">{x.r.name}</div>
+                  <Why r={x.r} />
                 </div>
                 <div className="flex items-center gap-3 text-right">
                   <div>
@@ -91,9 +117,7 @@ export function DistrictSplitPage({ kind, district, slug, restaurants }: { kind:
                 <div>
                   <div className="text-xs text-[var(--muted)]">#{i + 1}</div>
                   <div className="font-bold">{x.r.name}</div>
-                  {x.foreignShare != null && (
-                    <div className="text-xs text-[var(--muted)]">{Math.round(x.foreignShare * 100)}% of text reviews in a foreign language</div>
-                  )}
+                  <Why r={x.r} />
                 </div>
                 <div className="flex items-center gap-3 text-right">
                   <div>

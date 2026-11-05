@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { loadMasterDb, filterByDistrict, slugify } from "@/lib/data";
-import { qualifyingDistricts, localRows } from "@/lib/districtPages";
+import { qualifyingDistricts, districtGapTable, localRows } from "@/lib/districtPages";
 import { DistrictSplitPage, districtSplitMeta } from "@/components/DistrictSplitPage";
 
 export const dynamic = "force-static";
@@ -12,7 +12,8 @@ async function ctx(slug: string) {
   const all = Array.from(new Set(Object.keys(db.district_counts).map((k) => k.split("/")[1])));
   const ok = qualifyingDistricts(db.restaurants, all, "locals");
   const name = ok.find((d) => slugify(d) === slug) ?? null;
-  return { db, ok, name };
+  const gaps = districtGapTable(db.restaurants, all);
+  return { db, ok, name, gaps };
 }
 
 export async function generateStaticParams() {
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ district:
 
 export default async function Page({ params }: { params: Promise<{ district: string }> }) {
   const { district } = await params;
-  const { db, name } = await ctx(district);
+  const { db, name, gaps } = await ctx(district);
   if (!name) notFound();
-  return <DistrictSplitPage kind="locals" district={name} slug={district} restaurants={filterByDistrict(db.restaurants, name)} />;
+  return <DistrictSplitPage kind="locals" district={name} slug={district} restaurants={filterByDistrict(db.restaurants, name)} gaps={gaps} />;
 }

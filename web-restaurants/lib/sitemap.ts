@@ -153,6 +153,7 @@ export function hubItems(db: Db): Item[] {
   }
 
   // 우리 데이터로만 쓸 수 있는 동네 페이지 — 게이트를 통과한 동네만 제출한다.
+  items.push({ url: `${SITE}/overrated-on-google`, lastModified: updated, changeFrequency: "weekly", priority: 0.9 });
   for (const [kind, route] of [["overrated", "overrated-on-google"], ["locals", "where-locals-eat"]] as const) {
     for (const d of qualifyingDistricts(db.restaurants, districts, kind)) {
       items.push({ url: `${SITE}/${route}/${slugify(d)}`, lastModified: updated, changeFrequency: "weekly", priority: 0.85 });
