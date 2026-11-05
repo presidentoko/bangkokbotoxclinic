@@ -29,14 +29,17 @@ def match(product_ingredients: list[str], db: dict) -> list[dict]:
     """Return dict entries for product ingredients found in the DB, order-preserving, deduped."""
     idx = _alias_index()
     out, seen = [], set()
-    for raw in product_ingredients:
+    for pos, raw in enumerate(product_ingredients):
         inci = idx.get(normalize(raw))
         if inci and inci not in seen:
             seen.add(inci)
             e = db[inci]
             entry = {"inci": inci, "role": e["role"],
                      "concern_efficacy": e["concern_efficacy"],
-                     "safety_flags": e["safety_flags"]}
+                     "safety_flags": e["safety_flags"],
+                     # INCI order is concentration order down to ~1%; scoring
+                     # discounts actives listed after that line (concern_fit).
+                     "position": pos}
             # Set only for actives with a labelled reference oral dose (vitamin C,
             # glutathione, zinc, collagen peptide, biotin) — used to scale
             # oral-supplement scoring by how much of that dose a product actually

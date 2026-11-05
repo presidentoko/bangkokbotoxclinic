@@ -14,6 +14,11 @@ export interface Product {
   ingredient_score: Record<string, number>; review_score: number;
   value_score: number; total_score: Record<string, number>;
   review_summary: ReviewSummary; concern_seeds: string | string[];
+  /** Ingredient sub-filters (niacinamide, vitamin-c, retinol, ...) the product
+   * genuinely qualifies for, computed by the pipeline (cosmetics/concern_fit.py)
+   * from the INCI list: the active must be named on the product or sit above
+   * the 1% line, not merely appear somewhere in the list. */
+  ingredient_filters?: string[];
   konvy_rating: number; konvy_review_count: number; sold_count: number;
   /** ISO timestamp of the scrape this row's price came from. Present on every
    * row in master_db.json; the sale pages publish the latest one so a stale

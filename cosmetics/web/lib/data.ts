@@ -514,6 +514,16 @@ function hasIngredientFn(keywords: string[]) {
     );
 }
 
+// Ingredient filters are decided by the pipeline (ingredient_filters, see
+// cosmetics/concern_fit.py). The substring fallback below is only for a
+// master_db.json built before that field existed. It matched anywhere in the
+// list, which is how a snail gel with trace retinyl palmitate led "With
+// Retinol" and an acne mask with vitamin C at #22 of 30 led "With Vitamin C".
+function pipelineFilter(slug: string, fallback: (p: Product) => boolean) {
+  return (p: Product) =>
+    Array.isArray(p.ingredient_filters) ? p.ingredient_filters.includes(slug) : fallback(p);
+}
+
 function isFragranceFree(p: Product): boolean {
   const flags = ["parfum", "fragrance"];
   const ia = p.ingredient_analysis;
@@ -536,12 +546,12 @@ export const FILTER_CONFIGS: FilterConfig[] = [
   { slug: "under-300",      th: "ราคา ฿300 ลงมา",    en: "Under ฿300",           emoji: "💰", apply: (p) => p.price_thb > 0 && p.price_thb < 300 },
   { slug: "under-500",      th: "ราคา ฿500 ลงมา",    en: "Under ฿500",           emoji: "💰", apply: (p) => p.price_thb > 0 && p.price_thb < 500 },
   { slug: "under-1000",     th: "ราคา ฿1,000 ลงมา",  en: "Under ฿1,000",         emoji: "💰", apply: (p) => p.price_thb > 0 && p.price_thb < 1000 },
-  { slug: "fragrance-free", th: "ไม่มีน้ำหอม",       en: "Fragrance-free",       emoji: "🌿", apply: isFragranceFree },
-  { slug: "niacinamide",    th: "มีไนอาซินาไมด์",    en: "With Niacinamide",     emoji: "✨", apply: hasIngredientFn(["niacinamide"]) },
-  { slug: "salicylic-acid", th: "มีซาลิไซลิกแอซิด", en: "With Salicylic Acid",  emoji: "🔬", apply: hasIngredientFn(["salicylic acid", "salicylate"]) },
-  { slug: "vitamin-c",      th: "มีวิตามินซี",        en: "With Vitamin C",       emoji: "🍊", apply: hasIngredientFn(["ascorbic acid", "ascorbyl", "vitamin c"]) },
-  { slug: "retinol",        th: "มีเรตินอล",         en: "With Retinol",         emoji: "⚡", apply: hasIngredientFn(["retinol", "retinyl", "retinal"]) },
-  { slug: "hyaluronic-acid",th: "มีไฮยาลูโรนิก",    en: "With Hyaluronic Acid", emoji: "💧", apply: hasIngredientFn(["hyaluronic acid", "hyaluronate"]) },
+  { slug: "fragrance-free", th: "ไม่มีน้ำหอม",       en: "Fragrance-free",       emoji: "🌿", apply: pipelineFilter("fragrance-free", isFragranceFree) },
+  { slug: "niacinamide",    th: "มีไนอาซินาไมด์",    en: "With Niacinamide",     emoji: "✨", apply: pipelineFilter("niacinamide", hasIngredientFn(["niacinamide"])) },
+  { slug: "salicylic-acid", th: "มีซาลิไซลิกแอซิด", en: "With Salicylic Acid",  emoji: "🔬", apply: pipelineFilter("salicylic-acid", hasIngredientFn(["salicylic acid", "salicylate"])) },
+  { slug: "vitamin-c",      th: "มีวิตามินซี",        en: "With Vitamin C",       emoji: "🍊", apply: pipelineFilter("vitamin-c", hasIngredientFn(["ascorbic acid", "ascorbyl", "vitamin c"])) },
+  { slug: "retinol",        th: "มีเรตินอล",         en: "With Retinol",         emoji: "⚡", apply: pipelineFilter("retinol", hasIngredientFn(["retinol", "retinyl", "retinal"])) },
+  { slug: "hyaluronic-acid",th: "มีไฮยาลูโรนิก",    en: "With Hyaluronic Acid", emoji: "💧", apply: pipelineFilter("hyaluronic-acid", hasIngredientFn(["hyaluronic acid", "hyaluronate"])) },
   { slug: "serum",          th: "เซรั่ม",            en: "Serum",                emoji: "🧴", apply: (p) => /serum/i.test(p.name) },
   { slug: "moisturizer",    th: "ครีม/มอยส์เจอไรเซอร์", en: "Cream / Moisturizer", emoji: "🫙", apply: (p) => /(moisturi[sz]|cream|lotion|gel cream)/i.test(p.name) },
   { slug: "toner",          th: "โทนเนอร์",          en: "Toner / Essence",      emoji: "💦", apply: (p) => /toner|essence|mist/i.test(p.name) },

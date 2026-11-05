@@ -6,14 +6,40 @@ WEIGHTS = {"ingredient": 0.45, "review": 0.45, "value": 0.10}
 CONCERNS = ("acne", "whitening", "antiaging", "pores", "oilcontrol", "sensitive")
 
 # ingredient_score tuning
-_EFFICACY_CAP = 6          # sum of efficacy beyond this saturates to full marks
+_EFFICACY_CAP = 4.5        # weighted efficacy beyond this saturates to full marks
 _FLAG_PENALTY = 6          # points subtracted per distinct caution flag
 _BASE = 10                 # floor so a no-active product isn't 0
+# Diminishing returns over a product's actives for one concern: the strongest
+# counts in full, the next at half, the third at a quarter, the rest not at all.
+#
+# This used to be a plain sum capped at 6. Long INCI lists carrying a dozen
+# supporting ingredients at trace level summed past 6 for EVERY concern, so a
+# 26ml acne sheet mask scored 100/100 for anti-aging, whitening and sensitive
+# at once and led all three lists. What should move the score is having one or
+# two real actives at a real concentration, not the length of the list.
+_STACK_WEIGHTS = (1.0, 0.5, 0.25)
 
-def ingredient_score(analysis: list[dict], concern: str) -> float:
-    """0-100 from relevant actives (efficacy-weighted, saturating) minus caution penalties."""
-    eff_sum = sum(a["concern_efficacy"].get(concern, 0) for a in analysis)
-    reward = min(eff_sum, _EFFICACY_CAP) / _EFFICACY_CAP * (100 - _BASE)  # 0..90
+
+def ingredient_score(analysis: list[dict], concern: str,
+                     one_pct_line: "int | None" = None) -> float:
+    """0-100 from the product's strongest relevant actives minus caution penalties.
+
+    `one_pct_line` is the INCI index after which ingredients are <=1%; an active
+    listed after it counts at reduced weight unless it works at low dose (see
+    concern_fit.position_weight). None means no position information.
+    """
+    from cosmetics.concern_fit import position_weight
+    effs = []
+    for a in analysis:
+        e = a["concern_efficacy"].get(concern, 0)
+        if e <= 0:
+            continue
+        if one_pct_line is not None:
+            e *= position_weight(a["inci"], a.get("position"), one_pct_line)
+        effs.append(e)
+    effs.sort(reverse=True)
+    stacked = sum(w * e for w, e in zip(_STACK_WEIGHTS, effs))
+    reward = min(stacked, _EFFICACY_CAP) / _EFFICACY_CAP * (100 - _BASE)  # 0..90
     flags = set()
     for a in analysis:
         flags.update(a.get("safety_flags", []))
@@ -129,16 +155,36 @@ def review_score_scaled(sources: list[tuple[float, int]], band: tuple[float, flo
 # active it belongs to — guessing would misattribute it, so those are left
 # unscored (dose_mg parses, but oral_ingredient_score returns 0 and the
 # product is excluded from concern rankings, same treatment as no dose at all).
-def oral_ingredient_score(analysis: list[dict], concern: str, dose_mg: "float | None") -> float:
-    if dose_mg is None:
+# An oral active only enters a concern ranking when the reference table rates
+# it at least this well for that concern. Vitamin C is rated 1 for acne, which
+# put five immunity vitamin-C tablets at the top of the oral acne list.
+MIN_ORAL_EFFICACY = 2
+
+
+def oral_ingredient_score(analysis: list[dict], concern: str, dose_mg: "float | None",
+                          dose_inci: "str | None" = None) -> float:
+    """Dose-scaled score for a supplement's one labelled active.
+
+    `dose_inci` names the active the labelled dose belongs to (the active named
+    nearest before the dose in the product name). Without it the dose is only
+    attributable when exactly one dosed active is relevant to the concern.
+    Previously "Vitamin C 1000mg Plus Vitamin D And Zinc" was ranked for oil
+    control as if it held 1000mg of zinc.
+    """
+    if dose_mg is None or dose_inci == "":   # "" = dose belongs to no known active
         return 0.0
-    dosed = [a for a in analysis
-             if a.get("reference_dose_mg") and a["concern_efficacy"].get(concern, 0) > 0]
+    if dose_inci is not None:
+        dosed = [a for a in analysis if a["inci"] == dose_inci and a.get("reference_dose_mg")]
+    else:
+        dosed = [a for a in analysis
+                 if a.get("reference_dose_mg") and a["concern_efficacy"].get(concern, 0) > 0]
     if len(dosed) != 1:
         return 0.0
     a = dosed[0]
+    efficacy = a["concern_efficacy"].get(concern, 0)        # 0-3, same scale as topical
+    if efficacy < MIN_ORAL_EFFICACY:
+        return 0.0
     ratio = min(dose_mg / a["reference_dose_mg"], 1.0)
-    efficacy = a["concern_efficacy"][concern]        # 0-3, same scale as topical
     reward = ratio * (efficacy / 3.0) * (100 - _BASE)
     return max(0.0, min(100.0, _BASE + reward))
 

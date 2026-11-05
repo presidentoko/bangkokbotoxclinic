@@ -182,6 +182,16 @@ export default async function Methodology({
                 : "The INCI list on the retailer's product page, scored against our reference table, which rates each active 0–3 for six skin concerns and flags cautions."}
             </p>
             <p>
+              {th
+                ? "นับเฉพาะสารออกฤทธิ์ที่แรงที่สุด 2–3 ตัว (ตัวแรกเต็ม ตัวที่สองครึ่ง ตัวที่สามหนึ่งในสี่) ไม่ใช่ยิ่งรายการยาวยิ่งได้คะแนน และสารที่อยู่หลังเส้น 1% (หลังสารกันเสียตัวแรก) นับครึ่งเดียว ยกเว้นสารที่ได้ผลในความเข้มข้นต่ำ เช่น เรตินอล อะดีโนซีน กรดซาลิไซลิก"
+                : "Only a product's strongest two or three actives count (the first in full, the second at half, the third at a quarter), so a long list of trace extras does not add up to a top score. Actives listed after the 1% line (the first preservative) count at half, except ones that work at low dose such as retinol, adenosine and salicylic acid."}
+            </p>
+            <p>
+              {th
+                ? "สินค้าจะอยู่ในหมวดปัญหาผิวได้เมื่อชื่อสินค้าบอกว่าทำมาเพื่อปัญหานั้น หรือส่วนผสมรองรับจริง — สินค้าที่ชื่อว่า \"Acne\" จะไม่ถูกจัดในหมวดลดริ้วรอย ผลิตภัณฑ์ล้างออกจะไม่อยู่ในหมวดผิวขาว/ลดริ้วรอยถ้าไม่ได้ระบุไว้ และสินค้าที่มีน้ำหอม กรด หรือเรตินอล จะไม่อยู่ในหมวดผิวแพ้ง่าย ขนาดต่างกันของสินค้าเดียวกันนับเป็นหนึ่งอันดับ"
+                : "A product enters a concern only when its name says that is what it is for, or its actives back it — a product named \"Acne\" is not ranked for anti-aging, wash-off products are not ranked for brightening or anti-aging unless named for it, and nothing with fragrance, acids or retinoids is ranked for sensitive skin. Sizes of the same product share one place in a list."}
+            </p>
+            <p>
               {th ? "วัดได้จริง " : "Measured on "}
               <Num>
                 {n(c.measured)}/{n(c.products)}

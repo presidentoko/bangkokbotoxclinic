@@ -3,7 +3,7 @@ from __future__ import annotations
 import json, re, statistics, time
 from pathlib import Path
 
-from cosmetics import config, ingredients, scoring, review_aggregate
+from cosmetics import config, ingredients, scoring, review_aggregate, concern_fit
 
 MASTER_DB = config.OUTPUT_DIR.parent / "web" / "data" / "master_db.json"
 _VOL = re.compile(r"(\d+(?:\.\d+)?)\s*ml", re.I)
@@ -119,6 +119,30 @@ def _oral_name_actives(name: str, ing_db: dict) -> list[dict]:
     return out
 
 
+def _dose_inci(name: str, ing_db: dict) -> "str | None":
+    """Which named active the labelled dose belongs to.
+
+    The dose is the first mg figure in the name (see _dose_mg); it belongs to the
+    active named closest before it — "Vitamin C 1000mg Plus Vitamin D And Zinc"
+    is 1000mg of vitamin C, not of zinc. Falls back to the first-named active.
+    """
+    n = name or ""
+    hits = []
+    for pattern, key in _ORAL_ACTIVE_NAME_MAP:
+        m = pattern.search(n)
+        if m and key in ing_db and ing_db[key].get("reference_dose_mg"):
+            hits.append((m.start(), key))
+    if not hits:
+        return None
+    d = _DOSE.search(n)
+    if d:
+        before = [h for h in hits if h[0] < d.start()]
+        # "BAT Triple C 1000mg Plus Zinc": the 1000mg belongs to an active we
+        # do not recognise by name, not to the zinc named after it.
+        return max(before)[1] if before else ""
+    return min(hits)[1]
+
+
 # --- makeup (2026-08-14 expansion) ------------------------------------------
 #
 # Buying intent for makeup is category-driven ("best concealer") rather than
@@ -206,6 +230,7 @@ def build_db(products: list[dict], reviews_by_id: dict,
         p["_spf"] = _spf(name) if p["_makeup_cat"] else None
         if p["_form"] == "oral":
             p["_dose_mg"] = _dose_mg(name)
+            p["_dose_inci"] = _dose_inci(name, ingredients.load_db())
             p["_servings"] = _servings(name)
             p["_ppml"] = 0.0
             p["_format"] = "oral"
@@ -277,7 +302,12 @@ def build_db(products: list[dict], reviews_by_id: dict,
     # got auto-tagged into all six concerns, which is why concern_seeds reads
     # "acne|antiaging|oilcontrol|pores|whitening|sensitive" on almost every row
     # and why the concern pools stopped filtering anything at all.
-    AUTO_SEED_MIN_EFFICACY = 4
+    AUTO_SEED_MIN_EFFICACY = 4  # kept for reference; superseded below
+    # Seeds now come from the position-weighted ingredient_score (see
+    # scoring.ingredient_score). 55 = one rated-3 active above the 1% line, or
+    # a rated-2 active backed by a second relevant one.
+    SEED_MIN_INGREDIENT_SCORE = 55
+    SEED_MARGIN = 15
 
     # review_score is scaled against the corpus, so the corpus stats have to be
     # known before any product is scored: the p5-p95 rating band and the largest
@@ -328,7 +358,8 @@ def build_db(products: list[dict], reviews_by_id: dict,
         if p["_form"] == "oral":
             val = scoring.value_score(p["_price_per_serving"], med_pps)
             for c in scoring.CONCERNS:
-                ing[c] = scoring.oral_ingredient_score(analysis, c, p.get("_dose_mg"))
+                ing[c] = scoring.oral_ingredient_score(analysis, c, p.get("_dose_mg"),
+                                                       p.get("_dose_inci"))
                 tot[c] = scoring.total_score(ing[c], rev, val)
         elif p.get("_makeup_cat"):
             # No ingredient axis and no concern dimension — makeup never enters
@@ -341,8 +372,9 @@ def build_db(products: list[dict], reviews_by_id: dict,
             makeup_score = scoring.makeup_score(rev, val, p.get("_spf"))
         else:
             val = scoring.value_score(p["_ppml"], med_by_format.get(p["_format"], med_ppml))
+            line = concern_fit.one_pct_line(ing_list) if ing_list else None
             for c in scoring.CONCERNS:
-                ing[c] = scoring.ingredient_score(analysis, c)
+                ing[c] = scoring.ingredient_score(analysis, c, line)
                 tot[c] = scoring.total_score(ing[c], rev, val)
         pantip = _load_pantip(p["product_id"])
         rec = dict(p)
@@ -354,6 +386,9 @@ def build_db(products: list[dict], reviews_by_id: dict,
         rec.pop("_price_per_serving", None)
         rec.pop("_ppml", None)
         rec.pop("_format", None)
+        rec.pop("_dose_inci", None)
+        rec["ingredient_filters"] = concern_fit.ingredient_filters(p.get("name", ""), ing_list)
+        rec["_irritant_for_sensitive"] = concern_fit.irritant_for_sensitive(ing_list)
         rec.update({"ingredient_analysis": analysis, "ingredient_score": ing,
                     "review_score": rev, "value_score": val,
                     "total_score": tot, "review_summary": rsum,
@@ -401,19 +436,38 @@ def build_db(products: list[dict], reviews_by_id: dict,
             return {s.strip() for s in seeds if s and s.strip()}
         return {s.strip() for s in seeds.split("|") if s.strip()}
 
+    # 2026-11-05: assignment now also has to agree with what the product says
+    # it is for, and ingredient evidence is the position-weighted score rather
+    # than a raw efficacy sum. See concern_fit for the cases that forced this.
+    #   - name declares concerns -> those (plus the acne/pores/oil trio's
+    #     neighbours when it declares one of them), and among them only what
+    #     the name declares or the ingredients support;
+    #   - name declares nothing -> the concerns its actives support, limited to
+    #     ones within SEED_MARGIN of its strongest, never all six by default;
+    #   - nothing that a sensitive-skin list should not lead with (fragrance,
+    #     acids, BPO, retinoids, alcohol denat., menthol, tea tree) is ranked
+    #     for sensitive skin, whatever its name.
     removed = added = 0
     for pp in out_products.values():
         recorded = _recorded_seeds(pp)
         analysis = pp.get("ingredient_analysis") or []
-        if not analysis:
-            derived = recorded
+        declared = concern_fit.name_concerns(pp.get("name", ""))
+        allowed = concern_fit.allowed_concerns(declared, pp.get("name", ""))
+        if not analysis or pp.get("form") != "topical":
+            derived = (declared | (recorded & allowed)) if declared else recorded
         else:
-            eff = {c: sum(a["concern_efficacy"].get(c, 0) for a in analysis)
-                   for c in scoring.CONCERNS}
-            derived = {c for c, v in eff.items() if v >= AUTO_SEED_MIN_EFFICACY}
-            if not derived:
-                best = max(scoring.CONCERNS, key=lambda c: eff[c])
-                derived = {best} if eff[best] > 0 else recorded
+            sc = pp["ingredient_score"]
+            supported = {c for c in scoring.CONCERNS if sc[c] >= SEED_MIN_INGREDIENT_SCORE}
+            if declared:
+                derived = declared | (supported & allowed)
+            else:
+                best = max(sc[c] for c in scoring.CONCERNS)
+                derived = {c for c in supported & allowed if sc[c] >= best - SEED_MARGIN}
+                if not derived:
+                    top = max(scoring.CONCERNS, key=lambda c: sc[c])
+                    derived = ({top} & allowed) if sc[top] > scoring._BASE else (recorded & allowed)
+        if pp.pop("_irritant_for_sensitive", False):
+            derived.discard("sensitive")
         removed += len(recorded - derived)
         added += len(derived - recorded)
         pp["concern_seeds"] = sorted(derived)
@@ -440,13 +494,26 @@ def build_db(products: list[dict], reviews_by_id: dict,
     if excluded:
         print(f"  excluded {excluded} non-topical-facial products from concern rankings")
 
+    # One product sold in several sizes takes one slot per list: the
+    # best-ranked size stands for the rest (they keep their product pages).
+    # "Sunlution Acne Care Sunscreen" 40ml and its 7ml sachet were #1 and #2.
+    def _collapse_variants(ranked: list[dict]) -> list[dict]:
+        seen, out = set(), []
+        for pp in ranked:
+            k = concern_fit.variant_key(pp.get("brand", ""), pp.get("name", ""))
+            if k in seen:
+                continue
+            seen.add(k)
+            out.append(pp)
+        return out
+
     rankings = {}
     for c in scoring.CONCERNS:
         # No `or all products` fallback: an empty pool means the concern genuinely
         # has no qualifying products, and padding it with the entire catalogue is
         # what put products with zero relevant actives on the ranking pages.
         pool = [pp for pp in facial if _in_seeds(pp, c)]
-        ranked = scoring.rank_products(pool, c)
+        ranked = _collapse_variants(scoring.rank_products(pool, c))
         rankings[c] = [{"product_id": pp["product_id"], "total_score": pp["total_score"][c]} for pp in ranked]
         print(f"  ranked {len(ranked):>4} products -> {c}")
 
@@ -458,8 +525,10 @@ def build_db(products: list[dict], reviews_by_id: dict,
     oral = [pp for pp in out_products.values() if pp.get("form") == "oral"]
     oral_rankings = {}
     for c in scoring.CONCERNS:
-        pool = [pp for pp in oral if pp["ingredient_score"].get(c, 0) > 0]
-        ranked = scoring.rank_products(pool, c)
+        pool = [pp for pp in oral if pp["ingredient_score"].get(c, 0) > 0
+                and not (concern_fit.is_immune_supplement(pp.get("name", ""))
+                         and not concern_fit.name_concerns(pp.get("name", "")))]
+        ranked = _collapse_variants(scoring.rank_products(pool, c))
         oral_rankings[c] = [{"product_id": pp["product_id"], "total_score": pp["total_score"][c]}
                             for pp in ranked]
     ranked_oral_total = sum(len(v) for v in oral_rankings.values())
