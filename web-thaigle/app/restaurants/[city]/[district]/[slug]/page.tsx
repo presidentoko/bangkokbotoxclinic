@@ -94,7 +94,16 @@ export async function generateMetadata(
     title,
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, type: "article" },
+    // 2026-11-06: the per-restaurant OG card route is gone. 3,269 cards x ~151 KB
+    // were ~0.5 GB per full fetch, every deploy changed their URLs, and ~20
+    // Cloudflare POPs re-pulled the whole set from Vercel - 10 GB of Fast
+    // Origin Transfer on the new team within a day of the move. The site card
+    // is named explicitly: a page-level `openGraph` replaces the parent's, so
+    // relying on inheritance would leave these pages with no image at all.
+    openGraph: {
+      title, description, url: canonical, type: "article",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    },
   };
 }
 
