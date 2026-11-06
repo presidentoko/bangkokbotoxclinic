@@ -60,7 +60,73 @@ ROTATE_TIMEOUT_SEC = 45      # vpn_runner가 새 터널을 올릴 때까지 최�
 ROTATE_EVERY_TASKS = 15      # 이 주기(성공 건수)마다 워커가 정기적으로 VPN 교체
 
 
+# -- login mode (2026-11-05) ------------------------------------------
+# Google turned the logged-out review panel into a 5-item preview. Opening Maps with the
+# logged-in profile (.secrets/gmaps_profile) brings back the sort menu and infinite scroll
+# (measured: 150 unique reviews for one venue). Same structure as bangkok_clinics/scraper.py:
+# one process per profile, one worker, no proxy / VPN rotation.
+_profile_lock_fh = None
+_SIGNED_IN_UA: str | None = None
+
+
+def _acquire_profile_lock() -> bool:
+    global _profile_lock_fh
+    if os.name != "nt" or not config.GMAPS_PROFILE:
+        return True
+    import msvcrt
+    lock_path = Path(config.GMAPS_PROFILE).resolve().with_name(
+        Path(config.GMAPS_PROFILE).name + ".scraper.lock")
+    fh = open(lock_path, "a+")
+    try:
+        fh.seek(0)
+        msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+    except OSError:
+        fh.close()
+        return False
+    _profile_lock_fh = fh
+    return True
+
+
+def _kill_stale_profile_chrome() -> None:
+    """Kill only chrome.exe whose command line carries THIS profile path."""
+    if os.name != "nt" or not config.GMAPS_PROFILE:
+        return
+    import subprocess
+    prof = str(Path(config.GMAPS_PROFILE).resolve()).replace("'", "''")
+    ps = (
+        "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | "
+        f"Where-Object {{ $_.CommandLine -and $_.CommandLine.Contains('{prof}') }} | "
+        "ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue; $_.ProcessId }"
+    )
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-Command", ps],
+                             capture_output=True, text=True, timeout=60).stdout.split()
+        if out:
+            log.warning(f"  stale profile chrome cleaned: {len(out)}")
+            time.sleep(2)
+    except Exception as e:
+        log.warning(f"  profile chrome cleanup failed: {str(e)[:80]}")
+
+
+class _SignedInBrowser:
+    def __init__(self, ctx):
+        self.ctx = ctx
+
+    def close(self):
+        self.ctx.close()
+
+
+class _TabContext:
+    def __init__(self, page):
+        self.page = page
+
+    def close(self):
+        self.page.close()
+
+
 def _rotate_vpn_and_wait(vpn_idx: int, timeout: float = ROTATE_TIMEOUT_SEC) -> bool:
+    if config.GMAPS_PROFILE:
+        return True  # login mode uses no proxy; touching a rotate flag would hit another service
     """
     vpn_idx = nordvpn_runner 에서 관리하는 포트 인덱스 (port - VPN_PORT_BASE).
     /tmp/rotate_port_<vpn_idx> 를 touch해서 runner 에 rotate 신호.
@@ -1452,7 +1518,8 @@ def worker(
     - task_queue에서 href를 받아 상세 + 리뷰 수집 → result_queue로 보냄
     """
     assigned_port = proxy_port
-    proxy_port = claim_live_port(assigned_port)
+    if not config.GMAPS_PROFILE:
+        proxy_port = claim_live_port(assigned_port)
     proxy_url = f"socks5://{config.PROXY_HOST}:{proxy_port}"
     if proxy_port != assigned_port:
         log.warning(
@@ -1480,6 +1547,12 @@ def worker(
         return route.continue_()
 
     def _build_context(browser):
+        if isinstance(browser, _SignedInBrowser):
+            # one persistent context; "rebuild context" = new tab. cookies / UA untouched.
+            pg = browser.ctx.new_page()
+            pg.route("**/*", _block_route)
+            pg.set_default_timeout(15000)
+            return _TabContext(pg), pg
         ctx = browser.new_context(
             locale="en-US",
             user_agent=(
@@ -1537,8 +1610,26 @@ def worker(
         pg.set_default_timeout(15000)
         return ctx, pg
 
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(
+    def _launch(pw):
+        if config.GMAPS_PROFILE:
+            global _SIGNED_IN_UA
+            _kill_stale_profile_chrome()
+            kw = dict(
+                channel="chrome", headless=not is_visible, slow_mo=config.SLOW_MO,
+                locale="en-US", viewport={"width": 1280, "height": 800},
+                args=["--disable-blink-features=AutomationControlled"],
+            )
+            if not is_visible and _SIGNED_IN_UA is None:
+                probe = pw.chromium.launch_persistent_context(config.GMAPS_PROFILE, **kw)
+                try:
+                    _SIGNED_IN_UA = probe.new_page().evaluate("navigator.userAgent").replace(
+                        "HeadlessChrome", "Chrome")
+                finally:
+                    probe.close()
+            if not is_visible:
+                kw["user_agent"] = _SIGNED_IN_UA
+            return _SignedInBrowser(pw.chromium.launch_persistent_context(config.GMAPS_PROFILE, **kw))
+        return pw.chromium.launch(
             headless=not is_visible,
             slow_mo=config.SLOW_MO,
             proxy={"server": proxy_url},
@@ -1547,6 +1638,9 @@ def worker(
                 "--disable-features=IsolateOrigins,site-per-process",
             ],
         )
+
+    with sync_playwright() as pw:
+        browser = _launch(pw)
         context, page = _build_context(browser)
         pending_rotate = False  # 직전 작업이 느렸으면 True → 다음 작업 전 rotate
         task_success_count = 0  # 이 워커가 성공한 누적 작업 수 (정기 rotate 트리거)
@@ -1605,6 +1699,10 @@ def worker(
                     pending_rotate = True
                 task_success_count += 1
                 result_queue.put(("ok", (rest, feats, hours, reviews, metas)))
+                if config.GMAPS_PROFILE and config.SIGNED_DELAY_SEC > 0:
+                    # one account, so go slowly: pause between venues, with jitter
+                    import random
+                    time.sleep(config.SIGNED_DELAY_SEC * random.uniform(0.7, 1.4))
             except Exception as e:
                 elapsed = time.time() - t0
                 log.warning(f"[W{worker_id}] #{idx} 실패 ({elapsed:.0f}s): {e}")
@@ -1622,15 +1720,7 @@ def worker(
                         proxy_url = f"socks5://{config.PROXY_HOST}:{proxy_port}"
                         try: browser.close()
                         except Exception: pass
-                        browser = pw.chromium.launch(
-                            headless=not is_visible,
-                            slow_mo=config.SLOW_MO,
-                            proxy={"server": proxy_url},
-                            args=[
-                                "--disable-blink-features=AutomationControlled",
-                                "--disable-features=IsolateOrigins,site-per-process",
-                            ],
-                        )
+                        browser = _launch(pw)
                 try: context.close()
                 except Exception: pass
                 try:
@@ -1640,15 +1730,7 @@ def worker(
                     try: browser.close()
                     except Exception: pass
                     try:
-                        browser = pw.chromium.launch(
-                            headless=not is_visible,
-                            slow_mo=config.SLOW_MO,
-                            proxy={"server": proxy_url},
-                            args=[
-                                "--disable-blink-features=AutomationControlled",
-                                "--disable-features=IsolateOrigins,site-per-process",
-                            ],
-                        )
+                        browser = _launch(pw)
                         context, page = _build_context(browser)
                         log.info(f"[W{worker_id}] browser 재시작 성공")
                     except Exception as e3:
@@ -1812,6 +1894,14 @@ def main():
     log.info(f"워커: {config.N_WORKERS}개 "
              f"(포트 {config.PROXY_PORT_BASE}~{config.PROXY_PORT_BASE + config.N_WORKERS - 1})")
 
+    if config.GMAPS_PROFILE:
+        if config.N_WORKERS != 1:
+            log.info(f"login mode: workers {config.N_WORKERS} -> 1")
+        config.N_WORKERS = 1
+        if not _acquire_profile_lock():
+            log.error("login profile is in use by another scraper - exiting")
+            sys.exit(3)
+        log.info(f"login mode: profile {config.GMAPS_PROFILE} (no proxy/VPN, {config.SIGNED_DELAY_SEC:.0f}s between venues)")
     task_q: Queue = Queue()
     result_q: Queue = Queue()
     enqueued_hrefs: set[str] = set()
