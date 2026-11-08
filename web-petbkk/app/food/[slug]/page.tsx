@@ -4,6 +4,8 @@ import { getBetterAlternatives, getComparableFoods, isPrescriptionDiet } from '@
 import { isIndexableFood } from '@/lib/indexing'
 import { aafcoStatus, AAFCO_LABEL } from '@/lib/aafco'
 import { foodKind } from '@/lib/foodKind'
+import { getBrandStats } from '@/lib/brandStats'
+import { toSlug } from '@/lib/slugify'
 import { affiliateUrl } from '@/lib/affiliate'
 import { getFoodReviews } from '@/lib/petreviews'
 import GradeBar from '@/components/GradeBar'
@@ -225,6 +227,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ slu
 
   const grade = getFoodGrade(food)
   const gradeCfg = grade ? GRADE_CONFIG[grade] : null
+  const brandPage = getBrandStats(toSlug(food.brand))
   const similar = getComparableFoods(food)
   const alternatives = getBetterAlternatives(food)
   const prescription = isPrescriptionDiet(food)
@@ -248,12 +251,20 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ slu
           {food.animal === 'cat' ? 'อาหารแมว' : 'อาหารสุนัข'}
         </a>
         <span className="mx-1.5">›</span>
-        <span className="text-gray-600">{food.brand}</span>
+        {brandPage
+          ? <a href={`/food/brand/${brandPage.slug}`} className="hover:text-orange-600 transition-colors">{food.brand}</a>
+          : <span className="text-gray-600">{food.brand}</span>}
       </nav>
 
       {/* Header card */}
       <div className="bg-white rounded-2xl border p-6 mb-4">
-        <p className="text-sm text-gray-500 mb-1">{food.brand}</p>
+        <p className="text-sm text-gray-500 mb-1">
+          {/* A product page is out of the index; its brand page is the measured
+              one worth passing the link to (lib/brandStats.ts). */}
+          {brandPage
+            ? <a href={`/food/brand/${brandPage.slug}`} className="hover:text-orange-600 underline decoration-dotted">{food.brand} · ทุก {brandPage.foods.length} สูตร</a>
+            : food.brand}
+        </p>
         <h1 className="text-2xl font-bold mb-4">{food.name_th || food.name_en}</h1>
 
         <div className="flex items-center gap-5 mb-4">

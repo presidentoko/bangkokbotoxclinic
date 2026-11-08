@@ -14,6 +14,8 @@ import ClinicProfile from '@/components/ClinicProfile'
 import { getProfile } from '@/lib/hospitalProfiles'
 import { getClinicPrices } from '@/lib/clinicPrices'
 import ClinicPrices from '@/components/ClinicPrices'
+import { getReviewPrices } from '@/lib/reviewPrices'
+import ReviewPrices from '@/components/ReviewPrices'
 import { getClinicProvided } from '@/lib/clinicProvided'
 import ClinicProvided from '@/components/ClinicProvided'
 import NearbyHospitals from '@/components/NearbyHospitals'
@@ -386,6 +388,7 @@ export default async function HospitalDetailPage({ params }: { params: Promise<{
   const ownerSignals = getSignals(h.id)
   const profile = getProfile(h.id)
   const prices = getClinicPrices(h.id)
+  const paid = getReviewPrices(h.id)
   const provided = getClinicProvided(h.id)
   const reviewUrl = h.google_place_id
     ? `https://search.google.com/local/reviews?placeid=${h.google_place_id}`
@@ -668,6 +671,8 @@ export default async function HospitalDetailPage({ params }: { params: Promise<{
       {/* The clinic's own published prices, with what each includes. 42
           clinics publish any; most Thai clinics publish none. */}
       {prices && <ClinicPrices items={prices} />}
+      {/* What this clinic's owners said they paid (lib/reviewPrices.ts). */}
+      {paid.length > 0 && <ReviewPrices items={paid} />}
 
       {profile
         ? <ClinicProfile p={profile} reviewUrl={reviewUrl} />

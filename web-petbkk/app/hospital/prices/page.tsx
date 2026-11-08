@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { loadHospitals, hospitalSlug } from '@/lib/hospitals'
 import { priceSources, PRICES_CHECKED, KIND_TH, formatPrice, PRICE_SERVICES, type PriceItem } from '@/lib/clinicPrices'
+import { reviewPriceServices, billMismatches, REVIEWS_WITH_AMOUNT, REVIEW_PRICES_SINCE, MIN_FOR_MEDIAN } from '@/lib/reviewPrices'
 
 /**
  * /hospital/prices — what clinics publish for the same treatment, side by side.
@@ -16,10 +17,10 @@ import { priceSources, PRICES_CHECKED, KIND_TH, formatPrice, PRICE_SERVICES, typ
 const SITE = 'https://www.thailandpethub.com'
 
 export const metadata: Metadata = {
-  title: 'ค่าทำหมันแมว ค่าทำหมันสุนัข ค่าวัคซีน — ราคาที่โรงพยาบาลสัตว์ประกาศเอง',
+  title: 'ค่าทำหมันแมว ค่าทำหมันสุนัข ค่าวัคซีน — ราคาที่ประกาศ และราคาที่เจ้าของจ่ายจริง',
   description:
     'เทียบราคาทำหมันแมว ทำหมันสุนัข วัคซีน และตรวจสุขภาพ จากเว็บไซต์ของโรงพยาบาลสัตว์โดยตรง ' +
-    'พร้อมระบุว่าราคารวมอะไร ไม่รวมอะไร และลิงก์ไปยังหน้าต้นทาง ตรวจสอบล่าสุด ต.ค. 2569',
+    'คู่กับราคาที่เจ้าของสัตว์เล่าในรีวิวว่าจ่ายจริง อ่านทีละรีวิว พร้อมระบุว่าราคารวมอะไร ไม่รวมอะไร',
   alternates: { canonical: `${SITE}/hospital/prices` },
 }
 
@@ -55,12 +56,21 @@ export default function PricesPage() {
 
   const covered = new Set(sources.flatMap(s => s.clinics.filter(id => byId.has(id)))).size
 
+  // Owners' bills from reviews, beside the list prices above (lib/reviewPrices.ts).
+  const paid = reviewPriceServices()
+  const catF = paid.find(([k]) => k === 'neuter_cat_f')?.[1]
+  const publishedCatF = rows.neuter_cat_f?.length
+    ? [rows.neuter_cat_f[0].it.price, rows.neuter_cat_f[rows.neuter_cat_f.length - 1].it.price]
+    : null
+  const mismatch = billMismatches()
+  const catFClinics = catF ? catF.items.filter(r => !byId.get(r.hospital)?.name_th.startsWith('โรงพยาบาล')).length : 0
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Article',
-        headline: 'ค่าทำหมันแมว ค่าทำหมันสุนัข ค่าวัคซีน — ราคาที่โรงพยาบาลสัตว์ประกาศเอง',
+        headline: 'ค่าทำหมันแมว ค่าทำหมันสุนัข ค่าวัคซีน — ราคาที่ประกาศ และราคาที่เจ้าของจ่ายจริง',
         dateModified: PRICES_CHECKED,
         author: { '@type': 'Organization', name: 'ThailandPetHub', url: SITE },
         mainEntityOfPage: `${SITE}/hospital/prices`,
@@ -94,6 +104,8 @@ export default function PricesPage() {
         โรงพยาบาลสัตว์ในไทยส่วนใหญ่ไม่ประกาศราคา เราเปิดเว็บไซต์ของคลินิกทุกแห่งที่มีเว็บไซต์ของตัวเอง
         แล้วพบว่ามี <strong>{sources.length} แห่ง</strong> (ครอบคลุม {covered} สาขา) ที่ประกาศราคาไว้
         ทุกตัวเลขในหน้านี้อ่านจากหน้าเว็บนั้นโดยตรง และตรวจซ้ำกับหน้าต้นทางเมื่อ {PRICES_CHECKED}
+        {' '}ด้านล่างมี <a href="#paid" className="text-blue-600 hover:underline">ราคาที่เจ้าของสัตว์เล่าในรีวิวว่าจ่ายจริง</a>
+        {' '}ไว้เทียบกับคลินิกที่ไม่ประกาศราคา
       </p>
       <div className="bg-amber-50 border border-amber-100 rounded-2xl p-4 mb-8 text-sm text-amber-900 leading-relaxed">
         <strong>อย่าเทียบแค่ตัวเลข</strong> — ราคาทำหมันแมวตัวผู้ 3,000 บาทที่ไม่รวมตรวจเลือด VAT และค่าโรงพยาบาล
@@ -135,6 +147,103 @@ export default function PricesPage() {
           </ul>
         </section>
       ))}
+
+      <section id="paid" className="mb-8">
+        <h2 className="text-2xl font-black text-gray-900 mb-2">ราคาที่เจ้าของสัตว์จ่ายจริง: จากรีวิว</h2>
+        <p className="text-gray-600 leading-relaxed mb-3">
+          ราคาที่ประกาศคือราคาตั้ง ส่วนบิลคือสิ่งที่จ่ายจริง เราอ่านรีวิว Google ของคลินิกในฐานข้อมูลทุกรีวิวที่ระบุจำนวนเงิน
+          ตั้งแต่ปี {Number(REVIEW_PRICES_SINCE.slice(0, 4)) + 543} ({REVIEWS_WITH_AMOUNT} รีวิว) แล้วจับคู่ตัวเลขกับรายการที่จ่ายทีละรีวิวโดยคน
+          ได้ {paid.reduce((a, [, s]) => a + s.n, 0)} รายการที่เทียบกันได้ ตัวเลขที่บอกไม่ได้ว่าจ่ายค่าอะไร เช่น &ldquo;ค่ารักษาท้องเสีย 3,400&rdquo; ไม่ถูกนับ เพราะเทียบกับอะไรไม่ได้
+        </p>
+        {catF?.median && (
+          <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 mb-4 text-sm text-blue-900 leading-relaxed">
+            <strong>ทำหมันแมวตัวเมีย:</strong> เจ้าของ {catF.n} คนเล่าว่าจ่าย {catF.min.toLocaleString('th-TH')}–{catF.max.toLocaleString('th-TH')} บาท
+            ตรงกลางอยู่ที่ <strong>{catF.median.toLocaleString('th-TH')} บาท</strong>
+            {publishedCatF && <> ส่วนราคาที่ประกาศบนเว็บด้านบนอยู่ที่ {publishedCatF[0].toLocaleString('th-TH')}–{publishedCatF[1].toLocaleString('th-TH')} บาท
+            จาก {rows.neuter_cat_f.length} แห่ง ซึ่งเป็นโรงพยาบาลสัตว์และส่วนใหญ่รวมตรวจเลือด ยาสลบ หรือที่พักไว้แล้ว
+            ขณะที่ราคาในรีวิว {catFClinics} จาก {catF.n} รีวิวมาจากคลินิก ไม่ใช่โรงพยาบาลสัตว์
+            ราคาที่ค้นเจอบนเว็บจึงไม่ได้บอกว่าคลินิกทั่วไปคิดเท่าไร</>}
+          </div>
+        )}
+        <div className="overflow-x-auto bg-white border rounded-2xl mb-4">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-xs text-gray-500 border-b">
+                <th className="p-3 font-medium">รายการ</th>
+                <th className="p-3 font-medium">รีวิว</th>
+                <th className="p-3 font-medium">ที่จ่ายจริง</th>
+                <th className="p-3 font-medium">มัธยฐาน</th>
+              </tr>
+            </thead>
+            <tbody>
+              {paid.map(([k, s]) => (
+                <tr key={k} className="border-t border-gray-100">
+                  <td className="p-3"><a href={`#paid-${k}`} className="text-gray-800 hover:text-orange-600">{s.label}</a></td>
+                  <td className="p-3 tabular-nums">{s.n}</td>
+                  <td className="p-3 tabular-nums">{s.min === s.max ? s.min.toLocaleString('th-TH') : `${s.min.toLocaleString('th-TH')}–${s.max.toLocaleString('th-TH')}`}</td>
+                  <td className="p-3 tabular-nums font-semibold">{s.median ? s.median.toLocaleString('th-TH') : <span className="font-normal text-gray-400">–</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-gray-500 mb-5">
+          มัธยฐานแสดงเฉพาะรายการที่มีอย่างน้อย {MIN_FOR_MEDIAN} รีวิว รายการที่น้อยกว่านั้นให้ดูทีละรีวิวด้านล่าง
+          ราคาในรีวิวเป็นของคลินิกนั้น ณ วันที่รีวิว และแต่ละบิลรวมไม่เท่ากัน เราใส่สิ่งที่เจ้าของบอกว่ารวมไว้ใต้ราคา
+        </p>
+
+        {paid.map(([k, s]) => (
+          <details key={k} id={`paid-${k}`} className="bg-white border rounded-2xl mb-3 group">
+            <summary className="p-4 cursor-pointer flex justify-between gap-3 text-sm font-semibold text-gray-900">
+              <span>{s.label} <span className="font-normal text-gray-500">· {s.n} รีวิว</span></span>
+              <span className="text-gray-400 group-open:rotate-180 transition-transform">⌄</span>
+            </summary>
+            <ul className="divide-y border-t">
+              {s.items.map((r, i) => {
+                const h = byId.get(r.hospital)
+                return (
+                  <li key={i} className="p-4">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="text-sm">
+                        {h ? <a href={`/hospital/${hospitalSlug(h)}`} className="font-semibold text-gray-900 hover:text-orange-600">{h.name_th}</a> : null}
+                        <span className="text-xs text-gray-400"> · {'★'.repeat(r.stars)} · {Number(r.date.slice(0, 4)) + 543}</span>
+                      </span>
+                      <span className="shrink-0 text-sm font-bold text-gray-900 tabular-nums">{r.price.toLocaleString('th-TH')} บาท</span>
+                    </div>
+                    {r.note && <p className="text-xs text-gray-500 mt-1">{r.note}</p>}
+                    <blockquote className="text-xs text-gray-600 mt-1.5 pl-2 border-l-2 border-gray-200 leading-relaxed">{r.quote}</blockquote>
+                  </li>
+                )
+              })}
+            </ul>
+          </details>
+        ))}
+      </section>
+
+      {mismatch.length > 0 && (
+        <section className="bg-amber-50 border border-amber-100 rounded-2xl p-5 mb-8 text-sm text-amber-900 leading-relaxed">
+          <h2 className="text-lg font-bold text-gray-900 mb-2">เรื่องที่เจ้าของบ่นมากกว่าราคาแพง: บิลไม่ตรงกับที่แจ้ง</h2>
+          <p className="mb-3">
+            ใน {REVIEWS_WITH_AMOUNT} รีวิวที่พูดถึงเงิน มี {mismatch.length} รีวิวที่ไม่ได้บ่นว่าแพง แต่บ่นว่าราคาที่แจ้งทางโทรศัพท์หรือ LINE
+            ไม่ตรงกับใบเสร็จ หรือไม่ได้บอกก่อนว่ามีค่าอะไรบ้าง เช่น
+          </p>
+          <ul className="space-y-2 mb-4">
+            {mismatch.slice(0, 4).map((m, i) => (
+              <li key={i}>
+                <blockquote className="pl-2 border-l-2 border-amber-300 text-amber-950">{m.quote}</blockquote>
+                <span className="text-xs text-amber-700">รีวิว {m.stars} ดาว · {Number(m.date.slice(0, 4)) + 543}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="font-semibold text-gray-900 mb-1">ถามก่อนตกลงรักษา</p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>ราคานี้รวมค่าแพทย์ ค่ายา ค่าตรวจเลือด และ VAT แล้วหรือยัง</li>
+            <li>ถ้าหมอแนะนำให้ตรวจหรือฉีดยาเพิ่มระหว่างทาง จะแจ้งราคาก่อนทำหรือไม่</li>
+            <li>ค่าตัดไหม ค่าฝากอดอาหาร และค่านอกเวลาคิดแยกหรือไม่</li>
+            <li>ถ้าต้องแอดมิต มัดจำเท่าไร และคิดรายวันอย่างไร</li>
+          </ul>
+        </section>
+      )}
 
       <section className="bg-gray-50 border rounded-2xl p-5 mb-8 text-sm text-gray-600 leading-relaxed">
         <h2 className="text-base font-bold text-gray-900 mb-2">เก็บข้อมูลอย่างไร</h2>

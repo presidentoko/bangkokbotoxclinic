@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import { allBrandStats } from '@/lib/brandStats'
 import { aafcoStatus } from '@/lib/aafco'
 import FoodListClient from '@/components/FoodListClient'
 import RecentFoods from '@/components/RecentFoods'
@@ -81,6 +82,14 @@ function KeyFacts() {
           </div>
         ))}
       </dl>
+      <p className="text-xs text-gray-500 mt-3 mb-1.5">วิเคราะห์ทั้งแบรนด์ — เกรด โปรตีน และส่วนผสมที่ควรระวังที่พบบ่อย</p>
+      <div className="flex flex-wrap gap-1.5">
+        {allBrandStats().map(b => (
+          <a key={b.slug} href={`/food/brand/${b.slug}`} className="px-2.5 py-1 bg-white border border-gray-200 rounded-full text-xs text-gray-700 hover:border-orange-300 hover:text-orange-600">
+            {b.brand} <span className="text-gray-400">{b.foods.length}</span>
+          </a>
+        ))}
+      </div>
     </section>
   )
 }
