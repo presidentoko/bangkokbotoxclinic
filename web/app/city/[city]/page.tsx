@@ -7,6 +7,7 @@ import { AffiliateInline } from "@/components/AffiliateSlot";
 import { BookingForm } from "@/components/BookingForm";
 import { CATEGORY_LABELS } from "@/lib/types";
 import { applySiteFilter, getSiteConfig, FOCUS_VALID } from "@/lib/site";
+import { AreaInsights } from "@/components/AreaInsights";
 import type { Metadata } from "next";
 
 // 봇 쓰레기 param(/d/wp-login.php 등)의 온디맨드 렌더+캐시 write 차단
@@ -141,6 +142,10 @@ export default async function CityPage(
             ))}
           </div>
         </section>
+      )}
+
+      {filtered.length < scoped.length * 0.9 && (
+        <AreaInsights clinics={filtered} baseline={scoped} areaName={cityLabel} />
       )}
 
       <div className="grid gap-3">

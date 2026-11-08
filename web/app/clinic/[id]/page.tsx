@@ -1,6 +1,7 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { reviewExcerpt } from "@/lib/reviewExcerpt";
 import { ClinicInsights } from "@/components/ClinicInsights";
+import { ClinicStanding } from "@/components/ClinicStanding";
 import { LicenseCheck } from "@/components/LicenseCheck";
 import { getClinicLicense } from "@/lib/licenses";
 import { loadMasterDb, getClinicById, getClinicByRouteKey, isLegacyClinicKey, makeCompositeDoctorSlug } from "@/lib/data";
@@ -27,6 +28,7 @@ import { ClinicPriceBlock } from "@/components/ClinicPriceBlock";
 import { ClinicCtaCard } from "@/components/ClinicCtaCard";
 import { extractPriceEstimates } from "@/lib/priceEstimates";
 import { applySiteFilter, getSiteConfig, getSiteUrl, resolveOwnerUrl, safeEncodeURIComponent, FOCUS_VALID } from "@/lib/site";
+import { hasIndexableDepth } from "@/lib/indexing";
 import { groupBrands, brandKeyOf } from "@/lib/brands";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
@@ -156,12 +158,12 @@ export async function generateMetadata(
   return {
     title: { absolute: title },
     description,
-    ...(!inSite && { robots: { index: false, follow: true } }),
+    ...((!inSite || !hasIndexableDepth(c)) && { robots: { index: false, follow: true } }),
     alternates: {
       canonical,
       // 2026-10-26: /th/clinic 을 색인 대상으로 연 것과 짝(app/th/clinic/[id] 주석 참고).
       // EN·TH 가 서로를 선언해야 클러스터가 성립한다. /ko 는 noindex 라 넣지 않는다.
-      ...(inSite && {
+      ...(inSite && hasIndexableDepth(c) && {
         languages: {
           en: `/clinic/${c.url_slug}`,
           th: `/th/clinic/${c.url_slug}`,
@@ -553,6 +555,8 @@ export default async function ClinicPage(
           <PantipMentions clinic={c} lang={L} />
 
           <ClinicInsights clinicId={c.id} lang={lang} />
+
+          <ClinicStanding clinic={c} peers={scopedClinics} lang={lang === "th" || lang === "ko" ? lang : "en"} />
 
           <TrustDonut score={c.trust_score} breakdown={breakdown} lang={L} />
 

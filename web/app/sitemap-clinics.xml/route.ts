@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { loadMasterDb } from "@/lib/data";
 import { getSiteConfig, applySiteFilter, getSiteUrl } from "@/lib/site";
+import { hasIndexableDepth } from "@/lib/indexing";
 
 // force-dynamic 이던 것을 일 1회 ISR 로 — 요청마다 18MB master_db 를 파싱해
 // Fluid CPU 를 태우고 있었음 (Hobby 4h 한도 초과의 한 축, 2026-07-11 감사).
@@ -18,7 +19,7 @@ export async function GET() {
   const updated = db.generated_at;
 
   // trust_score 게이트 제거 — sitemap-priority.xml 과 동일 이유
-  const clinics = applySiteFilter(db.clinics, cfg);
+  const clinics = applySiteFilter(db.clinics, cfg).filter(hasIndexableDepth);
   clinics.sort(
     (a, b) => b.trust_score - a.trust_score || b.scraped_review_count - a.scraped_review_count,
   );

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { loadMasterDb } from "@/lib/data";
 import { getSiteConfig, applySiteFilter, getSiteUrl } from "@/lib/site";
+import { hasIndexableDepth } from "@/lib/indexing";
 
 // sitemap-clinics.xml 과 동일 — 일 1회 ISR (CPU 절약)
 export const dynamic = "force-static";
@@ -19,7 +20,7 @@ export async function GET() {
   // trust_score 게이트 제거 — 롱테일 클리닉이 사이트맵 자체에서 빠져 색인이
   // 안 되는 문제였음 (2026-07-10 감사). 우선순위는 slice(0,200)/<priority> 값으로
   // 이미 티어링되므로 게이트는 그냥 손실이었음.
-  const clinics = applySiteFilter(db.clinics, cfg);
+  const clinics = applySiteFilter(db.clinics, cfg).filter(hasIndexableDepth);
   clinics.sort(
     (a, b) => b.trust_score - a.trust_score || b.scraped_review_count - a.scraped_review_count,
   );

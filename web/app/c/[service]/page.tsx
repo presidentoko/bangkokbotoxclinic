@@ -16,6 +16,7 @@ import { reviewPriceHint } from "@/lib/reviewPrices";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { GUIDES } from "@/lib/guides";
 import { applySiteFilter, getSiteConfig, getSiteUrl, FOCUS_VALID } from "@/lib/site";
+import { AreaInsights } from "@/components/AreaInsights";
 import type { Metadata } from "next";
 
 const VALID = new Set(["botox", "filler", "hifu", "facial", "laser", "dental", "hair_transplant", "eye"]);
@@ -160,6 +161,13 @@ export default async function ServicePage(
       )}
 
       <DistrictCompareTable clinics={filtered} />
+      {(() => {
+        const siteWide = applySiteFilter(db.clinics, cfg);
+        return filtered.length < siteWide.length * 0.9 ? (
+          <AreaInsights clinics={filtered} baseline={siteWide} areaName={`${label} clinics`} />
+        ) : null;
+      })()}
+
 
       {/* 2026-10-03: 숫자로 답하는 FAQ — 전부 master_db 에서 계산(lib/dentalFacts.ts).
           AI 답변 엔진·구글 요약이 인용하는 형태다. 같은 배열을 FAQPage 스키마에도 넣는다. */}

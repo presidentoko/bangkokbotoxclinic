@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { loadMasterDb } from "@/lib/data";
 import { getSiteConfig, applySiteFilter, getSiteUrl } from "@/lib/site";
+import { hasIndexableDepth } from "@/lib/indexing";
 
 // /th/clinic/[id] 와 /ko/clinic/[id] 는 EN 라우트의 generateStaticParams 를
 // 그대로 재export 해서 EN 과 완전히 같은 클리닉 집합을 prerender 한다 — 즉
@@ -33,7 +34,7 @@ export async function GET() {
   const db = await loadMasterDb();
   const cfg = getSiteConfig();
   const updated = db.generated_at.slice(0, 10);
-  const clinics = applySiteFilter(db.clinics, cfg);
+  const clinics = applySiteFilter(db.clinics, cfg).filter(hasIndexableDepth);
 
   // /ko 는 넣지 않는다. app/ko/clinic/[id] 는 2026-08-06부터 상위 200곳만
   // prerender 하고 나머지는 404 이므로(ISR Writes 절감), 전량을 사이트맵에 올리면

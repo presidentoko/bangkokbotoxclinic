@@ -10,6 +10,7 @@ import { getClinicLicense } from "@/lib/licenses";
 import ClinicPage, { generateStaticParams as parentGSP } from "../../../clinic/[id]/page";
 import { loadMasterDb, getClinicByRouteKey } from "@/lib/data";
 import { getSiteUrl, getSiteConfig, applySiteFilter, resolveOwnerUrl, safeEncodeURIComponent } from "@/lib/site";
+import { hasIndexableDepth } from "@/lib/indexing";
 import { hasKoPage } from "@/lib/ko-cap";
 
 const SITE = getSiteUrl();
@@ -81,12 +82,12 @@ export async function generateMetadata(
     title: { absolute: title },
     description,
     // 소관 밖일 때만 noindex. 소관 내 태국어 페이지는 색인 대상이다.
-    ...(!inSite && { robots: { index: false, follow: true } }),
+    ...((!inSite || !hasIndexableDepth(c)) && { robots: { index: false, follow: true } }),
     alternates: {
       canonical,
       // /ko 는 클러스터에서 뺀다 — /ko/clinic 은 noindex 이고 상위 200곳만 있다.
       // 색인에서 빠진 페이지를 가리키는 클러스터는 상호참조가 안 돼 버려진다(덴탈과 동일).
-      ...(inSite && {
+      ...(inSite && hasIndexableDepth(c) && {
         languages: {
           en: `${SITE}/clinic/${c.url_slug}`,
           th: `${SITE}/th/clinic/${c.url_slug}`,
