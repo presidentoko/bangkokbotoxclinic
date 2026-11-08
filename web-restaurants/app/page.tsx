@@ -19,6 +19,7 @@ import { SurpriseMeButton } from "@/components/SurpriseMeButton";
 import { RecentlyViewedStrip } from "@/components/RecentlyViewedStrip";
 import Link from "next/link";
 import { SplitShowcase } from "@/components/SplitShowcase";
+import { districtGapTable, qualifyingDistricts } from "@/lib/districtPages";
 
 export const dynamic = "force-static";
 
@@ -38,6 +39,14 @@ export default async function HomePage() {
   const districts = [...districtMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
 
   const cuisines = Object.entries(db.cuisine_counts);
+
+  // Google-vs-Wongnai entry points: only districts that actually have the pages.
+  const allDistricts = Array.from(new Set(Object.keys(db.district_counts).map((k) => k.split("/")[1])));
+  const gapTable = districtGapTable(db.restaurants, allDistricts);
+  const overOk = new Set(qualifyingDistricts(db.restaurants, allDistricts, "overrated"));
+  const localsOk = new Set(qualifyingDistricts(db.restaurants, allDistricts, "locals"));
+  const gapLinks = gapTable.filter((g) => overOk.has(g.name)).slice(0, 6);
+  const localLinks = gapTable.filter((g) => localsOk.has(g.name)).sort((a, b) => b.pairs - a.pairs).slice(0, 6);
 
   const popularSearches = [
     { label: "☕ Café hype check", href: "/famous-vs-good/bangkok-cafes" },
@@ -133,6 +142,44 @@ export default async function HomePage() {
             </div>
           </a>
         </section>
+
+        {/* GOOGLE VS WONGNAI */}
+        {gapLinks.length > 0 && (
+          <section className="mb-12 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
+            <h2 className="text-xl font-black tracking-tight mb-2">Where Google and Thai diners disagree</h2>
+            <p className="text-sm text-[var(--muted)] leading-relaxed max-w-2xl mb-4">
+              We compared Google ratings with Wongnai, Thailand&apos;s own review site, restaurant by restaurant. In some neighbourhoods Google is
+              much more generous than the people who live there.{" "}
+              <Link prefetch={false} href="/overrated-on-google" className="text-[var(--accent)] font-medium hover:underline">
+                See all {gapTable.length} neighbourhoods ranked →
+              </Link>
+            </p>
+            <div className="grid sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)] mb-2">Widest gap</div>
+                <div className="flex flex-wrap gap-2">
+                  {gapLinks.map((g) => (
+                    <Link prefetch={false} key={g.name} href={`/overrated-on-google/${slugify(g.name)}`}
+                      className="px-3 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--accent)]">
+                      {g.name} <span className="text-[var(--muted)] tabular-nums">+{g.meanGap.toFixed(2)}★</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)] mb-2">Where locals eat</div>
+                <div className="flex flex-wrap gap-2">
+                  {localLinks.map((g) => (
+                    <Link prefetch={false} key={g.name} href={`/where-locals-eat/${slugify(g.name)}`}
+                      className="px-3 py-1.5 rounded-full border border-[var(--border)] hover:border-[var(--accent)]">
+                      {g.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* COMMUNITY ACTIVITY */}
         <section className="mb-12 bg-[var(--card)] border border-[var(--border)] rounded-3xl p-6">
