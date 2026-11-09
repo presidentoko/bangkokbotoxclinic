@@ -52,7 +52,7 @@ function tally(clinics: Clinic[]): { t: Tally; analysedClinics: number; reviews:
   return { t, analysedClinics, reviews };
 }
 
-export function AreaInsights({ clinics, baseline, areaName }: { clinics: Clinic[]; baseline: Clinic[]; areaName: string }) {
+export function AreaInsights({ clinics, baseline, areaName, prep = "in" }: { clinics: Clinic[]; baseline: Clinic[]; areaName: string; prep?: "in" | "of" }) {
   if (clinics.length < MIN_CLINICS) return null;
   const area = tally(clinics);
   if (area.analysedClinics < MIN_CLINICS) return null;
@@ -108,7 +108,7 @@ export function AreaInsights({ clinics, baseline, areaName }: { clinics: Clinic[
   return (
     <section className="my-8 bg-white border border-[var(--border)] rounded-xl p-5">
       <h2 className="text-lg font-bold mb-1">
-        📊 What reviewers in {areaName} say
+        📊 What reviewers {prep} {areaName} say
       </h2>
       <p className="text-xs text-[var(--muted)] mb-3">
         Our own count across {area.reviews.toLocaleString("en")} reviews of {area.analysedClinics} clinics here,
@@ -117,7 +117,7 @@ export function AreaInsights({ clinics, baseline, areaName }: { clinics: Clinic[
       <p className="text-sm leading-relaxed mb-4">
         {talked && (
           <>
-            Reviewers in {areaName} bring up <strong>{ASPECTS[talked.k]}</strong> more than elsewhere:{" "}
+            Reviewers {prep} {areaName} bring up <strong>{ASPECTS[talked.k]}</strong> more than elsewhere:{" "}
             {talked.per100.toFixed(1)} mentions per 100 reviews, against {talked.basePer100.toFixed(1)} site-wide.{" "}
           </>
         )}

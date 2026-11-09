@@ -164,7 +164,7 @@ export default async function ServicePage(
       {(() => {
         const siteWide = applySiteFilter(db.clinics, cfg);
         return filtered.length < siteWide.length * 0.9 ? (
-          <AreaInsights clinics={filtered} baseline={siteWide} areaName={`${label} clinics`} />
+          <AreaInsights clinics={filtered} baseline={siteWide} areaName={`${label} clinics`} prep="of" />
         ) : null;
       })()}
 
