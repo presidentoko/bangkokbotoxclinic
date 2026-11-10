@@ -73,6 +73,22 @@ TOPICS = [
     ("antiaging", "antiaging", None, None),
 ]
 
+def FDA_MATCHED() -> int:
+    """Products with an FDA notification number on the site (same file the product pages read)."""
+    p = REPO / "cosmetics" / "web" / "data" / "fda_registry.json"
+    return len(json.loads(p.read_text(encoding="utf-8"))) if p.exists() else 0
+
+
+def url_live(url: str) -> bool:
+    """A card that points at a page must not go out before the page answers 200."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
 # What the 2026-11-05 launch batch already featured (posted by hand).
 _LAUNCH = {"date": "2026-11-05", "topic": "launch_batch", "products": []}
 
@@ -253,15 +269,23 @@ def main(argv: list[str]) -> None:
         print("already built today; pass --force to build another")
         return
     skip = recently_featured(st, today)
-    for step in range(len(TOPICS)):
-        idx = (st["next"] + step) % len(TOPICS)
-        built = build_topic(TOPICS[idx], skip)
-        if built:
-            break
+    from cosmetics.social import trust_cards
+    done = {h["topic"] for h in st["history"]}
+    special = next(((k, b) for k, b in trust_cards.SPECIALS if k not in done), None)
+    if special and url_live(trust_cards.PAGE):
+        key, builder = special
+        slides, caption, keys, title = builder()
+        idx = None
     else:
-        raise SystemExit("no topic has 3 products left outside the repeat window")
-    slides, caption, keys, title = built
-    key = TOPICS[idx][0]
+        for step in range(len(TOPICS)):
+            idx = (st["next"] + step) % len(TOPICS)
+            built = build_topic(TOPICS[idx], skip)
+            if built:
+                break
+        else:
+            raise SystemExit("no topic has 3 products left outside the repeat window")
+        slides, caption, keys, title = built
+        key = TOPICS[idx][0]
     d = mc.ROOT / "out" / today.isoformat() / key
     files = render(slides, d)
     (d / "caption.txt").write_text(caption, encoding="utf-8")
@@ -271,7 +295,8 @@ def main(argv: list[str]) -> None:
         print("sent to Telegram")
     else:
         return  # preview only: don't advance the rotation
-    st["next"] = idx + 1
+    if idx is not None:  # a special does not consume a rotation slot
+        st["next"] = idx + 1
     st["history"].append({"date": today.isoformat(), "topic": key, "products": keys})
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
