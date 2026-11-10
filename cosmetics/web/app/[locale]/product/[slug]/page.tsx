@@ -25,6 +25,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { AdvertiseCta } from "@/components/AdvertiseCta";
 import { AffiliateButton } from "@/components/AffiliateButton";
 import { IngredientDecoder } from "@/components/IngredientDecoder";
+import { ReviewTrust } from "@/components/ReviewTrust";
 import { ExpandableText } from "@/components/ExpandableText";
 import { ShareCard } from "@/components/ShareCard";
 import { YoutubeModule } from "@/components/YoutubeModule";
@@ -1176,6 +1177,8 @@ export default async function ProductPage({
             MODULE 1 — WHAT REAL USERS SAY
         ══════════════════════════════════════ */}
         <ReviewModule p={p} locale={locale} />
+
+        <ReviewTrust p={p} locale={locale} />
 
         {/* ── Multi-source line (shown when both Konvy and Pantip data exist) ── */}
         {p.pantip && p.pantip.mention_count > 0 && (
