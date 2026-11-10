@@ -7,6 +7,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      // /api/contact and /api/subscribe are POST-only: Googlebot finds them in
+      // the form bundles, GETs them, gets 405 and files them under GSC
+      // "Blocked due to other 4xx issue". Every other site in the network
+      // already disallows /api/.
+      disallow: '/api/',
     },
     sitemap: [
       'https://www.thailandpethub.com/sitemap.xml',
