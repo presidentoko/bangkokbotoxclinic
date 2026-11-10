@@ -206,6 +206,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className="mx-2">·</span>
             <a href="/advertise" className="hover:text-orange-500 transition-colors">ลงโฆษณา</a>
             <span className="mx-2">·</span>
+            <a href="/for-clinics" className="hover:text-orange-500 transition-colors">สำหรับคลินิก</a>
+            <span className="mx-2">·</span>
             <a href="/contact" className="hover:text-orange-500 transition-colors">ติดต่อเรา</a>
           </p>
           <p>© {new Date().getFullYear()} ThailandPetHub — ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำทางสัตวแพทย์</p>

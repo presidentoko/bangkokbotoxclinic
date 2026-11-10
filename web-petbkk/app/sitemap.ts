@@ -110,6 +110,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/about`,                    priority: 0.6,  changeFrequency: 'monthly' },
     { url: `${BASE}/privacy`,                  priority: 0.3,  changeFrequency: 'yearly'  },
     { url: `${BASE}/advertise`,                priority: 0.5,  changeFrequency: 'monthly' },
+    { url: `${BASE}/for-clinics`,              priority: 0.5,  changeFrequency: 'monthly' },
   ]
 
   // Exactly the set the product page leaves indexable (lib/indexing.ts) — a
