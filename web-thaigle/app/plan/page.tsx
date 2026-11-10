@@ -12,12 +12,7 @@ import { WeekendPlan } from "@/components/WeekendPlan";
 import { BangkokBudgetCalc } from "@/components/BangkokBudgetCalc";
 import { BangkokDayPlanner } from "@/components/BangkokDayPlanner";
 
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ d?: string }>;
-}): Promise<Metadata> {
-  const { d } = await searchParams;
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Bangkok Day Planner — Build Your Perfect Day | Thaigle",
     description:
@@ -30,7 +25,7 @@ export async function generateMetadata({
       // Carries the `d` plan payload through so a shared link renders a
       // personalized OG card (the opengraph-image convention alone can't
       // see the page's query string).
-      images: [`/plan/opengraph-image${d ? `?d=${encodeURIComponent(d)}` : ""}`],
+      images: ["/plan/opengraph-image"],
     },
   };
 }

@@ -1,0 +1,18 @@
+{
+  // thaigle.com on Cloudflare Workers, free plan. Pages are static assets
+  // from scripts/cf-export.mjs; cloudflare/worker.ts runs only for the
+  // API routes, redirects and 404s. Deploy:
+  //   npx next build && node scripts/cf-export.mjs && npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thaigle-cf",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": ".cf-dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "triggers": { "crons": ["0 21 * * *"] },
+  "workers_dev": true
+}

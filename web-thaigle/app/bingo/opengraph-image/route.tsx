@@ -1,17 +1,19 @@
 import { ImageResponse } from "next/og";
-import type { NextRequest } from "next/server";
 import { BINGO_ITEMS, decodeBingo } from "@/lib/bingo";
 import { getSiteConfig } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// 2026-11-08: prerendered. Cloudflare static assets cannot read the
+// query string, so a shared link gets the generic card.
+export const dynamic = "force-static";
 
 // Plain route handler (see app/quiz/opengraph-image/route.tsx for why) —
 // the opengraph-image metadata convention's generated GET never receives
 // searchParams, so a shared /bingo?d=... link's OG card always rendered the
 // generic "have you done all 16" fallback instead of the real progress.
-export async function GET(req: NextRequest) {
-  const d = req.nextUrl.searchParams.get("d") ?? undefined;
+export async function GET() {
+  const d: string | undefined = undefined;
   const checked = d ? decodeBingo(d) : new Set<string>();
   const total = BINGO_ITEMS.length;
   const count = checked.size;

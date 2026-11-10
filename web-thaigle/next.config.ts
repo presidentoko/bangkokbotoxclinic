@@ -66,6 +66,15 @@ const config: NextConfig = {
         destination: "https://www.thaigle.com/:path*",
         permanent: true,
       },
+      {
+        // 2026-11-08: moving to Cloudflare Workers. The apex → www 308 was a
+        // Vercel domain setting, so it disappears with the Vercel project; the
+        // Worker is routed for both hostnames and does it here instead.
+        source: "/:path*",
+        has: [{ type: "host", value: "thaigle.com" }],
+        destination: "https://www.thaigle.com/:path*",
+        permanent: true,
+      },
     ];
   },
   async headers() {

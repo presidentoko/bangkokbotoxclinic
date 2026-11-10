@@ -1,18 +1,20 @@
 import { ImageResponse } from "next/og";
-import type { NextRequest } from "next/server";
 import { QUIZ_RESULTS } from "@/lib/quiz";
 import { getSiteConfig } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// 2026-11-08: prerendered. Cloudflare static assets cannot read the
+// query string, so a shared link gets the generic card.
+export const dynamic = "force-static";
 
 // This is a plain route handler, not the opengraph-image metadata
 // convention — Next's auto-generated GET for that convention only forwards
 // { params }, never the request's searchParams, so a personalized
 // /quiz/opengraph-image?r=... link always rendered the generic fallback.
 // A real route handler gets the full NextRequest.
-export async function GET(req: NextRequest) {
-  const r = req.nextUrl.searchParams.get("r") ?? undefined;
+export async function GET() {
+  const r: string | undefined = undefined;
   const result = r ? QUIZ_RESULTS.find((res) => res.id === r) : undefined;
   const cfg = getSiteConfig();
 

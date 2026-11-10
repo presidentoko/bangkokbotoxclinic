@@ -8,3 +8,6 @@ next-env.d.ts
 
 .vercel
 .env*
+.cf-dist/
+cloudflare/redirects.json
+.wrangler/

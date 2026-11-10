@@ -3,8 +3,6 @@ import "./globals.css";
 import { OrgJsonLd, WebsiteJsonLd } from "@/components/JsonLd";
 import { getSiteConfig } from "@/lib/site";
 import { Logo } from "@/components/Logo";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PlannerProvider } from "@/components/PlannerContext";
 import { PlannerBar } from "@/components/PlannerBar";
 import { StickyBottomNav } from "@/components/StickyBottomNav";
@@ -150,8 +148,6 @@ export default function RootLayout({
             </div>
           </footer>
           <CookieConsent />
-          <Analytics />
-          <SpeedInsights />
           <GoogleAnalytics />
           <GoogleAdsense />
         </PlannerProvider>

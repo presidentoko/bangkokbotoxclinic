@@ -15,12 +15,7 @@ import { NightlifeGuide } from "@/components/NightlifeGuide";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thaigle.com";
 
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ d?: string }>;
-}): Promise<Metadata> {
-  const { d } = await searchParams;
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Bangkok Bucket List Bingo 2026 — Tick What You've Done | Thaigle",
     description: "Bangkok Bucket List: 16 must-do experiences — Thai massage, Muay Thai, Pad Thai, rooftop bar, cooking class & more. Tick what you've done and share your score.",
@@ -31,7 +26,7 @@ export async function generateMetadata({
       // Carries the `d` score payload through so a shared link renders a
       // personalized OG card (the opengraph-image convention alone can't
       // see the page's query string).
-      images: [`/bingo/opengraph-image${d ? `?d=${encodeURIComponent(d)}` : ""}`],
+      images: ["/bingo/opengraph-image"],
     },
   };
 }

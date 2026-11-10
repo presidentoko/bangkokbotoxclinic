@@ -13,12 +13,7 @@ import { ThaiEtiquetteQuiz } from "@/components/ThaiEtiquetteQuiz";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thaigle.com";
 
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ r?: string }>;
-}): Promise<Metadata> {
-  const { r } = await searchParams;
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "What Kind of Bangkok Traveler Are You? — Quiz | Thaigle",
     description: "Take the 5-question Bangkok traveler quiz and get personalized restaurant & activity picks. Find your type: Foodie, Wellness Warrior, Muay Thai Pilgrim, Digital Nomad & more.",
@@ -29,7 +24,7 @@ export async function generateMetadata({
       // Carries the `r` result id through so a shared quiz link renders a
       // personalized OG card — the opengraph-image convention alone can't
       // see the page's query string, so we build the URL explicitly here.
-      images: [`/quiz/opengraph-image${r ? `?r=${encodeURIComponent(r)}` : ""}`],
+      images: ["/quiz/opengraph-image"],
     },
   };
 }
