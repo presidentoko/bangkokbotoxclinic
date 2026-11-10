@@ -39,8 +39,8 @@ set -e
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WEB="$ROOT/cosmetics/web"
-PROJECT=prj_0Uqoqc84Fiy92gOJ8vAhHIUjfmwG
-TEAM=team_I41AXeO3YBvuFLCpp8xGXCTK
+PROJECT=prj_dmYgG2BbkXS5GbMRtz8k9SMHAg2F
+TEAM=team_2IVisWehuRRRAqNTRlDCAnzx
 
 TOKEN=$(grep -m1 '^COSMETICS_VERCEL_TOKEN=' "$ROOT/.env" | cut -d= -f2- | tr -d '\r"')
 if [ -z "$TOKEN" ]; then
@@ -57,7 +57,7 @@ CODE=$(curl -sS --max-time 25 -o /dev/null -w '%{http_code}' \
   "https://api.vercel.com/v9/projects/$PROJECT?teamId=$TEAM")
 if [ "$CODE" != "200" ]; then
   echo "This token cannot reach the project (HTTP $CODE)." >&2
-  echo "It needs scope ym-s-projects5; see the notes at the top of this file." >&2
+  echo "It needs scope seoulvera; see the notes at the top of this file." >&2
   exit 1
 fi
 echo "Token reaches the project. Deploying."
