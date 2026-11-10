@@ -107,6 +107,14 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // The project's *.vercel.app aliases serve the whole site straight from
+      // the origin (canonical tags do not stop them being crawled). Keep them
+      // out of the index so only bangkokfillers.com can rank.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.+)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       // The long edge TTL is for HTML only. A request carrying `RSC: 1` gets
       // the flight payload (text/x-component) at the *same URL*, and Cloudflare
       // keys on the URL and ignores `Vary: RSC` — so caching that response
