@@ -40,6 +40,7 @@ import { KlookBanner } from "@/components/KlookBanner";
 import { NearbyThings } from "@/components/NearbyThings";
 import { VsLinks } from "@/components/VsLinks";
 import { VenueBadge } from "@/components/VenueBadge";
+import { OwnerConfirmed } from "@/components/OwnerConfirmed";
 import { upscaleGooglePhoto, isLikelyAvatarThumbnail } from "@/lib/googlePhotoSize";
 
 export const dynamic = "force-static";
@@ -281,6 +282,8 @@ export default async function PlaceDetailPage({
       </div>
 
       <VerdictCard verdict={verdict} name={place.name} generatedAt={db.generated_at} />
+
+      <OwnerConfirmed placeId={place.id} />
 
       {/* Trust score + stats bar */}
       <div className="grid grid-cols-3 gap-3 mb-5">
