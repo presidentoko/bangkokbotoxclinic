@@ -128,6 +128,14 @@ GREEN_TERMS: set[str] = {
     "เนื้อและเปลือกเมล็ดไซเลียม", "เมล็ดไซเลียม",
     "ฟรุกโต-โอลิโก-แซคคาไรด์", "ฟรุคโตโอลิโกแซคคาไรด์",
     "ฟรุกโตโอลิโกแซคคาไรด์", "โอลิโกแซคคาไรด์",
+    # apac.orijenpetfoods.com panels (2026-11-13)
+    "hake", "pilchard", "flounder", "sole", "blue whiting", "green mussels", "new zealand green mussels", "pinto beans", "navy beans", "pears", "turnip greens", "saskatoon berries", "burdock root", "marshmallow root", "rosehips", "rosehip", "lavender",
+    # solidgoldthailand.com panels (2026-11-13), mirroring the English grades
+    "พลาสมาจากสุกร", "บลูเบอร์รี", "แครนเบอร์รี", "รากชิโครีแห้ง", "แคร์รอต", "มะเขือเทศอบแห้ง", "แกะป่น", "นกกระทา", "ครินัว", "เมล็ดเชีย", "ขมิ้นชัน", "ถั่วหัวช้าง", "พาสลีย์", "ผักชีฝรั่ง", "ผักกาดหอม", "หัวผักกาด", "สลัดน้ำ", "ปวยเล้ง", "บล็อกโคลี่", "สเปียร์มินต์", "โหระพา", "สาหร่ายเคลป์แห้ง", "ฟลุคโตโอลิโกเซคคาไรด์",
+    # tasteofthewildthailand.com distributor text (2026-11-13), mirroring English grades
+    "มะเขือเทศ", "ราสเบอร์รี่", "ราสเบอรร์รี่", "ราสเบอรี่", "เนื้อกวางย่าง", "รากชิกโครีแห้ง", "รากชิโคลีแห้ง", "รากชิคอรี่", "รากชิเคอรี่แห้ง", "เป็ดป่น", "ปลาเทราท์",
+    # Buzz retailer text, lotuss.com (2026-11-13), mirroring English grades
+    "บร็อคโคลีแห้ง", "บร็อคโคลี่แห้ง", "ชิคอรีแห้ง", "ชิโครีแห้ง", "ชิคอรี่แห้ง", "แอนตาร์กติกคริลแห้ง", "แอนตาร์คติคคริลแห้ง", "แอนตาร์คติกคริลแห้ง", "ปลาแฮร์ริงป่น", "ปลาแฮร์ริ่งป่น", "น้ำมันดอกอีฟนิ่งพริมโรส",
 }
 
 YELLOW_TERMS: set[str] = {
@@ -198,6 +206,16 @@ YELLOW_TERMS: set[str] = {
     "กลูเตนข้าวสาลี", "สารเพิ่มความข้น", "แป้งมันสำปะหลังดัดแปร",
     "ผงโบนิโตะ", "ผงโนบิโตะ", "เจลลีผง", "เยื่อบีท", "เยื่อใยจากหัวบีท",
     "บริวเวอร์ไรซ์", "มะเขือเทศผง", "กัมกัวร์", "ข้าวสาลีเมล็ด", "โปรตีนถั่ว", "ชิคโครี่",
+    # solidgoldthailand.com panels (2026-11-13), mirroring the English grades
+    "ถั่วพี", "โปรตีนจากถั่วพี", "กัวกัม", "โลคัสบีนกัม", "ใยถั่ว", "ถั่ว", "น้ำมันคาโนล่า", "นํ้ามันคาโนลา", "น้ำมันคาโนลา", "น้ำมันอัลมอนด์", "น้ำมันงา", "สารปรุงแต่งธรรมชาติ", "สารปรุงแต่งจากสุกร", "ปลาทะเล",
+    # Maxima label photos (2026-11-13)
+    "palm stearine", "palm stearin",
+    # tasteofthewildthailand.com distributor text (2026-11-13), mirroring English grades
+    "กากมะเขือเทศ", "โทเมโท้ โพเมซ",
+    # Iconic / Ostech label photos (2026-11-13)
+    "ปาล์มสเตียริน", "ไขมันวัว", "รำละเอียด", "imitation crab meat", "imitation crab", "thickening agents", "thickener",
+    # Buzz retailer text, lotuss.com (2026-11-13), mirroring English grades
+    "บีทพัลพ์แห้ง", "บีทพัลพ์", "นํ้ามันเมล็ดทานตะวัน", "บรีเวอร์ยีสแห้ง", "ยีสแห้ง", "ยีสไฮโดรไลซ์", "บริเวอร์", "ไซเลียม ซีดส์ ฮัสค์", "กลูเทนข้าวโพล",
 }
 
 # Recognised, but carries no quality signal either way. Excluded from the
@@ -258,6 +276,16 @@ NEUTRAL_TERMS: set[str] = {
     "โมโนและไดกลีเซอร์ไรด์", "โทโคฟีรอลผสม", "สารสกัดจากโรสแมรี่",
     # whiskas.co.th panels (2026-11-13)
     "ใยอาหาร", "โคลอสตรุ้ม", "โคลอสตรุม", "สารสกัดจากชาเขียว", "อินนูลิน", "ฟรุกโตโอลิโกแซคคาไรด์", "สารสกัดจากยัคคา", "น้ำ", "น้ำเกรวี่", "กลูโคซามีน", "คอนดรอยติน", "คอลลาเจนไก่ไฮโดรไลเซท", "กรดอะมิโน", "สารเพิ่มความหนืด", "วัตถุเจือปนอาหาร", "อินูลิน", "นมน้ำเหลือง", "คอลอสตุ้ม", "คอลอสตรัม", "กรดอินทรีย์",
+    # apac.orijenpetfoods.com panels (2026-11-13)
+    "algae", "miscanthus grass",
+    # solidgoldthailand.com panels (2026-11-13), mirroring the English grades
+    "เบต้าเคโรทีน", "สารสกัดจากโรสแมรี", "สารสกัดโรสแมรี", "โคลีน คลอไรด์", "ซัลเฟต",
+    # Maxima label photos (2026-11-13)
+    "enzyme", "enzymes", "e.g.m", "m.o.s", "m.o.s.", "esterified glucomannan", "mannanoligosaccharide", "mannan oligosaccharide", "cholatine", "chodrotin",
+    # Iconic / Ostech label photos (2026-11-13)
+    "โอลิโกแซ็กคาไรด์", "โอลิโกแซคคาไรด์", "เอนไซม์", "สารปรุงแต่งอาหาร", "gel", "l-carnitine-l- tartrate", "l-carnitine-l-tartrate",
+    # Buzz retailer text, lotuss.com (2026-11-13), mirroring English grades
+    "แคลเซียมแอสคอร์เบต", "ธาตุเหล็ก", "สมุนไพรแห้ง", "สารสกัดควิลราคา ซาโปนาเรีย", "อิมัลซิฟายเออร์", "mos",
 }
 
 RED_TERMS: set[str] = {
@@ -295,6 +323,14 @@ RED_TERMS: set[str] = {
     # Hydrolysed poultry feather — the same low-value keratin protein as the
     # "feather meal" already listed in English above.
     "สารสกัดจากขนสัตว์ปีกไฮโดรไลส์", "ขนสัตว์ปีกไฮโดรไลส์", "ขนสัตว์ป่น",
+    # solidgoldthailand.com panels (2026-11-13), mirroring the English grades
+    "พลาสมาจากสัตว์", "เซลล์เม็ดเลือดสเปรย์ดราย",
+    # Maxima label photos (2026-11-13)
+    "digested animal protein",
+    # Iconic / Ostech label photos (2026-11-13)
+    "เนื้อและกระดูกป่น",
+    # Buzz retailer text, lotuss.com (2026-11-13), mirroring English grades
+    "เนื้อสัตว์ปีกป่น", "สัตว์ปีกป่น",
 }
 
 BLACK_TERMS: set[str] = {
@@ -315,7 +351,8 @@ _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     # the containment fallback below, which does plain substring matching for
     # Thai (no word breaks): "ผลพลอยได้จากไก่" contains "ไก่" and would come
     # out green, "สารปรุงแต่งรสปลาทูน่า" contains "ปลาทูน่า" likewise.
-    (re.compile(r"^โซเดีย[มว]ไนไ[ตท]ร[ตท]์"), BLACK),          # sodium nitrite, all three spellings seen
+    (re.compile(r"^โซเดีย[มว]ไนไ[ตท]ร[ตท]์"), BLACK),
+    (re.compile(r"^เมนาไดโอน"), BLACK),  # menadione (synthetic K3), black in English; its "(วิตามิน K)" must not make it neutral          # sodium nitrite, all three spellings seen
     (re.compile(r"^(สีผสมอาหาร|สารปรุงแต่งสี|สารแต่งสี).*จากธรรมชาติ"), YELLOW),  # natural colouring
     (re.compile(r"^(สีผสมอาหาร|สารปรุงแต่งสี|สารแต่งสี)"), BLACK),  # unnamed colouring = "added color"
     (re.compile(r"^ผลพลอยได้จาก(สัตว|เนื้อสัตว์|สุกร|ปลา$)"), RED),     # undeclared species; สุกร was already red in RED_TERMS     # undeclared species
@@ -324,6 +361,19 @@ _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"^แอนิมอลไฮโดรไล|^แอนิมอลไดเจสท์|^แอนนิมอลไดเจสต์|^แอนิมอลไดเจสต์|^สัตว์ปีกผ่านกระบวนการย่อย|^น้ำมันสัตว์ปีก"), RED),  # "animal/poultry digest", unnamed fat
     (re.compile(r"^(สารปรุงแต่ง(กลิ่น)?รส|สารแต่งรส|สารเพิ่มรสชาติ|กลิ่นรส|ชิคเก้นไดเจสต์)"), YELLOW),  # "flavor", named digest
     (re.compile(r"^(เครื่องใน|โครง|เนื้อเลาะโครง|หนัง)(ไก่|ปลา|วัว|สัตว์ปีก)"), YELLOW),  # named offal/frames/skin
+    (re.compile(r"(ซัลเฟต|โปรตีนเนต|ไอโอเดต|ซิลีเนียม|เซเลไนต์)$|^ไทอามีน|^กรดโฟลิ|^ไรโบเฟลวิน|แพนโทธ[ีิ]เนต$"
+                r"|^(ดี)?แอล-|เมไทโอนีน$|เมทไธไอนิน$|^ผลิตภัณฑ์(ที่ได้จากการ)?หมัก"), NEUTRAL),
+    (re.compile(r"^(เนื้อ)?ปลาทะเลป่น"), RED),  # "ocean fish meal": unnamed fish meal, red in English too
+    # Thai transliterations of premix salts, vitamins and probiotics — the tail of every
+    # imported label. Unanchored on purpose: "อาหารเสริมวิตามินอี", "ไอรอน โปรตีเนท".
+    (re.compile(r"วิตามิน|อาหารเสริม|โปรตีเนท|โปรติเนส|โปรตีนท$|ไอโอไดด์|ออกไซด์|ซีเลไนท์|เซเลไนต์"
+                r"|แอสคอร์บิก|ไนอาซ|ไนอะซ|แพนโท|ไธอามีน|โมโนไนเตรท|โคไลน์|แลคโตบาซิ|ไบไฟโด|เอ็นเทอโรค"
+                r"|แซคคาโร|แอสเพอร์จิ|ฟิลัส|เฟอร์เม็น|ยัคค่า|ซิดิเจร่า|ชิดิเจร่า|^โทโคฟีรอล"
+                r"|^เหล็ก$|^โปรตีน(เหล็ก|สังกะสี|คอปเปอร์|แมงกานีส|อีเสริม)|^ซิงค์"), NEUTRAL),
+    (re.compile(r"^แต่ง(กลิ่น)?(รส)?"), YELLOW),
+    (re.compile(r"^ขน(ไก่|สัตว์ปีก|เป็ด)"), RED),  # feather meal; "ไก่" alone would read it as chicken
+    (re.compile(r"^(ไขมัน|น้ำมัน)(จาก)?ไก่"), YELLOW),  # chicken fat/oil; "ไก่" alone would read it as chicken
+    (re.compile(r"คลอไรด์$|^โอลิโกแซ|ชีเลต$|โปรทีเนท$|ไอโอเดท$|^โพรไบโอติก|^สารสกัดยัค|^ยัคคา"), NEUTRAL),  # chicken fat; "ไก่" alone would read it as chicken  # "แต่งกลิ่นรสธรรมชาติ" = natural flavour
     (re.compile(r"^วิตามิน|^แร่ธาตุ|ฟอสเฟต$|ไฮโดรคลอไรด์$|^สารต้านอนุมูลอิสระ|^สารถนอม|^สารกันเสีย"
                 r"|^สารให้ความคงตัว|^ใยอาหาร|^กรดอ|^แบคทีเรีย|^บาซิล|^กลีเซอ[รร]?[ิอ]?[ลร]โมโนสเตีย"), NEUTRAL),
     (re.compile(r"\b(bha|bht|ethoxyquin|tbhq|propyl gallate)\b"), BLACK),
@@ -332,6 +382,7 @@ _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bsodium\s+nitr(ite|ate)\b"), BLACK),
     # Vitamins and minerals before anything else can claim them, so
     # "iron amino acid complex" is not read as a protein source.
+    (re.compile(r"\bflavou?rs?\b|\bflavou?ring\b"), YELLOW),  # a flavour is not the meat it is named after
     (re.compile(r"\bvitamin\b|\bsupplement\b|\bamino acid complex\b"
                 r"|\bproteinate\b|\bsulfate\b|\bsulphate\b|\bphosphate\b"
                 r"|\bchloride\b|\bcarbonate\b|\boxide\b|\bselenite\b"
@@ -345,6 +396,7 @@ _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bfish meal\b"), RED),
     (re.compile(r"\bmeal\b"), None),      # resolved by _classify_meal
     (re.compile(r"by-?\s?products?\b"), None),  # resolved by _named_byproduct
+    (re.compile(r"\bderivatives?\b"), None),    # EU wording for by-products
 ]
 
 _WS = re.compile(r"\s+")

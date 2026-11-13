@@ -58,9 +58,9 @@ def text_cells(html: str) -> list[str]:
 _PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
 
 ANALYSIS_LABELS = {
-    "protein_pct": ("โปรตีน", "protein"),
-    "fat_pct": ("ไขมัน", "fat"),
-    "fiber_pct": ("กาก", "เยื่อใย", "fiber", "fibre"),
+    "protein_pct": ("โปรตีน", "protein", "crude protein"),
+    "fat_pct": ("ไขมัน", "fat", "crude fat"),
+    "fiber_pct": ("กาก", "เยื่อใย", "fiber", "fibre", "crude fiber", "crude fibre"),
     "moisture_pct": ("ความชื้น", "moisture"),
 }
 
@@ -97,7 +97,7 @@ def split_thai_panel(raw: str) -> str:
     ("chicken meal"). Parenthesised groups keep their inner spaces.
     """
     raw = re.sub(r"^(โดย)?ประกอบ(ไป)?ด้วย\s*", "", raw.strip().rstrip("."))
-    raw = re.sub(r"(^|[,\s])และ(?=\S)", r"", raw)  # "... และสารปรุงแต่งสี" -> last item
+    raw = re.sub(r"(^|[,\s])และ(?=\S)", r"\1", raw)  # "... และสารปรุงแต่งสี" -> last item
     if "," in raw or "،" in raw:
         return raw
     out, depth, buf = [], 0, []
@@ -238,9 +238,54 @@ def purina_product(url: str) -> dict | None:
     }
 
 
+# ----------------------------------------------------------------- Orijen ---
+# Orijen's country selector sends Thailand to the APAC site, so this is the
+# label Champion publishes for the region Thai stock is sold under.
+
+ORIJEN = "https://apac.orijenpetfoods.com"
+
+
+def orijen_urls() -> list[str]:
+    urls = set()
+    for listing in ("/en/cats/cat-food", "/en/dogs/dog-food"):
+        html = fetch(ORIJEN + listing)
+        urls |= {ORIJEN + u for u in re.findall(r'href="(/en/(?:cats/cat|dogs/dog)-food/[^"]+\.html)"', html)}
+    return sorted(urls)
+
+
+def orijen_product(url: str) -> dict | None:
+    html = fetch(url)
+    cells = text_cells(html)
+    h1 = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", html)
+    name = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", h1.group(1)))).strip() if h1 else ""
+    panel = ""
+    for i, c in enumerate(cells):
+        if c == "Ingredients" and i + 1 < len(cells) and cells[i + 1].count(",") >= 5:
+            # Orijen writes the panel in lower case; the parser reads a run of
+            # 3+ lower-case words as prose and drops it ("raw whole herring",
+            # "whole red lentils" — 25 of 42 rows). Title-case it, as labels are.
+            panel = re.sub(r"\b([a-z])", lambda m: m.group(1).upper(), cells[i + 1])
+            break
+    ga = analysis_from_cells(cells)
+    if not name or not panel:
+        return None
+    hay = (name + url).lower()
+    return {
+        "brand": "Orijen",
+        "name_th": re.sub(r"(?<=\S)(Dry (Cat|Dog) Food)$", r" \1", name if name.lower().startswith("orijen") else f"ORIJEN {name}"),
+        "source_url": url,
+        "animal": "cat" if "/cats/" in url else "dog",
+        "life_stage": "puppy" if ("kitten" in hay or "puppy" in hay) else ("senior" if "senior" in hay else "adult"),
+        "sub_category": "dry_food",
+        "panel_raw": panel,
+        "analysis": ga,
+    }
+
+
 SITES = {
     "whiskas": (whiskas_urls, whiskas_product),
     "purina": (purina_urls, purina_product),
+    "orijen": (orijen_urls, orijen_product),
 }
 
 
@@ -279,9 +324,17 @@ def apply(site: str, checkpoint: Path) -> None:
     by_url = {f.get("source_url", "").rstrip("/"): f for f in foods}
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     filled = added = kept = 0
+    # labels_<site>_aliases.json: {official-page slug: existing record's source_url},
+    # written by hand after checking the names, for products a shop already
+    # put in the catalogue. Fills that record instead of adding a duplicate.
+    alias_file = checkpoint.with_name(f"labels_{site}_aliases.json")
+    aliases: dict[str, str] = json.loads(alias_file.read_text(encoding="utf-8")) if alias_file.exists() else {}
     for p in pages:
         fields = to_fields(p)
         cur = by_url.get(p["source_url"].rstrip("/"))
+        page_slug = p["source_url"].rstrip("/").rsplit("/", 1)[-1].removesuffix(".html")
+        if cur is None and page_slug in aliases:
+            cur = by_url.get(aliases[page_slug].rstrip("/"))
         if cur is None:
             rec = {
                 "id": f"{site}-{slug(p['name_th'])}",
@@ -298,7 +351,10 @@ def apply(site: str, checkpoint: Path) -> None:
             added += 1
             continue
         changed = False
-        if fields["ingredients"] and len(fields["ingredients"]) > len(cur.get("ingredients") or []):
+        # A panel this scraper wrote from the same page is ours to refresh
+        # (parser fixes); anything else is only ever replaced by a longer one.
+        ours = cur.get("ingredients_source") == fields["ingredients_source"]
+        if fields["ingredients"] and (ours or len(fields["ingredients"]) > len(cur.get("ingredients") or [])):
             for k in ("ingredients", "ingredients_source", "green_count", "yellow_count", "red_count",
                       "black_count", "neutral_count", "unknown_count", "ing_total"):
                 cur[k] = fields[k]
