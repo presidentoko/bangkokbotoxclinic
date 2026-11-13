@@ -82,6 +82,7 @@ function coreEntries(locale: Locale): MetadataRoute.Sitemap {
   out.push(entry(`${L}/ingredient`, 0.7, "monthly"));
   out.push(entry(`${L}/methodology`, 0.6, "monthly"));
   out.push(entry(`${L}/review-trust`, 0.7, "monthly"));
+  out.push(entry(`${L}/check`, 0.7, "monthly"));
   // OEM 견적 요청 — 이 사이트에서 유일하게 상업적 의도가 분명한 표면이다
   // (키워드 플래너의 รับผลิตอาหารเสริม 입찰가 상한이 ฿171). 랭킹 페이지보다
   // 우선순위를 낮게 두지 않는다.
