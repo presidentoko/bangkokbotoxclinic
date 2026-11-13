@@ -246,6 +246,20 @@ def _call(method: str, fields: dict, files: "dict[str, Path] | None" = None) -> 
         return json.loads(r.read())
 
 
+CHECK_PAGE = "https://bangkokfillers.com/th/check"
+
+
+def add_check_hint(caption: str) -> str:
+    """Invite people to score the product they use that is not in the rankings.
+
+    Only added while /th/check answers 200: a caption that points at a 404 is
+    worse than none (same rule as the review-trust sets).
+    """
+    if "/check" in caption or not url_live(CHECK_PAGE):
+        return caption
+    return caption.rstrip("\n") + "\n\nใช้สินค้าที่ไม่อยู่ในอันดับ? วางรายการส่วนผสมที่ bangkokfillers.com/th/check ดูคะแนนได้เลย\n"
+
+
 def send(files: list[Path], caption: str, title: str, folder: Path) -> None:
     _call("sendMessage", {"chat_id": CHAT_ID, "text":
           f"📌 오늘 올릴 카드뉴스 ({len(files)}장)\n주제: {title}\n\n"
@@ -286,6 +300,7 @@ def main(argv: list[str]) -> None:
             raise SystemExit("no topic has 3 products left outside the repeat window")
         slides, caption, keys, title = built
         key = TOPICS[idx][0]
+    caption = add_check_hint(caption)
     d = mc.ROOT / "out" / today.isoformat() / key
     files = render(slides, d)
     (d / "caption.txt").write_text(caption, encoding="utf-8")
