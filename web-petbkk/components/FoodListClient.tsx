@@ -7,6 +7,7 @@ import { useLoadMoreSentinel } from '@/hooks/useLoadMoreSentinel'
 import type { Animal, LifeStage, PetProfile, PetFoodLight } from '@/lib/types'
 import FoodCard from '@/components/FoodCard'
 import RecentFoods from '@/components/RecentFoods'
+import BrandRequestButton from '@/components/BrandRequestButton'
 import Link from 'next/link'
 
 function BestPicksStrip({ animal }: { animal?: Animal }) {
@@ -284,6 +285,7 @@ export default function FoodListClient() {
           <p className="text-4xl mb-3">🔍</p>
           <p className="text-gray-400">ไม่พบอาหารที่ตรงกับเงื่อนไข</p>
           <p className="text-sm text-gray-300 mt-1">ลองเปลี่ยนตัวกรองหรือคำค้นหา</p>
+          {query.trim() && <BrandRequestButton query={query} />}
         </div>
       )}
     </>

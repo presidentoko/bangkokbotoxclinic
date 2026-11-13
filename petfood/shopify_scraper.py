@@ -5,7 +5,8 @@ Brands: Merrick, Instinct, Open Farm, Ziwi Peak, Nulo, Rawz, Orijen (Chewy Shopi
 Run: python -m petfood.shopify_scraper
 """
 from __future__ import annotations
-import json, re, time
+import json
+import re, time
 from pathlib import Path
 import urllib.request, urllib.error
 
@@ -118,10 +119,24 @@ def _life_stage(t: str) -> str:
     return "adult"
 
 
+_CAT_WORD = re.compile(r"\b(cats?|kittens?|feline)\b", re.I)
+_DOG_WORD = re.compile(r"\b(dogs?|pupp(y|ies)|canine)\b", re.I)
+
+
 def _detect_animal(tags: list[str], title: str, default: str) -> str:
-    combined = " ".join(tags + [title]).lower()
-    if "cat" in combined or "kitten" in combined or "feline" in combined: return "cat"
-    if "dog" in combined or "puppy" in combined or "canine" in combined: return "dog"
+    """The product's own title first, whole words only, then its tags.
+
+    This used to test tags and title as one string with substring matching,
+    cat first — so any tag containing "cat" (store-wide tags, "category",
+    "catalog") turned dog kibble into cat food. 153 Open Farm and Stella &
+    Chewy's dog products were listed on /food/cat that way (fixed 2026-11-13).
+    """
+    for text in (title, " ".join(tags)):
+        cat, dog = bool(_CAT_WORD.search(text)), bool(_DOG_WORD.search(text))
+        if cat != dog:
+            return "cat" if cat else "dog"
+        if cat and dog:
+            return default
     return default
 
 

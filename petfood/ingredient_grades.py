@@ -106,6 +106,9 @@ GREEN_TERMS: set[str] = {
     "ไก่", "เนื้อไก่", "เนื้อไก่สด", "ผงเนื้อไก่", "อกไก่",
     "ปลาแซลมอน", "เนื้อปลาแซลมอน", "น้ำมันปลาแซลมอน",
     "ปลาทูน่า", "เนื้อปลาทูน่า", "ผงปลาทูน่า",
+    "ปลาทู", "กุ้ง", "ปลาเนื้อขาว", "ตับวัว", "เนื้อปลาแพนกาเซียส",
+    "ปลาซาร์ดีน", "ปลาแมคเคอเรล", "นํ้ามันปลา", "เวย์โปรตีน", "ทูน่าป่น", "ทูน่า", "ปลาอบแห้ง",
+    "กรีนบีน", "สวีทโปเตโต้", "มันหวาน", "ผักโขมอบแห้ง", "ผักโขม", "สาหร่ายวากาเมะ",  # whiskas.co.th 2026-11-13
     "เนื้อวัว", "เนื้อแกะ", "เนื้อหมู", "เนื้อเป็ด", "เนื้อไก่งวง",
     "ตับไก่", "ตับวัว", "ตับแกะ", "หัวใจไก่", "ไข่", "ไข่ทั้งฟอง", "ผงไข่",
     "น้ำมันปลา", "น้ำมันไก่", "น้ำมันแซลมอน",
@@ -190,6 +193,11 @@ YELLOW_TERMS: set[str] = {
     # but this is a flavour coating rather than a protein source.
     "เนื้อสัตว์ปีกไฮโดรไลส์", "ตับสัตว์ปีกไฮโดรไลส์", "ตับสัตว์ปีกไฮโดรไลซ์",
     "สัตว์ปีกป่นไฮโดรไลส์", "วิตามินสัตว์ปีกป่นไฮโดรไลส์",
+    # whiskas.co.th panels (2026-11-13)
+    "เจลลี่ผง", "รำสกัดน้ำมัน", "พลาสมาผง", "ซูริมิ", "ปูอัด", "นมผง",
+    "กลูเตนข้าวสาลี", "สารเพิ่มความข้น", "แป้งมันสำปะหลังดัดแปร",
+    "ผงโบนิโตะ", "ผงโนบิโตะ", "เจลลีผง", "เยื่อบีท", "เยื่อใยจากหัวบีท",
+    "บริวเวอร์ไรซ์", "มะเขือเทศผง", "กัมกัวร์", "ข้าวสาลีเมล็ด", "โปรตีนถั่ว", "ชิคโครี่",
 }
 
 # Recognised, but carries no quality signal either way. Excluded from the
@@ -248,6 +256,8 @@ NEUTRAL_TERMS: set[str] = {
     # Emulsifiers and preservation
     "กรดไขมันชนิดโมโนกรีเซอไรด์และไดกรีเซอไรด์",
     "โมโนและไดกลีเซอร์ไรด์", "โทโคฟีรอลผสม", "สารสกัดจากโรสแมรี่",
+    # whiskas.co.th panels (2026-11-13)
+    "ใยอาหาร", "โคลอสตรุ้ม", "โคลอสตรุม", "สารสกัดจากชาเขียว", "อินนูลิน", "ฟรุกโตโอลิโกแซคคาไรด์", "สารสกัดจากยัคคา", "น้ำ", "น้ำเกรวี่", "กลูโคซามีน", "คอนดรอยติน", "คอลลาเจนไก่ไฮโดรไลเซท", "กรดอะมิโน", "สารเพิ่มความหนืด", "วัตถุเจือปนอาหาร", "อินูลิน", "นมน้ำเหลือง", "คอลอสตุ้ม", "คอลอสตรัม", "กรดอินทรีย์",
 }
 
 RED_TERMS: set[str] = {
@@ -301,6 +311,21 @@ BLACK_TERMS: set[str] = {
 
 # Regex families, applied after exact lookup. Ordered worst-first.
 _PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    # Thai label forms (whiskas.co.th, 2026-11-13). These must resolve before
+    # the containment fallback below, which does plain substring matching for
+    # Thai (no word breaks): "ผลพลอยได้จากไก่" contains "ไก่" and would come
+    # out green, "สารปรุงแต่งรสปลาทูน่า" contains "ปลาทูน่า" likewise.
+    (re.compile(r"^โซเดีย[มว]ไนไ[ตท]ร[ตท]์"), BLACK),          # sodium nitrite, all three spellings seen
+    (re.compile(r"^(สีผสมอาหาร|สารปรุงแต่งสี|สารแต่งสี).*จากธรรมชาติ"), YELLOW),  # natural colouring
+    (re.compile(r"^(สีผสมอาหาร|สารปรุงแต่งสี|สารแต่งสี)"), BLACK),  # unnamed colouring = "added color"
+    (re.compile(r"^ผลพลอยได้จาก(สัตว|เนื้อสัตว์|สุกร|ปลา$)"), RED),     # undeclared species; สุกร was already red in RED_TERMS     # undeclared species
+    (re.compile(r"^ผลพลอยได้จาก"), YELLOW),                    # declared: ไก่, ปลาทู, ปลาซาร์ดีน…
+    (re.compile(r"^ขนสัตว์ปีก.*ไฮโดรไล"), RED),                 # hydrolysed feather
+    (re.compile(r"^แอนิมอลไฮโดรไล|^แอนิมอลไดเจสท์|^แอนนิมอลไดเจสต์|^แอนิมอลไดเจสต์|^สัตว์ปีกผ่านกระบวนการย่อย|^น้ำมันสัตว์ปีก"), RED),  # "animal/poultry digest", unnamed fat
+    (re.compile(r"^(สารปรุงแต่ง(กลิ่น)?รส|สารแต่งรส|สารเพิ่มรสชาติ|กลิ่นรส|ชิคเก้นไดเจสต์)"), YELLOW),  # "flavor", named digest
+    (re.compile(r"^(เครื่องใน|โครง|เนื้อเลาะโครง|หนัง)(ไก่|ปลา|วัว|สัตว์ปีก)"), YELLOW),  # named offal/frames/skin
+    (re.compile(r"^วิตามิน|^แร่ธาตุ|ฟอสเฟต$|ไฮโดรคลอไรด์$|^สารต้านอนุมูลอิสระ|^สารถนอม|^สารกันเสีย"
+                r"|^สารให้ความคงตัว|^ใยอาหาร|^กรดอ|^แบคทีเรีย|^บาซิล|^กลีเซอ[รร]?[ิอ]?[ลร]โมโนสเตีย"), NEUTRAL),
     (re.compile(r"\b(bha|bht|ethoxyquin|tbhq|propyl gallate)\b"), BLACK),
     (re.compile(r"\bartificial\s+(color|colour|flavor|flavour)"), BLACK),
     (re.compile(r"\bfd&c\b|\b(red|yellow|blue)\s*(40|5|6|1|2)\b"), BLACK),
