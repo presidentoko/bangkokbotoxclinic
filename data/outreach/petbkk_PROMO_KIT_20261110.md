@@ -9,7 +9,7 @@
 | "의사 실력" 언급 비율 | 상위 6.4% vs 하위 6.3% → 평점을 가르지 못함 |
 | 부정 리뷰에 병원이 답한 비율 | 1,768건 중 330건 (18.7%) |
 | 부정 리뷰에 한 번도 답하지 않은 병원 | 667곳 중 363곳 |
-| 불만 1위 | 가격 (부정 리뷰의 14.6%) |
+| 불만 1위 | 가격 (1~3성 리뷰 2,135건의 14.6%) |
 | 외국어 리뷰 비중 | 푸켓 12.2%, 치앙마이 7.5%, 방콕 2.6% |
 
 ## 순서
@@ -85,7 +85,7 @@ Pattaya and Phuket. We read 19,022 Google reviews of 795 clinics and counted wha
 - Reviews of the highest-rated clinics mention cleanliness 22.3% of the time, vs 10.7% at the lowest-rated.
 - "Skilled vet" barely differs: 6.4% vs 6.3%. Star ratings track the waiting room more than the treatment.
 - Clinics answered 330 of 1,768 negative reviews (18.7%); 363 of 667 clinics never answered one.
-- Price is the top complaint (14.6% of negative reviews).
+- Price is the top complaint (14.6% of 2,135 one-to-three-star reviews).
 
 Limits: Google reviews only, collected through October 2026; we did not assess clinical quality.
 Method and full tables: https://www.thailandpethub.com/hospital/report

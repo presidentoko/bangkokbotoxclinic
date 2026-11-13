@@ -1,6 +1,6 @@
-"""ThailandPetHub: one card-news carousel a day, sent to Telegram for the operator to post.
+"""ThailandPetHub: three card-news carousels a day (morning / noon / evening), sent to Telegram for the operator to post.
 
-    PYTHONPATH=. python web-petbkk/scripts/social_daily.py            # build + send today's post
+    PYTHONPATH=. python web-petbkk/scripts/social_daily.py --slot=noon  # build + send (morning|noon|evening)
     PYTHONPATH=. python web-petbkk/scripts/social_daily.py --no-send  # build only
     PYTHONPATH=. python web-petbkk/scripts/social_daily.py --list     # show the rotation
 
@@ -57,6 +57,8 @@ ANIMALS = {  # key: (Thai, hashtags)
     "bird": ("นก", "#นกแก้ว #หมอนก #คนเลี้ยงนก"),
     "reptile": ("เต่า / สัตว์เลื้อยคลาน", "#เต่า #หมอเต่า #สัตว์เลื้อยคลาน"),
     "rodent": ("แฮมสเตอร์ / หนู / เม่นแคระ", "#แฮมสเตอร์ #เม่นแคระ #หมอสัตว์เล็ก"),
+    "sugarglider": ("ชูการ์ไกลเดอร์", "#ชูการ์ไกลเดอร์ #ชูก้า #sugarglider"),
+    "exotic": ("สัตว์พิเศษ", "#สัตว์เลี้ยงพิเศษ #exoticpet #หมอสัตว์พิเศษ"),
 }
 BASE_TAGS = "#โรงพยาบาลสัตว์ #สัตวแพทย์ #คนเลี้ยงสัตว์ #thailandpethub"
 
@@ -184,14 +186,100 @@ def replies_set(pub, signals, lic, report):
     return slides, caption, "부정리뷰 답변률"
 
 
-TOPICS = (
-    [("report_clean", lambda d: clean_set(*d))]
-    + [(f"open24_{c}", (lambda c: lambda d: open24_set(c, *d[:3]))(c)) for c in ("bangkok", "chiangmai")]
-    + [(f"animal_{a}", (lambda a: lambda d: animal_set(a, *d[:3]))(a)) for a in ("rabbit", "reptile")]
-    + [("report_replies", lambda d: replies_set(*d))]
-    + [(f"open24_{c}", (lambda c: lambda d: open24_set(c, *d[:3]))(c)) for c in ("pattaya", "phuket")]
-    + [(f"animal_{a}", (lambda a: lambda d: animal_set(a, *d[:3]))(a)) for a in ("bird", "rodent")]
-)
+def complaints_set(pub, signals, lic, report):
+    n = report["sample"]
+    items = [(c["th"], f'{c["reviews"]:,} รีวิว', f'{c["pct"]}%') for c in report["complaints"]]
+    slides = [
+        (f'<div class="kicker">รีวิว 1–3 ดาว {n["low"]:,} รีวิว</div><h1>คนบ่นเรื่อง<br><em>อะไร</em>มากที่สุด?</h1>'
+         f'<div class="lead">อ่านรีวิว Google ของโรงพยาบาลสัตว์ {n["clinics"]:,} แห่ง แล้วนับเรื่องที่ถูกบ่น</div><div class="grow"></div>', ""),
+        (f'<h2>สัดส่วนในรีวิว 1–3 ดาว</h2>{rows(items)}<div class="lead">อันดับ 1 คือราคา — ถามค่าใช้จ่ายรวมก่อนเริ่มรักษาทุกครั้ง</div><div class="grow"></div>', ""),
+        cta("/hospital/report", f"นับจากรีวิว Google เก็บถึง {report['built']} หนึ่งรีวิวอาจบ่นได้หลายเรื่อง"),
+    ]
+    top = report["complaints"][0]
+    caption = (f"รีวิว 1–3 ดาวของโรงพยาบาลสัตว์ บ่นเรื่องอะไรมากที่สุด? 💸\nอันดับ 1: {top['th']} ({top['pct']}%)\n"
+               f"{SITE}/hospital/report\n\n#ค่ารักษาสัตว์ {BASE_TAGS}")
+    return slides, caption, "불만 1위=가격"
+
+
+def praise_set(pub, signals, lic, report):
+    n = report["sample"]
+    items = [(c["th"], f'{c["reviews"]:,} รีวิว', f'{c["pct"]}%') for c in report["praise"]]
+    slides = [
+        (f'<div class="kicker">รีวิวดี {n["high"]:,} รีวิว</div><h1>เจ้าของสัตว์<br><em>ชม</em>คลินิก<br>เรื่องอะไร?</h1>'
+         f'<div class="lead">รีวิว 4–5 ดาวของโรงพยาบาลสัตว์ {n["clinics"]:,} แห่ง</div><div class="grow"></div>', ""),
+        (f'<h2>สัดส่วนในรีวิวดี</h2>{rows(items[:3])}<div class="grow"></div>', ""),
+        (f'<h2>ต่อ</h2>{rows(items[3:])}<div class="lead">“หาย/อาการดีขึ้น” ถูกพูดถึงน้อยที่สุด — ดาวสะท้อนประสบการณ์ในคลินิกมากกว่าผลการรักษา</div><div class="grow"></div>', ""),
+        cta("/hospital/report", f"นับจากรีวิว Google เก็บถึง {report['built']}"),
+    ]
+    caption = (f"คนชมโรงพยาบาลสัตว์เรื่องอะไรมากที่สุด? 🐶🐱\nอ่านรีวิวดี {n['high']:,} รีวิว\n{SITE}/hospital/report\n\n{BASE_TAGS}")
+    return slides, caption, "칭찬 순위"
+
+
+def cities_set(pub, signals, lic, report):
+    c = report["cities"]
+    items = [(CITY_TH[k], f'{v["clinics"]} แห่ง · ตอบรีวิวติดลบ {v["negative_replied"]}%', f'⭐ {v["median_rating"]}')
+             for k, v in c.items() if k in CITY_TH]
+    fx = [(CITY_TH[k], "ของรีวิวทั้งหมด", f'{v["foreign_share"]}%')
+          for k, v in sorted(c.items(), key=lambda x: -x[1]["foreign_share"]) if k in CITY_TH]
+    slides = [
+        (f'<div class="kicker">4 เมือง</div><h1>โรงพยาบาลสัตว์<br>แต่ละเมือง<br><em>ต่างกันยังไง?</em></h1>'
+         f'<div class="lead">ดาวกลาง (median) การตอบรีวิวติดลบ และสัดส่วนรีวิวภาษาต่างประเทศ</div><div class="grow"></div>', ""),
+        (f'<h2>ดาวกลาง & การตอบรีวิว</h2>{rows(items)}<div class="grow"></div>', ""),
+        (f'<h2>รีวิวภาษาต่างประเทศ</h2>{rows(fx)}<div class="grow"></div>', ""),
+        cta("/hospital/report", f"นับจากรีวิว Google เก็บถึง {report['built']}"),
+    ]
+    caption = (f"โรงพยาบาลสัตว์ กรุงเทพฯ เชียงใหม่ พัทยา ภูเก็ต ต่างกันยังไง? 🗺️\n{SITE}/hospital/report\n\n{BASE_TAGS}")
+    return slides, caption, "도시별 비교"
+
+
+def licence_set(pub, signals, lic, report):
+    by = {}
+    for hid in lic:
+        h = pub.get(hid)
+        if h:
+            by[h["city"]] = by.get(h["city"], 0) + 1
+    items = [(CITY_TH[k], "พบชื่อในทะเบียนกรมปศุสัตว์", f"{v} แห่ง")
+             for k, v in sorted(by.items(), key=lambda x: -x[1]) if k in CITY_TH]
+    total = sum(by.values())
+    slides = [
+        (f'<div class="kicker">ก่อนพาน้องไปรักษา</div><h1>คลินิกนี้<br>มี<em>ใบอนุญาต</em>ไหม?</h1>'
+         f'<div class="lead">สถานพยาบาลสัตว์ทุกแห่งต้องมีใบอนุญาตตาม พ.ร.บ.สถานพยาบาลสัตว์ พ.ศ. 2533 — เราจับคู่กับทะเบียนได้ {total} แห่ง</div><div class="grow"></div>', ""),
+        (f'<h2>เช็กเองได้ 3 ขั้น</h2><div class="steps">'
+         f'<div class="step"><div class="n">1</div><div>ดูใบอนุญาตที่ติดในคลินิก — มีเลขที่ใบอนุญาต</div></div>'
+         f'<div class="step"><div class="n">2</div><div>เทียบกับทะเบียนกรมปศุสัตว์ (ชื่อที่จดทะเบียนอาจต่างจากชื่อป้าย)</div></div>'
+         f'<div class="step"><div class="n">3</div><div>ถ้าต้องฝากนอน ถามว่าคลินิกรับสัตว์ค้างคืนได้ไหม</div></div>'
+         f'</div><div class="grow"></div>', ""),
+        (f'<h2>จับคู่ได้แล้ว</h2>{rows(items)}<div class="lead">ไม่พบชื่อ ≠ ไม่มีใบอนุญาต — ชื่อที่จดทะเบียนมักต่างจากชื่อร้าน</div><div class="grow"></div>', ""),
+        cta("/hospital/license", "ค้นหาชื่อคลินิกหรือเลขใบอนุญาตได้ในหน้าเดียว"),
+    ]
+    caption = (f"คลินิกที่พาน้องไป มีใบอนุญาตไหม? 📋\nวิธีเช็กเอง + ค้นทะเบียน {total} แห่ง\n{SITE}/hospital/license\n\n#ใบอนุญาตสถานพยาบาลสัตว์ {BASE_TAGS}")
+    return slides, caption, "면허 확인법"
+
+
+SLOTS = {"morning": "아침", "noon": "점심", "evening": "저녁"}
+
+
+def A(a):
+    return (f"animal_{a}", lambda d: animal_set(a, *d[:3]))
+
+
+def O(c):
+    return (f"open24_{c}", lambda d: open24_set(c, *d[:3]))
+
+
+def R(k, f):
+    return (k, lambda d: f(*d))
+
+
+# Interleaved so the three posts of one day are three different kinds of card.
+TOPICS = [
+    O("bangkok"), R("report_clean", clean_set), A("rabbit"),
+    R("licence", licence_set), A("reptile"), O("chiangmai"),
+    R("report_replies", replies_set), O("pattaya"), A("bird"),
+    A("rodent"), R("report_complaints", complaints_set), O("phuket"),
+    R("report_cities", cities_set), A("sugarglider"), R("report_praise", praise_set),
+    A("exotic"),
+]
 
 
 def render(slides, d: Path) -> list[Path]:
@@ -212,9 +300,9 @@ def render(slides, d: Path) -> list[Path]:
     return files
 
 
-def send(files, caption, title, folder):
+def send(files, caption, title, folder, slot):
     _call("sendMessage", {"chat_id": CHAT_ID, "text":
-          f"🐾 ThailandPetHub 오늘 카드뉴스 ({len(files)}장)\n주제: {title}\n\n"
+          f"🐾 ThailandPetHub {SLOTS[slot]} 카드뉴스 ({len(files)}장)\n주제: {title}\n\n"
           f"사진 저장 → 인스타·틱톡·페북 페이지에 순서대로, 아래 메시지를 캡션으로.\n\nPC 폴더: {folder}"})
     _call("sendMediaGroup", {"chat_id": CHAT_ID, "media": [{"type": "photo", "media": f"attach://p{i}"} for i in range(len(files))]},
           {f"p{i}": f for i, f in enumerate(files)})
@@ -228,8 +316,11 @@ def main(argv):
         for i, (k, _) in enumerate(TOPICS):
             print(("-> " if i == st["next"] % len(TOPICS) else "   ") + k)
         return
-    if any(h["date"] == today for h in st["history"]) and "--force" not in argv:
-        print("already built today; pass --force")
+    slot = next((a.split("=", 1)[1] for a in argv if a.startswith("--slot=")), "morning")
+    if slot not in SLOTS:
+        raise SystemExit(f"--slot must be one of {list(SLOTS)}")
+    if any(h["date"] == today and h.get("slot", "morning") == slot for h in st["history"]) and "--force" not in argv:
+        print(f"{slot} already sent today; pass --force")
         return
     pub, signals, report, lic = load()
     for step in range(len(TOPICS)):
@@ -241,15 +332,15 @@ def main(argv):
     else:
         raise SystemExit("no topic could be built")
     slides, caption, title = built
-    d = OUT / today / key
+    d = OUT / today / f"{slot}_{key}"
     files = render(slides, d)
     (d / "caption.txt").write_text(caption, encoding="utf-8")
     print(key, len(files), "slides ->", d)
     if "--no-send" in argv:
         return
-    send(files, caption, title, d)
+    send(files, caption, title, d, slot)
     st["next"] = idx + 1
-    st["history"].append({"date": today, "topic": key})
+    st["history"].append({"date": today, "slot": slot, "topic": key})
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
     print("sent to Telegram")
 
