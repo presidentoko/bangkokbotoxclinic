@@ -1,7 +1,9 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "thaigle-apex",
+  "account_id": "daa1f2fa5f8f504d6a699087cdf17bf6",
   "main": "worker.js",
   "compatibility_date": "2026-08-01",
+  "routes": [{ "pattern": "thaigle.com/*", "zone_id": "046c7217b0bfc37465fbf0f506e57af7" }],
   "workers_dev": false
 }

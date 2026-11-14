@@ -124,7 +124,10 @@ walk(
 const byPattern = new Map();
 for (const [route, type] of Object.entries(typedBodies)) {
   const leaf = route.split("/").pop();
-  const pattern = route === "/" + leaf ? route : "/*/" + leaf;
+  // Only the OG cards get a wildcard: they share a leaf name across hundreds
+  // of routes. Anything else stays exact — `/*/spa` (from /badge-data/spa)
+  // would also match the /activities/spa page and serve it as JSON.
+  const pattern = leaf === "opengraph-image" ? (route === "/" + leaf ? route : "/*/" + leaf) : route;
   if (byPattern.has(pattern) && byPattern.get(pattern) !== type) {
     throw new Error(`${pattern}: mixed content types ${byPattern.get(pattern)} / ${type}`);
   }

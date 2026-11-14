@@ -5,6 +5,7 @@
   //   npx next build && node scripts/cf-export.mjs && npx wrangler deploy
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "thaigle-cf",
+  "account_id": "daa1f2fa5f8f504d6a699087cdf17bf6",
   "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-08-01",
   "assets": {
@@ -14,5 +15,8 @@
     "not_found_handling": "404-page"
   },
   "triggers": { "crons": ["0 21 * * *"] },
-  "workers_dev": true
+  "routes": [{ "pattern": "www.thaigle.com/*", "zone_id": "046c7217b0bfc37465fbf0f506e57af7" }],
+  // Off: a *.workers.dev copy of the whole site is a duplicate host Google
+  // can index (same trap as the old *.vercel.app aliases).
+  "workers_dev": false
 }
