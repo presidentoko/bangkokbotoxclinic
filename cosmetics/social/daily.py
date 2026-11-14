@@ -269,6 +269,20 @@ def send(files: list[Path], caption: str, title: str, folder: Path) -> None:
     _call("sendMediaGroup", {"chat_id": CHAT_ID, "media": media},
           {f"p{i}": f for i, f in enumerate(files)})
     _call("sendMessage", {"chat_id": CHAT_ID, "text": caption})
+    video, meta = folder / "short.mp4", folder / "short.txt"
+    if video.exists() and meta.exists():
+        _call("sendVideo", {"chat_id": CHAT_ID, "caption": "🎬 같은 내용의 쇼츠(15초, 무음) — YouTube Shorts·TikTok·릴스용. 소리는 앱에서."},
+              {"video": video})
+        _call("sendMessage", {"chat_id": CHAT_ID, "text": meta.read_text(encoding="utf-8")[:4000]})
+
+
+def make_short(folder: Path) -> None:
+    """A failed video must never block the carousel, so errors are printed, not raised."""
+    try:
+        from cosmetics.social import make_shorts
+        make_shorts.make(folder)
+    except BaseException as e:  # SystemExit from a missing ffmpeg included
+        print("short skipped:", e)
 
 
 def main(argv: list[str]) -> None:
@@ -305,6 +319,7 @@ def main(argv: list[str]) -> None:
     files = render(slides, d)
     (d / "caption.txt").write_text(caption, encoding="utf-8")
     print(key, len(files), "slides ->", d)
+    make_short(d)
     if "--no-send" not in argv:
         send(files, caption, title, d)
         print("sent to Telegram")
