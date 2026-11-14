@@ -1,13 +1,13 @@
 {
-  "generated": "2026-11-10",
-  "listing_count": 2830,
+  "generated": "2026-11-14",
+  "listing_count": 2956,
   "sources": [
     {
       "id": "usedbrand88",
       "label": "UsedBrand88",
       "url": "https://usedbrand88.com",
       "focus": "handbags",
-      "listings": 139,
+      "listings": 140,
       "ok": true,
       "complete": true,
       "buys": true,
@@ -29,7 +29,7 @@
       "label": "Time Thai by TAG",
       "url": "https://www.timethaibytag.com",
       "focus": "watches",
-      "listings": 57,
+      "listings": 58,
       "ok": true,
       "complete": true,
       "buys": true,
@@ -40,20 +40,20 @@
       "label": "Conrad Time",
       "url": "https://conradtime.com",
       "focus": "watches",
-      "listings": 635,
+      "listings": 648,
       "ok": true,
       "complete": true,
-      "buys": true,
-      "consigns": true
+      "buys": false,
+      "consigns": false
     },
     {
       "id": "pixiuwatch",
       "label": "Pixiu Watch",
       "url": "https://pixiuwatch.com",
       "focus": "watches",
-      "listings": 0,
-      "ok": false,
-      "complete": false,
+      "listings": 111,
+      "ok": true,
+      "complete": true,
       "buys": true,
       "consigns": false
     }
@@ -344,9 +344,9 @@
         }
       ],
       "family": {
-        "n": 50,
+        "n": 52,
         "min": 15900,
-        "median": 21900,
+        "median": 22400,
         "max": 59900,
         "label": "Speedy"
       }
@@ -422,6 +422,7 @@
     "rolex/submariner": {
       "sources": [
         "conradtime",
+        "pixiuwatch",
         "timethaibytag"
       ],
       "listings": [
@@ -475,7 +476,7 @@
         }
       ],
       "variant": {
-        "n": 101,
+        "n": 105,
         "min": 229000,
         "median": 429000,
         "max": 1649000
@@ -536,13 +537,13 @@
         }
       ],
       "variant": {
-        "n": 30,
+        "n": 32,
         "min": 249000,
-        "median": 414000,
+        "median": 424000,
         "max": 709000
       },
       "family": {
-        "n": 179,
+        "n": 188,
         "min": 139000,
         "median": 309000,
         "max": 999000,
@@ -551,7 +552,8 @@
     },
     "patek-philippe/nautilus-5711": {
       "sources": [
-        "conradtime"
+        "conradtime",
+        "pixiuwatch"
       ],
       "listings": [
         {
@@ -604,9 +606,9 @@
         }
       ],
       "family": {
-        "n": 9,
+        "n": 10,
         "min": 1189000,
-        "median": 2429000,
+        "median": 2459500,
         "max": 3459000,
         "label": "Nautilus"
       }
@@ -667,9 +669,9 @@
         }
       ],
       "family": {
-        "n": 17,
+        "n": 18,
         "min": 579000,
-        "median": 979000,
+        "median": 1014000,
         "max": 2449000,
         "label": "Royal Oak"
       }
@@ -711,13 +713,21 @@
           "source": "brandnamevoyage",
           "in_stock": true,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/05/CCC2602M3P134-324x324.jpg"
+        },
+        {
+          "title": "CHANEL\t  CLASSIC MINI FLAP BAG",
+          "price": 139900,
+          "url": "https://brandnamevoyage.com/product/chanel-classic-mini-flap-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/CCC2602M11P41-2-324x324.jpg"
         }
       ],
       "variant": {
-        "n": 4,
+        "n": 5,
         "min": 79900,
         "median": 99000,
-        "max": 139000
+        "max": 139900
       },
       "aliases": [
         {
@@ -856,9 +866,9 @@
         }
       ],
       "family": {
-        "n": 50,
+        "n": 52,
         "min": 15900,
-        "median": 21900,
+        "median": 22400,
         "max": 59900,
         "label": "Speedy"
       }
@@ -918,9 +928,9 @@
         }
       ],
       "family": {
-        "n": 50,
+        "n": 52,
         "min": 15900,
-        "median": 21900,
+        "median": 22400,
         "max": 59900,
         "label": "Speedy"
       }
@@ -980,9 +990,9 @@
         }
       ],
       "family": {
-        "n": 14,
+        "n": 15,
         "min": 19900,
-        "median": 26400,
+        "median": 27900,
         "max": 38900,
         "label": "Alma"
       }
@@ -1042,9 +1052,9 @@
         }
       ],
       "family": {
-        "n": 14,
+        "n": 15,
         "min": 19900,
-        "median": 26400,
+        "median": 27900,
         "max": 38900,
         "label": "Alma"
       }
@@ -1184,74 +1194,28 @@
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/05/CGG2602M3P136-324x324.jpg"
         },
         {
-          "title": "GUCCI OPHIDIA GG MINI BAG",
-          "price": 29900,
-          "url": "https://brandnamevoyage.com/product/gucci-ophidia-gg-mini-bag-7/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2025/10/CGG2503M10P61-324x324.png"
-        },
-        {
           "title": "GUCCI\tOPHIDIA GG SUPREME TOTE BAG",
           "price": 36900,
           "url": "https://brandnamevoyage.com/product/gucciophidia-gg-supreme-tote-bag/",
           "source": "brandnamevoyage",
           "in_stock": true,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/10/CGG2602M10P69-2-324x324.jpg"
+        },
+        {
+          "title": "GUCCI  \tOPHIDIA GG BOSTON BAG",
+          "price": 39900,
+          "url": "https://brandnamevoyage.com/product/gucci-ophidia-gg-boston-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/GG2602M11P43-2-324x324.jpg"
         }
       ],
       "family": {
         "n": 4,
         "min": 28900,
-        "median": 29900,
-        "max": 36900,
+        "median": 33400,
+        "max": 39900,
         "label": "Ophidia Gg"
-      }
-    },
-    "gucci/jackie-1961-small": {
-      "sources": [
-        "brandnamevoyage"
-      ],
-      "listings": [
-        {
-          "title": "GUCCI   JACKIE 1961 SMALL SHOULDER BAG",
-          "price": 34900,
-          "url": "https://brandnamevoyage.com/product/gucci-jackie-1961-small-shoulder-bag-5/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/05/GG2602M5P36-324x324.jpg"
-        },
-        {
-          "title": "GUCCI JACKIE1961 MINI SHOULDER BAG",
-          "price": 38900,
-          "url": "https://brandnamevoyage.com/product/gucci-jackie1961-mini-shoulder-bag/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2025/10/GG2501M10P90-324x324.jpg"
-        },
-        {
-          "title": "GUCCI  JACKIE 1961 SMALL SHOULDER BAG",
-          "price": 38900,
-          "url": "https://brandnamevoyage.com/product/gucci-jackie-1961-small-shoulder-bag-4/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": ""
-        },
-        {
-          "title": "GUCCI \tJACKIE NOTTE MINI CHAIN BAG",
-          "price": 59900,
-          "url": "https://brandnamevoyage.com/product/gucci-jackie-notte-mini-chain-bag/",
-          "source": "brandnamevoyage",
-          "in_stock": true,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CGG2602M9P77-2-324x324.jpg"
-        }
-      ],
-      "family": {
-        "n": 4,
-        "min": 34900,
-        "median": 38900,
-        "max": 59900,
-        "label": "Jackie"
       }
     },
     "prada/galleria-small": {
@@ -1594,6 +1558,7 @@
     "rolex/gmt-master-ii": {
       "sources": [
         "conradtime",
+        "pixiuwatch",
         "timethaibytag"
       ],
       "listings": [
@@ -1647,7 +1612,7 @@
         }
       ],
       "variant": {
-        "n": 91,
+        "n": 94,
         "min": 309000,
         "median": 579000,
         "max": 1299000
@@ -1716,6 +1681,7 @@
     "rolex/daytona": {
       "sources": [
         "conradtime",
+        "pixiuwatch",
         "timethaibytag"
       ],
       "listings": [
@@ -1748,7 +1714,7 @@
           "price": 529000,
           "url": "https://conradtime.com/shop/rolex/daytona-116523-black-diamond-dial-yellow-gold-two-tone-oyster-2002-40mm/",
           "source": "conradtime",
-          "in_stock": true,
+          "in_stock": false,
           "image": "https://conradtime.com/wp-content/uploads/2026/11/CT00846-Ref.116523-300x300.jpg"
         },
         {
@@ -1769,17 +1735,26 @@
         }
       ],
       "variant": {
-        "n": 54,
+        "n": 56,
         "min": 439000,
-        "median": 869000,
+        "median": 843500,
         "max": 3045000
       }
     },
     "cartier/santos-medium": {
       "sources": [
-        "conradtime"
+        "conradtime",
+        "pixiuwatch"
       ],
       "listings": [
+        {
+          "title": "Cartier Santos Large Model Steel W20073X8",
+          "price": 168000,
+          "url": "https://pixiuwatch.com/products/cartier-santos100-w20073x8-large-model-after-diamonds-secondhand",
+          "source": "pixiuwatch",
+          "in_stock": true,
+          "image": "https://cdn.shopify.com/s/files/1/0247/5871/4456/files/cartier-santos100-w20073x8-large-model-after-diamonds-secondhand_400x.jpg?v=1788509712"
+        },
         {
           "title": "Santos De WSSA0029 Silver Dial Stainless steel 2022 35mm.",
           "price": 189000,
@@ -1813,27 +1788,19 @@
           "image": "https://conradtime.com/wp-content/uploads/2024/10/CT2592-Ref.WSSA0030-300x300.jpg"
         },
         {
-          "title": "Santos WSSA0062 Green Dial Stainless steel 2024 47.5 x 39.8 mm.",
-          "price": 239000,
-          "url": "https://conradtime.com/shop/cartier/santos-wssa0062-green-dial-stainless-steel-2024-47-5-x-39-8-mm/",
-          "source": "conradtime",
+          "title": "Cartier Santos Dumont Black Lacquer",
+          "price": 229000,
+          "url": "https://pixiuwatch.com/products/cartier-santos-dumont-black-lacquer-4298-steel-secondhand",
+          "source": "pixiuwatch",
           "in_stock": true,
-          "image": "https://conradtime.com/wp-content/uploads/2025/10/CT2877-Ref.WSSA0062-300x300.jpg"
-        },
-        {
-          "title": "Santos 2960 Silver Dial Stainless steel 1996 29 mm.",
-          "price": 249000,
-          "url": "https://conradtime.com/shop/cartier/santos-2960-silver-dial-stainless-steel-1996-29-mm/",
-          "source": "conradtime",
-          "in_stock": false,
-          "image": "https://conradtime.com/wp-content/uploads/2026/06/CT00787-Ref.2960-300x300.jpg"
+          "image": "https://cdn.shopify.com/s/files/1/0247/5871/4456/files/cartier-santos-dumont-black-lacquer-4298-steel-secondhand_400x.jpg?v=1791003179"
         }
       ],
       "family": {
-        "n": 6,
-        "min": 189000,
+        "n": 9,
+        "min": 168000,
         "median": 229000,
-        "max": 249000,
+        "max": 548000,
         "label": "Santos"
       }
     },
@@ -1849,6 +1816,14 @@
           "source": "brandnamevoyage",
           "in_stock": true,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/CLV2601M7P16-2-324x324.jpg"
+        },
+        {
+          "title": "LOUIS VUITTON    ZIPPY COIN PURSE",
+          "price": 10900,
+          "url": "https://brandnamevoyage.com/product/louis-vuitton-zippy-coin-purse-3/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/LV2601M11P57-324x324.jpg"
         },
         {
           "title": "LOUIS VUITTON   ZIPPY COMPACT WALLET",
@@ -1881,18 +1856,10 @@
           "source": "brandnamevoyage",
           "in_stock": true,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2025/12/CLV2501M12P73-324x324.jpg"
-        },
-        {
-          "title": "LOUIS VUITTON\tZIPPY COIN PURSE",
-          "price": 13900,
-          "url": "https://brandnamevoyage.com/product/louis-vuittonzippy-coin-purse/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/08/LV2601M7P88-2-324x324.jpg"
         }
       ],
       "variant": {
-        "n": 15,
+        "n": 16,
         "min": 9900,
         "median": 14900,
         "max": 16900
@@ -1904,12 +1871,28 @@
       ],
       "listings": [
         {
+          "title": "LOUIS VUITTON\tWALLET",
+          "price": 7900,
+          "url": "https://brandnamevoyage.com/product/louis-vuittonwallet/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/LV2501M11P45-2-324x324.jpg"
+        },
+        {
           "title": "LOUIS VUITTON  CARD HOLDER",
           "price": 7900,
           "url": "https://brandnamevoyage.com/product/louis-vuitton-card-holder-4/",
           "source": "brandnamevoyage",
           "in_stock": false,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2025/11/LV2501M10P146-324x324.jpg"
+        },
+        {
+          "title": "LOUIS VUITTON   EMILIE WALLET",
+          "price": 8900,
+          "url": "https://brandnamevoyage.com/product/louis-vuitton-emilie-wallet-4/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/LV2601M11P56-2-324x324.jpg"
         },
         {
           "title": "LOUIS VUITTON  BRAZZA WALLET",
@@ -1928,32 +1911,16 @@
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/01/LV2501M12P85-324x324.png"
         },
         {
-          "title": "LOUIS VUITTON\tCARD HOLDER",
+          "title": "LOUIS VUITTON\tCLEMENCE WALLET",
           "price": 9900,
-          "url": "https://brandnamevoyage.com/product/louis-vuittoncard-holder/",
+          "url": "https://brandnamevoyage.com/product/louis-vuittonclemence-wallet-2/",
           "source": "brandnamevoyage",
           "in_stock": true,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/10/CLV2601M10P77-2-324x324.jpg"
-        },
-        {
-          "title": "LOUIS VUITTON  LONG WALLET",
-          "price": 9900,
-          "url": "https://brandnamevoyage.com/product/louis-vuitton-long-wallet1n-acanvas2009/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CLV2601M9P9-2-324x324.jpg"
-        },
-        {
-          "title": "LOUIS VUITTON  \tZIPPY LONG WALLET",
-          "price": 9900,
-          "url": "https://brandnamevoyage.com/product/louis-vuitton-zippy-long-wallet/",
-          "source": "brandnamevoyage",
-          "in_stock": true,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/CLV2601M7P16-2-324x324.jpg"
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/LV2601M11P58-324x324.jpg"
         }
       ],
       "variant": {
-        "n": 74,
+        "n": 81,
         "min": 7900,
         "median": 12900,
         "max": 29900
@@ -2014,9 +1981,9 @@
         }
       ],
       "variant": {
-        "n": 14,
+        "n": 15,
         "min": 14900,
-        "median": 20400,
+        "median": 19900,
         "max": 37900
       }
     },
@@ -2075,10 +2042,10 @@
         }
       ],
       "variant": {
-        "n": 6,
+        "n": 7,
         "min": 59900,
         "median": 109000,
-        "max": 109000
+        "max": 119000
       }
     },
     "audemars-piguet/royal-oak-15400": {
@@ -2137,11 +2104,57 @@
         }
       ],
       "family": {
-        "n": 17,
+        "n": 18,
         "min": 579000,
-        "median": 979000,
+        "median": 1014000,
         "max": 2449000,
         "label": "Royal Oak"
+      }
+    },
+    "loewe/puzzle-small-bag": {
+      "sources": [
+        "brandnamevoyage"
+      ],
+      "listings": [
+        {
+          "title": "LOEWE\tPUZZLE BAG",
+          "price": 39900,
+          "url": "https://brandnamevoyage.com/product/loewepuzzle-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/CLO2602M7P47-2-324x324.jpg"
+        },
+        {
+          "title": "LOEWE  PUZZLE EDGE BAG",
+          "price": 39900,
+          "url": "https://brandnamevoyage.com/product/loewe-puzzle-edge-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2025/12/LO2502M12P62-324x324.jpg"
+        },
+        {
+          "title": "LOEWE\tPUZZLE",
+          "price": 42900,
+          "url": "https://brandnamevoyage.com/product/loewepuzzle-2/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/LO2602M11P28-2-324x324.jpg"
+        },
+        {
+          "title": "LOEWE\tPUZZLE",
+          "price": 49900,
+          "url": "https://brandnamevoyage.com/product/loewepuzzle/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/06/CLO2602M6P101-324x324.png"
+        }
+      ],
+      "family": {
+        "n": 4,
+        "min": 39900,
+        "median": 41400,
+        "max": 49900,
+        "label": "Puzzle"
       }
     },
     "gucci/horsebit-1955-small-bag": {
@@ -2156,6 +2169,14 @@
           "source": "brandnamevoyage",
           "in_stock": true,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2025/12/CGG2502M12P205-324x324.jpg"
+        },
+        {
+          "title": "GUCCI  \tHORSEBIT 1955 SMALL SHOULDER BAG",
+          "price": 45900,
+          "url": "https://brandnamevoyage.com/product/gucci-horsebit-1955-small-shoulder-bag-29/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/CGG2603M11P33-324x324.jpg"
         },
         {
           "title": "GUCCI\tHORSEBIT 1955 SMALL SHOULDER BAG",
@@ -2182,30 +2203,22 @@
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/CGG2603M6P126-2-324x324.jpg"
         },
         {
-          "title": "GUCCI  HORSEBIT 1955 SMALL SHOULDER BAG",
+          "title": "GUCCI\tHORSEBIT 1955 SMALL SHOULDER BAG",
           "price": 49900,
-          "url": "https://brandnamevoyage.com/product/gucci-horsebit-1955-small-shoulder-bag-27/",
+          "url": "https://brandnamevoyage.com/product/guccihorsebit-1955-small-shoulder-bag-2/",
           "source": "brandnamevoyage",
           "in_stock": true,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/GG2602M7P16-2-324x324.jpg"
-        },
-        {
-          "title": "GUCCI   HORSEBIT 1955 SMALL SHOULDER BAG",
-          "price": 49900,
-          "url": "https://brandnamevoyage.com/product/gucci-horsebit-1955-small-shoulder-bag-18/",
-          "source": "brandnamevoyage",
-          "in_stock": true,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2025/11/GG2502M11P8-324x324.png"
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/CGG2602M11P26-2-324x324.jpg"
         }
       ],
       "variant": {
-        "n": 13,
+        "n": 15,
         "min": 29900,
-        "median": 52900,
+        "median": 49900,
         "max": 62900
       },
       "family": {
-        "n": 45,
+        "n": 48,
         "min": 14900,
         "median": 49900,
         "max": 68900,
@@ -2267,11 +2280,57 @@
         }
       ],
       "family": {
-        "n": 14,
+        "n": 15,
         "min": 11900,
         "median": 39900,
         "max": 72900,
         "label": "Noe"
+      }
+    },
+    "hermes/picotin-18": {
+      "sources": [
+        "brandnamevoyage"
+      ],
+      "listings": [
+        {
+          "title": "HERMES\tPICOTIN",
+          "price": 95900,
+          "url": "https://brandnamevoyage.com/product/hermespicotin-2/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CH2602M9P139-2-324x324.jpg"
+        },
+        {
+          "title": "HERMES\t PICOTIN LOCK 18 POCKETS",
+          "price": 96900,
+          "url": "https://brandnamevoyage.com/product/hermes-picotin-lock-18-pockets/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/CH2602M11P37-2-324x324.jpg"
+        },
+        {
+          "title": "HERMES\tPICOTIN",
+          "price": 99900,
+          "url": "https://brandnamevoyage.com/product/hermespicotin/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/08/CH2602M7P136-2-324x324.jpg"
+        },
+        {
+          "title": "HERMES\tPICOTIN",
+          "price": 159000,
+          "url": "https://brandnamevoyage.com/product/hermespicotin-3/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/10/CH2602M10P1-2-324x324.jpg"
+        }
+      ],
+      "family": {
+        "n": 4,
+        "min": 95900,
+        "median": 98400,
+        "max": 159000,
+        "label": "Picotin"
       }
     },
     "hermes/garden-party-36": {
@@ -2331,6 +2390,7 @@
     "rolex/datejust-36": {
       "sources": [
         "conradtime",
+        "pixiuwatch",
         "timethaibytag"
       ],
       "listings": [
@@ -2384,13 +2444,13 @@
         }
       ],
       "variant": {
-        "n": 50,
+        "n": 51,
         "min": 139000,
-        "median": 259000,
+        "median": 269000,
         "max": 619000
       },
       "family": {
-        "n": 179,
+        "n": 188,
         "min": 139000,
         "median": 309000,
         "max": 999000,
@@ -2453,12 +2513,18 @@
         }
       ],
       "variant": {
-        "n": 9,
+        "n": 10,
         "min": 79900,
-        "median": 149900,
+        "median": 154900,
         "max": 219900
       },
       "by_condition": {
+        "excellent": {
+          "n": 3,
+          "min": 159900,
+          "median": 169900,
+          "max": 179900
+        },
         "good": {
           "n": 3,
           "min": 79900,
@@ -2469,7 +2535,7 @@
       "aliases": [
         {
           "name": "Mini 8",
-          "count": 9
+          "count": 10
         },
         {
           "name": "Mini8",
@@ -2522,9 +2588,9 @@
         "max": 2699000
       },
       "family": {
-        "n": 12,
+        "n": 13,
         "min": 499000,
-        "median": 1139000,
+        "median": 1229000,
         "max": 2699000,
         "label": "Day Date President"
       }
@@ -2565,13 +2631,21 @@
           "source": "conradtime",
           "in_stock": true,
           "image": "https://conradtime.com/wp-content/uploads/2024/11/CT2606-Ref.216570-300x300.jpg"
+        },
+        {
+          "title": "Explorer II 226570 Black Dial Oyster Steel 2026 42mm.",
+          "price": 349000,
+          "url": "https://conradtime.com/shop/rolex/explorer-ii-226570-black-dial-oyster-steel-2026-42mm/",
+          "source": "conradtime",
+          "in_stock": true,
+          "image": "https://conradtime.com/wp-content/uploads/2026/11/CT00871-Ref.226570-300x300.jpg"
         }
       ],
       "family": {
-        "n": 4,
+        "n": 5,
         "min": 219000,
-        "median": 259000,
-        "max": 289000,
+        "median": 279000,
+        "max": 349000,
         "label": "Explorer Ii"
       }
     },
@@ -2635,6 +2709,52 @@
         "median": 224000,
         "max": 289000,
         "label": "Air King"
+      }
+    },
+    "loewe/puzzle-medium": {
+      "sources": [
+        "brandnamevoyage"
+      ],
+      "listings": [
+        {
+          "title": "LOEWE\tPUZZLE BAG",
+          "price": 39900,
+          "url": "https://brandnamevoyage.com/product/loewepuzzle-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/CLO2602M7P47-2-324x324.jpg"
+        },
+        {
+          "title": "LOEWE  PUZZLE EDGE BAG",
+          "price": 39900,
+          "url": "https://brandnamevoyage.com/product/loewe-puzzle-edge-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2025/12/LO2502M12P62-324x324.jpg"
+        },
+        {
+          "title": "LOEWE\tPUZZLE",
+          "price": 42900,
+          "url": "https://brandnamevoyage.com/product/loewepuzzle-2/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/LO2602M11P28-2-324x324.jpg"
+        },
+        {
+          "title": "LOEWE\tPUZZLE",
+          "price": 49900,
+          "url": "https://brandnamevoyage.com/product/loewepuzzle/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/06/CLO2602M6P101-324x324.png"
+        }
+      ],
+      "family": {
+        "n": 4,
+        "min": 39900,
+        "median": 41400,
+        "max": 49900,
+        "label": "Puzzle"
       }
     },
     "bottega-veneta/mini-pouch": {
@@ -2754,7 +2874,7 @@
         }
       ],
       "family": {
-        "n": 27,
+        "n": 28,
         "min": 19900,
         "median": 36900,
         "max": 48900,
@@ -2887,16 +3007,17 @@
     },
     "cartier/santos-large": {
       "sources": [
-        "conradtime"
+        "conradtime",
+        "pixiuwatch"
       ],
       "listings": [
         {
-          "title": "Santos De WSSA0029 Silver Dial Stainless steel 2022 35mm.",
-          "price": 189000,
-          "url": "https://conradtime.com/shop/cartier/santos-de-wssa0029-silver-dial-stainless-steel-2022-35mm/",
-          "source": "conradtime",
+          "title": "Cartier Santos Large Model Steel W20073X8",
+          "price": 168000,
+          "url": "https://pixiuwatch.com/products/cartier-santos100-w20073x8-large-model-after-diamonds-secondhand",
+          "source": "pixiuwatch",
           "in_stock": true,
-          "image": "https://conradtime.com/wp-content/uploads/2025/04/CT2743-Ref.WSSA0029-300x300.jpg"
+          "image": "https://cdn.shopify.com/s/files/1/0247/5871/4456/files/cartier-santos100-w20073x8-large-model-after-diamonds-secondhand_400x.jpg?v=1788509712"
         },
         {
           "title": "Santos WSSA0009 Large Silver Dial Stainless steel 2019 47.5 x 39.8 mm.",
@@ -2913,37 +3034,19 @@
           "source": "conradtime",
           "in_stock": true,
           "image": "https://conradtime.com/wp-content/uploads/2026/06/CTS0369-Ref.WSSA0018-300x300.jpg"
-        },
-        {
-          "title": "Santos De WSSA0030 Blue Dial 2023 39.8 x 47.5mm.",
-          "price": 229000,
-          "url": "https://conradtime.com/shop/cartier/santos-de-wssa0030-blue-dial-2023-39-8-x-47-5mm/",
-          "source": "conradtime",
-          "in_stock": true,
-          "image": "https://conradtime.com/wp-content/uploads/2024/10/CT2592-Ref.WSSA0030-300x300.jpg"
-        },
-        {
-          "title": "Santos WSSA0062 Green Dial Stainless steel 2024 47.5 x 39.8 mm.",
-          "price": 239000,
-          "url": "https://conradtime.com/shop/cartier/santos-wssa0062-green-dial-stainless-steel-2024-47-5-x-39-8-mm/",
-          "source": "conradtime",
-          "in_stock": true,
-          "image": "https://conradtime.com/wp-content/uploads/2025/10/CT2877-Ref.WSSA0062-300x300.jpg"
-        },
-        {
-          "title": "Santos 2960 Silver Dial Stainless steel 1996 29 mm.",
-          "price": 249000,
-          "url": "https://conradtime.com/shop/cartier/santos-2960-silver-dial-stainless-steel-1996-29-mm/",
-          "source": "conradtime",
-          "in_stock": false,
-          "image": "https://conradtime.com/wp-content/uploads/2026/06/CT00787-Ref.2960-300x300.jpg"
         }
       ],
+      "variant": {
+        "n": 3,
+        "min": 168000,
+        "median": 199000,
+        "max": 229000
+      },
       "family": {
-        "n": 6,
-        "min": 189000,
+        "n": 9,
+        "min": 168000,
         "median": 229000,
-        "max": 249000,
+        "max": 548000,
         "label": "Santos Cartier"
       }
     },
@@ -3003,12 +3106,18 @@
         }
       ],
       "variant": {
-        "n": 9,
+        "n": 10,
         "min": 79900,
-        "median": 149900,
+        "median": 154900,
         "max": 219900
       },
       "by_condition": {
+        "excellent": {
+          "n": 3,
+          "min": 159900,
+          "median": 169900,
+          "max": 179900
+        },
         "good": {
           "n": 3,
           "min": 79900,
@@ -3019,7 +3128,7 @@
       "aliases": [
         {
           "name": "Mini 8",
-          "count": 9
+          "count": 10
         },
         {
           "name": "Mini8",
@@ -3084,13 +3193,14 @@
   },
   "brands": {
     "audemars-piguet": {
-      "n": 18,
+      "n": 20,
       "p25": 760000,
       "median": 1014000,
-      "p75": 1890000,
+      "p75": 1690000,
       "brand": "Audemars Piguet",
       "sources": [
         "conradtime",
+        "pixiuwatch",
         "timethaibytag"
       ]
     },
@@ -3105,7 +3215,7 @@
       ]
     },
     "bottega-veneta": {
-      "n": 27,
+      "n": 26,
       "p25": 12900,
       "median": 25900,
       "p75": 33900,
@@ -3115,20 +3225,21 @@
       ]
     },
     "cartier": {
-      "n": 27,
-      "p25": 85000,
-      "median": 110000,
-      "p75": 159000,
+      "n": 38,
+      "p25": 109000,
+      "median": 120450,
+      "p75": 229000,
       "brand": "Cartier",
       "sources": [
         "brandnamevoyage",
-        "conradtime"
+        "conradtime",
+        "pixiuwatch"
       ]
     },
     "celine": {
-      "n": 129,
+      "n": 126,
       "p25": 23900,
-      "median": 29900,
+      "median": 31900,
       "p75": 37900,
       "brand": "Celine",
       "sources": [
@@ -3136,13 +3247,14 @@
       ]
     },
     "chanel": {
-      "n": 293,
-      "p25": 49900,
-      "median": 95900,
+      "n": 301,
+      "p25": 45900,
+      "median": 89900,
       "p75": 139000,
       "brand": "Chanel",
       "sources": [
         "brandnamevoyage",
+        "pixiuwatch",
         "usedbrand88"
       ]
     },
@@ -3157,7 +3269,7 @@
       ]
     },
     "gucci": {
-      "n": 460,
+      "n": 452,
       "p25": 19900,
       "median": 27900,
       "p75": 36900,
@@ -3167,10 +3279,10 @@
       ]
     },
     "hermes": {
-      "n": 50,
+      "n": 52,
       "p25": 18900,
-      "median": 26400,
-      "p75": 55900,
+      "median": 26900,
+      "p75": 59900,
       "brand": "Hermès",
       "sources": [
         "brandnamevoyage",
@@ -3188,13 +3300,14 @@
       ]
     },
     "louis-vuitton": {
-      "n": 472,
+      "n": 485,
       "p25": 16900,
       "median": 25900,
-      "p75": 37900,
+      "p75": 38900,
       "brand": "Louis Vuitton",
       "sources": [
-        "brandnamevoyage"
+        "brandnamevoyage",
+        "pixiuwatch"
       ]
     },
     "miu-miu": {
@@ -3208,31 +3321,33 @@
       ]
     },
     "omega": {
-      "n": 7,
-      "p25": 209000,
+      "n": 9,
+      "p25": 188000,
       "median": 218000,
-      "p75": 229000,
+      "p75": 245000,
       "brand": "Omega",
       "sources": [
         "conradtime",
+        "pixiuwatch",
         "timethaibytag"
       ]
     },
     "patek-philippe": {
-      "n": 43,
+      "n": 46,
       "p25": 459000,
-      "median": 1169000,
+      "median": 1179000,
       "p75": 2159000,
       "brand": "Patek Philippe",
       "sources": [
         "conradtime",
+        "pixiuwatch",
         "timethaibytag"
       ]
     },
     "prada": {
-      "n": 119,
+      "n": 116,
       "p25": 15900,
-      "median": 24900,
+      "median": 24400,
       "p75": 29900,
       "brand": "Prada",
       "sources": [
@@ -3240,24 +3355,26 @@
       ]
     },
     "rolex": {
-      "n": 543,
+      "n": 568,
       "p25": 289000,
       "median": 419000,
-      "p75": 599000,
+      "p75": 609000,
       "brand": "Rolex",
       "sources": [
         "conradtime",
+        "pixiuwatch",
         "timethaibytag"
       ]
     },
     "tag-heuer": {
-      "n": 18,
-      "p25": 33900,
-      "median": 44200,
-      "p75": 55900,
+      "n": 20,
+      "p25": 37800,
+      "median": 47900,
+      "p75": 65900,
       "brand": "TAG Heuer",
       "sources": [
         "brandnamevoyage",
+        "pixiuwatch",
         "timethaibytag"
       ]
     }
@@ -3267,55 +3384,55 @@
       "term": "Jubilee / Oyster / Oysterflex",
       "en": "Rolex bracelets: Jubilee is the five-piece link, Oyster the flatter three-piece, Oysterflex the rubber-over-metal strap. \"Oyster Perpetual\" is a model line, not a bracelet.",
       "th": "สายนาฬิกาโรเล็กซ์ — Jubilee คือสายห้าข้อ Oyster คือสายสามข้อที่แบนกว่า ส่วน Oysterflex เป็นสายยางหุ้มโครงโลหะ ส่วนคำว่า \"Oyster Perpetual\" คือชื่อคอลเลกชัน ไม่ใช่ชื่อสาย",
-      "count": 487
+      "count": 498
     },
     {
       "term": "Classic 10\" / Boy 8\" / 19 Size 26",
       "en": "Thai dealers size Chanel flaps by width rather than by the name Chanel uses. Classic 10 is the Medium, Classic 12 the Jumbo, Boy 8 the Small. The 19 is sized in centimetres instead.",
       "th": "ร้านไทยเรียกขนาดกระเป๋าชาแนลตามความกว้างเป็นนิ้ว แทนชื่อขนาดที่ชาแนลใช้เอง Classic 10 คือไซซ์ Medium, Classic 12 คือ Jumbo, Boy 8 คือ Small ส่วนรุ่น 19 นับเป็นเซนติเมตร",
-      "count": 162
+      "count": 169
     },
     {
       "term": "WOC (Wallet on Chain)",
       "en": "A wallet with a detachable chain, carried as a small shoulder bag. The cheapest way into most maisons, and priced well below the flap bag it resembles.",
       "th": "กระเป๋าสตางค์ที่มีสายโซ่ถอดได้ ใช้สะพายเป็นกระเป๋าใบเล็ก เป็นรุ่นที่ราคาเข้าถึงง่ายที่สุดของหลายแบรนด์ และถูกกว่ากระเป๋าฝาปิดที่หน้าตาคล้ายกันมาก",
-      "count": 120
+      "count": 116
     },
     {
       "term": "Full Set",
       "en": "The piece with everything it was sold with — box, dust bag, authenticity card or warranty papers, and usually the receipt. A full set resells for meaningfully more than the item alone.",
       "th": "ของครบชุด — กล่อง ถุงผ้า การ์ดของแท้หรือใบรับประกัน และมักมีใบเสร็จด้วย ของครบชุดขายต่อได้ราคาสูงกว่าตัวสินค้าเปล่าอย่างมีนัยสำคัญ",
-      "count": 113
+      "count": 114
     },
     {
       "term": "Like New / Unused",
       "en": "The dealer's top condition grade: little or no visible wear. It is the shop's own judgement, not a graded standard — inspect it yourself or ask for corner and hardware photographs.",
       "th": "เกรดสภาพสูงสุดที่ร้านให้ — แทบไม่มีร่องรอยการใช้งาน แต่เป็นการประเมินของร้านเอง ไม่ใช่มาตรฐานกลาง ควรดูของจริงหรือขอรูปมุมกระเป๋าและอะไหล่",
-      "count": 64
-    },
-    {
-      "term": "Microchip",
-      "en": "Chanel replaced its serial sticker with an embedded chip from around 2021. A listing that says microchip is describing a recent bag, not an older one.",
-      "th": "ชาแนลเปลี่ยนจากสติกเกอร์ซีเรียลมาเป็นชิปฝังในตัวกระเป๋าตั้งแต่ราวปี 2021 ประกาศที่ระบุ microchip จึงหมายถึงกระเป๋ารุ่นใหม่ ไม่ใช่ของเก่า",
-      "count": 58
+      "count": 66
     },
     {
       "term": "Caviar",
       "en": "Chanel's grained, pebbled calfskin. It resists scratches far better than lambskin and normally carries a higher resale price in the same model and size.",
       "th": "หนังลูกวัวลายเม็ดของชาแนล ทนรอยขีดข่วนกว่าหนังแกะมาก และมักขายต่อได้ราคาสูงกว่าในรุ่นและขนาดเดียวกัน",
+      "count": 59
+    },
+    {
+      "term": "Microchip",
+      "en": "Chanel replaced its serial sticker with an embedded chip from around 2021. A listing that says microchip is describing a recent bag, not an older one.",
+      "th": "ชาแนลเปลี่ยนจากสติกเกอร์ซีเรียลมาเป็นชิปฝังในตัวกระเป๋าตั้งแต่ราวปี 2021 ประกาศที่ระบุ microchip จึงหมายถึงกระเป๋ารุ่นใหม่ ไม่ใช่ของเก่า",
       "count": 57
     },
     {
       "term": "Holo / Hologram",
       "en": "Chanel's older serial sticker. Dealers write it with its series number — \"Holo 27\" — which is how the bag gets dated.",
       "th": "สติกเกอร์ซีเรียลแบบเก่าของชาแนล ร้านมักเขียนพร้อมเลขซีรีส์ เช่น \"Holo 27\" ซึ่งใช้ระบุปีที่ผลิตของกระเป๋าใบนั้น",
-      "count": 50
+      "count": 51
     },
     {
       "term": "GHW / SHW / RHW / PHW",
       "en": "Gold, silver, rose gold and palladium hardware. Dealers abbreviate it because it changes the price: on some models one finish is materially harder to resell than another.",
       "th": "อะไหล่สีทอง เงิน พิงค์โกลด์ และแพลเลเดียม ตามลำดับ ร้านย่อไว้เพราะมีผลต่อราคา — บางรุ่นสีอะไหล่ต่างกันขายต่อยากง่ายไม่เท่ากัน",
-      "count": 23
+      "count": 25
     },
     {
       "term": "No Receipt",
@@ -3327,19 +3444,19 @@
       "term": "Lambskin",
       "en": "Smooth, soft lambskin. It photographs beautifully and marks easily — check corners and the flap edge before agreeing a price.",
       "th": "หนังแกะผิวเรียบนุ่ม สวยในภาพถ่ายแต่เป็นรอยง่าย ควรตรวจมุมกระเป๋าและขอบฝาปิดก่อนตกลงราคา",
-      "count": 20
+      "count": 19
     },
     {
       "term": "Vintage",
       "en": "An older piece, typically pre-2000s. Condition varies enormously and so does price — vintage is a date, not a grade.",
       "th": "ของรุ่นเก่า มักหมายถึงก่อนยุค 2000 สภาพและราคาต่างกันมาก คำว่า vintage บอกยุค ไม่ได้บอกสภาพ",
-      "count": 12
+      "count": 16
     },
     {
       "term": "Clemence / Togo / Epsom",
       "en": "Hermès leathers. Togo and Clemence are grained and slouch with age; Epsom is stiff and holds its shape. The same Birkin in a different leather is a different price.",
       "th": "หนังของแอร์เมส — Togo และ Clemence เป็นหนังลายเม็ดที่จะนิ่มลงตามอายุ ส่วน Epsom แข็งและคงทรง เบอร์กินใบเดียวกันแต่คนละหนัง ราคาไม่เท่ากัน",
-      "count": 7
+      "count": 8
     }
   ]
 }
