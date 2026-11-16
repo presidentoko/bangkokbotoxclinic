@@ -32,7 +32,9 @@ def slug(text: str) -> str:
 
 
 def to_record(p: dict, now: str) -> dict | None:
-    if not p.get("complete") or not p.get("ingredients"):
+    # "ingredients_complete" lets a full panel in without an analysis image —
+    # the grade comes from the panel; protein simply stays unknown.
+    if not p.get("ingredients_complete", p.get("complete")) or not p.get("ingredients"):
         return None
     rows = []
     for raw in p["ingredients"]:

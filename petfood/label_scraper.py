@@ -81,7 +81,7 @@ def analysis_from_cells(cells: list[str]) -> dict:
     return ga
 
 
-_PROSE = re.compile(r"®|ของเรา|เพื่อ|อุดมด้วย|อุดมไปด้วย|ผลิตจาก|พัฒนา|คุณภาพดี|คุณภาพสูง|ครบถ้วน|อร่อย|เจ้าเหมียว|[!?]")
+_PROSE = re.compile(r"®|ของเรา|เพื่อ|อุดมด้วย|อุดมไปด้วย|ผลิตจาก|พัฒนา|คุณภาพดี|คุณภาพสูง|ครบถ้วน|อร่อย|เจ้าเหมียว|สำหรับสุนัข|สำหรับแมว|เดือนขึ้นไป|[!?]")
 
 
 def is_prose(text: str) -> bool:
@@ -97,8 +97,22 @@ def split_thai_panel(raw: str) -> str:
     ("chicken meal"). Parenthesised groups keep their inner spaces.
     """
     raw = re.sub(r"^(โดย)?ประกอบ(ไป)?ด้วย\s*", "", raw.strip().rstrip("."))
+    raw = re.sub(r"^วัตถุดิบที่ใช้เป็นส่วนผสมอาหาร(สัตว์)?\s*:?\s*", "", raw)  # heading repeated inside the panel
     raw = re.sub(r"(^|[,\s])และ(?=\S)", r"\1", raw)  # "... และสารปรุงแต่งสี" -> last item
-    if "," in raw or "،" in raw:
+    # Label typos seen on pedigree.co.th: a stray space inside one ingredient,
+    # and a doubled tone mark where the separator should be.
+    raw = re.sub(r"สารถนอม(อาหาร)?\s+คุณภาพ", "สารถนอมคุณภาพ", raw)
+    raw = raw.replace("โซเดียมไน ไ", "โซเดียมไนไ").replace("ไลซ์์", "ไลซ์ ")
+    # Only commas outside brackets mean the label is comma-separated: "เจลลี่ผง
+    # (คาราจีแนน, แซนแทนกัม)" in an otherwise space-separated panel is not.
+    depth, top_comma = 0, False
+    for ch in raw:
+        depth += ch in "(["
+        depth -= ch in ")]" and depth > 0
+        if ch in ",،" and depth == 0:
+            top_comma = True
+            break
+    if top_comma:
         return raw
     out, depth, buf = [], 0, []
     for i, ch in enumerate(raw):
@@ -282,7 +296,49 @@ def orijen_product(url: str) -> dict | None:
     }
 
 
+# --------------------------------------------------------------- Pedigree ---
+# Same Mars CMS as whiskas.co.th, but the panel sits under a "ส่วนผสม" section
+# heading (the word also appears once earlier as a tab label).
+
+PEDIGREE = "https://www.pedigree.co.th"
+
+
+def pedigree_urls() -> list[str]:
+    xml = fetch(f"{PEDIGREE}/sitemap.xml")
+    urls = re.findall(r"<loc>([^<]*/our-products/[^<]+)</loc>", xml)
+    return sorted({u.strip() for u in urls if re.search(r"/our-products/[^/]+/[^/]+$", u.strip())})
+
+
+def pedigree_product(url: str) -> dict | None:
+    html = fetch(url)
+    cells = text_cells(html)
+    h1 = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", html)
+    name = re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", h1.group(1)))).strip() if h1 else ""
+    panel = ""
+    for i, c in enumerate(cells[:-1]):
+        nxt = cells[i + 1]
+        if c in ("ส่วนผสม", "วัตถุดิบที่ใช้เป็นส่วนผสมอาหาร") and len(nxt) > 15 and not is_prose(nxt):
+            panel = re.sub(r"^ส่วนผสม\s*:\s*", "", nxt)
+            break
+    ga = analysis_from_cells(cells)
+    if not name or not (panel or ga):
+        return None
+    hay = (name + url).lower()
+    wet = ga.get("moisture_pct", 0) > 14 or "/wet-food/" in url or "เปียก" in name
+    return {
+        "brand": "Pedigree",
+        "name_th": name,
+        "source_url": url,
+        "animal": "dog",
+        "life_stage": "puppy" if ("pupp" in hay or "ลูกสุนัข" in hay) else ("senior" if ("senior" in hay or "สูงวัย" in hay) else "adult"),
+        "sub_category": "wet_food" if wet else "dry_food",
+        "panel_raw": panel,
+        "analysis": ga,
+    }
+
+
 SITES = {
+    "pedigree": (pedigree_urls, pedigree_product),
     "whiskas": (whiskas_urls, whiskas_product),
     "purina": (purina_urls, purina_product),
     "orijen": (orijen_urls, orijen_product),

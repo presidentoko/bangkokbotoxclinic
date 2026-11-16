@@ -136,6 +136,10 @@ GREEN_TERMS: set[str] = {
     "มะเขือเทศ", "ราสเบอร์รี่", "ราสเบอรร์รี่", "ราสเบอรี่", "เนื้อกวางย่าง", "รากชิกโครีแห้ง", "รากชิโคลีแห้ง", "รากชิคอรี่", "รากชิเคอรี่แห้ง", "เป็ดป่น", "ปลาเทราท์",
     # Buzz retailer text, lotuss.com (2026-11-13), mirroring English grades
     "บร็อคโคลีแห้ง", "บร็อคโคลี่แห้ง", "ชิคอรีแห้ง", "ชิโครีแห้ง", "ชิคอรี่แห้ง", "แอนตาร์กติกคริลแห้ง", "แอนตาร์คติคคริลแห้ง", "แอนตาร์คติกคริลแห้ง", "ปลาแฮร์ริงป่น", "ปลาแฮร์ริ่งป่น", "น้ำมันดอกอีฟนิ่งพริมโรส",
+    # SmartHeart banners, pcgshoponline.com (2026-11-16) — spelling variants of terms already graded
+    "flax seed", "flax seeds", "เมล็ดแฟล็กซ์", "seaweed", "สาหร่ายผง", "carrot meal", "krill meal", "คริลล์ป่น", "fructo-oligosaccharides", "fructo-oligosaccharide", "galacto-oligosaccharides", "galactooligosaccharides", "ฟรุกโต-โอลิโกแซ็กคาไรด์", "ฟรุกโต-โอลิโกแซกคาไรด์", "แมนแนน-โอลิโกแซ็กคาไรด์", "yucca extract", "yucca extract powder", "คอลลาเจน",
+    # SmartHeart banners part 2 (2026-11-16); label typos kept as printed
+    "alfafa", "galacto-oligosaccharide", "yucca shidigera extracts powder", "yucca shidigera extracts", "seaweed meal", "rosemary", "kelp meal", "mannan-oligosaccharides",
 }
 
 YELLOW_TERMS: set[str] = {
@@ -216,6 +220,12 @@ YELLOW_TERMS: set[str] = {
     "ปาล์มสเตียริน", "ไขมันวัว", "รำละเอียด", "imitation crab meat", "imitation crab", "thickening agents", "thickener",
     # Buzz retailer text, lotuss.com (2026-11-13), mirroring English grades
     "บีทพัลพ์แห้ง", "บีทพัลพ์", "นํ้ามันเมล็ดทานตะวัน", "บรีเวอร์ยีสแห้ง", "ยีสแห้ง", "ยีสไฮโดรไลซ์", "บริเวอร์", "ไซเลียม ซีดส์ ฮัสค์", "กลูเทนข้าวโพล",
+    # pedigree.co.th panels (2026-11-16)
+    "กัม", "ผักอบแห้ง", "รำสกัดนำมัน", "ซอร์บิทอล", "ผงพลาสมาจากวัวและแกะ", "ปอดแกะ", "กลีเซอรอล", "มอลต์", "แป้ง", "กลูเทน", "แป้งมันสำปะหลง", "แป้งมนสำปะหลัง", "ตับสัตว์ปีกที่ผ่านกระบวนการย่อย", "เกลือเสริมไอโอดีน", "เกลือเสริไอโอดีน", "เกลือไอโอดีน",
+    # SmartHeart banners, pcgshoponline.com (2026-11-16) — spelling variants of terms already graded
+    "gelling agent", "gelling agents", "modified starch", "gum", "vegetable protein", "vegetable proteins", "cheese", "สารปรุงแต่งกลิ่น", "กากใยจากพืช",
+    # SmartHeart banners part 2 (2026-11-16); label typos kept as printed
+    "smoked sausage",
 }
 
 # Recognised, but carries no quality signal either way. Excluded from the
@@ -286,6 +296,14 @@ NEUTRAL_TERMS: set[str] = {
     "โอลิโกแซ็กคาไรด์", "โอลิโกแซคคาไรด์", "เอนไซม์", "สารปรุงแต่งอาหาร", "gel", "l-carnitine-l- tartrate", "l-carnitine-l-tartrate",
     # Buzz retailer text, lotuss.com (2026-11-13), mirroring English grades
     "แคลเซียมแอสคอร์เบต", "ธาตุเหล็ก", "สมุนไพรแห้ง", "สารสกัดควิลราคา ซาโปนาเรีย", "อิมัลซิฟายเออร์", "mos",
+    # pedigree.co.th panels (2026-11-16)
+    "เจล", "ซิตริกแอซิด", "เส้นใย", "ดอกดาวเรืองอบแห้งปั่น", "สารถนอมอาหาร", "สารถนอมคุณภาพอาหาร",
+    # SmartHeart banners, pcgshoponline.com (2026-11-16)
+    "vitamins and minerals", "minerals and vitamins", "antioxidants", "antioxidant", "natural antioxidants",
+    # SmartHeart banners, pcgshoponline.com (2026-11-16) — spelling variants of terms already graded
+    "zinc chelate", "zinc organic", "dietary fiber", "dietary fibre", "natural fiber", "sodium bisulfate", "microalgae powder", "dha powder", "แคลเซียมซัลเฟส", "สารสกัดยักคา", "conjugated linoleic acid", "คอนจูเกตเต็ด ไลโนเลอิก แอซิด", "แซ็กคาโรไมเซส เซอรีวิซิอี เฟอร์เมนเตต",
+    # SmartHeart banners part 2 (2026-11-16); label typos kept as printed
+    "duetary fiber", "สารสกัดชาเขียว", "ไกลซีน", "อาร์จินีน", "ทริปโตเฟน", "beta-glucan",
 }
 
 RED_TERMS: set[str] = {
@@ -331,6 +349,10 @@ RED_TERMS: set[str] = {
     "เนื้อและกระดูกป่น",
     # Buzz retailer text, lotuss.com (2026-11-13), mirroring English grades
     "เนื้อสัตว์ปีกป่น", "สัตว์ปีกป่น",
+    # pedigree.co.th panels (2026-11-16)
+    "ไขมันจากสัตว์ปีก", "โปรปิลีนไกลคอล",
+    # SmartHeart banners, pcgshoponline.com (2026-11-16) — spelling variants of terms already graded
+    "โปรตีนสัตว์ปีกไฮโดรไลซ์",
 }
 
 BLACK_TERMS: set[str] = {
@@ -343,6 +365,8 @@ BLACK_TERMS: set[str] = {
     "sodium nitrite", "sodium nitrate", "potassium sorbate",
     "sodium metabisulfite", "menadione",
     "บีเอชเอ", "บีเอชที", "อีทอกซีควิน", "สีสังเคราะห์", "โซเดียมไนไตรต์",
+    # pedigree.co.th panels (2026-11-16)
+    "สรผสมอาหาร", "โซเดียมไน",  # last word cut off on one pedigree.co.th page: sodium nitrite
 }
 
 # Regex families, applied after exact lookup. Ordered worst-first.
@@ -382,6 +406,9 @@ _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bsodium\s+nitr(ite|ate)\b"), BLACK),
     # Vitamins and minerals before anything else can claim them, so
     # "iron amino acid complex" is not read as a protein source.
+    # "Food Coloring" = the Thai "สีผสมอาหาร" / English "added color": black, unless natural.
+    (re.compile(r"\bnatural\b.*\bcolou?r"), YELLOW),
+    (re.compile(r"\bcolou?ring\b|\bfood colou?rs?\b"), BLACK),
     (re.compile(r"\bflavou?rs?\b|\bflavou?ring\b"), YELLOW),  # a flavour is not the meat it is named after
     (re.compile(r"\bvitamin\b|\bsupplement\b|\bamino acid complex\b"
                 r"|\bproteinate\b|\bsulfate\b|\bsulphate\b|\bphosphate\b"
