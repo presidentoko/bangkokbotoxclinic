@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-18",
+ "generated": "2026-11-17",
  "models": [
   {
    "slug": "balenciaga-city-bag-medium",
@@ -8,35 +8,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 82,
-    "median": 1442,
-    "p25": 1146,
-    "p75": 1810
+    "n": 75,
+    "median": 1484,
+    "p25": 1104,
+    "p75": 1667
    },
    "grades": {
     "A": {
-     "median": 2573,
-     "p25": 2101,
-     "p75": 2923,
-     "n": 5
+     "median": 2218,
+     "p25": 1650,
+     "p75": 2514,
+     "n": 6
     },
     "B": {
-     "median": 1522,
-     "p25": 1239,
-     "p75": 1972,
-     "n": 53
+     "median": 1558,
+     "p25": 1376,
+     "p75": 1754,
+     "n": 46
     },
     "C": {
-     "median": 1196,
-     "p25": 978,
-     "p75": 1426,
-     "n": 24
+     "median": 1110,
+     "p25": 948,
+     "p75": 1298,
+     "n": 23
     }
    },
    "retail_usd": 2900,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 49.7
+   "retention": 51.2
   },
   {
    "slug": "balenciaga-hourglass-small",
@@ -46,20 +46,20 @@
    "basis": "sold",
    "resale": {
     "n": 22,
-    "median": 966,
-    "p25": 775,
-    "p75": 1304
+    "median": 1023,
+    "p25": 796,
+    "p75": 1253
    },
    "grades": {
     "A": {
-     "median": 1312,
-     "p25": 1061,
-     "p75": 1574,
-     "n": 7
+     "median": 1179,
+     "p25": 1056,
+     "p75": 1357,
+     "n": 9
     },
     "B": {
      "median": 839,
-     "p25": 736,
+     "p25": 769,
      "p75": 1036,
      "n": 13
     }
@@ -77,18 +77,11 @@
    "basis": "asking",
    "resale": {
     "n": 17,
-    "median": 7250,
-    "p25": 5433,
-    "p75": 9300
+    "median": 7124,
+    "p25": 5438,
+    "p75": 8806
    },
-   "grades": {
-    "B": {
-     "median": 5604,
-     "p25": 4599,
-     "p75": 7083,
-     "n": 6
-    }
-   },
+   "grades": {},
    "retail_usd": 8400,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
@@ -103,14 +96,14 @@
    "resale": {
     "n": 13,
     "median": 1196,
-    "p25": 986,
-    "p75": 1751
+    "p25": 1012,
+    "p75": 1879
    },
    "grades": {
     "B": {
-     "median": 1012,
-     "p25": 689,
-     "p75": 1422,
+     "median": 1141,
+     "p25": 1053,
+     "p75": 1815,
      "n": 7
     }
    },
@@ -126,29 +119,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 282,
-    "median": 938,
-    "p25": 680,
-    "p75": 1235
+    "n": 271,
+    "median": 934,
+    "p25": 690,
+    "p75": 1222
    },
    "grades": {
     "A": {
-     "median": 1087,
-     "p25": 816,
-     "p75": 1376,
-     "n": 121
+     "median": 1065,
+     "p25": 846,
+     "p75": 1364,
+     "n": 111
     },
     "B": {
-     "median": 852,
-     "p25": 624,
-     "p75": 1204,
-     "n": 132
+     "median": 842,
+     "p25": 583,
+     "p75": 1196,
+     "n": 135
     },
     "C": {
-     "median": 724,
-     "p25": 542,
-     "p75": 1013,
-     "n": 29
+     "median": 763,
+     "p25": 633,
+     "p75": 1062,
+     "n": 25
     }
    },
    "retail_usd": null,
@@ -163,35 +156,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 41,
-    "median": 2598,
-    "p25": 1775,
-    "p75": 3379
+    "n": 44,
+    "median": 2538,
+    "p25": 1638,
+    "p75": 3286
    },
    "grades": {
     "A": {
-     "median": 2736,
-     "p25": 2154,
-     "p75": 3771,
-     "n": 17
+     "median": 2822,
+     "p25": 2028,
+     "p75": 3788,
+     "n": 16
     },
     "B": {
-     "median": 2691,
-     "p25": 1962,
-     "p75": 3286,
-     "n": 19
+     "median": 2550,
+     "p25": 1707,
+     "p75": 3126,
+     "n": 20
     },
     "C": {
-     "median": 2228,
-     "p25": 1530,
-     "p75": 2569,
-     "n": 5
+     "median": 1584,
+     "p25": 1374,
+     "p75": 2313,
+     "n": 8
     }
    },
    "retail_usd": 3900,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 66.6
+   "retention": 65.1
   },
   {
    "slug": "bottega-veneta-mini-jodie-bag",
@@ -200,29 +193,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 231,
-    "median": 1662,
-    "p25": 1348,
-    "p75": 2012
+    "n": 226,
+    "median": 1661,
+    "p25": 1294,
+    "p75": 2014
    },
    "grades": {
     "A": {
-     "median": 1829,
-     "p25": 1531,
-     "p75": 2182,
-     "n": 93
+     "median": 1808,
+     "p25": 1505,
+     "p75": 2201,
+     "n": 91
     },
     "B": {
-     "median": 1581,
-     "p25": 1300,
-     "p75": 1906,
-     "n": 122
+     "median": 1556,
+     "p25": 1232,
+     "p75": 1918,
+     "n": 120
     },
     "C": {
-     "median": 1144,
-     "p25": 968,
-     "p75": 1512,
-     "n": 16
+     "median": 1065,
+     "p25": 945,
+     "p75": 1553,
+     "n": 15
     }
    },
    "retail_usd": 2950,
@@ -237,29 +230,29 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 168,
-    "median": 986,
-    "p25": 762,
-    "p75": 1308
+    "n": 165,
+    "median": 978,
+    "p25": 777,
+    "p75": 1311
    },
    "grades": {
     "A": {
-     "median": 1008,
-     "p25": 819,
-     "p75": 1310,
-     "n": 78
+     "median": 983,
+     "p25": 785,
+     "p75": 1229,
+     "n": 85
     },
     "B": {
-     "median": 957,
-     "p25": 783,
-     "p75": 1312,
-     "n": 80
+     "median": 972,
+     "p25": 831,
+     "p75": 1344,
+     "n": 72
     },
     "C": {
      "median": 880,
-     "p25": 429,
-     "p75": 1220,
-     "n": 10
+     "p25": 458,
+     "p75": 1378,
+     "n": 8
     }
    },
    "retail_usd": null,
@@ -274,35 +267,35 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 228,
-    "median": 1955,
-    "p25": 1621,
-    "p75": 2764
+    "n": 252,
+    "median": 1872,
+    "p25": 1596,
+    "p75": 2760
    },
    "grades": {
     "A": {
-     "median": 1834,
-     "p25": 1659,
-     "p75": 2063,
-     "n": 90
+     "median": 1782,
+     "p25": 1610,
+     "p75": 2060,
+     "n": 115
     },
     "B": {
-     "median": 2126,
-     "p25": 1538,
-     "p75": 2918,
-     "n": 104
+     "median": 2001,
+     "p25": 1444,
+     "p75": 2762,
+     "n": 99
     },
     "C": {
-     "median": 2558,
-     "p25": 1867,
-     "p75": 3506,
-     "n": 34
+     "median": 3008,
+     "p25": 1929,
+     "p75": 3384,
+     "n": 38
     }
    },
    "retail_usd": 3200,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 61.1
+   "retention": 58.5
   },
   {
    "slug": "bulgari-serpenti-bracelet",
@@ -311,22 +304,22 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 67,
-    "median": 376,
-    "p25": 276,
-    "p75": 651
+    "n": 66,
+    "median": 392,
+    "p25": 278,
+    "p75": 643
    },
    "grades": {
     "A": {
      "median": 376,
-     "p25": 277,
-     "p75": 482,
-     "n": 30
+     "p25": 283,
+     "p75": 461,
+     "n": 29
     },
     "B": {
-     "median": 411,
-     "p25": 288,
-     "p75": 6076,
+     "median": 517,
+     "p25": 285,
+     "p75": 5356,
      "n": 30
     },
     "C": {
@@ -348,10 +341,10 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 40,
-    "median": 1003,
-    "p25": 784,
-    "p75": 1274
+    "n": 43,
+    "median": 935,
+    "p25": 800,
+    "p75": 1137
    },
    "grades": {
     "A": {
@@ -361,10 +354,10 @@
      "n": 6
     },
     "B": {
-     "median": 973,
-     "p25": 836,
-     "p75": 1184,
-     "n": 31
+     "median": 932,
+     "p25": 872,
+     "p75": 1097,
+     "n": 34
     }
    },
    "retail_usd": null,
@@ -379,10 +372,10 @@
    "category": "handbags",
    "basis": "asking",
    "resale": {
-    "n": 73,
-    "median": 1067,
-    "p25": 785,
-    "p75": 1241
+    "n": 88,
+    "median": 1042,
+    "p25": 811,
+    "p75": 1242
    },
    "grades": {},
    "retail_usd": 2150,
@@ -397,10 +390,10 @@
    "category": "watches",
    "basis": "asking",
    "resale": {
-    "n": 16,
-    "median": 5878,
-    "p25": 5703,
-    "p75": 6635
+    "n": 18,
+    "median": 5876,
+    "p25": 5532,
+    "p75": 6604
    },
    "grades": {},
    "retail_usd": 7500,
@@ -415,10 +408,10 @@
    "category": "watches",
    "basis": "asking",
    "resale": {
-    "n": 46,
-    "median": 6067,
-    "p25": 5612,
-    "p75": 6918
+    "n": 40,
+    "median": 5930,
+    "p25": 5506,
+    "p75": 6590
    },
    "grades": {},
    "retail_usd": 8200,
@@ -433,35 +426,35 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 100,
-    "median": 5555,
-    "p25": 5134,
-    "p75": 7734
+    "n": 95,
+    "median": 5438,
+    "p25": 4828,
+    "p75": 7212
    },
    "grades": {
     "A": {
-     "median": 7862,
-     "p25": 5788,
-     "p75": 8229,
-     "n": 20
+     "median": 7690,
+     "p25": 5224,
+     "p75": 8163,
+     "n": 19
     },
     "B": {
-     "median": 5554,
-     "p25": 5130,
-     "p75": 6654,
-     "n": 64
+     "median": 5461,
+     "p25": 4956,
+     "p75": 6436,
+     "n": 59
     },
     "C": {
-     "median": 5284,
-     "p25": 4720,
-     "p75": 5533,
-     "n": 16
+     "median": 5121,
+     "p25": 4616,
+     "p75": 5519,
+     "n": 17
     }
    },
    "retail_usd": 8700,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 63.9
+   "retention": 62.5
   },
   {
    "slug": "cartier-love-bracelet",
@@ -470,35 +463,35 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 126,
-    "median": 6248,
-    "p25": 2712,
-    "p75": 8118
+    "n": 123,
+    "median": 6230,
+    "p25": 2616,
+    "p75": 8175
    },
    "grades": {
     "A": {
-     "median": 8477,
-     "p25": 5817,
-     "p75": 9774,
-     "n": 17
+     "median": 8576,
+     "p25": 6145,
+     "p75": 9703,
+     "n": 18
     },
     "B": {
-     "median": 6245,
-     "p25": 2490,
-     "p75": 7736,
-     "n": 86
+     "median": 6200,
+     "p25": 2484,
+     "p75": 7780,
+     "n": 81
     },
     "C": {
-     "median": 6123,
-     "p25": 4328,
-     "p75": 7558,
-     "n": 23
+     "median": 6166,
+     "p25": 3402,
+     "p75": 7507,
+     "n": 24
     }
    },
    "retail_usd": 7950,
    "retail_as_of": "2025-09",
    "retail_discontinued": false,
-   "retention": 78.6
+   "retention": 78.4
   },
   {
    "slug": "cartier-love-necklace",
@@ -508,34 +501,34 @@
    "basis": "sold",
    "resale": {
     "n": 58,
-    "median": 2950,
-    "p25": 2578,
-    "p75": 3355
+    "median": 2964,
+    "p25": 2607,
+    "p75": 3476
    },
    "grades": {
     "A": {
      "median": 3187,
-     "p25": 2756,
-     "p75": 3882,
-     "n": 16
+     "p25": 2733,
+     "p75": 4575,
+     "n": 18
     },
     "B": {
-     "median": 2871,
-     "p25": 2608,
-     "p75": 3277,
-     "n": 37
+     "median": 2901,
+     "p25": 2619,
+     "p75": 3330,
+     "n": 33
     },
     "C": {
-     "median": 2630,
-     "p25": 861,
-     "p75": 3145,
-     "n": 5
+     "median": 2451,
+     "p25": 879,
+     "p75": 3314,
+     "n": 7
     }
    },
    "retail_usd": 2830,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 104.2
+   "retention": 104.7
   },
   {
    "slug": "cartier-love-ring",
@@ -544,35 +537,35 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 441,
-    "median": 1755,
-    "p25": 1448,
-    "p75": 2279
+    "n": 451,
+    "median": 1694,
+    "p25": 1426,
+    "p75": 2199
    },
    "grades": {
     "A": {
-     "median": 1945,
-     "p25": 1568,
-     "p75": 2293,
-     "n": 149
+     "median": 1834,
+     "p25": 1536,
+     "p75": 2225,
+     "n": 177
     },
     "B": {
-     "median": 1640,
-     "p25": 1393,
-     "p75": 2076,
-     "n": 193
+     "median": 1518,
+     "p25": 1310,
+     "p75": 2049,
+     "n": 194
     },
     "C": {
-     "median": 1744,
-     "p25": 1356,
-     "p75": 2397,
-     "n": 99
+     "median": 1763,
+     "p25": 1359,
+     "p75": 2474,
+     "n": 80
     }
    },
    "retail_usd": 2160,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 81.2
+   "retention": 78.4
   },
   {
    "slug": "cartier-panthere-de-cartier-bracelet",
@@ -581,10 +574,10 @@
    "category": "jewelry",
    "basis": "asking",
    "resale": {
-    "n": 28,
-    "median": 22565,
-    "p25": 16093,
-    "p75": 29200
+    "n": 29,
+    "median": 22031,
+    "p25": 16523,
+    "p75": 28527
    },
    "grades": {},
    "retail_usd": null,
@@ -599,22 +592,28 @@
    "category": "watches",
    "basis": "sold",
    "resale": {
-    "n": 81,
-    "median": 6808,
-    "p25": 5053,
-    "p75": 8562
+    "n": 78,
+    "median": 6240,
+    "p25": 4822,
+    "p75": 8029
    },
    "grades": {
+    "A": {
+     "median": 6764,
+     "p25": 5899,
+     "p75": 30347,
+     "n": 5
+    },
     "B": {
-     "median": 7794,
-     "p25": 5075,
-     "p75": 9000,
-     "n": 60
+     "median": 6628,
+     "p25": 4940,
+     "p75": 8308,
+     "n": 56
     },
     "C": {
      "median": 5654,
      "p25": 4250,
-     "p75": 6808,
+     "p75": 6678,
      "n": 17
     }
    },
@@ -630,23 +629,23 @@
    "category": "watches",
    "basis": "sold",
    "resale": {
-    "n": 174,
-    "median": 3700,
-    "p25": 2886,
-    "p75": 4237
+    "n": 161,
+    "median": 3702,
+    "p25": 2720,
+    "p75": 4238
    },
    "grades": {
     "B": {
-     "median": 3942,
-     "p25": 3327,
-     "p75": 4386,
-     "n": 130
+     "median": 3954,
+     "p25": 3260,
+     "p75": 4396,
+     "n": 117
     },
     "C": {
-     "median": 2678,
-     "p25": 2087,
-     "p75": 3214,
-     "n": 41
+     "median": 2696,
+     "p25": 2165,
+     "p75": 3270,
+     "n": 40
     }
    },
    "retail_usd": 3900,
@@ -661,17 +660,23 @@
    "category": "watches",
    "basis": "sold",
    "resale": {
-    "n": 37,
-    "median": 3921,
-    "p25": 3535,
-    "p75": 4433
+    "n": 38,
+    "median": 3974,
+    "p25": 3476,
+    "p75": 4557
    },
    "grades": {
     "B": {
-     "median": 3980,
+     "median": 4161,
      "p25": 3591,
-     "p75": 4811,
+     "p75": 4629,
      "n": 32
+    },
+    "C": {
+     "median": 3444,
+     "p25": 2675,
+     "p75": 3884,
+     "n": 5
     }
    },
    "retail_usd": 2480,
@@ -686,49 +691,31 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 127,
-    "median": 1892,
-    "p25": 1494,
-    "p75": 2422
+    "n": 128,
+    "median": 1902,
+    "p25": 1462,
+    "p75": 2419
    },
    "grades": {
     "A": {
      "median": 2556,
-     "p25": 1909,
-     "p75": 2732,
-     "n": 15
+     "p25": 1797,
+     "p75": 2736,
+     "n": 17
     },
     "B": {
-     "median": 1892,
-     "p25": 1522,
-     "p75": 2306,
-     "n": 91
+     "median": 1900,
+     "p25": 1494,
+     "p75": 2277,
+     "n": 87
     },
     "C": {
-     "median": 1735,
-     "p25": 1173,
-     "p75": 2058,
-     "n": 21
+     "median": 1775,
+     "p25": 1271,
+     "p75": 2086,
+     "n": 24
     }
    },
-   "retail_usd": null,
-   "retail_as_of": null,
-   "retail_discontinued": false,
-   "retention": null
-  },
-  {
-   "slug": "celine-ava-mini",
-   "brand": "Celine",
-   "name": "Ava Mini Bag",
-   "category": "handbags",
-   "basis": "asking",
-   "resale": {
-    "n": 18,
-    "median": 1461,
-    "p25": 1262,
-    "p75": 1558
-   },
-   "grades": {},
    "retail_usd": null,
    "retail_as_of": null,
    "retail_discontinued": false,
@@ -742,9 +729,9 @@
    "basis": "sold",
    "resale": {
     "n": 33,
-    "median": 1058,
+    "median": 1072,
     "p25": 853,
-    "p75": 1454
+    "p75": 1418
    },
    "grades": {
     "A": {
@@ -754,22 +741,22 @@
      "n": 6
     },
     "B": {
-     "median": 1282,
-     "p25": 926,
-     "p75": 1617,
+     "median": 1279,
+     "p25": 1076,
+     "p75": 1490,
      "n": 18
     },
     "C": {
-     "median": 854,
-     "p25": 748,
-     "p75": 950,
+     "median": 832,
+     "p25": 586,
+     "p75": 900,
      "n": 9
     }
    },
    "retail_usd": 2850,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 37.1
+   "retention": 37.6
   },
   {
    "slug": "celine-classic-box",
@@ -778,29 +765,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 287,
-    "median": 961,
-    "p25": 658,
-    "p75": 1218
+    "n": 319,
+    "median": 970,
+    "p25": 690,
+    "p75": 1231
    },
    "grades": {
     "A": {
-     "median": 1668,
-     "p25": 1318,
-     "p75": 2293,
-     "n": 17
+     "median": 1429,
+     "p25": 1172,
+     "p75": 1734,
+     "n": 23
     },
     "B": {
-     "median": 994,
-     "p25": 702,
-     "p75": 1223,
-     "n": 216
+     "median": 997,
+     "p25": 724,
+     "p75": 1236,
+     "n": 243
     },
     "C": {
-     "median": 710,
-     "p25": 446,
-     "p75": 935,
-     "n": 54
+     "median": 715,
+     "p25": 469,
+     "p75": 957,
+     "n": 53
     }
    },
    "retail_usd": 4200,
@@ -815,29 +802,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 65,
-    "median": 940,
-    "p25": 704,
-    "p75": 1172
+    "n": 71,
+    "median": 957,
+    "p25": 720,
+    "p75": 1168
    },
    "grades": {
     "A": {
-     "median": 2248,
-     "p25": 1382,
-     "p75": 2496,
-     "n": 7
+     "median": 1387,
+     "p25": 1375,
+     "p75": 2248,
+     "n": 9
     },
     "B": {
      "median": 940,
-     "p25": 720,
-     "p75": 1120,
-     "n": 47
+     "p25": 704,
+     "p75": 1128,
+     "n": 53
     },
     "C": {
      "median": 737,
-     "p25": 484,
-     "p75": 839,
-     "n": 11
+     "p25": 505,
+     "p75": 873,
+     "n": 9
     }
    },
    "retail_usd": null,
@@ -852,23 +839,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 44,
-    "median": 1137,
-    "p25": 886,
-    "p75": 1403
+    "n": 53,
+    "median": 1196,
+    "p25": 935,
+    "p75": 1381
    },
    "grades": {
+    "A": {
+     "median": 1799,
+     "p25": 1309,
+     "p75": 2293,
+     "n": 5
+    },
     "B": {
-     "median": 1216,
-     "p25": 994,
-     "p75": 1402,
-     "n": 29
+     "median": 1247,
+     "p25": 1018,
+     "p75": 1373,
+     "n": 39
     },
     "C": {
-     "median": 895,
-     "p25": 671,
-     "p75": 973,
-     "n": 11
+     "median": 825,
+     "p25": 715,
+     "p75": 960,
+     "n": 9
     }
    },
    "retail_usd": null,
@@ -883,28 +876,28 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 778,
-    "median": 1128,
-    "p25": 578,
-    "p75": 2251
+    "n": 756,
+    "median": 1246,
+    "p25": 595,
+    "p75": 2242
    },
    "grades": {
     "A": {
-     "median": 2104,
-     "p25": 1045,
-     "p75": 2795,
-     "n": 198
+     "median": 2114,
+     "p25": 1156,
+     "p75": 2791,
+     "n": 201
     },
     "B": {
-     "median": 1092,
-     "p25": 564,
-     "p75": 2136,
-     "n": 475
+     "median": 1124,
+     "p25": 566,
+     "p75": 2146,
+     "n": 450
     },
     "C": {
-     "median": 510,
-     "p25": 336,
-     "p75": 718,
+     "median": 536,
+     "p25": 376,
+     "p75": 785,
      "n": 105
     }
    },
@@ -920,23 +913,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 39,
-    "median": 4250,
-    "p25": 3764,
-    "p75": 5020
+    "n": 48,
+    "median": 4140,
+    "p25": 3565,
+    "p75": 4820
    },
    "grades": {
     "A": {
-     "median": 4095,
-     "p25": 3764,
-     "p75": 4727,
-     "n": 7
+     "median": 3968,
+     "p25": 3706,
+     "p75": 4302,
+     "n": 8
     },
     "B": {
-     "median": 4434,
-     "p25": 4091,
-     "p75": 5039,
-     "n": 28
+     "median": 4230,
+     "p25": 3742,
+     "p75": 4852,
+     "n": 34
+    },
+    "C": {
+     "median": 3282,
+     "p25": 2668,
+     "p75": 4078,
+     "n": 6
     }
    },
    "retail_usd": null,
@@ -951,17 +950,17 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 31,
+    "n": 28,
     "median": 4622,
-    "p25": 3948,
-    "p75": 5052
+    "p25": 4001,
+    "p75": 4998
    },
    "grades": {
     "B": {
-     "median": 4578,
-     "p25": 3909,
-     "p75": 4990,
-     "n": 26
+     "median": 4623,
+     "p25": 4210,
+     "p75": 5034,
+     "n": 23
     }
    },
    "retail_usd": null,
@@ -976,9 +975,9 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 25,
-    "median": 5550,
-    "p25": 5045,
+    "n": 21,
+    "median": 5706,
+    "p25": 5081,
     "p75": 6354
    },
    "grades": {
@@ -989,16 +988,16 @@
      "n": 6
     },
     "B": {
-     "median": 5413,
-     "p25": 4239,
-     "p75": 5706,
-     "n": 17
+     "median": 5474,
+     "p25": 4870,
+     "p75": 5729,
+     "n": 12
     }
    },
    "retail_usd": 6100,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 91.0
+   "retention": 93.5
   },
   {
    "slug": "chanel-boy-bag-medium",
@@ -1007,35 +1006,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 100,
-    "median": 3320,
-    "p25": 2728,
-    "p75": 4122
+    "n": 108,
+    "median": 3286,
+    "p25": 2627,
+    "p75": 3973
    },
    "grades": {
     "A": {
-     "median": 4532,
-     "p25": 3804,
-     "p75": 5193,
-     "n": 15
+     "median": 4115,
+     "p25": 3787,
+     "p75": 4785,
+     "n": 17
     },
     "B": {
-     "median": 3422,
-     "p25": 2794,
-     "p75": 4086,
-     "n": 65
+     "median": 3317,
+     "p25": 2708,
+     "p75": 3927,
+     "n": 68
     },
     "C": {
-     "median": 2623,
-     "p25": 1910,
-     "p75": 3258,
-     "n": 20
+     "median": 2624,
+     "p25": 1880,
+     "p75": 3007,
+     "n": 23
     }
    },
    "retail_usd": 7400,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 44.9
+   "retention": 44.4
   },
   {
    "slug": "chanel-boy-bag-small",
@@ -1044,29 +1043,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 38,
-    "median": 3123,
-    "p25": 2590,
-    "p75": 4297
+    "n": 35,
+    "median": 2972,
+    "p25": 2464,
+    "p75": 4008
    },
    "grades": {
     "B": {
-     "median": 2972,
-     "p25": 2600,
-     "p75": 4216,
-     "n": 29
+     "median": 3057,
+     "p25": 2602,
+     "p75": 3686,
+     "n": 26
     },
     "C": {
-     "median": 2586,
-     "p25": 1582,
-     "p75": 3096,
-     "n": 5
+     "median": 1544,
+     "p25": 1306,
+     "p75": 2335,
+     "n": 6
     }
    },
    "retail_usd": 6900,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 45.3
+   "retention": 43.1
   },
   {
    "slug": "chanel-boy-wallet-on-chain",
@@ -1075,35 +1074,35 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 37,
-    "median": 2701,
-    "p25": 1634,
-    "p75": 3179
+    "n": 44,
+    "median": 2554,
+    "p25": 1652,
+    "p75": 3001
    },
    "grades": {
     "A": {
-     "median": 2985,
-     "p25": 1685,
-     "p75": 4488,
-     "n": 5
+     "median": 3049,
+     "p25": 2335,
+     "p75": 4294,
+     "n": 7
     },
     "B": {
-     "median": 2756,
-     "p25": 2056,
-     "p75": 3200,
-     "n": 24
+     "median": 2730,
+     "p25": 2013,
+     "p75": 2977,
+     "n": 28
     },
     "C": {
-     "median": 1348,
-     "p25": 1116,
-     "p75": 1648,
-     "n": 8
+     "median": 1301,
+     "p25": 1133,
+     "p75": 1690,
+     "n": 9
     }
    },
    "retail_usd": 3675,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 73.5
+   "retention": 69.5
   },
   {
    "slug": "chanel-classic-card-holder",
@@ -1113,28 +1112,28 @@
    "basis": "sold",
    "resale": {
     "n": 16,
-    "median": 633,
-    "p25": 536,
-    "p75": 914
+    "median": 528,
+    "p25": 464,
+    "p75": 743
    },
    "grades": {
     "A": {
-     "median": 784,
-     "p25": 623,
-     "p75": 984,
-     "n": 9
+     "median": 623,
+     "p25": 516,
+     "p75": 891,
+     "n": 7
     },
     "B": {
-     "median": 600,
-     "p25": 579,
-     "p75": 643,
+     "median": 518,
+     "p25": 480,
+     "p75": 725,
      "n": 5
     }
    },
    "retail_usd": 525,
    "retail_as_of": "2025",
    "retail_discontinued": false,
-   "retention": 120.6
+   "retention": 100.6
   },
   {
    "slug": "chanel-classic-flap-jumbo",
@@ -1143,35 +1142,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 38,
-    "median": 4828,
-    "p25": 3971,
-    "p75": 7200
+    "n": 31,
+    "median": 5270,
+    "p25": 3644,
+    "p75": 7155
    },
    "grades": {
     "A": {
-     "median": 9737,
-     "p25": 9503,
-     "p75": 9963,
+     "median": 9003,
+     "p25": 7628,
+     "p75": 9602,
      "n": 6
     },
     "B": {
-     "median": 4580,
-     "p25": 3960,
-     "p75": 5579,
-     "n": 25
+     "median": 4938,
+     "p25": 3800,
+     "p75": 6151,
+     "n": 18
     },
     "C": {
-     "median": 4061,
-     "p25": 3368,
-     "p75": 5656,
+     "median": 3202,
+     "p25": 2560,
+     "p75": 3914,
      "n": 7
     }
    },
    "retail_usd": 12600,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 38.3
+   "retention": 41.8
   },
   {
    "slug": "chanel-classic-flap-medium",
@@ -1180,35 +1179,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 65,
-    "median": 5558,
-    "p25": 3808,
-    "p75": 7498
+    "n": 58,
+    "median": 4731,
+    "p25": 3554,
+    "p75": 6499
    },
    "grades": {
     "A": {
-     "median": 9398,
-     "p25": 8212,
-     "p75": 10420,
-     "n": 11
+     "median": 8376,
+     "p25": 6841,
+     "p75": 9689,
+     "n": 9
     },
     "B": {
-     "median": 5358,
-     "p25": 3819,
-     "p75": 7377,
-     "n": 37
+     "median": 5176,
+     "p25": 3816,
+     "p75": 6233,
+     "n": 32
     },
     "C": {
-     "median": 3810,
-     "p25": 2243,
-     "p75": 4816,
+     "median": 2474,
+     "p25": 1995,
+     "p75": 3591,
      "n": 17
     }
    },
    "retail_usd": 11700,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 47.5
+   "retention": 40.4
   },
   {
    "slug": "chanel-classic-flap-mini",
@@ -1217,35 +1216,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 29,
-    "median": 3028,
-    "p25": 2345,
-    "p75": 4112
+    "n": 31,
+    "median": 3587,
+    "p25": 2419,
+    "p75": 5068
    },
    "grades": {
     "A": {
-     "median": 6272,
-     "p25": 5310,
-     "p75": 6463,
-     "n": 6
+     "median": 6119,
+     "p25": 4131,
+     "p75": 8175,
+     "n": 9
     },
     "B": {
-     "median": 3078,
-     "p25": 2364,
-     "p75": 3805,
-     "n": 14
-    },
-    "C": {
-     "median": 2387,
-     "p25": 1575,
-     "p75": 2849,
-     "n": 9
+     "median": 3317,
+     "p25": 2098,
+     "p75": 4165,
+     "n": 20
     }
    },
    "retail_usd": 5400,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 56.1
+   "retention": 66.4
   },
   {
    "slug": "chanel-classic-flap-small",
@@ -1254,35 +1247,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 66,
-    "median": 3856,
-    "p25": 2482,
-    "p75": 5762
+    "n": 59,
+    "median": 3651,
+    "p25": 2394,
+    "p75": 5580
    },
    "grades": {
     "A": {
-     "median": 7861,
-     "p25": 6399,
-     "p75": 9702,
-     "n": 9
+     "median": 7212,
+     "p25": 6505,
+     "p75": 8321,
+     "n": 5
     },
     "B": {
      "median": 3894,
-     "p25": 3042,
-     "p75": 5575,
-     "n": 41
+     "p25": 2424,
+     "p75": 5580,
+     "n": 43
     },
     "C": {
-     "median": 2418,
-     "p25": 1682,
-     "p75": 3188,
-     "n": 16
+     "median": 2309,
+     "p25": 1378,
+     "p75": 2922,
+     "n": 11
     }
    },
    "retail_usd": 11300,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 34.1
+   "retention": 32.3
   },
   {
    "slug": "chanel-coco-handle-small",
@@ -1291,17 +1284,17 @@
    "category": "handbags",
    "basis": "asking",
    "resale": {
-    "n": 36,
-    "median": 6284,
-    "p25": 5832,
-    "p75": 7585
+    "n": 38,
+    "median": 6072,
+    "p25": 4982,
+    "p75": 7442
    },
    "grades": {
     "B": {
-     "median": 6232,
-     "p25": 5321,
-     "p75": 7219,
-     "n": 5
+     "median": 6386,
+     "p25": 5549,
+     "p75": 7050,
+     "n": 6
     }
    },
    "retail_usd": null,
@@ -1316,10 +1309,10 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 28,
-    "median": 3014,
-    "p25": 2405,
-    "p75": 4306
+    "n": 27,
+    "median": 2800,
+    "p25": 2288,
+    "p75": 4100
    },
    "grades": {
     "A": {
@@ -1329,16 +1322,16 @@
      "n": 6
     },
     "B": {
-     "median": 3329,
-     "p25": 2670,
-     "p75": 4328,
+     "median": 2800,
+     "p25": 2416,
+     "p75": 3900,
      "n": 13
     },
     "C": {
-     "median": 2436,
-     "p25": 2140,
-     "p75": 2633,
-     "n": 9
+     "median": 2448,
+     "p25": 2121,
+     "p75": 2777,
+     "n": 8
     }
    },
    "retail_usd": null,
@@ -1353,29 +1346,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 87,
-    "median": 2313,
-    "p25": 2182,
-    "p75": 2586
+    "n": 89,
+    "median": 2277,
+    "p25": 2128,
+    "p75": 2573
    },
    "grades": {
     "A": {
-     "median": 2726,
-     "p25": 2473,
-     "p75": 3080,
-     "n": 7
+     "median": 2605,
+     "p25": 2508,
+     "p75": 2795,
+     "n": 8
     },
     "B": {
-     "median": 2299,
-     "p25": 2179,
-     "p75": 2581,
-     "n": 72
+     "median": 2267,
+     "p25": 2142,
+     "p75": 2567,
+     "n": 71
     },
     "C": {
-     "median": 2283,
-     "p25": 1741,
-     "p75": 2370,
-     "n": 8
+     "median": 2089,
+     "p25": 1738,
+     "p75": 2338,
+     "n": 10
     }
    },
    "retail_usd": null,
@@ -1390,35 +1383,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 187,
-    "median": 2373,
-    "p25": 1668,
-    "p75": 3110
+    "n": 186,
+    "median": 2484,
+    "p25": 1727,
+    "p75": 3114
    },
    "grades": {
     "A": {
-     "median": 3920,
+     "median": 3441,
      "p25": 3390,
      "p75": 4209,
      "n": 13
     },
     "B": {
-     "median": 2644,
-     "p25": 1997,
-     "p75": 3178,
-     "n": 128
+     "median": 2633,
+     "p25": 2086,
+     "p75": 3180,
+     "n": 127
     },
     "C": {
-     "median": 1566,
-     "p25": 1228,
-     "p75": 1957,
+     "median": 1575,
+     "p25": 1182,
+     "p75": 2048,
      "n": 46
     }
    },
    "retail_usd": 2900,
    "retail_as_of": "2015",
    "retail_discontinued": true,
-   "retention": 81.8
+   "retention": 85.7
   },
   {
    "slug": "chanel-mini-rectangular-flap",
@@ -1427,29 +1420,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 13,
-    "median": 4573,
-    "p25": 2899,
-    "p75": 5959
+    "n": 12,
+    "median": 5119,
+    "p25": 2699,
+    "p75": 6780
    },
    "grades": {
     "B": {
-     "median": 5192,
-     "p25": 2899,
-     "p75": 5798,
-     "n": 5
-    },
-    "C": {
-     "median": 2967,
-     "p25": 2088,
-     "p75": 3286,
-     "n": 5
+     "median": 3863,
+     "p25": 2755,
+     "p75": 6053,
+     "n": 6
     }
    },
    "retail_usd": 5600,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 81.7
+   "retention": 91.4
   },
   {
    "slug": "chanel-vanity-case-small",
@@ -1459,22 +1446,22 @@
    "basis": "sold",
    "resale": {
     "n": 13,
-    "median": 4057,
-    "p25": 2565,
-    "p75": 4261
+    "median": 3408,
+    "p25": 2325,
+    "p75": 4080
    },
    "grades": {
     "B": {
-     "median": 3717,
-     "p25": 2520,
-     "p75": 4153,
-     "n": 11
+     "median": 3562,
+     "p25": 2505,
+     "p75": 4063,
+     "n": 8
     }
    },
    "retail_usd": 2975,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 136.4
+   "retention": 114.6
   },
   {
    "slug": "chanel-wallet-on-chain",
@@ -1483,35 +1470,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 554,
-    "median": 1774,
-    "p25": 918,
-    "p75": 2933
+    "n": 527,
+    "median": 1809,
+    "p25": 930,
+    "p75": 2956
    },
    "grades": {
     "A": {
-     "median": 4267,
-     "p25": 3174,
-     "p75": 5014,
-     "n": 56
+     "median": 4399,
+     "p25": 3410,
+     "p75": 4971,
+     "n": 46
     },
     "B": {
-     "median": 2053,
-     "p25": 1386,
-     "p75": 2968,
-     "n": 344
+     "median": 2018,
+     "p25": 1317,
+     "p75": 2941,
+     "n": 348
     },
     "C": {
-     "median": 788,
-     "p25": 518,
-     "p75": 1119,
-     "n": 154
+     "median": 804,
+     "p25": 532,
+     "p75": 1131,
+     "n": 133
     }
    },
    "retail_usd": 3850,
    "retail_as_of": "2026-04",
    "retail_discontinued": false,
-   "retention": 46.1
+   "retention": 47.0
   },
   {
    "slug": "chopard-happy-sport-bracelet",
@@ -1520,12 +1507,19 @@
    "category": "jewelry",
    "basis": "asking",
    "resale": {
-    "n": 28,
-    "median": 5918,
-    "p25": 3748,
-    "p75": 11023
+    "n": 32,
+    "median": 5728,
+    "p25": 4245,
+    "p75": 8312
    },
-   "grades": {},
+   "grades": {
+    "B": {
+     "median": 2817,
+     "p25": 2621,
+     "p75": 3585,
+     "n": 5
+    }
+   },
    "retail_usd": null,
    "retail_as_of": null,
    "retail_discontinued": false,
@@ -1538,35 +1532,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 246,
-    "median": 422,
-    "p25": 319,
-    "p75": 559
+    "n": 231,
+    "median": 398,
+    "p25": 310,
+    "p75": 500
    },
    "grades": {
     "A": {
-     "median": 532,
-     "p25": 425,
-     "p75": 676,
-     "n": 120
+     "median": 488,
+     "p25": 414,
+     "p75": 660,
+     "n": 98
     },
     "B": {
-     "median": 339,
-     "p25": 284,
-     "p75": 419,
-     "n": 115
+     "median": 345,
+     "p25": 283,
+     "p75": 416,
+     "n": 116
     },
     "C": {
-     "median": 285,
-     "p25": 233,
-     "p75": 368,
-     "n": 11
+     "median": 327,
+     "p25": 250,
+     "p75": 398,
+     "n": 17
     }
    },
    "retail_usd": 475,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 88.8
+   "retention": 83.8
   },
   {
    "slug": "dior-30-montaigne",
@@ -1575,29 +1569,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 278,
-    "median": 586,
-    "p25": 388,
-    "p75": 1232
+    "n": 257,
+    "median": 583,
+    "p25": 368,
+    "p75": 1185
    },
    "grades": {
     "A": {
-     "median": 1258,
-     "p25": 1077,
-     "p75": 1625,
-     "n": 50
+     "median": 1214,
+     "p25": 1010,
+     "p75": 1547,
+     "n": 44
     },
     "B": {
-     "median": 600,
-     "p25": 361,
-     "p75": 1307,
-     "n": 148
+     "median": 588,
+     "p25": 354,
+     "p75": 1210,
+     "n": 142
     },
     "C": {
-     "median": 507,
-     "p25": 362,
-     "p75": 584,
-     "n": 80
+     "median": 503,
+     "p25": 338,
+     "p75": 582,
+     "n": 71
     }
    },
    "retail_usd": null,
@@ -1612,29 +1606,29 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 353,
-    "median": 516,
-    "p25": 306,
-    "p75": 1019
+    "n": 330,
+    "median": 503,
+    "p25": 302,
+    "p75": 1006
    },
    "grades": {
     "A": {
-     "median": 1111,
-     "p25": 452,
-     "p75": 1450,
-     "n": 70
+     "median": 1022,
+     "p25": 353,
+     "p75": 1399,
+     "n": 64
     },
     "B": {
-     "median": 410,
-     "p25": 280,
-     "p75": 960,
-     "n": 198
+     "median": 408,
+     "p25": 275,
+     "p75": 961,
+     "n": 189
     },
     "C": {
-     "median": 503,
-     "p25": 331,
-     "p75": 582,
-     "n": 85
+     "median": 494,
+     "p25": 306,
+     "p75": 580,
+     "n": 77
     }
    },
    "retail_usd": null,
@@ -1649,35 +1643,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 100,
-    "median": 2040,
-    "p25": 1678,
-    "p75": 2329
+    "n": 107,
+    "median": 1964,
+    "p25": 1600,
+    "p75": 2296
    },
    "grades": {
     "A": {
-     "median": 2118,
-     "p25": 1801,
-     "p75": 2438,
-     "n": 28
+     "median": 2092,
+     "p25": 1770,
+     "p75": 2400,
+     "n": 30
     },
     "B": {
-     "median": 2094,
-     "p25": 1785,
-     "p75": 2382,
-     "n": 60
+     "median": 1964,
+     "p25": 1740,
+     "p75": 2312,
+     "n": 67
     },
     "C": {
-     "median": 1311,
-     "p25": 518,
-     "p75": 1653,
-     "n": 12
+     "median": 1408,
+     "p25": 1168,
+     "p75": 1764,
+     "n": 10
     }
    },
    "retail_usd": 3600,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 56.7
+   "retention": 54.6
   },
   {
    "slug": "dior-bobby-small",
@@ -1686,10 +1680,10 @@
    "category": "handbags",
    "basis": "asking",
    "resale": {
-    "n": 24,
-    "median": 2472,
-    "p25": 2268,
-    "p75": 2773
+    "n": 34,
+    "median": 2328,
+    "p25": 2137,
+    "p75": 2600
    },
    "grades": {},
    "retail_usd": null,
@@ -1704,23 +1698,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 54,
+    "n": 47,
     "median": 2034,
-    "p25": 1696,
-    "p75": 2744
+    "p25": 1664,
+    "p75": 2766
    },
    "grades": {
     "A": {
-     "median": 2380,
-     "p25": 1972,
-     "p75": 2768,
-     "n": 22
+     "median": 2170,
+     "p25": 1828,
+     "p75": 2764,
+     "n": 23
     },
     "B": {
-     "median": 1910,
-     "p25": 1591,
-     "p75": 2722,
-     "n": 28
+     "median": 1921,
+     "p25": 1606,
+     "p75": 3000,
+     "n": 21
     }
    },
    "retail_usd": 3350,
@@ -1735,23 +1729,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 19,
+    "n": 17,
     "median": 1556,
-    "p25": 1295,
-    "p75": 2223
+    "p25": 1294,
+    "p75": 2023
    },
    "grades": {
-    "B": {
-     "median": 2051,
-     "p25": 1614,
-     "p75": 2662,
-     "n": 10
-    },
-    "C": {
-     "median": 1497,
-     "p25": 1294,
-     "p75": 1509,
+    "A": {
+     "median": 1777,
+     "p25": 1227,
+     "p75": 2023,
      "n": 5
+    },
+    "B": {
+     "median": 1840,
+     "p25": 1491,
+     "p75": 2301,
+     "n": 8
     }
    },
    "retail_usd": 3250,
@@ -1767,22 +1761,28 @@
    "basis": "sold",
    "resale": {
     "n": 14,
-    "median": 3498,
-    "p25": 2163,
-    "p75": 4074
+    "median": 3428,
+    "p25": 2204,
+    "p75": 4027
    },
    "grades": {
     "A": {
-     "median": 4048,
-     "p25": 3552,
-     "p75": 4108,
-     "n": 8
+     "median": 4101,
+     "p25": 3730,
+     "p75": 4120,
+     "n": 6
+    },
+    "B": {
+     "median": 2221,
+     "p25": 2146,
+     "p75": 3164,
+     "n": 6
     }
    },
    "retail_usd": 4800,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 72.9
+   "retention": 71.4
   },
   {
    "slug": "dior-diorama-bag",
@@ -1791,29 +1791,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 105,
-    "median": 935,
-    "p25": 742,
-    "p75": 1226
+    "n": 107,
+    "median": 931,
+    "p25": 725,
+    "p75": 1216
    },
    "grades": {
     "A": {
-     "median": 1284,
-     "p25": 974,
-     "p75": 1549,
+     "median": 1146,
+     "p25": 878,
+     "p75": 1398,
      "n": 10
     },
     "B": {
      "median": 1009,
-     "p25": 843,
-     "p75": 1275,
+     "p25": 838,
+     "p75": 1290,
      "n": 70
     },
     "C": {
-     "median": 675,
-     "p25": 566,
-     "p75": 871,
-     "n": 25
+     "median": 641,
+     "p25": 539,
+     "p75": 824,
+     "n": 27
     }
    },
    "retail_usd": null,
@@ -1828,23 +1828,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 29,
-    "median": 1660,
-    "p25": 1032,
-    "p75": 2090
+    "n": 31,
+    "median": 1691,
+    "p25": 1082,
+    "p75": 2258
    },
    "grades": {
     "B": {
-     "median": 1680,
-     "p25": 1377,
-     "p75": 2118,
-     "n": 20
+     "median": 1726,
+     "p25": 1352,
+     "p75": 2318,
+     "n": 23
     },
     "C": {
-     "median": 892,
-     "p25": 614,
-     "p75": 1705,
-     "n": 8
+     "median": 1133,
+     "p25": 644,
+     "p75": 1750,
+     "n": 7
     }
    },
    "retail_usd": 7200,
@@ -1859,35 +1859,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 57,
-    "median": 2098,
-    "p25": 1482,
-    "p75": 2800
+    "n": 54,
+    "median": 1940,
+    "p25": 1504,
+    "p75": 2797
    },
    "grades": {
     "A": {
-     "median": 4086,
+     "median": 3600,
      "p25": 2788,
-     "p75": 5637,
+     "p75": 4118,
      "n": 5
     },
     "B": {
-     "median": 2134,
-     "p25": 1700,
-     "p75": 2839,
+     "median": 2042,
+     "p25": 1638,
+     "p75": 2760,
      "n": 38
     },
     "C": {
-     "median": 1440,
-     "p25": 1150,
-     "p75": 1849,
-     "n": 14
+     "median": 1486,
+     "p25": 1172,
+     "p75": 1814,
+     "n": 11
     }
    },
    "retail_usd": 6500,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 32.3
+   "retention": 29.8
   },
   {
    "slug": "dior-saddle-bag",
@@ -1896,29 +1896,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 470,
-    "median": 2443,
-    "p25": 1846,
-    "p75": 2932
+    "n": 461,
+    "median": 2439,
+    "p25": 1920,
+    "p75": 2889
    },
    "grades": {
     "A": {
-     "median": 2587,
-     "p25": 1808,
-     "p75": 3401,
-     "n": 105
+     "median": 2633,
+     "p25": 1837,
+     "p75": 3326,
+     "n": 90
     },
     "B": {
-     "median": 2494,
-     "p25": 2081,
-     "p75": 2848,
-     "n": 318
+     "median": 2450,
+     "p25": 2088,
+     "p75": 2824,
+     "n": 329
     },
     "C": {
-     "median": 1725,
-     "p25": 1248,
-     "p75": 2413,
-     "n": 47
+     "median": 1778,
+     "p25": 1229,
+     "p75": 2442,
+     "n": 42
     }
    },
    "retail_usd": null,
@@ -1933,29 +1933,23 @@
    "category": "belts",
    "basis": "sold",
    "resale": {
-    "n": 45,
-    "median": 384,
-    "p25": 307,
-    "p75": 524
+    "n": 43,
+    "median": 376,
+    "p25": 313,
+    "p75": 506
    },
    "grades": {
     "A": {
-     "median": 447,
-     "p25": 366,
-     "p75": 770,
-     "n": 16
+     "median": 451,
+     "p25": 382,
+     "p75": 794,
+     "n": 13
     },
     "B": {
-     "median": 363,
-     "p25": 316,
-     "p75": 504,
-     "n": 23
-    },
-    "C": {
-     "median": 318,
-     "p25": 178,
-     "p75": 474,
-     "n": 6
+     "median": 346,
+     "p25": 305,
+     "p75": 446,
+     "n": 26
     }
    },
    "retail_usd": null,
@@ -1970,23 +1964,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 32,
+    "n": 28,
     "median": 2077,
-    "p25": 1627,
+    "p25": 1713,
     "p75": 2430
    },
    "grades": {
     "A": {
-     "median": 2409,
-     "p25": 2077,
+     "median": 2360,
+     "p25": 1830,
      "p75": 2430,
-     "n": 9
+     "n": 8
     },
     "B": {
-     "median": 2016,
-     "p25": 1602,
-     "p75": 2470,
-     "n": 20
+     "median": 2077,
+     "p25": 1677,
+     "p75": 2600,
+     "n": 17
     }
    },
    "retail_usd": null,
@@ -2001,29 +1995,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 507,
-    "median": 2407,
-    "p25": 1814,
-    "p75": 2906
+    "n": 494,
+    "median": 2394,
+    "p25": 1896,
+    "p75": 2848
    },
    "grades": {
     "A": {
-     "median": 2430,
-     "p25": 1808,
-     "p75": 3315,
-     "n": 117
+     "median": 2484,
+     "p25": 1832,
+     "p75": 3304,
+     "n": 101
     },
     "B": {
-     "median": 2464,
-     "p25": 1978,
-     "p75": 2833,
-     "n": 340
+     "median": 2440,
+     "p25": 2018,
+     "p75": 2816,
+     "n": 348
     },
     "C": {
-     "median": 1730,
-     "p25": 1274,
-     "p75": 2370,
-     "n": 50
+     "median": 1831,
+     "p25": 1230,
+     "p75": 2440,
+     "n": 45
     }
    },
    "retail_usd": 2150,
@@ -2032,60 +2026,29 @@
    "retention": null
   },
   {
-   "slug": "fendi-baguette-medium",
-   "brand": "Fendi",
-   "name": "Baguette Medium",
-   "category": "handbags",
-   "basis": "sold",
-   "resale": {
-    "n": 16,
-    "median": 2168,
-    "p25": 1490,
-    "p75": 3318
-   },
-   "grades": {
-    "A": {
-     "median": 2917,
-     "p25": 2469,
-     "p75": 3857,
-     "n": 5
-    },
-    "B": {
-     "median": 1878,
-     "p25": 1258,
-     "p75": 2927,
-     "n": 10
-    }
-   },
-   "retail_usd": 3750,
-   "retail_as_of": "2026",
-   "retail_discontinued": false,
-   "retention": 57.8
-  },
-  {
    "slug": "fendi-baguette-small-canvas",
    "brand": "Fendi",
    "name": "Baguette Small FF Canvas",
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 43,
-    "median": 786,
-    "p25": 526,
-    "p75": 1672
+    "n": 42,
+    "median": 726,
+    "p25": 484,
+    "p75": 1265
    },
    "grades": {
     "B": {
-     "median": 788,
-     "p25": 555,
-     "p75": 1401,
+     "median": 816,
+     "p25": 552,
+     "p75": 1504,
      "n": 28
     },
     "C": {
-     "median": 673,
-     "p25": 445,
-     "p75": 1586,
-     "n": 13
+     "median": 506,
+     "p25": 421,
+     "p75": 928,
+     "n": 12
     }
    },
    "retail_usd": null,
@@ -2100,17 +2063,17 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 13,
-    "median": 1629,
-    "p25": 1376,
-    "p75": 2691
+    "n": 12,
+    "median": 1582,
+    "p25": 1341,
+    "p75": 2918
    },
    "grades": {
     "A": {
-     "median": 2654,
-     "p25": 1862,
-     "p75": 3626,
-     "n": 8
+     "median": 2691,
+     "p25": 2124,
+     "p75": 3651,
+     "n": 7
     }
    },
    "retail_usd": null,
@@ -2125,23 +2088,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 48,
-    "median": 1917,
-    "p25": 1118,
-    "p75": 2584
+    "n": 45,
+    "median": 1456,
+    "p25": 1050,
+    "p75": 2217
    },
    "grades": {
     "A": {
-     "median": 2584,
-     "p25": 2001,
+     "median": 2158,
+     "p25": 1680,
      "p75": 3034,
      "n": 16
     },
     "B": {
-     "median": 1618,
-     "p25": 1118,
-     "p75": 2182,
-     "n": 28
+     "median": 1268,
+     "p25": 1079,
+     "p75": 2032,
+     "n": 24
+    },
+    "C": {
+     "median": 421,
+     "p25": 268,
+     "p75": 429,
+     "n": 5
     }
    },
    "retail_usd": 5300,
@@ -2157,26 +2126,26 @@
    "basis": "sold",
    "resale": {
     "n": 49,
-    "median": 720,
-    "p25": 473,
-    "p75": 994
+    "median": 614,
+    "p25": 412,
+    "p75": 905
    },
    "grades": {
     "A": {
-     "median": 1249,
-     "p25": 1044,
-     "p75": 1606,
-     "n": 11
+     "median": 1171,
+     "p25": 987,
+     "p75": 1556,
+     "n": 8
     },
     "B": {
-     "median": 618,
-     "p25": 545,
-     "p75": 901,
-     "n": 25
+     "median": 612,
+     "p25": 472,
+     "p75": 894,
+     "n": 28
     },
     "C": {
-     "median": 366,
-     "p25": 294,
+     "median": 305,
+     "p25": 283,
      "p75": 559,
      "n": 13
     }
@@ -2184,7 +2153,7 @@
    "retail_usd": 2750,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 26.2
+   "retention": 22.3
   },
   {
    "slug": "gucci-bamboo-1947-mini",
@@ -2193,23 +2162,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 34,
-    "median": 686,
-    "p25": 542,
-    "p75": 1275
+    "n": 31,
+    "median": 644,
+    "p25": 517,
+    "p75": 1174
    },
    "grades": {
     "A": {
      "median": 1651,
-     "p25": 1114,
-     "p75": 1974,
-     "n": 10
+     "p25": 1234,
+     "p75": 2022,
+     "n": 8
     },
     "B": {
-     "median": 629,
-     "p25": 521,
-     "p75": 754,
-     "n": 20
+     "median": 622,
+     "p25": 517,
+     "p75": 697,
+     "n": 19
     }
    },
    "retail_usd": null,
@@ -2222,19 +2191,19 @@
    "brand": "Gucci",
    "name": "Blondie Small Shoulder Bag",
    "category": "handbags",
-   "basis": "sold",
+   "basis": "asking",
    "resale": {
-    "n": 12,
-    "median": 816,
-    "p25": 543,
-    "p75": 1323
+    "n": 37,
+    "median": 1735,
+    "p25": 1329,
+    "p75": 1914
    },
    "grades": {
     "B": {
      "median": 725,
-     "p25": 548,
-     "p75": 1519,
-     "n": 7
+     "p25": 552,
+     "p75": 1127,
+     "n": 5
     }
    },
    "retail_usd": null,
@@ -2249,10 +2218,10 @@
    "category": "handbags",
    "basis": "asking",
    "resale": {
-    "n": 16,
-    "median": 1625,
-    "p25": 720,
-    "p75": 2363
+    "n": 15,
+    "median": 2023,
+    "p25": 782,
+    "p75": 2353
    },
    "grades": {},
    "retail_usd": null,
@@ -2267,29 +2236,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 654,
-    "median": 1002,
-    "p25": 765,
-    "p75": 1228
+    "n": 692,
+    "median": 977,
+    "p25": 748,
+    "p75": 1194
    },
    "grades": {
     "A": {
-     "median": 1136,
-     "p25": 927,
-     "p75": 1449,
-     "n": 121
+     "median": 1071,
+     "p25": 890,
+     "p75": 1334,
+     "n": 132
     },
     "B": {
-     "median": 1016,
-     "p25": 783,
-     "p75": 1220,
-     "n": 463
+     "median": 984,
+     "p25": 765,
+     "p75": 1190,
+     "n": 485
     },
     "C": {
-     "median": 657,
-     "p25": 564,
-     "p75": 902,
-     "n": 70
+     "median": 646,
+     "p25": 551,
+     "p75": 832,
+     "n": 75
     }
    },
    "retail_usd": null,
@@ -2304,29 +2273,29 @@
    "category": "belts",
    "basis": "sold",
    "resale": {
-    "n": 794,
-    "median": 242,
-    "p25": 190,
-    "p75": 302
+    "n": 793,
+    "median": 236,
+    "p25": 188,
+    "p75": 296
    },
    "grades": {
     "A": {
-     "median": 297,
-     "p25": 248,
-     "p75": 362,
-     "n": 316
+     "median": 290,
+     "p25": 244,
+     "p75": 346,
+     "n": 299
     },
     "B": {
-     "median": 226,
-     "p25": 188,
+     "median": 222,
+     "p25": 186,
      "p75": 269,
-     "n": 371
+     "n": 367
     },
     "C": {
-     "median": 162,
-     "p25": 140,
-     "p75": 198,
-     "n": 107
+     "median": 160,
+     "p25": 138,
+     "p75": 194,
+     "n": 127
     }
    },
    "retail_usd": null,
@@ -2341,29 +2310,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 782,
-    "median": 892,
-    "p25": 676,
-    "p75": 1162
+    "n": 779,
+    "median": 863,
+    "p25": 637,
+    "p75": 1107
    },
    "grades": {
     "A": {
-     "median": 1150,
-     "p25": 964,
-     "p75": 1435,
-     "n": 246
+     "median": 1105,
+     "p25": 903,
+     "p75": 1386,
+     "n": 227
     },
     "B": {
-     "median": 837,
-     "p25": 673,
-     "p75": 1056,
-     "n": 417
+     "median": 826,
+     "p25": 645,
+     "p75": 1032,
+     "n": 427
     },
     "C": {
-     "median": 583,
-     "p25": 462,
-     "p75": 727,
-     "n": 119
+     "median": 567,
+     "p25": 454,
+     "p75": 722,
+     "n": 125
     }
    },
    "retail_usd": null,
@@ -2378,29 +2347,29 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 781,
-    "median": 694,
-    "p25": 397,
-    "p75": 1037
+    "n": 777,
+    "median": 690,
+    "p25": 396,
+    "p75": 1020
    },
    "grades": {
     "A": {
-     "median": 946,
+     "median": 901,
      "p25": 414,
-     "p75": 1273,
+     "p75": 1226,
      "n": 269
     },
     "B": {
-     "median": 718,
-     "p25": 436,
-     "p75": 924,
-     "n": 382
+     "median": 717,
+     "p25": 426,
+     "p75": 922,
+     "n": 383
     },
     "C": {
-     "median": 514,
-     "p25": 281,
+     "median": 479,
+     "p25": 279,
      "p75": 616,
-     "n": 130
+     "n": 125
     }
    },
    "retail_usd": null,
@@ -2416,22 +2385,22 @@
    "basis": "sold",
    "resale": {
     "n": 23,
-    "median": 1294,
-    "p25": 883,
+    "median": 1166,
+    "p25": 840,
     "p75": 2136
    },
    "grades": {
     "A": {
-     "median": 2144,
-     "p25": 1426,
-     "p75": 2201,
-     "n": 10
+     "median": 2083,
+     "p25": 1236,
+     "p75": 2171,
+     "n": 12
     },
     "B": {
-     "median": 1310,
-     "p25": 992,
-     "p75": 1551,
-     "n": 8
+     "median": 1034,
+     "p25": 874,
+     "p75": 1409,
+     "n": 6
     },
     "C": {
      "median": 573,
@@ -2443,7 +2412,7 @@
    "retail_usd": 2850,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 45.4
+   "retention": 40.9
   },
   {
    "slug": "gucci-gg-marmont-small",
@@ -2452,35 +2421,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 67,
-    "median": 1039,
-    "p25": 718,
-    "p75": 1286
+    "n": 65,
+    "median": 1004,
+    "p25": 685,
+    "p75": 1208
    },
    "grades": {
     "A": {
-     "median": 1306,
-     "p25": 1146,
-     "p75": 1496,
-     "n": 23
+     "median": 1190,
+     "p25": 1040,
+     "p75": 1458,
+     "n": 24
     },
     "B": {
-     "median": 882,
-     "p25": 780,
-     "p75": 1101,
-     "n": 32
+     "median": 873,
+     "p25": 624,
+     "p75": 1075,
+     "n": 34
     },
     "C": {
-     "median": 596,
-     "p25": 550,
-     "p75": 679,
-     "n": 12
+     "median": 603,
+     "p25": 460,
+     "p75": 681,
+     "n": 7
     }
    },
    "retail_usd": 2600,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 40.0
+   "retention": 38.6
   },
   {
    "slug": "gucci-jackie-1961-small",
@@ -2489,23 +2458,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 17,
-    "median": 950,
-    "p25": 778,
-    "p75": 1196
+    "n": 18,
+    "median": 904,
+    "p25": 760,
+    "p75": 1249
    },
    "grades": {
     "A": {
-     "median": 920,
-     "p25": 819,
-     "p75": 1196,
-     "n": 8
+     "median": 962,
+     "p25": 798,
+     "p75": 1220,
+     "n": 7
     },
     "B": {
-     "median": 1145,
-     "p25": 904,
-     "p75": 1350,
-     "n": 7
+     "median": 1073,
+     "p25": 827,
+     "p75": 1544,
+     "n": 8
     }
    },
    "retail_usd": null,
@@ -2520,35 +2489,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 262,
-    "median": 670,
-    "p25": 508,
-    "p75": 842
+    "n": 287,
+    "median": 639,
+    "p25": 490,
+    "p75": 828
    },
    "grades": {
     "A": {
-     "median": 990,
-     "p25": 899,
-     "p75": 1233,
-     "n": 28
+     "median": 931,
+     "p25": 798,
+     "p75": 1082,
+     "n": 31
     },
     "B": {
-     "median": 711,
-     "p25": 589,
-     "p75": 871,
-     "n": 145
+     "median": 694,
+     "p25": 551,
+     "p75": 858,
+     "n": 158
     },
     "C": {
-     "median": 462,
-     "p25": 370,
-     "p75": 641,
-     "n": 89
+     "median": 478,
+     "p25": 368,
+     "p75": 644,
+     "n": 98
     }
    },
    "retail_usd": 1190,
    "retail_as_of": "2023",
    "retail_discontinued": true,
-   "retention": 56.3
+   "retention": 53.7
   },
   {
    "slug": "hermes-azap-silk-in-wallet",
@@ -2557,29 +2526,29 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 54,
-    "median": 527,
+    "n": 58,
+    "median": 531,
     "p25": 364,
-    "p75": 744
+    "p75": 722
    },
    "grades": {
     "A": {
-     "median": 807,
-     "p25": 723,
-     "p75": 988,
-     "n": 13
+     "median": 794,
+     "p25": 714,
+     "p75": 855,
+     "n": 12
     },
     "B": {
-     "median": 525,
-     "p25": 413,
-     "p75": 640,
-     "n": 29
+     "median": 529,
+     "p25": 410,
+     "p75": 667,
+     "n": 35
     },
     "C": {
-     "median": 284,
-     "p25": 210,
-     "p75": 398,
-     "n": 12
+     "median": 210,
+     "p25": 200,
+     "p75": 362,
+     "n": 11
     }
    },
    "retail_usd": null,
@@ -2594,29 +2563,29 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 88,
-    "median": 767,
-    "p25": 452,
-    "p75": 1224
+    "n": 93,
+    "median": 693,
+    "p25": 426,
+    "p75": 1082
    },
    "grades": {
     "A": {
-     "median": 1736,
-     "p25": 1483,
-     "p75": 2229,
-     "n": 10
+     "median": 1663,
+     "p25": 1553,
+     "p75": 1873,
+     "n": 9
     },
     "B": {
-     "median": 859,
-     "p25": 671,
-     "p75": 1190,
+     "median": 821,
+     "p25": 545,
+     "p75": 1116,
      "n": 56
     },
     "C": {
-     "median": 386,
-     "p25": 325,
-     "p75": 560,
-     "n": 22
+     "median": 380,
+     "p25": 305,
+     "p75": 513,
+     "n": 28
     }
    },
    "retail_usd": null,
@@ -2631,29 +2600,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 73,
-    "median": 29254,
-    "p25": 24602,
-    "p75": 34359
+    "n": 79,
+    "median": 29161,
+    "p25": 23058,
+    "p75": 33154
    },
    "grades": {
     "A": {
-     "median": 33669,
-     "p25": 29254,
-     "p75": 36279,
-     "n": 33
+     "median": 32832,
+     "p25": 29302,
+     "p75": 35861,
+     "n": 34
     },
     "B": {
      "median": 26558,
-     "p25": 22098,
-     "p75": 30649,
-     "n": 37
+     "p25": 22654,
+     "p75": 30430,
+     "n": 41
     }
    },
    "retail_usd": 13500,
    "retail_as_of": "2026-03",
    "retail_discontinued": false,
-   "retention": 216.7
+   "retention": 216.0
   },
   {
    "slug": "hermes-birkin-30",
@@ -2662,35 +2631,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 109,
-    "median": 21124,
-    "p25": 15053,
-    "p75": 26665
+    "n": 100,
+    "median": 20629,
+    "p25": 15046,
+    "p75": 26183
    },
    "grades": {
     "A": {
-     "median": 28921,
-     "p25": 25920,
-     "p75": 33097,
-     "n": 28
+     "median": 28786,
+     "p25": 25386,
+     "p75": 32966,
+     "n": 27
     },
     "B": {
-     "median": 18828,
-     "p25": 14322,
-     "p75": 24070,
-     "n": 74
+     "median": 18358,
+     "p25": 14334,
+     "p75": 22626,
+     "n": 64
     },
     "C": {
-     "median": 14831,
-     "p25": 9518,
-     "p75": 18032,
-     "n": 7
+     "median": 10709,
+     "p25": 10487,
+     "p75": 15300,
+     "n": 9
     }
    },
    "retail_usd": 14900,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 141.8
+   "retention": 138.4
   },
   {
    "slug": "hermes-birkin-35",
@@ -2699,29 +2668,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 163,
-    "median": 14076,
-    "p25": 11262,
-    "p75": 17315
+    "n": 140,
+    "median": 14080,
+    "p25": 11147,
+    "p75": 17231
    },
    "grades": {
     "A": {
-     "median": 22000,
-     "p25": 18634,
-     "p75": 31849,
-     "n": 11
+     "median": 20676,
+     "p25": 17570,
+     "p75": 22570,
+     "n": 10
     },
     "B": {
-     "median": 14592,
-     "p25": 11570,
-     "p75": 17259,
-     "n": 115
+     "median": 14690,
+     "p25": 12108,
+     "p75": 17231,
+     "n": 96
     },
     "C": {
-     "median": 12201,
-     "p25": 10728,
-     "p75": 14019,
-     "n": 37
+     "median": 11986,
+     "p25": 9802,
+     "p75": 14001,
+     "n": 34
     }
    },
    "retail_usd": 16300,
@@ -2736,29 +2705,29 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 41,
-    "median": 413,
-    "p25": 274,
-    "p75": 460
+    "n": 35,
+    "median": 406,
+    "p25": 286,
+    "p75": 448
    },
    "grades": {
     "A": {
-     "median": 422,
-     "p25": 378,
-     "p75": 497,
-     "n": 28
+     "median": 416,
+     "p25": 393,
+     "p75": 528,
+     "n": 19
     },
     "B": {
-     "median": 305,
-     "p25": 269,
-     "p75": 436,
-     "n": 10
+     "median": 345,
+     "p25": 273,
+     "p75": 444,
+     "n": 12
     }
    },
    "retail_usd": 415,
    "retail_as_of": "2025",
    "retail_discontinued": false,
-   "retention": 99.5
+   "retention": 97.8
   },
   {
    "slug": "hermes-carre-90",
@@ -2767,35 +2736,35 @@
    "category": "scarves",
    "basis": "sold",
    "resale": {
-    "n": 752,
-    "median": 315,
-    "p25": 230,
-    "p75": 457
+    "n": 751,
+    "median": 297,
+    "p25": 228,
+    "p75": 416
    },
    "grades": {
     "A": {
-     "median": 408,
-     "p25": 302,
-     "p75": 566,
-     "n": 273
+     "median": 390,
+     "p25": 303,
+     "p75": 538,
+     "n": 285
     },
     "B": {
-     "median": 306,
-     "p25": 244,
-     "p75": 419,
-     "n": 327
+     "median": 276,
+     "p25": 230,
+     "p75": 376,
+     "n": 331
     },
     "C": {
-     "median": 208,
-     "p25": 172,
-     "p75": 286,
-     "n": 152
+     "median": 193,
+     "p25": 168,
+     "p75": 262,
+     "n": 135
     }
    },
    "retail_usd": 660,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 47.7
+   "retention": 45.0
   },
   {
    "slug": "hermes-constance-18",
@@ -2804,23 +2773,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 30,
-    "median": 13500,
-    "p25": 11063,
-    "p75": 16466
+    "n": 27,
+    "median": 13325,
+    "p25": 10880,
+    "p75": 16429
    },
    "grades": {
     "A": {
      "median": 15806,
-     "p25": 13533,
-     "p75": 16971,
-     "n": 18
+     "p25": 13182,
+     "p75": 16886,
+     "n": 16
     },
     "B": {
-     "median": 11752,
-     "p25": 9110,
-     "p75": 12874,
-     "n": 10
+     "median": 11352,
+     "p25": 9141,
+     "p75": 13100,
+     "n": 9
     }
    },
    "retail_usd": null,
@@ -2835,23 +2804,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 16,
-    "median": 9928,
-    "p25": 8279,
-    "p75": 12773
+    "n": 13,
+    "median": 10256,
+    "p25": 8334,
+    "p75": 12003
    },
    "grades": {
     "A": {
-     "median": 13543,
-     "p25": 11062,
-     "p75": 15211,
-     "n": 6
+     "median": 15083,
+     "p25": 12003,
+     "p75": 15254,
+     "n": 5
     },
     "B": {
-     "median": 8334,
-     "p25": 8113,
-     "p75": 9473,
-     "n": 9
+     "median": 8871,
+     "p25": 8168,
+     "p75": 9457,
+     "n": 6
     }
    },
    "retail_usd": null,
@@ -2866,10 +2835,10 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 47,
-    "median": 547,
-    "p25": 402,
-    "p75": 686
+    "n": 52,
+    "median": 538,
+    "p25": 367,
+    "p75": 664
    },
    "grades": {
     "A": {
@@ -2879,14 +2848,14 @@
      "n": 6
     },
     "B": {
-     "median": 547,
-     "p25": 365,
-     "p75": 672,
-     "n": 29
+     "median": 531,
+     "p25": 354,
+     "p75": 662,
+     "n": 34
     },
     "C": {
      "median": 538,
-     "p25": 420,
+     "p25": 450,
      "p75": 618,
      "n": 12
     }
@@ -2903,29 +2872,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 15,
-    "median": 3119,
-    "p25": 2737,
-    "p75": 3544
+    "n": 13,
+    "median": 3037,
+    "p25": 2700,
+    "p75": 3750
    },
    "grades": {
     "A": {
-     "median": 3220,
-     "p25": 2774,
-     "p75": 3750,
-     "n": 9
+     "median": 3715,
+     "p25": 3000,
+     "p75": 3751,
+     "n": 6
     },
     "B": {
-     "median": 2966,
-     "p25": 2748,
-     "p75": 3098,
-     "n": 6
+     "median": 2894,
+     "p25": 2684,
+     "p75": 3078,
+     "n": 7
     }
    },
    "retail_usd": 2525,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 123.5
+   "retention": 120.3
   },
   {
    "slug": "hermes-garden-party-36",
@@ -2934,35 +2903,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 110,
-    "median": 2444,
-    "p25": 1653,
-    "p75": 3425
+    "n": 103,
+    "median": 2566,
+    "p25": 1738,
+    "p75": 3458
    },
    "grades": {
     "A": {
-     "median": 3652,
-     "p25": 3422,
-     "p75": 4252,
+     "median": 3431,
+     "p25": 3280,
+     "p75": 4004,
      "n": 11
     },
     "B": {
-     "median": 2566,
-     "p25": 1725,
-     "p75": 3429,
-     "n": 77
+     "median": 2774,
+     "p25": 2024,
+     "p75": 3562,
+     "n": 71
     },
     "C": {
      "median": 1433,
-     "p25": 1118,
-     "p75": 1894,
-     "n": 22
+     "p25": 1219,
+     "p75": 1892,
+     "n": 21
     }
    },
    "retail_usd": 5150,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 47.5
+   "retention": 49.8
   },
   {
    "slug": "hermes-h-belt-32mm",
@@ -2972,34 +2941,34 @@
    "basis": "sold",
    "resale": {
     "n": 51,
-    "median": 688,
-    "p25": 516,
-    "p75": 952
+    "median": 689,
+    "p25": 528,
+    "p75": 956
    },
    "grades": {
     "A": {
-     "median": 952,
-     "p25": 763,
-     "p75": 994,
+     "median": 958,
+     "p25": 815,
+     "p75": 1001,
      "n": 20
     },
     "B": {
-     "median": 580,
-     "p25": 501,
-     "p75": 755,
-     "n": 22
+     "median": 614,
+     "p25": 527,
+     "p75": 772,
+     "n": 21
     },
     "C": {
-     "median": 458,
-     "p25": 388,
-     "p75": 578,
-     "n": 9
+     "median": 474,
+     "p25": 406,
+     "p75": 660,
+     "n": 10
     }
    },
    "retail_usd": 920,
    "retail_as_of": "2025",
    "retail_discontinued": false,
-   "retention": 74.8
+   "retention": 74.9
   },
   {
    "slug": "hermes-kelly-28",
@@ -3008,35 +2977,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 102,
-    "median": 17051,
-    "p25": 11450,
-    "p75": 23596
+    "n": 103,
+    "median": 15228,
+    "p25": 10883,
+    "p75": 22066
    },
    "grades": {
     "A": {
-     "median": 25387,
-     "p25": 23007,
-     "p75": 28944,
-     "n": 29
+     "median": 23461,
+     "p25": 21361,
+     "p75": 26320,
+     "n": 24
     },
     "B": {
      "median": 15073,
-     "p25": 12208,
-     "p75": 21124,
-     "n": 48
+     "p25": 11752,
+     "p75": 20813,
+     "n": 52
     },
     "C": {
      "median": 10537,
-     "p25": 7822,
-     "p75": 13622,
-     "n": 25
+     "p25": 6140,
+     "p75": 13950,
+     "n": 27
     }
    },
    "retail_usd": 15400,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 110.7
+   "retention": 98.9
   },
   {
    "slug": "hermes-kelly-32",
@@ -3045,29 +3014,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 148,
-    "median": 9637,
-    "p25": 5914,
-    "p75": 12030
+    "n": 149,
+    "median": 9652,
+    "p25": 6109,
+    "p75": 12141
    },
    "grades": {
     "A": {
-     "median": 18972,
-     "p25": 10866,
-     "p75": 22124,
-     "n": 10
+     "median": 18722,
+     "p25": 11399,
+     "p75": 21743,
+     "n": 11
     },
     "B": {
-     "median": 11523,
-     "p25": 9676,
-     "p75": 13531,
-     "n": 68
+     "median": 11163,
+     "p25": 9343,
+     "p75": 13622,
+     "n": 69
     },
     "C": {
-     "median": 6022,
-     "p25": 4486,
-     "p75": 8976,
-     "n": 70
+     "median": 6109,
+     "p25": 4478,
+     "p75": 9025,
+     "n": 69
     }
    },
    "retail_usd": null,
@@ -3082,35 +3051,35 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 90,
-    "median": 428,
-    "p25": 320,
-    "p75": 535
+    "n": 91,
+    "median": 416,
+    "p25": 304,
+    "p75": 528
    },
    "grades": {
     "A": {
-     "median": 482,
-     "p25": 371,
-     "p75": 630,
-     "n": 26
+     "median": 487,
+     "p25": 334,
+     "p75": 682,
+     "n": 23
     },
     "B": {
-     "median": 422,
-     "p25": 333,
-     "p75": 522,
-     "n": 58
+     "median": 408,
+     "p25": 332,
+     "p75": 505,
+     "n": 61
     },
     "C": {
-     "median": 202,
+     "median": 209,
      "p25": 196,
-     "p75": 250,
-     "n": 6
+     "p75": 269,
+     "n": 7
     }
    },
    "retail_usd": 770,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 55.6
+   "retention": 54.0
   },
   {
    "slug": "hermes-lindy-26",
@@ -3119,23 +3088,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 13,
-    "median": 5390,
+    "n": 16,
+    "median": 5980,
     "p25": 3934,
-    "p75": 7999
+    "p75": 8137
    },
    "grades": {
+    "A": {
+     "median": 8106,
+     "p25": 6843,
+     "p75": 8623,
+     "n": 6
+    },
     "B": {
-     "median": 5390,
-     "p25": 4890,
-     "p75": 7510,
-     "n": 5
+     "median": 5140,
+     "p25": 4016,
+     "p75": 6980,
+     "n": 6
     }
    },
    "retail_usd": 11200,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 48.1
+   "retention": 53.4
   },
   {
    "slug": "hermes-mini-kelly-ii",
@@ -3144,29 +3119,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 33,
-    "median": 29261,
-    "p25": 26359,
-    "p75": 35570
+    "n": 37,
+    "median": 31897,
+    "p25": 25651,
+    "p75": 37370
    },
    "grades": {
     "A": {
-     "median": 35258,
-     "p25": 27576,
-     "p75": 38879,
-     "n": 20
+     "median": 35854,
+     "p25": 31492,
+     "p75": 38942,
+     "n": 24
     },
     "B": {
-     "median": 27459,
-     "p25": 26472,
-     "p75": 30744,
+     "median": 26584,
+     "p25": 24278,
+     "p75": 27600,
      "n": 10
     }
    },
    "retail_usd": 11400,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 256.7
+   "retention": 279.8
   },
   {
    "slug": "hermes-picotin-18",
@@ -3176,34 +3151,34 @@
    "basis": "sold",
    "resale": {
     "n": 176,
-    "median": 4486,
+    "median": 4452,
     "p25": 3429,
-    "p75": 5498
+    "p75": 5473
    },
    "grades": {
     "A": {
-     "median": 5485,
-     "p25": 4834,
-     "p75": 5972,
-     "n": 79
+     "median": 5468,
+     "p25": 4715,
+     "p75": 5943,
+     "n": 81
     },
     "B": {
-     "median": 3649,
-     "p25": 3053,
-     "p75": 4457,
-     "n": 86
+     "median": 3656,
+     "p25": 3090,
+     "p75": 4524,
+     "n": 82
     },
     "C": {
-     "median": 3182,
-     "p25": 2220,
-     "p75": 4445,
-     "n": 11
+     "median": 3043,
+     "p25": 1779,
+     "p75": 3303,
+     "n": 13
     }
    },
    "retail_usd": 3975,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 112.9
+   "retention": 112.0
   },
   {
    "slug": "hermes-twilly-silk-scarf",
@@ -3212,35 +3187,35 @@
    "category": "scarves",
    "basis": "sold",
    "resale": {
-    "n": 772,
-    "median": 245,
-    "p25": 199,
-    "p75": 309
+    "n": 768,
+    "median": 234,
+    "p25": 188,
+    "p75": 300
    },
    "grades": {
     "A": {
-     "median": 281,
-     "p25": 230,
-     "p75": 360,
-     "n": 476
+     "median": 267,
+     "p25": 219,
+     "p75": 327,
+     "n": 461
     },
     "B": {
-     "median": 210,
-     "p25": 179,
-     "p75": 244,
-     "n": 244
+     "median": 207,
+     "p25": 168,
+     "p75": 246,
+     "n": 259
     },
     "C": {
-     "median": 153,
-     "p25": 125,
-     "p75": 194,
-     "n": 52
+     "median": 162,
+     "p25": 122,
+     "p75": 193,
+     "n": 48
     }
    },
    "retail_usd": 260,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 94.2
+   "retention": 90.0
   },
   {
    "slug": "hublot-classic-fusion-42mm",
@@ -3249,10 +3224,10 @@
    "category": "watches",
    "basis": "asking",
    "resale": {
-    "n": 15,
-    "median": 8204,
-    "p25": 6830,
-    "p75": 9017
+    "n": 17,
+    "median": 8076,
+    "p25": 6515,
+    "p75": 8668
    },
    "grades": {},
    "retail_usd": null,
@@ -3267,29 +3242,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 426,
-    "median": 326,
-    "p25": 270,
-    "p75": 398
+    "n": 402,
+    "median": 314,
+    "p25": 262,
+    "p75": 382
    },
    "grades": {
     "A": {
-     "median": 371,
-     "p25": 303,
-     "p75": 453,
-     "n": 149
+     "median": 354,
+     "p25": 286,
+     "p75": 446,
+     "n": 146
     },
     "B": {
-     "median": 316,
-     "p25": 272,
-     "p75": 384,
-     "n": 217
+     "median": 308,
+     "p25": 264,
+     "p75": 375,
+     "n": 198
     },
     "C": {
      "median": 262,
-     "p25": 217,
-     "p75": 314,
-     "n": 60
+     "p25": 214,
+     "p75": 306,
+     "n": 58
     }
    },
    "retail_usd": null,
@@ -3304,29 +3279,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 291,
-    "median": 619,
-    "p25": 522,
-    "p75": 744
+    "n": 264,
+    "median": 614,
+    "p25": 515,
+    "p75": 746
    },
    "grades": {
     "A": {
-     "median": 697,
-     "p25": 612,
-     "p75": 768,
-     "n": 108
+     "median": 691,
+     "p25": 602,
+     "p75": 780,
+     "n": 101
     },
     "B": {
      "median": 604,
-     "p25": 518,
-     "p75": 695,
-     "n": 155
+     "p25": 514,
+     "p75": 693,
+     "n": 136
     },
     "C": {
-     "median": 456,
-     "p25": 356,
-     "p75": 494,
-     "n": 28
+     "median": 449,
+     "p25": 342,
+     "p75": 486,
+     "n": 27
     }
    },
    "retail_usd": null,
@@ -3341,16 +3316,16 @@
    "category": "handbags",
    "basis": "asking",
    "resale": {
-    "n": 29,
-    "median": 1605,
-    "p25": 1382,
-    "p75": 1804
+    "n": 34,
+    "median": 1668,
+    "p25": 1329,
+    "p75": 1980
    },
    "grades": {
     "B": {
-     "median": 1305,
+     "median": 1309,
      "p25": 1023,
-     "p75": 1329,
+     "p75": 1369,
      "n": 9
     }
    },
@@ -3366,23 +3341,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 19,
-    "median": 1426,
-    "p25": 1282,
-    "p75": 1597
+    "n": 18,
+    "median": 1458,
+    "p25": 1307,
+    "p75": 1606
    },
    "grades": {
     "A": {
-     "median": 1512,
-     "p25": 1454,
-     "p75": 1616,
-     "n": 5
+     "median": 1564,
+     "p25": 1468,
+     "p75": 2168,
+     "n": 6
     },
     "B": {
-     "median": 1347,
-     "p25": 1269,
-     "p75": 1578,
-     "n": 13
+     "median": 1386,
+     "p25": 1238,
+     "p75": 1521,
+     "n": 12
     }
    },
    "retail_usd": null,
@@ -3397,17 +3372,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 35,
-    "median": 1992,
-    "p25": 1487,
-    "p75": 2624
+    "n": 34,
+    "median": 2019,
+    "p25": 1581,
+    "p75": 2838
    },
    "grades": {
     "B": {
-     "median": 1992,
-     "p25": 1513,
-     "p75": 2569,
-     "n": 29
+     "median": 2063,
+     "p25": 1648,
+     "p75": 2966,
+     "n": 27
+    },
+    "C": {
+     "median": 1188,
+     "p25": 720,
+     "p75": 2142,
+     "n": 5
     }
    },
    "retail_usd": null,
@@ -3422,29 +3403,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 96,
-    "median": 2355,
-    "p25": 1932,
-    "p75": 2900
+    "n": 81,
+    "median": 2359,
+    "p25": 1852,
+    "p75": 2870
    },
    "grades": {
     "A": {
-     "median": 2550,
-     "p25": 2186,
-     "p75": 3015,
-     "n": 35
+     "median": 2684,
+     "p25": 2286,
+     "p75": 3118,
+     "n": 26
     },
     "B": {
-     "median": 2208,
-     "p25": 1844,
-     "p75": 2793,
-     "n": 56
+     "median": 2188,
+     "p25": 1766,
+     "p75": 2757,
+     "n": 48
     },
     "C": {
-     "median": 1986,
-     "p25": 1955,
-     "p75": 2304,
-     "n": 5
+     "median": 1955,
+     "p25": 1488,
+     "p75": 2688,
+     "n": 7
     }
    },
    "retail_usd": null,
@@ -3459,23 +3440,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 18,
-    "median": 126,
-    "p25": 88,
-    "p75": 178
+    "n": 15,
+    "median": 92,
+    "p25": 81,
+    "p75": 130
    },
    "grades": {
     "A": {
-     "median": 176,
-     "p25": 165,
-     "p75": 314,
-     "n": 8
+     "median": 130,
+     "p25": 130,
+     "p75": 154,
+     "n": 5
     },
     "B": {
-     "median": 92,
-     "p25": 89,
-     "p75": 122,
-     "n": 7
+     "median": 90,
+     "p25": 88,
+     "p75": 94,
+     "n": 5
+    },
+    "C": {
+     "median": 85,
+     "p25": 69,
+     "p75": 92,
+     "n": 5
     }
    },
    "retail_usd": null,
@@ -3490,35 +3477,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 292,
-    "median": 1353,
-    "p25": 1120,
-    "p75": 1738
+    "n": 283,
+    "median": 1309,
+    "p25": 1050,
+    "p75": 1662
    },
    "grades": {
     "A": {
-     "median": 1824,
-     "p25": 1605,
-     "p75": 2178,
-     "n": 40
+     "median": 1782,
+     "p25": 1455,
+     "p75": 2211,
+     "n": 36
     },
     "B": {
-     "median": 1351,
-     "p25": 1125,
-     "p75": 1688,
-     "n": 215
+     "median": 1309,
+     "p25": 1060,
+     "p75": 1649,
+     "n": 207
     },
     "C": {
-     "median": 1113,
-     "p25": 740,
-     "p75": 1255,
-     "n": 37
+     "median": 1074,
+     "p25": 725,
+     "p75": 1236,
+     "n": 40
     }
    },
    "retail_usd": 2000,
    "retail_as_of": "2026-05",
    "retail_discontinued": false,
-   "retention": 67.7
+   "retention": 65.5
   },
   {
    "slug": "louis-vuitton-alma-pm",
@@ -3527,35 +3514,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 183,
-    "median": 761,
-    "p25": 580,
-    "p75": 1090
+    "n": 160,
+    "median": 760,
+    "p25": 560,
+    "p75": 1073
    },
    "grades": {
     "A": {
-     "median": 1389,
-     "p25": 1134,
-     "p75": 2148,
-     "n": 12
+     "median": 1376,
+     "p25": 1068,
+     "p75": 2177,
+     "n": 11
     },
     "B": {
-     "median": 841,
-     "p25": 661,
-     "p75": 1120,
-     "n": 126
+     "median": 848,
+     "p25": 620,
+     "p75": 1095,
+     "n": 113
     },
     "C": {
-     "median": 541,
-     "p25": 434,
-     "p75": 688,
-     "n": 45
+     "median": 511,
+     "p25": 424,
+     "p75": 626,
+     "n": 36
     }
    },
    "retail_usd": 2150,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 35.4
+   "retention": 35.3
   },
   {
    "slug": "louis-vuitton-bandeau-silk",
@@ -3564,28 +3551,28 @@
    "category": "scarves",
    "basis": "sold",
    "resale": {
-    "n": 230,
-    "median": 226,
-    "p25": 200,
-    "p75": 276
+    "n": 253,
+    "median": 222,
+    "p25": 191,
+    "p75": 272
    },
    "grades": {
     "A": {
-     "median": 233,
-     "p25": 216,
-     "p75": 288,
-     "n": 125
+     "median": 228,
+     "p25": 207,
+     "p75": 284,
+     "n": 142
     },
     "B": {
-     "median": 223,
-     "p25": 192,
-     "p75": 270,
-     "n": 93
+     "median": 211,
+     "p25": 180,
+     "p75": 258,
+     "n": 99
     },
     "C": {
-     "median": 181,
-     "p25": 165,
-     "p75": 214,
+     "median": 170,
+     "p25": 122,
+     "p75": 182,
      "n": 12
     }
    },
@@ -3601,35 +3588,35 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 78,
-    "median": 228,
-    "p25": 156,
-    "p75": 305
+    "n": 88,
+    "median": 198,
+    "p25": 133,
+    "p75": 288
    },
    "grades": {
     "A": {
-     "median": 317,
-     "p25": 285,
-     "p75": 602,
-     "n": 11
+     "median": 302,
+     "p25": 263,
+     "p75": 576,
+     "n": 14
     },
     "B": {
-     "median": 199,
-     "p25": 146,
-     "p75": 306,
-     "n": 51
+     "median": 178,
+     "p25": 123,
+     "p75": 277,
+     "n": 60
     },
     "C": {
-     "median": 196,
-     "p25": 134,
-     "p75": 252,
-     "n": 16
+     "median": 164,
+     "p25": 101,
+     "p75": 238,
+     "n": 14
     }
    },
    "retail_usd": 730,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 31.2
+   "retention": 27.1
   },
   {
    "slug": "louis-vuitton-capucines-bb",
@@ -3638,29 +3625,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 27,
-    "median": 4163,
-    "p25": 3520,
-    "p75": 5338
+    "n": 23,
+    "median": 4001,
+    "p25": 3179,
+    "p75": 4839
    },
    "grades": {
     "A": {
-     "median": 4766,
-     "p25": 4616,
-     "p75": 5333,
-     "n": 6
+     "median": 4642,
+     "p25": 4608,
+     "p75": 4890,
+     "n": 5
     },
     "B": {
-     "median": 4122,
-     "p25": 3610,
-     "p75": 5547,
-     "n": 18
+     "median": 3785,
+     "p25": 3520,
+     "p75": 4992,
+     "n": 15
     }
    },
    "retail_usd": 6750,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 61.7
+   "retention": 59.3
   },
   {
    "slug": "louis-vuitton-initiales-monogram-belt",
@@ -3669,35 +3656,35 @@
    "category": "belts",
    "basis": "sold",
    "resale": {
-    "n": 641,
-    "median": 355,
-    "p25": 274,
-    "p75": 440
+    "n": 630,
+    "median": 345,
+    "p25": 271,
+    "p75": 436
    },
    "grades": {
     "A": {
-     "median": 446,
-     "p25": 382,
+     "median": 444,
+     "p25": 381,
      "p75": 537,
-     "n": 122
+     "n": 125
     },
     "B": {
-     "median": 364,
-     "p25": 302,
-     "p75": 434,
-     "n": 343
+     "median": 352,
+     "p25": 292,
+     "p75": 430,
+     "n": 346
     },
     "C": {
-     "median": 262,
-     "p25": 219,
-     "p75": 336,
-     "n": 176
+     "median": 260,
+     "p25": 218,
+     "p75": 326,
+     "n": 159
     }
    },
    "retail_usd": 745,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 47.7
+   "retention": 46.3
   },
   {
    "slug": "louis-vuitton-keepall-45-bandouliere",
@@ -3706,29 +3693,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 159,
-    "median": 877,
-    "p25": 648,
-    "p75": 1254
+    "n": 163,
+    "median": 857,
+    "p25": 610,
+    "p75": 1322
    },
    "grades": {
     "A": {
-     "median": 2543,
-     "p25": 2371,
-     "p75": 3466,
-     "n": 7
+     "median": 2304,
+     "p25": 2216,
+     "p75": 2543,
+     "n": 9
     },
     "B": {
-     "median": 977,
-     "p25": 772,
-     "p75": 1358,
+     "median": 944,
+     "p25": 757,
+     "p75": 1388,
      "n": 97
     },
     "C": {
-     "median": 616,
-     "p25": 442,
-     "p75": 952,
-     "n": 55
+     "median": 578,
+     "p25": 438,
+     "p75": 902,
+     "n": 57
     }
    },
    "retail_usd": 2650,
@@ -3744,34 +3731,28 @@
    "basis": "sold",
    "resale": {
     "n": 61,
-    "median": 2088,
-    "p25": 1834,
-    "p75": 2340
+    "median": 2081,
+    "p25": 1871,
+    "p75": 2476
    },
    "grades": {
     "A": {
-     "median": 2332,
+     "median": 2739,
      "p25": 2056,
-     "p75": 3080,
-     "n": 17
+     "p75": 3090,
+     "n": 13
     },
     "B": {
-     "median": 2060,
-     "p25": 1788,
-     "p75": 2280,
-     "n": 39
-    },
-    "C": {
-     "median": 1755,
-     "p25": 1614,
-     "p75": 2088,
-     "n": 5
+     "median": 2066,
+     "p25": 1920,
+     "p75": 2311,
+     "n": 44
     }
    },
    "retail_usd": 3150,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 66.3
+   "retention": 66.1
   },
   {
    "slug": "louis-vuitton-neverfull-gm",
@@ -3780,35 +3761,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 84,
-    "median": 1241,
-    "p25": 959,
-    "p75": 1499
+    "n": 71,
+    "median": 1132,
+    "p25": 852,
+    "p75": 1380
    },
    "grades": {
-    "A": {
-     "median": 2228,
-     "p25": 2044,
-     "p75": 3234,
-     "n": 7
-    },
     "B": {
-     "median": 1348,
-     "p25": 1139,
-     "p75": 1514,
-     "n": 47
+     "median": 1290,
+     "p25": 1086,
+     "p75": 1423,
+     "n": 43
     },
     "C": {
-     "median": 936,
-     "p25": 771,
-     "p75": 1120,
-     "n": 30
+     "median": 841,
+     "p25": 560,
+     "p75": 980,
+     "n": 25
     }
    },
    "retail_usd": 2310,
    "retail_as_of": "2026-05",
    "retail_discontinued": false,
-   "retention": 53.7
+   "retention": 49.0
   },
   {
    "slug": "louis-vuitton-neverfull-mm",
@@ -3817,35 +3792,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 225,
-    "median": 1232,
-    "p25": 961,
-    "p75": 1501
+    "n": 180,
+    "median": 1162,
+    "p25": 857,
+    "p75": 1446
    },
    "grades": {
     "A": {
-     "median": 2229,
-     "p25": 1953,
-     "p75": 2512,
-     "n": 18
+     "median": 2318,
+     "p25": 1950,
+     "p75": 2886,
+     "n": 10
     },
     "B": {
-     "median": 1318,
-     "p25": 1134,
-     "p75": 1488,
-     "n": 140
+     "median": 1288,
+     "p25": 1066,
+     "p75": 1462,
+     "n": 118
     },
     "C": {
-     "median": 876,
-     "p25": 620,
-     "p75": 1130,
-     "n": 67
+     "median": 744,
+     "p25": 534,
+     "p75": 978,
+     "n": 52
     }
    },
    "retail_usd": 2240,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 55.0
+   "retention": 51.9
   },
   {
    "slug": "louis-vuitton-onthego-mm",
@@ -3854,23 +3829,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 40,
+    "n": 36,
     "median": 2320,
     "p25": 1929,
     "p75": 2651
    },
    "grades": {
     "A": {
-     "median": 2400,
-     "p25": 2154,
-     "p75": 2740,
-     "n": 15
+     "median": 2356,
+     "p25": 2179,
+     "p75": 2856,
+     "n": 12
     },
     "B": {
-     "median": 2318,
-     "p25": 1860,
-     "p75": 2652,
-     "n": 22
+     "median": 2329,
+     "p25": 1928,
+     "p75": 2650,
+     "n": 21
     }
    },
    "retail_usd": 3400,
@@ -3883,25 +3858,19 @@
    "brand": "Louis Vuitton",
    "name": "OnTheGo PM",
    "category": "handbags",
-   "basis": "sold",
+   "basis": "asking",
    "resale": {
-    "n": 16,
-    "median": 2694,
-    "p25": 2333,
-    "p75": 2923
+    "n": 22,
+    "median": 3409,
+    "p25": 2997,
+    "p75": 3813
    },
    "grades": {
-    "A": {
-     "median": 2918,
-     "p25": 2358,
-     "p75": 3125,
-     "n": 7
-    },
     "B": {
-     "median": 2393,
-     "p25": 2336,
-     "p75": 2720,
-     "n": 9
+     "median": 2502,
+     "p25": 2316,
+     "p75": 2741,
+     "n": 8
     }
    },
    "retail_usd": null,
@@ -3916,29 +3885,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 31,
-    "median": 1379,
-    "p25": 1073,
-    "p75": 1703
+    "n": 33,
+    "median": 1317,
+    "p25": 1124,
+    "p75": 1529
    },
    "grades": {
     "B": {
-     "median": 1565,
-     "p25": 1294,
-     "p75": 1748,
-     "n": 18
+     "median": 1414,
+     "p25": 1230,
+     "p75": 1703,
+     "n": 19
     },
     "C": {
-     "median": 743,
+     "median": 663,
      "p25": 574,
-     "p75": 1292,
+     "p75": 1188,
      "n": 11
     }
    },
    "retail_usd": 2770,
    "retail_as_of": "2026-05",
    "retail_discontinued": false,
-   "retention": 49.8
+   "retention": 47.5
   },
   {
    "slug": "louis-vuitton-petite-boite-chapeau",
@@ -3947,17 +3916,17 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 12,
-    "median": 1908,
-    "p25": 1559,
-    "p75": 2249
+    "n": 17,
+    "median": 1742,
+    "p25": 1470,
+    "p75": 2189
    },
    "grades": {
     "B": {
-     "median": 1804,
-     "p25": 1552,
-     "p75": 2014,
-     "n": 7
+     "median": 1654,
+     "p25": 1486,
+     "p75": 1960,
+     "n": 10
     }
    },
    "retail_usd": null,
@@ -3972,29 +3941,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 45,
-    "median": 2334,
-    "p25": 1825,
-    "p75": 2765
+    "n": 44,
+    "median": 2354,
+    "p25": 2051,
+    "p75": 2694
    },
    "grades": {
     "A": {
-     "median": 2374,
-     "p25": 1962,
-     "p75": 2567,
-     "n": 5
+     "median": 2410,
+     "p25": 2168,
+     "p75": 2625,
+     "n": 7
     },
     "B": {
-     "median": 2393,
-     "p25": 2138,
-     "p75": 2811,
-     "n": 35
-    },
-    "C": {
-     "median": 1427,
-     "p25": 887,
-     "p75": 1553,
-     "n": 5
+     "median": 2354,
+     "p25": 2109,
+     "p75": 2738,
+     "n": 34
     }
    },
    "retail_usd": 6600,
@@ -4009,35 +3972,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 564,
-    "median": 1727,
-    "p25": 1532,
-    "p75": 2030
+    "n": 588,
+    "median": 1674,
+    "p25": 1476,
+    "p75": 1970
    },
    "grades": {
     "A": {
-     "median": 2401,
-     "p25": 2106,
+     "median": 2296,
+     "p25": 1766,
      "p75": 2815,
-     "n": 41
+     "n": 37
     },
     "B": {
-     "median": 1744,
-     "p25": 1579,
-     "p75": 1997,
-     "n": 459
+     "median": 1702,
+     "p25": 1510,
+     "p75": 1960,
+     "n": 477
     },
     "C": {
-     "median": 1329,
-     "p25": 1144,
-     "p75": 1554,
-     "n": 64
+     "median": 1272,
+     "p25": 1098,
+     "p75": 1494,
+     "n": 74
     }
    },
    "retail_usd": 2840,
    "retail_as_of": "2026",
    "retail_discontinued": false,
-   "retention": 60.8
+   "retention": 58.9
   },
   {
    "slug": "louis-vuitton-sarah-wallet",
@@ -4046,35 +4009,35 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 425,
-    "median": 284,
-    "p25": 184,
-    "p75": 376
+    "n": 432,
+    "median": 266,
+    "p25": 183,
+    "p75": 358
    },
    "grades": {
     "A": {
-     "median": 522,
-     "p25": 434,
-     "p75": 635,
-     "n": 49
+     "median": 535,
+     "p25": 444,
+     "p75": 638,
+     "n": 44
     },
     "B": {
-     "median": 302,
-     "p25": 232,
-     "p75": 376,
-     "n": 261
+     "median": 290,
+     "p25": 218,
+     "p75": 360,
+     "n": 273
     },
     "C": {
-     "median": 153,
-     "p25": 114,
-     "p75": 198,
+     "median": 152,
+     "p25": 107,
+     "p75": 207,
      "n": 115
     }
    },
    "retail_usd": 775,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 36.6
+   "retention": 34.3
   },
   {
    "slug": "louis-vuitton-speedy-25",
@@ -4083,29 +4046,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 172,
-    "median": 803,
-    "p25": 638,
-    "p75": 1068
+    "n": 165,
+    "median": 794,
+    "p25": 656,
+    "p75": 1035
    },
    "grades": {
     "A": {
-     "median": 1392,
+     "median": 1447,
      "p25": 1214,
-     "p75": 1916,
-     "n": 7
+     "p75": 2278,
+     "n": 11
     },
     "B": {
-     "median": 926,
-     "p25": 765,
-     "p75": 1208,
-     "n": 89
+     "median": 902,
+     "p25": 742,
+     "p75": 1108,
+     "n": 96
     },
     "C": {
-     "median": 630,
-     "p25": 566,
-     "p75": 760,
-     "n": 76
+     "median": 608,
+     "p25": 472,
+     "p75": 724,
+     "n": 58
     }
    },
    "retail_usd": null,
@@ -4120,29 +4083,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 347,
-    "median": 818,
-    "p25": 623,
-    "p75": 996
+    "n": 341,
+    "median": 790,
+    "p25": 614,
+    "p75": 977
    },
    "grades": {
     "A": {
-     "median": 1302,
-     "p25": 1021,
-     "p75": 1612,
-     "n": 21
+     "median": 1062,
+     "p25": 987,
+     "p75": 1434,
+     "n": 30
     },
     "B": {
-     "median": 894,
-     "p25": 787,
-     "p75": 1083,
-     "n": 192
+     "median": 863,
+     "p25": 751,
+     "p75": 1012,
+     "n": 189
     },
     "C": {
-     "median": 598,
-     "p25": 491,
-     "p75": 702,
-     "n": 134
+     "median": 558,
+     "p25": 482,
+     "p75": 701,
+     "n": 122
     }
    },
    "retail_usd": null,
@@ -4157,29 +4120,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 121,
-    "median": 765,
-    "p25": 587,
-    "p75": 976
+    "n": 124,
+    "median": 770,
+    "p25": 612,
+    "p75": 918
    },
    "grades": {
+    "A": {
+     "median": 1186,
+     "p25": 1104,
+     "p75": 1687,
+     "n": 5
+    },
     "B": {
-     "median": 934,
-     "p25": 797,
-     "p75": 1075,
-     "n": 60
+     "median": 858,
+     "p25": 763,
+     "p75": 985,
+     "n": 70
     },
     "C": {
-     "median": 588,
-     "p25": 454,
-     "p75": 702,
-     "n": 58
+     "median": 579,
+     "p25": 462,
+     "p75": 676,
+     "n": 49
     }
    },
    "retail_usd": 1735,
    "retail_as_of": "2025-08",
    "retail_discontinued": false,
-   "retention": 44.1
+   "retention": 44.4
   },
   {
    "slug": "louis-vuitton-twist-mm",
@@ -4188,17 +4157,17 @@
    "category": "handbags",
    "basis": "asking",
    "resale": {
-    "n": 51,
-    "median": 2523,
-    "p25": 2284,
-    "p75": 2931
+    "n": 55,
+    "median": 2750,
+    "p25": 2446,
+    "p75": 3143
    },
    "grades": {
     "B": {
      "median": 1742,
-     "p25": 1645,
-     "p75": 1838,
-     "n": 5
+     "p25": 1570,
+     "p75": 2014,
+     "n": 7
     }
    },
    "retail_usd": 4950,
@@ -4213,35 +4182,35 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 222,
-    "median": 376,
-    "p25": 268,
-    "p75": 472
+    "n": 237,
+    "median": 359,
+    "p25": 262,
+    "p75": 489
    },
    "grades": {
     "A": {
-     "median": 536,
-     "p25": 426,
-     "p75": 633,
-     "n": 40
+     "median": 541,
+     "p25": 414,
+     "p75": 640,
+     "n": 45
     },
     "B": {
-     "median": 356,
-     "p25": 268,
-     "p75": 461,
-     "n": 146
+     "median": 344,
+     "p25": 262,
+     "p75": 459,
+     "n": 158
     },
     "C": {
-     "median": 264,
-     "p25": 217,
-     "p75": 341,
-     "n": 36
+     "median": 262,
+     "p25": 220,
+     "p75": 307,
+     "n": 34
     }
    },
    "retail_usd": 625,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 60.2
+   "retention": 57.4
   },
   {
    "slug": "louis-vuitton-zippy-wallet",
@@ -4250,29 +4219,29 @@
    "category": "small-leather-goods",
    "basis": "sold",
    "resale": {
-    "n": 555,
-    "median": 311,
-    "p25": 230,
-    "p75": 445
+    "n": 565,
+    "median": 308,
+    "p25": 221,
+    "p75": 424
    },
    "grades": {
     "A": {
-     "median": 615,
-     "p25": 454,
-     "p75": 740,
-     "n": 79
+     "median": 600,
+     "p25": 444,
+     "p75": 728,
+     "n": 76
     },
     "B": {
-     "median": 320,
-     "p25": 256,
-     "p75": 417,
-     "n": 344
+     "median": 317,
+     "p25": 243,
+     "p75": 402,
+     "n": 359
     },
     "C": {
-     "median": 205,
-     "p25": 148,
-     "p75": 282,
-     "n": 132
+     "median": 199,
+     "p25": 138,
+     "p75": 274,
+     "n": 130
     }
    },
    "retail_usd": 940,
@@ -4287,29 +4256,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 339,
-    "median": 169,
-    "p25": 134,
-    "p75": 210
+    "n": 327,
+    "median": 166,
+    "p25": 130,
+    "p75": 202
    },
    "grades": {
     "A": {
-     "median": 199,
-     "p25": 163,
-     "p75": 260,
-     "n": 132
+     "median": 194,
+     "p25": 158,
+     "p75": 252,
+     "n": 126
     },
     "B": {
-     "median": 160,
-     "p25": 128,
-     "p75": 188,
-     "n": 177
+     "median": 153,
+     "p25": 124,
+     "p75": 184,
+     "n": 175
     },
     "C": {
-     "median": 107,
-     "p25": 86,
-     "p75": 140,
-     "n": 30
+     "median": 98,
+     "p25": 84,
+     "p75": 137,
+     "n": 26
     }
    },
    "retail_usd": null,
@@ -4324,29 +4293,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 170,
-    "median": 1848,
-    "p25": 1503,
-    "p75": 2208
+    "n": 151,
+    "median": 1844,
+    "p25": 1483,
+    "p75": 2210
    },
    "grades": {
     "A": {
-     "median": 2104,
-     "p25": 1794,
-     "p75": 2383,
-     "n": 99
+     "median": 2136,
+     "p25": 1830,
+     "p75": 2344,
+     "n": 83
     },
     "B": {
-     "median": 1588,
-     "p25": 1172,
-     "p75": 1814,
-     "n": 65
+     "median": 1542,
+     "p25": 1234,
+     "p75": 1820,
+     "n": 60
     },
     "C": {
-     "median": 338,
-     "p25": 208,
-     "p75": 1064,
-     "n": 6
+     "median": 364,
+     "p25": 212,
+     "p75": 1373,
+     "n": 8
     }
    },
    "retail_usd": null,
@@ -4361,35 +4330,53 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 137,
-    "median": 1600,
-    "p25": 1231,
-    "p75": 1961
+    "n": 125,
+    "median": 1629,
+    "p25": 1149,
+    "p75": 2028
    },
    "grades": {
     "A": {
-     "median": 1736,
-     "p25": 1491,
-     "p75": 2170,
-     "n": 75
+     "median": 1837,
+     "p25": 1551,
+     "p75": 2260,
+     "n": 62
     },
     "B": {
-     "median": 1369,
-     "p25": 1070,
-     "p75": 1702,
-     "n": 53
+     "median": 1288,
+     "p25": 993,
+     "p75": 1639,
+     "n": 52
     },
     "C": {
      "median": 858,
-     "p25": 493,
-     "p75": 1350,
-     "n": 9
+     "p25": 478,
+     "p75": 1498,
+     "n": 11
     }
    },
    "retail_usd": 2950,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 54.2
+   "retention": 55.2
+  },
+  {
+   "slug": "omega-de-ville-prestige-39-5mm",
+   "brand": "Omega",
+   "name": "De Ville Prestige 39.5mm",
+   "category": "watches",
+   "basis": "asking",
+   "resale": {
+    "n": 27,
+    "median": 3702,
+    "p25": 3283,
+    "p75": 3816
+   },
+   "grades": {},
+   "retail_usd": 4100,
+   "retail_as_of": "2026",
+   "retail_discontinued": true,
+   "retention": null
   },
   {
    "slug": "omega-seamaster-300m",
@@ -4398,23 +4385,23 @@
    "category": "watches",
    "basis": "sold",
    "resale": {
-    "n": 129,
-    "median": 1118,
-    "p25": 736,
-    "p75": 1985
+    "n": 134,
+    "median": 1080,
+    "p25": 707,
+    "p75": 1983
    },
    "grades": {
     "B": {
      "median": 1192,
-     "p25": 873,
-     "p75": 2228,
-     "n": 83
+     "p25": 831,
+     "p75": 2236,
+     "n": 93
     },
     "C": {
-     "median": 856,
+     "median": 782,
      "p25": 538,
      "p75": 1326,
-     "n": 44
+     "n": 40
     }
    },
    "retail_usd": 6700,
@@ -4429,10 +4416,10 @@
    "category": "watches",
    "basis": "asking",
    "resale": {
-    "n": 30,
-    "median": 8648,
-    "p25": 7185,
-    "p75": 11068
+    "n": 41,
+    "median": 8565,
+    "p25": 7160,
+    "p75": 10984
    },
    "grades": {},
    "retail_usd": 7800,
@@ -4447,29 +4434,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 228,
-    "median": 1150,
-    "p25": 593,
-    "p75": 1578
+    "n": 221,
+    "median": 1107,
+    "p25": 595,
+    "p75": 1524
    },
    "grades": {
     "A": {
-     "median": 1672,
-     "p25": 1334,
-     "p75": 1961,
-     "n": 45
+     "median": 1662,
+     "p25": 1330,
+     "p75": 2010,
+     "n": 40
     },
     "B": {
-     "median": 1107,
-     "p25": 611,
-     "p75": 1525,
-     "n": 145
+     "median": 986,
+     "p25": 616,
+     "p75": 1423,
+     "n": 146
     },
     "C": {
-     "median": 457,
-     "p25": 371,
-     "p75": 742,
-     "n": 38
+     "median": 459,
+     "p25": 356,
+     "p75": 829,
+     "n": 35
     }
    },
    "retail_usd": null,
@@ -4484,23 +4471,17 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 22,
-    "median": 815,
-    "p25": 610,
-    "p75": 1118
+    "n": 24,
+    "median": 921,
+    "p25": 741,
+    "p75": 1135
    },
    "grades": {
     "B": {
-     "median": 815,
-     "p25": 728,
-     "p75": 1036,
-     "n": 14
-    },
-    "C": {
-     "median": 477,
-     "p25": 408,
-     "p75": 550,
-     "n": 5
+     "median": 921,
+     "p25": 782,
+     "p75": 1135,
+     "n": 20
     }
    },
    "retail_usd": 5100,
@@ -4515,23 +4496,23 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 40,
-    "median": 780,
-    "p25": 526,
-    "p75": 1033
+    "n": 39,
+    "median": 790,
+    "p25": 532,
+    "p75": 1036
    },
    "grades": {
     "B": {
-     "median": 866,
-     "p25": 545,
-     "p75": 1032,
-     "n": 30
+     "median": 790,
+     "p25": 536,
+     "p75": 1006,
+     "n": 29
     },
     "C": {
-     "median": 546,
-     "p25": 334,
-     "p75": 733,
-     "n": 8
+     "median": 575,
+     "p25": 332,
+     "p75": 768,
+     "n": 7
     }
    },
    "retail_usd": null,
@@ -4546,29 +4527,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 288,
-    "median": 612,
-    "p25": 473,
-    "p75": 832
+    "n": 300,
+    "median": 590,
+    "p25": 446,
+    "p75": 828
    },
    "grades": {
     "A": {
-     "median": 925,
-     "p25": 697,
-     "p75": 1280,
-     "n": 65
+     "median": 945,
+     "p25": 688,
+     "p75": 1354,
+     "n": 67
     },
     "B": {
-     "median": 578,
-     "p25": 481,
-     "p75": 741,
-     "n": 181
+     "median": 562,
+     "p25": 452,
+     "p75": 732,
+     "n": 187
     },
     "C": {
-     "median": 418,
-     "p25": 350,
-     "p75": 570,
-     "n": 42
+     "median": 386,
+     "p25": 318,
+     "p75": 509,
+     "n": 46
     }
    },
    "retail_usd": null,
@@ -4583,35 +4564,35 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 214,
-    "median": 942,
-    "p25": 692,
-    "p75": 1238
+    "n": 245,
+    "median": 956,
+    "p25": 676,
+    "p75": 1245
    },
    "grades": {
     "A": {
      "median": 1204,
      "p25": 924,
-     "p75": 1466,
-     "n": 44
+     "p75": 1462,
+     "n": 60
     },
     "B": {
-     "median": 956,
-     "p25": 678,
-     "p75": 1279,
-     "n": 123
+     "median": 942,
+     "p25": 643,
+     "p75": 1235,
+     "n": 138
     },
     "C": {
      "median": 694,
-     "p25": 558,
-     "p75": 931,
+     "p25": 521,
+     "p75": 958,
      "n": 47
     }
    },
    "retail_usd": 2250,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 41.9
+   "retention": 42.5
   },
   {
    "slug": "prada-re-nylon-backpack",
@@ -4620,29 +4601,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 406,
-    "median": 471,
-    "p25": 339,
-    "p75": 658
+    "n": 453,
+    "median": 453,
+    "p25": 326,
+    "p75": 643
    },
    "grades": {
     "A": {
-     "median": 702,
-     "p25": 532,
-     "p75": 1078,
-     "n": 60
+     "median": 669,
+     "p25": 507,
+     "p75": 1032,
+     "n": 69
     },
     "B": {
-     "median": 510,
-     "p25": 371,
-     "p75": 668,
-     "n": 240
+     "median": 477,
+     "p25": 353,
+     "p75": 634,
+     "n": 259
     },
     "C": {
-     "median": 321,
-     "p25": 216,
-     "p75": 452,
-     "n": 106
+     "median": 326,
+     "p25": 215,
+     "p75": 451,
+     "n": 125
     }
    },
    "retail_usd": null,
@@ -4657,27 +4638,39 @@
    "category": "watches",
    "basis": "sold",
    "resale": {
-    "n": 28,
-    "median": 8344,
-    "p25": 6794,
-    "p75": 12710
+    "n": 19,
+    "median": 7908,
+    "p25": 5800,
+    "p75": 9852
    },
    "grades": {
     "B": {
-     "median": 8354,
-     "p25": 6850,
-     "p75": 13200,
-     "n": 22
-    },
-    "C": {
-     "median": 8034,
-     "p25": 6239,
-     "p75": 10883,
-     "n": 6
+     "median": 8158,
+     "p25": 6574,
+     "p75": 9852,
+     "n": 15
     }
    },
    "retail_usd": 8150,
    "retail_as_of": "2026",
+   "retail_discontinued": false,
+   "retention": null
+  },
+  {
+   "slug": "rolex-datejust-41",
+   "brand": "Rolex",
+   "name": "Datejust 41",
+   "category": "watches",
+   "basis": "asking",
+   "resale": {
+    "n": 19,
+    "median": 21756,
+    "p25": 21066,
+    "p75": 24372
+   },
+   "grades": {},
+   "retail_usd": null,
+   "retail_as_of": null,
    "retail_discontinued": false,
    "retention": null
   },
@@ -4688,10 +4681,10 @@
    "category": "watches",
    "basis": "asking",
    "resale": {
-    "n": 70,
-    "median": 41163,
-    "p25": 33224,
-    "p75": 63435
+    "n": 66,
+    "median": 41182,
+    "p25": 32736,
+    "p75": 63108
    },
    "grades": {},
    "retail_usd": 16900,
@@ -4706,10 +4699,10 @@
    "category": "watches",
    "basis": "asking",
    "resale": {
-    "n": 32,
-    "median": 25667,
-    "p25": 18440,
-    "p75": 30961
+    "n": 31,
+    "median": 25590,
+    "p25": 19714,
+    "p75": 29928
    },
    "grades": {},
    "retail_usd": null,
@@ -4724,17 +4717,17 @@
    "category": "watches",
    "basis": "asking",
    "resale": {
-    "n": 70,
-    "median": 19803,
-    "p25": 15120,
-    "p75": 26791
+    "n": 73,
+    "median": 18574,
+    "p25": 14733,
+    "p75": 25198
    },
    "grades": {
     "B": {
-     "median": 15800,
-     "p25": 12912,
-     "p75": 16554,
-     "n": 7
+     "median": 14922,
+     "p25": 12664,
+     "p75": 16366,
+     "n": 6
     }
    },
    "retail_usd": 10050,
@@ -4749,28 +4742,28 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 63,
-    "median": 2018,
-    "p25": 1704,
-    "p75": 2335
+    "n": 66,
+    "median": 1998,
+    "p25": 1703,
+    "p75": 2283
    },
    "grades": {
     "A": {
      "median": 2278,
-     "p25": 2112,
-     "p75": 2880,
-     "n": 13
+     "p25": 2032,
+     "p75": 2846,
+     "n": 15
     },
     "B": {
-     "median": 2068,
-     "p25": 1832,
-     "p75": 2384,
-     "n": 36
+     "median": 2018,
+     "p25": 1847,
+     "p75": 2284,
+     "n": 37
     },
     "C": {
-     "median": 1634,
+     "median": 1519,
      "p25": 1284,
-     "p75": 1759,
+     "p75": 1746,
      "n": 14
     }
    },
@@ -4786,29 +4779,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 79,
-    "median": 2077,
-    "p25": 1732,
-    "p75": 2438
+    "n": 74,
+    "median": 2113,
+    "p25": 1800,
+    "p75": 2467
    },
    "grades": {
     "A": {
      "median": 2576,
-     "p25": 2284,
-     "p75": 2669,
-     "n": 19
+     "p25": 2294,
+     "p75": 2662,
+     "n": 20
     },
     "B": {
-     "median": 1972,
-     "p25": 1656,
-     "p75": 2238,
-     "n": 54
+     "median": 2002,
+     "p25": 1744,
+     "p75": 2294,
+     "n": 47
     },
     "C": {
-     "median": 1562,
-     "p25": 1429,
-     "p75": 1714,
-     "n": 6
+     "median": 1595,
+     "p25": 1462,
+     "p75": 1786,
+     "n": 7
     }
    },
    "retail_usd": 2200,
@@ -4823,19 +4816,12 @@
    "category": "handbags",
    "basis": "asking",
    "resale": {
-    "n": 43,
-    "median": 2024,
-    "p25": 1860,
-    "p75": 2231
+    "n": 35,
+    "median": 1946,
+    "p25": 1842,
+    "p75": 2061
    },
-   "grades": {
-    "B": {
-     "median": 1260,
-     "p25": 1141,
-     "p75": 1316,
-     "n": 5
-    }
-   },
+   "grades": {},
    "retail_usd": null,
    "retail_as_of": null,
    "retail_discontinued": false,
@@ -4848,10 +4834,10 @@
    "category": "watches",
    "basis": "asking",
    "resale": {
-    "n": 19,
-    "median": 2739,
-    "p25": 2447,
-    "p75": 3700
+    "n": 17,
+    "median": 2681,
+    "p25": 2341,
+    "p75": 3569
    },
    "grades": {},
    "retail_usd": null,
@@ -4866,22 +4852,22 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 20,
-    "median": 692,
-    "p25": 182,
-    "p75": 1359
+    "n": 23,
+    "median": 766,
+    "p25": 186,
+    "p75": 1289
    },
    "grades": {
     "B": {
-     "median": 814,
-     "p25": 400,
-     "p75": 1106,
-     "n": 7
+     "median": 526,
+     "p25": 211,
+     "p75": 961,
+     "n": 10
     },
     "C": {
-     "median": 191,
-     "p25": 169,
-     "p75": 766,
+     "median": 766,
+     "p25": 181,
+     "p75": 1226,
      "n": 9
     }
    },
@@ -4897,35 +4883,35 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 322,
-    "median": 338,
-    "p25": 266,
+    "n": 312,
+    "median": 346,
+    "p25": 275,
     "p75": 454
    },
    "grades": {
     "A": {
-     "median": 424,
-     "p25": 325,
-     "p75": 642,
-     "n": 20
+     "median": 460,
+     "p25": 337,
+     "p75": 626,
+     "n": 21
     },
     "B": {
-     "median": 342,
-     "p25": 279,
-     "p75": 454,
-     "n": 214
+     "median": 350,
+     "p25": 280,
+     "p75": 453,
+     "n": 215
     },
     "C": {
-     "median": 304,
-     "p25": 234,
-     "p75": 418,
-     "n": 88
+     "median": 305,
+     "p25": 248,
+     "p75": 402,
+     "n": 76
     }
    },
    "retail_usd": 700,
    "retail_as_of": "2026-01",
    "retail_discontinued": false,
-   "retention": 48.3
+   "retention": 49.4
   },
   {
    "slug": "tiffany-co-soleste-ring",
@@ -4934,29 +4920,29 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 28,
-    "median": 2304,
-    "p25": 1542,
-    "p75": 3258
+    "n": 31,
+    "median": 2555,
+    "p25": 1602,
+    "p75": 3316
    },
    "grades": {
     "A": {
-     "median": 1645,
-     "p25": 1495,
-     "p75": 2369,
-     "n": 5
+     "median": 2007,
+     "p25": 1532,
+     "p75": 2992,
+     "n": 6
     },
     "B": {
-     "median": 1558,
-     "p25": 1304,
-     "p75": 2781,
-     "n": 9
+     "median": 1834,
+     "p25": 1342,
+     "p75": 2805,
+     "n": 12
     },
     "C": {
-     "median": 2826,
-     "p25": 2110,
-     "p75": 4414,
-     "n": 14
+     "median": 2894,
+     "p25": 2314,
+     "p75": 4187,
+     "n": 13
     }
    },
    "retail_usd": null,
@@ -4971,35 +4957,35 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 99,
-    "median": 2462,
-    "p25": 2014,
-    "p75": 3702
+    "n": 93,
+    "median": 2524,
+    "p25": 1838,
+    "p75": 3272
    },
    "grades": {
     "A": {
-     "median": 2969,
-     "p25": 2556,
-     "p75": 4008,
-     "n": 34
+     "median": 3272,
+     "p25": 2579,
+     "p75": 3998,
+     "n": 35
     },
     "B": {
-     "median": 2272,
-     "p25": 1764,
-     "p75": 2870,
-     "n": 46
+     "median": 2116,
+     "p25": 1593,
+     "p75": 2562,
+     "n": 40
     },
     "C": {
-     "median": 2233,
-     "p25": 1826,
-     "p75": 2723,
-     "n": 19
+     "median": 2048,
+     "p25": 1750,
+     "p75": 2722,
+     "n": 18
     }
    },
    "retail_usd": 3950,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 62.3
+   "retention": 63.9
   },
   {
    "slug": "valentino-rockstud-crossbody",
@@ -5008,29 +4994,29 @@
    "category": "handbags",
    "basis": "sold",
    "resale": {
-    "n": 711,
-    "median": 588,
-    "p25": 438,
-    "p75": 772
+    "n": 739,
+    "median": 569,
+    "p25": 434,
+    "p75": 768
    },
    "grades": {
     "A": {
      "median": 767,
-     "p25": 557,
-     "p75": 1064,
+     "p25": 544,
+     "p75": 1026,
      "n": 163
     },
     "B": {
-     "median": 596,
-     "p25": 459,
-     "p75": 752,
-     "n": 422
+     "median": 580,
+     "p25": 448,
+     "p75": 743,
+     "n": 452
     },
     "C": {
-     "median": 391,
-     "p25": 287,
-     "p75": 535,
-     "n": 126
+     "median": 394,
+     "p25": 286,
+     "p75": 537,
+     "n": 124
     }
    },
    "retail_usd": 1650,
@@ -5045,16 +5031,16 @@
    "category": "handbags",
    "basis": "asking",
    "resale": {
-    "n": 26,
-    "median": 1385,
-    "p25": 822,
-    "p75": 1882
+    "n": 25,
+    "median": 1371,
+    "p25": 714,
+    "p75": 1605
    },
    "grades": {
     "B": {
      "median": 1362,
      "p25": 704,
-     "p75": 1623,
+     "p75": 1406,
      "n": 5
     }
    },
@@ -5070,10 +5056,10 @@
    "category": "jewelry",
    "basis": "asking",
    "resale": {
-    "n": 49,
-    "median": 7182,
-    "p25": 6645,
-    "p75": 9414
+    "n": 45,
+    "median": 7154,
+    "p25": 6720,
+    "p75": 9770
    },
    "grades": {},
    "retail_usd": null,
@@ -5088,23 +5074,23 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 13,
-    "median": 3669,
-    "p25": 2826,
-    "p75": 3709
+    "n": 16,
+    "median": 3091,
+    "p25": 2406,
+    "p75": 3742
    },
    "grades": {
     "B": {
-     "median": 3669,
-     "p25": 2826,
-     "p75": 3709,
-     "n": 9
+     "median": 3064,
+     "p25": 2360,
+     "p75": 3766,
+     "n": 15
     }
    },
    "retail_usd": 2610,
    "retail_as_of": "2025-04",
    "retail_discontinued": false,
-   "retention": 140.6
+   "retention": 118.4
   },
   {
    "slug": "van-cleef-arpels-vintage-alhambra-bracelet",
@@ -5113,29 +5099,29 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 53,
-    "median": 6300,
-    "p25": 5501,
-    "p75": 7725
+    "n": 55,
+    "median": 6232,
+    "p25": 5274,
+    "p75": 7176
    },
    "grades": {
     "A": {
-     "median": 7500,
-     "p25": 6520,
-     "p75": 7996,
-     "n": 7
+     "median": 7996,
+     "p25": 6630,
+     "p75": 13120,
+     "n": 8
     },
     "B": {
-     "median": 6249,
-     "p25": 5459,
-     "p75": 7620,
-     "n": 44
+     "median": 6113,
+     "p25": 5248,
+     "p75": 6842,
+     "n": 45
     }
    },
    "retail_usd": 5100,
    "retail_as_of": "2026-10",
    "retail_discontinued": false,
-   "retention": 123.5
+   "retention": 122.2
   },
   {
    "slug": "van-cleef-arpels-vintage-alhambra-earrings",
@@ -5144,23 +5130,23 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 59,
-    "median": 5054,
-    "p25": 3716,
-    "p75": 6194
+    "n": 63,
+    "median": 4573,
+    "p25": 3544,
+    "p75": 5788
    },
    "grades": {
     "A": {
-     "median": 4572,
-     "p25": 4113,
-     "p75": 5961,
-     "n": 12
+     "median": 4533,
+     "p25": 4208,
+     "p75": 5544,
+     "n": 9
     },
     "B": {
-     "median": 5144,
-     "p25": 3709,
-     "p75": 6208,
-     "n": 45
+     "median": 4619,
+     "p25": 3503,
+     "p75": 6012,
+     "n": 51
     }
    },
    "retail_usd": null,
@@ -5175,29 +5161,29 @@
    "category": "jewelry",
    "basis": "sold",
    "resale": {
-    "n": 88,
-    "median": 4118,
-    "p25": 3638,
-    "p75": 4992
+    "n": 98,
+    "median": 4100,
+    "p25": 3448,
+    "p75": 4976
    },
    "grades": {
     "A": {
-     "median": 4173,
-     "p25": 3746,
-     "p75": 5918,
-     "n": 15
+     "median": 4000,
+     "p25": 3715,
+     "p75": 5436,
+     "n": 10
     },
     "B": {
-     "median": 4108,
-     "p25": 3560,
-     "p75": 4958,
-     "n": 68
+     "median": 4131,
+     "p25": 3449,
+     "p75": 5012,
+     "n": 81
     },
     "C": {
-     "median": 4124,
-     "p25": 4098,
-     "p75": 4348,
-     "n": 5
+     "median": 3118,
+     "p25": 2930,
+     "p75": 4111,
+     "n": 7
     }
    },
    "retail_usd": 9150,
@@ -5212,29 +5198,29 @@
    "category": "belts",
    "basis": "sold",
    "resale": {
-    "n": 218,
-    "median": 228,
-    "p25": 171,
-    "p75": 296
+    "n": 228,
+    "median": 226,
+    "p25": 168,
+    "p75": 285
    },
    "grades": {
     "A": {
-     "median": 270,
-     "p25": 208,
+     "median": 264,
+     "p25": 207,
      "p75": 320,
-     "n": 106
+     "n": 105
     },
     "B": {
-     "median": 215,
-     "p25": 156,
-     "p75": 272,
-     "n": 95
+     "median": 207,
+     "p25": 153,
+     "p75": 269,
+     "n": 101
     },
     "C": {
-     "median": 141,
-     "p25": 114,
-     "p75": 208,
-     "n": 17
+     "median": 149,
+     "p25": 112,
+     "p75": 194,
+     "n": 22
     }
    },
    "retail_usd": null,
