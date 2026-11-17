@@ -140,6 +140,10 @@ GREEN_TERMS: set[str] = {
     "flax seed", "flax seeds", "เมล็ดแฟล็กซ์", "seaweed", "สาหร่ายผง", "carrot meal", "krill meal", "คริลล์ป่น", "fructo-oligosaccharides", "fructo-oligosaccharide", "galacto-oligosaccharides", "galactooligosaccharides", "ฟรุกโต-โอลิโกแซ็กคาไรด์", "ฟรุกโต-โอลิโกแซกคาไรด์", "แมนแนน-โอลิโกแซ็กคาไรด์", "yucca extract", "yucca extract powder", "คอลลาเจน",
     # SmartHeart banners part 2 (2026-11-16); label typos kept as printed
     "alfafa", "galacto-oligosaccharide", "yucca shidigera extracts powder", "yucca shidigera extracts", "seaweed meal", "rosemary", "kelp meal", "mannan-oligosaccharides",
+    # kanivapetfood.com Thai lists (2026-11-17)
+    "น้ำมันดอกอีฟนิ่งพรีมโรส",
+    # kanivapetfood.com (2026-11-17), mirroring existing grades
+    "tallow", "น้ำมันอีฟนิ่งพริมโรส", "ล็อบสเตอร์", "หอยเชลล์", "ปลาโอแห้ง",
 }
 
 YELLOW_TERMS: set[str] = {
@@ -226,6 +230,10 @@ YELLOW_TERMS: set[str] = {
     "gelling agent", "gelling agents", "modified starch", "gum", "vegetable protein", "vegetable proteins", "cheese", "สารปรุงแต่งกลิ่น", "กากใยจากพืช",
     # SmartHeart banners part 2 (2026-11-16); label typos kept as printed
     "smoked sausage",
+    # kanivapetfood.com Thai lists (2026-11-17)
+    "น้ำมันคาโนลา", "ไซเลียม ซีด ฮัสค์",
+    # kanivapetfood.com (2026-11-17), mirroring existing grades
+    "sun flower oil", "soy bean meal", "bonito powder", "โซเดียมอัลจิเนต", "เนื้อเลาโครงแกะ",
 }
 
 # Recognised, but carries no quality signal either way. Excluded from the
@@ -304,6 +312,10 @@ NEUTRAL_TERMS: set[str] = {
     "zinc chelate", "zinc organic", "dietary fiber", "dietary fibre", "natural fiber", "sodium bisulfate", "microalgae powder", "dha powder", "แคลเซียมซัลเฟส", "สารสกัดยักคา", "conjugated linoleic acid", "คอนจูเกตเต็ด ไลโนเลอิก แอซิด", "แซ็กคาโรไมเซส เซอรีวิซิอี เฟอร์เมนเตต",
     # SmartHeart banners part 2 (2026-11-16); label typos kept as printed
     "duetary fiber", "สารสกัดชาเขียว", "ไกลซีน", "อาร์จินีน", "ทริปโตเฟน", "beta-glucan",
+    # kanivapetfood.com Thai lists (2026-11-17)
+    "กระดูกอ่อนปลาฉลามผง", "สารสกัดจากควิลราจา ซาโปนาเรีย", "ควิลราจา ซาโปนาเรีย", "สารสกัดโรสแมรี่", "แมงกานีส", "แมงกานีส อะมิโนแอซิด คอมเพล็กซ์", "คอปเปอร์ อะมิโนแอซิด คอมเพล็กซ์",
+    # kanivapetfood.com (2026-11-17), mirroring existing grades
+    "hydrated sodium calcium aluminum silicate and esterified glucomannan", "shark cartilage powder", "l-tyrosine", "algae powder", "zinc-l-selenomethionine complex", "quillaja saponaria extract", "quillaja saponaria powder", "glyceryl polyethyleneglycol ricinoleate", "marigold extract", "ผงสกัดยัคคา", "ชาเขียวผง",
 }
 
 RED_TERMS: set[str] = {
@@ -433,7 +445,10 @@ _NONWORD_EDGE = re.compile(r"^[^\w฀-๿]+|[^\w฀-๿%]+$")
 
 def normalize(name: str) -> str:
     """Lowercase, drop parentheticals and edge punctuation, strip qualifiers."""
-    n = _PAREN.sub("", name.lower())
+    # PDF/Word Thai often types SARA AM as NIKHAHIT + SARA AA ("สํา" vs "สำ"),
+    # and drops the MAI THO in "น้ำ" ("น้ามัน"); both look identical on screen.
+    n = name.replace("ํา", "ำ").replace("น้ามัน", "น้ำมัน")
+    n = _PAREN.sub("", n.lower())
     n = _NONWORD_EDGE.sub("", n)
     n = _WS.sub(" ", n).strip()
     # G.A.P. Step 2 Chicken -> chicken  (Global Animal Partnership welfare tier)
