@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { loadFoods, getFoodGrade, toLightFood } from '@/lib/petfood'
+import { foodKind } from '@/lib/foodKind'
 import FoodCard from '@/components/FoodCard'
 import RelatedGuides from '@/components/RelatedGuides'
 
@@ -46,26 +47,27 @@ function FaqJsonLd() {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 }
 
-const BUDGET_THRESHOLD = 400 // THB per kg — unusable until prices are scraped
+const BUDGET_THRESHOLD = 400 // THB per kg
 
 export default function BudgetFoodPage() {
   const allFoods = loadFoods()
-  // The price gate (`price_per_kg > 0 && <= BUDGET_THRESHOLD`) excluded every
-  // record, because no record has a price. Falling back to grade keeps the page
-  // useful — quality is the half of "cheap but good" the data can actually
-  // answer — and the price ordering returns once prices exist.
+  // Only foods with a known price can be "฿400/กก. or less". This used to let
+  // unpriced records through (`price_per_kg > 0 ? … : true`, a fallback from
+  // when no record had a price), so ORIJEN — price unknown, grade A — topped a
+  // page that promises cheap food. 453 records carry a price now (2026-11-17).
+  // Kibble only: ฿/kg of a pouch (85% water) is not comparable with a bag of
+  // dry food, and pouch weights from shop data are often carton weights.
   const budgetFoods = allFoods
     .filter(f => {
       const grade = getFoodGrade(f)
-      const withinBudget = f.price_per_kg > 0 ? f.price_per_kg <= BUDGET_THRESHOLD : true
-      return (grade === 'A' || grade === 'B') && withinBudget
+      const kibble = f.moisture_pct > 0 && f.moisture_pct <= 14 && foodKind(f) === 'meal'
+      return (grade === 'A' || grade === 'B') && kibble && f.price_per_kg > 0 && f.price_per_kg <= BUDGET_THRESHOLD
     })
     .sort((a, b) => {
       const ga = getFoodGrade(a) ?? 'Z'
       const gb = getFoodGrade(b) ?? 'Z'
       if (ga !== gb) return ga.localeCompare(gb)
-      if (a.price_per_kg > 0 && b.price_per_kg > 0) return a.price_per_kg - b.price_per_kg
-      return b.green_count - a.green_count
+      return a.price_per_kg - b.price_per_kg
     })
 
   const dogBudget = budgetFoods.filter(f => f.animal === 'dog')

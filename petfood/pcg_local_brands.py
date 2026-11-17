@@ -256,6 +256,14 @@ def fetch_product(slug: str) -> dict | None:
     return p
 
 
+def unit_weight_from_name(text: str) -> float | None:
+    """'Me-O Pouch Tuna 80 g' -> 0.08 (kg); None when the name states no weight."""
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(kg|g)\b", text, re.I)
+    if not m:
+        return None
+    return float(m.group(1)) / (1 if m.group(2).lower() == "kg" else 1000)
+
+
 def build_record(p: dict) -> dict | None:
     categories = p.get("listCategory") or []
     if is_treat_or_other(categories):
@@ -320,6 +328,15 @@ def build_record(p: dict) -> dict | None:
     def dry_matter(pct: float) -> float:
         factor = 1.0 - moisture / 100.0
         return round(pct / factor, 1) if factor > 0 and pct else 0.0
+
+    # PCG's SKU "weight" is the shipping weight of a carton for pouches and
+    # cans ("Me-O Pouch … 80 g" is listed at 1.1 kg; a SmartHeart 130 g pouch
+    # at 6.24 kg for ฿300). For wet food whose name states a unit weight that
+    # differs from it, ฿/kg cannot be computed — publish it as unknown.
+    if moisture > 14:
+        unit = unit_weight_from_name(f"{name_en} {p.get('seoSlug') or ''}")
+        if unit and abs(rep_weight - unit) / unit > 0.05:
+            median_per_kg = 0.0
 
     protein_pct = ga.get("protein_pct", 0.0)
     fat_pct = ga.get("fat_pct", 0.0)
