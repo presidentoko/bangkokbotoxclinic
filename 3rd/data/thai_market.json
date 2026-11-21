@@ -1,13 +1,13 @@
 {
-  "generated": "2026-11-15",
-  "listing_count": 2956,
+  "generated": "2026-11-22",
+  "listing_count": 2854,
   "sources": [
     {
       "id": "usedbrand88",
       "label": "UsedBrand88",
       "url": "https://usedbrand88.com",
       "focus": "handbags",
-      "listings": 140,
+      "listings": 142,
       "ok": true,
       "complete": true,
       "buys": true,
@@ -29,7 +29,7 @@
       "label": "Time Thai by TAG",
       "url": "https://www.timethaibytag.com",
       "focus": "watches",
-      "listings": 58,
+      "listings": 59,
       "ok": true,
       "complete": true,
       "buys": true,
@@ -40,20 +40,20 @@
       "label": "Conrad Time",
       "url": "https://conradtime.com",
       "focus": "watches",
-      "listings": 648,
+      "listings": 654,
       "ok": true,
       "complete": true,
-      "buys": false,
-      "consigns": false
+      "buys": true,
+      "consigns": true
     },
     {
       "id": "pixiuwatch",
       "label": "Pixiu Watch",
       "url": "https://pixiuwatch.com",
       "focus": "watches",
-      "listings": 111,
-      "ok": true,
-      "complete": true,
+      "listings": 0,
+      "ok": false,
+      "complete": false,
       "buys": true,
       "consigns": false
     }
@@ -186,22 +186,22 @@
           "image": "https://usedbrand88.com/wp-content/uploads/2026/06/Used-In-Very-Good-Condition-Chanel-Boy-10-Calfskin-limited-Edition-Microchip-Full-Set-1-2-300x300.jpg"
         },
         {
-          "title": "Used Like New Chanel Boy 10” Caviar SHW Holo28 Full Set",
+          "title": "Keep Unused Chanel Boy 10” Chevron Caviar LGHW Holo28 Full Set",
           "price": 119900,
-          "url": "https://usedbrand88.com/product/used-like-new-chanel-boy-10-caviar-shw-holo28-full-set/",
+          "url": "https://usedbrand88.com/product/keep-unused-chanel-boy-10-chevron-caviar-lghw-holo28-full-set/",
           "source": "usedbrand88",
           "in_stock": true,
-          "image": "https://usedbrand88.com/wp-content/uploads/2026/11/Used-Like-New-Chanel-Boy-10-Caviar-SHW-Holo28-Full-Set-1-300x300.jpg"
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/11/Keep-Unused-Chanel-Boy-10-Chevron-Caviar-LGHW-Holo28-Full-Set-1-300x300.jpg"
         }
       ],
       "variant": {
-        "n": 10,
+        "n": 11,
         "min": 79900,
-        "median": 119450,
+        "median": 119900,
         "max": 239000
       },
       "family": {
-        "n": 30,
+        "n": 31,
         "min": 55900,
         "median": 109000,
         "max": 239000,
@@ -209,9 +209,9 @@
       },
       "by_condition": {
         "excellent": {
-          "n": 5,
+          "n": 6,
           "min": 114900,
-          "median": 125900,
+          "median": 122900,
           "max": 149900
         },
         "very_good": {
@@ -224,7 +224,7 @@
       "aliases": [
         {
           "name": "Boy 10",
-          "count": 10
+          "count": 11
         }
       ]
     },
@@ -278,7 +278,7 @@
           "price": 25900,
           "url": "https://brandnamevoyage.com/product/louis-vuitton-neverfull-33/",
           "source": "brandnamevoyage",
-          "in_stock": true,
+          "in_stock": false,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/10/LV2602M10P33-2-324x324.jpg"
         }
       ],
@@ -344,9 +344,9 @@
         }
       ],
       "family": {
-        "n": 52,
+        "n": 53,
         "min": 15900,
-        "median": 22400,
+        "median": 22900,
         "max": 59900,
         "label": "Speedy"
       }
@@ -363,6 +363,14 @@
           "source": "brandnamevoyage",
           "in_stock": false,
           "image": ""
+        },
+        {
+          "title": "PRADA\t RE-EDITION 2005",
+          "price": 27900,
+          "url": "https://brandnamevoyage.com/product/prada-re-edition-2005-21/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/PR2602M11P70-2-324x324.jpg"
         },
         {
           "title": "PRADA\tRE-EDITION 2005",
@@ -395,24 +403,16 @@
           "source": "brandnamevoyage",
           "in_stock": true,
           "image": ""
-        },
-        {
-          "title": "PRADA\t RE-EDITION 2005",
-          "price": 31900,
-          "url": "https://brandnamevoyage.com/product/prada-re-edition-2005-20/",
-          "source": "brandnamevoyage",
-          "in_stock": true,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/08/PR2602M8P72-2-324x324.jpg"
         }
       ],
       "variant": {
-        "n": 15,
+        "n": 16,
         "min": 24900,
-        "median": 32900,
+        "median": 32400,
         "max": 49900
       },
       "family": {
-        "n": 28,
+        "n": 29,
         "min": 19900,
         "median": 29900,
         "max": 49900,
@@ -422,7 +422,6 @@
     "rolex/submariner": {
       "sources": [
         "conradtime",
-        "pixiuwatch",
         "timethaibytag"
       ],
       "listings": [
@@ -476,7 +475,7 @@
         }
       ],
       "variant": {
-        "n": 105,
+        "n": 103,
         "min": 229000,
         "median": 429000,
         "max": 1649000
@@ -537,13 +536,13 @@
         }
       ],
       "variant": {
-        "n": 32,
+        "n": 33,
         "min": 249000,
-        "median": 424000,
+        "median": 419000,
         "max": 709000
       },
       "family": {
-        "n": 188,
+        "n": 189,
         "min": 139000,
         "median": 309000,
         "max": 999000,
@@ -552,8 +551,7 @@
     },
     "patek-philippe/nautilus-5711": {
       "sources": [
-        "conradtime",
-        "pixiuwatch"
+        "conradtime"
       ],
       "listings": [
         {
@@ -606,9 +604,9 @@
         }
       ],
       "family": {
-        "n": 10,
+        "n": 9,
         "min": 1189000,
-        "median": 2459500,
+        "median": 2429000,
         "max": 3459000,
         "label": "Nautilus"
       }
@@ -676,6 +674,43 @@
         "label": "Royal Oak"
       }
     },
+    "gucci/gg-supreme-belt": {
+      "sources": [
+        "brandnamevoyage"
+      ],
+      "listings": [
+        {
+          "title": "GUCCI  NEO VINTAGE GG SUPREME BELT BAG",
+          "price": 21900,
+          "url": "https://brandnamevoyage.com/product/gucci-neo-vintage-gg-supreme-belt-bag-2/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/05/CGG2602M3P56-324x324.jpg"
+        },
+        {
+          "title": "GUCCI  \tGG SUPREME BLACK BELT BAG",
+          "price": 23900,
+          "url": "https://brandnamevoyage.com/product/gucci-gg-supreme-black-belt-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/GG2603M11P82-2-324x324.jpg"
+        },
+        {
+          "title": "GUCCI   GG SUPREME BELT BAG",
+          "price": 25900,
+          "url": "https://brandnamevoyage.com/product/gucci-gg-supreme-belt-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/05/CGG2602M5P64-2-324x324.jpg"
+        }
+      ],
+      "variant": {
+        "n": 3,
+        "min": 21900,
+        "median": 23900,
+        "max": 25900
+      }
+    },
     "chanel/classic-flap-mini": {
       "sources": [
         "brandnamevoyage",
@@ -707,6 +742,14 @@
           "image": "https://usedbrand88.com/wp-content/uploads/2024/10/Used-in-Very-Good-Condition-Chanel-Mini-7-Flap-Bag-Caviar-Holo24-Full-set-no-receipt-1-300x300.jpg"
         },
         {
+          "title": "Keep Unused Chanel Mini 7.5 Caviar adjustable  Microchip Full Set",
+          "price": 129900,
+          "url": "https://usedbrand88.com/product/keep-unused-chanel-mini-7-5-caviar-adjustable-microchip-full-set/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/11/Keep-Unused-Chanel-Mini-7.5-Caviar-adjustable-Microchip-Full-Set-1-300x300.jpg"
+        },
+        {
           "title": "CHANEL   MINI CLASSIC FLAP BAG",
           "price": 139000,
           "url": "https://brandnamevoyage.com/product/chanel-mini-classic-flap-bag/",
@@ -724,15 +767,15 @@
         }
       ],
       "variant": {
-        "n": 5,
+        "n": 6,
         "min": 79900,
-        "median": 99000,
+        "median": 114450,
         "max": 139900
       },
       "aliases": [
         {
           "name": "Mini 7",
-          "count": 2
+          "count": 3
         }
       ]
     },
@@ -866,9 +909,9 @@
         }
       ],
       "family": {
-        "n": 52,
+        "n": 53,
         "min": 15900,
-        "median": 22400,
+        "median": 22900,
         "max": 59900,
         "label": "Speedy"
       }
@@ -928,9 +971,9 @@
         }
       ],
       "family": {
-        "n": 52,
+        "n": 53,
         "min": 15900,
-        "median": 22400,
+        "median": 22900,
         "max": 59900,
         "label": "Speedy"
       }
@@ -1403,7 +1446,7 @@
         "max": 29900
       },
       "family": {
-        "n": 28,
+        "n": 29,
         "min": 19900,
         "median": 29900,
         "max": 49900,
@@ -1558,7 +1601,6 @@
     "rolex/gmt-master-ii": {
       "sources": [
         "conradtime",
-        "pixiuwatch",
         "timethaibytag"
       ],
       "listings": [
@@ -1614,7 +1656,7 @@
       "variant": {
         "n": 94,
         "min": 309000,
-        "median": 579000,
+        "median": 574000,
         "max": 1299000
       }
     },
@@ -1681,7 +1723,6 @@
     "rolex/daytona": {
       "sources": [
         "conradtime",
-        "pixiuwatch",
         "timethaibytag"
       ],
       "listings": [
@@ -1735,26 +1776,17 @@
         }
       ],
       "variant": {
-        "n": 56,
+        "n": 55,
         "min": 439000,
-        "median": 843500,
+        "median": 889000,
         "max": 3045000
       }
     },
     "cartier/santos-medium": {
       "sources": [
-        "conradtime",
-        "pixiuwatch"
+        "conradtime"
       ],
       "listings": [
-        {
-          "title": "Cartier Santos Large Model Steel W20073X8",
-          "price": 168000,
-          "url": "https://pixiuwatch.com/products/cartier-santos100-w20073x8-large-model-after-diamonds-secondhand",
-          "source": "pixiuwatch",
-          "in_stock": true,
-          "image": "https://cdn.shopify.com/s/files/1/0247/5871/4456/files/cartier-santos100-w20073x8-large-model-after-diamonds-secondhand_400x.jpg?v=1788509712"
-        },
         {
           "title": "Santos De WSSA0029 Silver Dial Stainless steel 2022 35mm.",
           "price": 189000,
@@ -1788,19 +1820,27 @@
           "image": "https://conradtime.com/wp-content/uploads/2024/10/CT2592-Ref.WSSA0030-300x300.jpg"
         },
         {
-          "title": "Cartier Santos Dumont Black Lacquer",
-          "price": 229000,
-          "url": "https://pixiuwatch.com/products/cartier-santos-dumont-black-lacquer-4298-steel-secondhand",
-          "source": "pixiuwatch",
+          "title": "Santos WSSA0062 Green Dial Stainless steel 2024 47.5 x 39.8 mm.",
+          "price": 239000,
+          "url": "https://conradtime.com/shop/cartier/santos-wssa0062-green-dial-stainless-steel-2024-47-5-x-39-8-mm/",
+          "source": "conradtime",
           "in_stock": true,
-          "image": "https://cdn.shopify.com/s/files/1/0247/5871/4456/files/cartier-santos-dumont-black-lacquer-4298-steel-secondhand_400x.jpg?v=1791003179"
+          "image": "https://conradtime.com/wp-content/uploads/2025/10/CT2877-Ref.WSSA0062-300x300.jpg"
+        },
+        {
+          "title": "Santos 2960 Silver Dial Stainless steel 1996 29 mm.",
+          "price": 249000,
+          "url": "https://conradtime.com/shop/cartier/santos-2960-silver-dial-stainless-steel-1996-29-mm/",
+          "source": "conradtime",
+          "in_stock": false,
+          "image": "https://conradtime.com/wp-content/uploads/2026/06/CT00787-Ref.2960-300x300.jpg"
         }
       ],
       "family": {
-        "n": 9,
-        "min": 168000,
+        "n": 6,
+        "min": 189000,
         "median": 229000,
-        "max": 548000,
+        "max": 249000,
         "label": "Santos"
       }
     },
@@ -1915,12 +1955,12 @@
           "price": 9900,
           "url": "https://brandnamevoyage.com/product/louis-vuittonclemence-wallet-2/",
           "source": "brandnamevoyage",
-          "in_stock": true,
+          "in_stock": false,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/LV2601M11P58-324x324.jpg"
         }
       ],
       "variant": {
-        "n": 81,
+        "n": 79,
         "min": 7900,
         "median": 12900,
         "max": 29900
@@ -2199,7 +2239,7 @@
           "price": 47900,
           "url": "https://brandnamevoyage.com/product/gucci-horsebit-1955-small-shoulder-bag-26/",
           "source": "brandnamevoyage",
-          "in_stock": true,
+          "in_stock": false,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/CGG2603M6P126-2-324x324.jpg"
         },
         {
@@ -2263,24 +2303,24 @@
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/05/LV2603M5P44-324x324.jpg"
         },
         {
+          "title": "LOUIS VUITTON   NOE",
+          "price": 29900,
+          "url": "https://brandnamevoyage.com/product/louis-vuitton-noe-3/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/CLV2602M11P30-2-324x324.jpg"
+        },
+        {
           "title": "LOUIS VUITTON\tNANO NOE",
           "price": 29900,
           "url": "https://brandnamevoyage.com/product/louis-vuittonnano-noe/",
           "source": "brandnamevoyage",
           "in_stock": true,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/LV2602M9P47-2-324x324.jpg"
-        },
-        {
-          "title": "LOUIS VUITTON  NEONOE",
-          "price": 36900,
-          "url": "https://brandnamevoyage.com/product/louis-vuitton-neonoe-7/",
-          "source": "brandnamevoyage",
-          "in_stock": true,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/02/CLV2603M1P226-324x324.png"
         }
       ],
       "family": {
-        "n": 15,
+        "n": 16,
         "min": 11900,
         "median": 39900,
         "max": 72900,
@@ -2369,28 +2409,19 @@
           "source": "brandnamevoyage",
           "in_stock": false,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2025/12/CH2502M12P169-324x324.jpg"
-        },
-        {
-          "title": "HERMES GARDEN PARTY",
-          "price": 55900,
-          "url": "https://brandnamevoyage.com/product/hermes-garden-party-4/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2025/10/CH2502M10P79-324x324.jpg"
         }
       ],
       "family": {
-        "n": 5,
+        "n": 4,
         "min": 42900,
-        "median": 49900,
-        "max": 55900,
+        "median": 47900,
+        "max": 49900,
         "label": "Garden Party"
       }
     },
     "rolex/datejust-36": {
       "sources": [
         "conradtime",
-        "pixiuwatch",
         "timethaibytag"
       ],
       "listings": [
@@ -2435,22 +2466,22 @@
           "image": "https://conradtime.com/wp-content/uploads/2024/07/CT2480-Ref.16014-300x300.jpg"
         },
         {
-          "title": "Datejust 116200 Black Sunbeam Roman Dial Oyster Steel 2008+ 36mm.",
+          "title": "Datejust 116200 Black Roman Dial Oyster Steel 2012+ 36mm.",
           "price": 179000,
-          "url": "https://conradtime.com/shop/rolex/datejust-116200-black-sunbeam-roman-dial-oyster-steel-2008-36mm/",
+          "url": "https://conradtime.com/shop/rolex/datejust-116200-black-roman-dial-oyster-steel-2012-36mm/",
           "source": "conradtime",
-          "in_stock": false,
-          "image": "https://conradtime.com/wp-content/uploads/2026/10/CTS0406-Ref.116200-300x300.jpg"
+          "in_stock": true,
+          "image": "https://conradtime.com/wp-content/uploads/2026/11/CT00847-Ref.116200-300x300.jpg"
         }
       ],
       "variant": {
-        "n": 51,
+        "n": 52,
         "min": 139000,
-        "median": 269000,
+        "median": 249000,
         "max": 619000
       },
       "family": {
-        "n": 188,
+        "n": 189,
         "min": 139000,
         "median": 309000,
         "max": 999000,
@@ -2513,18 +2544,12 @@
         }
       ],
       "variant": {
-        "n": 10,
+        "n": 9,
         "min": 79900,
-        "median": 154900,
+        "median": 149900,
         "max": 219900
       },
       "by_condition": {
-        "excellent": {
-          "n": 3,
-          "min": 159900,
-          "median": 169900,
-          "max": 179900
-        },
         "good": {
           "n": 3,
           "min": 79900,
@@ -2535,7 +2560,7 @@
       "aliases": [
         {
           "name": "Mini 8",
-          "count": 10
+          "count": 9
         },
         {
           "name": "Mini8",
@@ -2588,9 +2613,9 @@
         "max": 2699000
       },
       "family": {
-        "n": 13,
+        "n": 12,
         "min": 499000,
-        "median": 1229000,
+        "median": 1139000,
         "max": 2699000,
         "label": "Day Date President"
       }
@@ -2857,20 +2882,20 @@
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/01/CE2601M1P27-324x324.png"
         },
         {
+          "title": "CELINE\tAVA\tBAG",
+          "price": 29900,
+          "url": "https://brandnamevoyage.com/product/celineavabag/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/11/CE2602M11P83-2-324x324.jpg"
+        },
+        {
           "title": "CELINE   AVA BAG",
           "price": 32900,
           "url": "https://brandnamevoyage.com/product/celine-ava-bag-43/",
           "source": "brandnamevoyage",
           "in_stock": false,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/06/CCE2602M6P19-2-324x324.jpg"
-        },
-        {
-          "title": "CELINE\tAVA BAG",
-          "price": 33900,
-          "url": "https://brandnamevoyage.com/product/celineava-bag-4/",
-          "source": "brandnamevoyage",
-          "in_stock": true,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CCE2602M9P124-2-324x324.jpg"
         }
       ],
       "family": {
@@ -2969,7 +2994,7 @@
           "price": 28900,
           "url": "https://brandnamevoyage.com/product/balenciagahourglass-xs-handbag/",
           "source": "brandnamevoyage",
-          "in_stock": true,
+          "in_stock": false,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/05/CBA2602M5P84-324x324.jpg"
         },
         {
@@ -3007,17 +3032,16 @@
     },
     "cartier/santos-large": {
       "sources": [
-        "conradtime",
-        "pixiuwatch"
+        "conradtime"
       ],
       "listings": [
         {
-          "title": "Cartier Santos Large Model Steel W20073X8",
-          "price": 168000,
-          "url": "https://pixiuwatch.com/products/cartier-santos100-w20073x8-large-model-after-diamonds-secondhand",
-          "source": "pixiuwatch",
+          "title": "Santos De WSSA0029 Silver Dial Stainless steel 2022 35mm.",
+          "price": 189000,
+          "url": "https://conradtime.com/shop/cartier/santos-de-wssa0029-silver-dial-stainless-steel-2022-35mm/",
+          "source": "conradtime",
           "in_stock": true,
-          "image": "https://cdn.shopify.com/s/files/1/0247/5871/4456/files/cartier-santos100-w20073x8-large-model-after-diamonds-secondhand_400x.jpg?v=1788509712"
+          "image": "https://conradtime.com/wp-content/uploads/2025/04/CT2743-Ref.WSSA0029-300x300.jpg"
         },
         {
           "title": "Santos WSSA0009 Large Silver Dial Stainless steel 2019 47.5 x 39.8 mm.",
@@ -3034,19 +3058,37 @@
           "source": "conradtime",
           "in_stock": true,
           "image": "https://conradtime.com/wp-content/uploads/2026/06/CTS0369-Ref.WSSA0018-300x300.jpg"
+        },
+        {
+          "title": "Santos De WSSA0030 Blue Dial 2023 39.8 x 47.5mm.",
+          "price": 229000,
+          "url": "https://conradtime.com/shop/cartier/santos-de-wssa0030-blue-dial-2023-39-8-x-47-5mm/",
+          "source": "conradtime",
+          "in_stock": true,
+          "image": "https://conradtime.com/wp-content/uploads/2024/10/CT2592-Ref.WSSA0030-300x300.jpg"
+        },
+        {
+          "title": "Santos WSSA0062 Green Dial Stainless steel 2024 47.5 x 39.8 mm.",
+          "price": 239000,
+          "url": "https://conradtime.com/shop/cartier/santos-wssa0062-green-dial-stainless-steel-2024-47-5-x-39-8-mm/",
+          "source": "conradtime",
+          "in_stock": true,
+          "image": "https://conradtime.com/wp-content/uploads/2025/10/CT2877-Ref.WSSA0062-300x300.jpg"
+        },
+        {
+          "title": "Santos 2960 Silver Dial Stainless steel 1996 29 mm.",
+          "price": 249000,
+          "url": "https://conradtime.com/shop/cartier/santos-2960-silver-dial-stainless-steel-1996-29-mm/",
+          "source": "conradtime",
+          "in_stock": false,
+          "image": "https://conradtime.com/wp-content/uploads/2026/06/CT00787-Ref.2960-300x300.jpg"
         }
       ],
-      "variant": {
-        "n": 3,
-        "min": 168000,
-        "median": 199000,
-        "max": 229000
-      },
       "family": {
-        "n": 9,
-        "min": 168000,
+        "n": 6,
+        "min": 189000,
         "median": 229000,
-        "max": 548000,
+        "max": 249000,
         "label": "Santos Cartier"
       }
     },
@@ -3106,18 +3148,12 @@
         }
       ],
       "variant": {
-        "n": 10,
+        "n": 9,
         "min": 79900,
-        "median": 154900,
+        "median": 149900,
         "max": 219900
       },
       "by_condition": {
-        "excellent": {
-          "n": 3,
-          "min": 159900,
-          "median": 169900,
-          "max": 179900
-        },
         "good": {
           "n": 3,
           "min": 79900,
@@ -3128,7 +3164,7 @@
       "aliases": [
         {
           "name": "Mini 8",
-          "count": 10
+          "count": 9
         },
         {
           "name": "Mini8",
@@ -3138,40 +3174,58 @@
     },
     "chanel/coco-handle-small": {
       "sources": [
-        "usedbrand88"
+        "brandnamevoyage"
       ],
       "listings": [
         {
-          "title": "Keep Unused Chanel Coco 9.5  Iridescent Caviar Microchip Full Set",
-          "price": 139900,
-          "url": "https://usedbrand88.com/product/keep-unused-chanel-coco-9-5-iridescent-caviar-microchip-full-set/",
-          "source": "usedbrand88",
+          "title": "CHANEL  COCO HANDLE BAG",
+          "price": 69900,
+          "url": "https://brandnamevoyage.com/product/chanel-coco-handle-bag-3/",
+          "source": "brandnamevoyage",
           "in_stock": true,
-          "image": "https://usedbrand88.com/wp-content/uploads/2026/08/Keep-Unused-Chanel-Coco-9.5-Iridescent-Caviar-Microchip-Full-Set-1-300x300.jpg"
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/05/CCC2602M5P9-324x324.jpg"
         },
         {
-          "title": "Used Like New Chanel Coco 9.5 Caviar GHW Holo28 Full Set no receipt",
-          "price": 139900,
-          "url": "https://usedbrand88.com/product/used-like-new-chanel-coco-9-5-caviar-ghw-holo28-full-set-no-receipt/",
-          "source": "usedbrand88",
-          "in_stock": true,
-          "image": "https://usedbrand88.com/wp-content/uploads/2026/08/Used-Like-New-Chanel-Coco-9.5-Caviar-Holo28-Full-Set-no-receipt-1-300x300.jpg"
+          "title": "CHANEL  COCO HANDLE BAG",
+          "price": 95900,
+          "url": "https://brandnamevoyage.com/product/chanel-coco-handle-bag-2/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2025/11/CCC2502M10P107-324x324.png"
         },
         {
-          "title": "New Chanel Coco 9.5 Caviar Microchip Full Set",
-          "price": 199900,
-          "url": "https://usedbrand88.com/product/new-chanel-coco-9-5-caviar-microchip-full-set/",
-          "source": "usedbrand88",
+          "title": "CHANEL  COCO HANDLE",
+          "price": 109000,
+          "url": "https://brandnamevoyage.com/product/chanel-coco-handle-2/",
+          "source": "brandnamevoyage",
           "in_stock": true,
-          "image": "https://usedbrand88.com/wp-content/uploads/2024/11/New-Chanel-Coco-9.5-Caviar-Microchip-Full-Set-1-300x300.jpg"
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/01/CCC2602M1P176-324x324.png"
+        },
+        {
+          "title": "CHANEL  COCO HANDLE",
+          "price": 119000,
+          "url": "https://brandnamevoyage.com/product/chanel-coco-handle/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2025/12/CCC2503M12P213-324x324.jpg"
+        },
+        {
+          "title": "CHANEL\tCOCO HANDLE BAG",
+          "price": 129000,
+          "url": "https://brandnamevoyage.com/product/chanelcoco-handle-bag-2/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/08/CCC2602M8P28-2-324x324.jpg"
+        },
+        {
+          "title": "CHANEL\tCOCO HANDLE BAG",
+          "price": 149000,
+          "url": "https://brandnamevoyage.com/product/chanelcoco-handle-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/CCC2602M7P24-2-324x324.jpg"
         }
       ],
-      "variant": {
-        "n": 3,
-        "min": 139900,
-        "median": 139900,
-        "max": 199900
-      },
       "family": {
         "n": 6,
         "min": 69900,
@@ -3182,32 +3236,31 @@
       "aliases": [
         {
           "name": "Coco 9",
-          "count": 3
+          "count": 2
         },
         {
           "name": "Coco 9.5",
-          "count": 3
+          "count": 2
         }
       ]
     }
   },
   "brands": {
     "audemars-piguet": {
-      "n": 20,
+      "n": 19,
       "p25": 760000,
-      "median": 1014000,
-      "p75": 1690000,
+      "median": 1049000,
+      "p75": 1890000,
       "brand": "Audemars Piguet",
       "sources": [
         "conradtime",
-        "pixiuwatch",
         "timethaibytag"
       ]
     },
     "balenciaga": {
-      "n": 53,
+      "n": 52,
       "p25": 19900,
-      "median": 27900,
+      "median": 27400,
       "p75": 29900,
       "brand": "Balenciaga",
       "sources": [
@@ -3225,21 +3278,20 @@
       ]
     },
     "cartier": {
-      "n": 38,
-      "p25": 109000,
-      "median": 120450,
-      "p75": 229000,
+      "n": 28,
+      "p25": 99000,
+      "median": 114500,
+      "p75": 129000,
       "brand": "Cartier",
       "sources": [
         "brandnamevoyage",
-        "conradtime",
-        "pixiuwatch"
+        "conradtime"
       ]
     },
     "celine": {
       "n": 126,
       "p25": 23900,
-      "median": 31900,
+      "median": 30900,
       "p75": 37900,
       "brand": "Celine",
       "sources": [
@@ -3247,14 +3299,13 @@
       ]
     },
     "chanel": {
-      "n": 299,
-      "p25": 45900,
+      "n": 300,
+      "p25": 49900,
       "median": 89900,
-      "p75": 139000,
+      "p75": 135900,
       "brand": "Chanel",
       "sources": [
         "brandnamevoyage",
-        "pixiuwatch",
         "usedbrand88"
       ]
     },
@@ -3269,7 +3320,7 @@
       ]
     },
     "gucci": {
-      "n": 451,
+      "n": 447,
       "p25": 19900,
       "median": 27900,
       "p75": 36900,
@@ -3281,7 +3332,7 @@
     "hermes": {
       "n": 52,
       "p25": 18900,
-      "median": 26900,
+      "median": 26400,
       "p75": 59900,
       "brand": "Hermès",
       "sources": [
@@ -3300,14 +3351,13 @@
       ]
     },
     "louis-vuitton": {
-      "n": 489,
+      "n": 491,
       "p25": 16900,
       "median": 25900,
-      "p75": 38900,
+      "p75": 37900,
       "brand": "Louis Vuitton",
       "sources": [
-        "brandnamevoyage",
-        "pixiuwatch"
+        "brandnamevoyage"
       ]
     },
     "miu-miu": {
@@ -3321,33 +3371,31 @@
       ]
     },
     "omega": {
-      "n": 9,
-      "p25": 188000,
+      "n": 7,
+      "p25": 209000,
       "median": 218000,
-      "p75": 245000,
+      "p75": 229000,
       "brand": "Omega",
       "sources": [
         "conradtime",
-        "pixiuwatch",
         "timethaibytag"
       ]
     },
     "patek-philippe": {
-      "n": 46,
+      "n": 43,
       "p25": 459000,
-      "median": 1179000,
+      "median": 1169000,
       "p75": 2159000,
       "brand": "Patek Philippe",
       "sources": [
         "conradtime",
-        "pixiuwatch",
         "timethaibytag"
       ]
     },
     "prada": {
-      "n": 116,
+      "n": 117,
       "p25": 15900,
-      "median": 24400,
+      "median": 24900,
       "p75": 29900,
       "brand": "Prada",
       "sources": [
@@ -3355,26 +3403,24 @@
       ]
     },
     "rolex": {
-      "n": 568,
+      "n": 561,
       "p25": 289000,
       "median": 419000,
-      "p75": 609000,
+      "p75": 599000,
       "brand": "Rolex",
       "sources": [
         "conradtime",
-        "pixiuwatch",
         "timethaibytag"
       ]
     },
     "tag-heuer": {
-      "n": 20,
-      "p25": 37800,
-      "median": 47900,
-      "p75": 65900,
+      "n": 19,
+      "p25": 33900,
+      "median": 41500,
+      "p75": 55900,
       "brand": "TAG Heuer",
       "sources": [
         "brandnamevoyage",
-        "pixiuwatch",
         "timethaibytag"
       ]
     }
@@ -3384,31 +3430,37 @@
       "term": "Jubilee / Oyster / Oysterflex",
       "en": "Rolex bracelets: Jubilee is the five-piece link, Oyster the flatter three-piece, Oysterflex the rubber-over-metal strap. \"Oyster Perpetual\" is a model line, not a bracelet.",
       "th": "สายนาฬิกาโรเล็กซ์ — Jubilee คือสายห้าข้อ Oyster คือสายสามข้อที่แบนกว่า ส่วน Oysterflex เป็นสายยางหุ้มโครงโลหะ ส่วนคำว่า \"Oyster Perpetual\" คือชื่อคอลเลกชัน ไม่ใช่ชื่อสาย",
-      "count": 498
+      "count": 503
     },
     {
       "term": "Classic 10\" / Boy 8\" / 19 Size 26",
       "en": "Thai dealers size Chanel flaps by width rather than by the name Chanel uses. Classic 10 is the Medium, Classic 12 the Jumbo, Boy 8 the Small. The 19 is sized in centimetres instead.",
       "th": "ร้านไทยเรียกขนาดกระเป๋าชาแนลตามความกว้างเป็นนิ้ว แทนชื่อขนาดที่ชาแนลใช้เอง Classic 10 คือไซซ์ Medium, Classic 12 คือ Jumbo, Boy 8 คือ Small ส่วนรุ่น 19 นับเป็นเซนติเมตร",
-      "count": 169
-    },
-    {
-      "term": "WOC (Wallet on Chain)",
-      "en": "A wallet with a detachable chain, carried as a small shoulder bag. The cheapest way into most maisons, and priced well below the flap bag it resembles.",
-      "th": "กระเป๋าสตางค์ที่มีสายโซ่ถอดได้ ใช้สะพายเป็นกระเป๋าใบเล็ก เป็นรุ่นที่ราคาเข้าถึงง่ายที่สุดของหลายแบรนด์ และถูกกว่ากระเป๋าฝาปิดที่หน้าตาคล้ายกันมาก",
-      "count": 115
+      "count": 168
     },
     {
       "term": "Full Set",
       "en": "The piece with everything it was sold with — box, dust bag, authenticity card or warranty papers, and usually the receipt. A full set resells for meaningfully more than the item alone.",
       "th": "ของครบชุด — กล่อง ถุงผ้า การ์ดของแท้หรือใบรับประกัน และมักมีใบเสร็จด้วย ของครบชุดขายต่อได้ราคาสูงกว่าตัวสินค้าเปล่าอย่างมีนัยสำคัญ",
+      "count": 116
+    },
+    {
+      "term": "WOC (Wallet on Chain)",
+      "en": "A wallet with a detachable chain, carried as a small shoulder bag. The cheapest way into most maisons, and priced well below the flap bag it resembles.",
+      "th": "กระเป๋าสตางค์ที่มีสายโซ่ถอดได้ ใช้สะพายเป็นกระเป๋าใบเล็ก เป็นรุ่นที่ราคาเข้าถึงง่ายที่สุดของหลายแบรนด์ และถูกกว่ากระเป๋าฝาปิดที่หน้าตาคล้ายกันมาก",
       "count": 114
     },
     {
       "term": "Like New / Unused",
       "en": "The dealer's top condition grade: little or no visible wear. It is the shop's own judgement, not a graded standard — inspect it yourself or ask for corner and hardware photographs.",
       "th": "เกรดสภาพสูงสุดที่ร้านให้ — แทบไม่มีร่องรอยการใช้งาน แต่เป็นการประเมินของร้านเอง ไม่ใช่มาตรฐานกลาง ควรดูของจริงหรือขอรูปมุมกระเป๋าและอะไหล่",
-      "count": 66
+      "count": 67
+    },
+    {
+      "term": "Microchip",
+      "en": "Chanel replaced its serial sticker with an embedded chip from around 2021. A listing that says microchip is describing a recent bag, not an older one.",
+      "th": "ชาแนลเปลี่ยนจากสติกเกอร์ซีเรียลมาเป็นชิปฝังในตัวกระเป๋าตั้งแต่ราวปี 2021 ประกาศที่ระบุ microchip จึงหมายถึงกระเป๋ารุ่นใหม่ ไม่ใช่ของเก่า",
+      "count": 60
     },
     {
       "term": "Caviar",
@@ -3417,28 +3469,22 @@
       "count": 59
     },
     {
-      "term": "Microchip",
-      "en": "Chanel replaced its serial sticker with an embedded chip from around 2021. A listing that says microchip is describing a recent bag, not an older one.",
-      "th": "ชาแนลเปลี่ยนจากสติกเกอร์ซีเรียลมาเป็นชิปฝังในตัวกระเป๋าตั้งแต่ราวปี 2021 ประกาศที่ระบุ microchip จึงหมายถึงกระเป๋ารุ่นใหม่ ไม่ใช่ของเก่า",
-      "count": 57
-    },
-    {
       "term": "Holo / Hologram",
       "en": "Chanel's older serial sticker. Dealers write it with its series number — \"Holo 27\" — which is how the bag gets dated.",
       "th": "สติกเกอร์ซีเรียลแบบเก่าของชาแนล ร้านมักเขียนพร้อมเลขซีรีส์ เช่น \"Holo 27\" ซึ่งใช้ระบุปีที่ผลิตของกระเป๋าใบนั้น",
-      "count": 51
+      "count": 50
     },
     {
       "term": "GHW / SHW / RHW / PHW",
       "en": "Gold, silver, rose gold and palladium hardware. Dealers abbreviate it because it changes the price: on some models one finish is materially harder to resell than another.",
       "th": "อะไหล่สีทอง เงิน พิงค์โกลด์ และแพลเลเดียม ตามลำดับ ร้านย่อไว้เพราะมีผลต่อราคา — บางรุ่นสีอะไหล่ต่างกันขายต่อยากง่ายไม่เท่ากัน",
-      "count": 25
+      "count": 23
     },
     {
       "term": "No Receipt",
       "en": "Full set except the original sales slip. Common, and not a warning sign on its own — but it does cost something at resale, so it belongs in the price you negotiate.",
       "th": "ครบชุดแต่ไม่มีใบเสร็จตัวจริง พบบ่อยและไม่ใช่สัญญาณอันตรายในตัวเอง แต่มีผลต่อราคาขายต่อ จึงควรนำมาต่อรองราคา",
-      "count": 22
+      "count": 20
     },
     {
       "term": "Lambskin",
@@ -3450,13 +3496,19 @@
       "term": "Vintage",
       "en": "An older piece, typically pre-2000s. Condition varies enormously and so does price — vintage is a date, not a grade.",
       "th": "ของรุ่นเก่า มักหมายถึงก่อนยุค 2000 สภาพและราคาต่างกันมาก คำว่า vintage บอกยุค ไม่ได้บอกสภาพ",
-      "count": 16
+      "count": 12
     },
     {
       "term": "Clemence / Togo / Epsom",
       "en": "Hermès leathers. Togo and Clemence are grained and slouch with age; Epsom is stiff and holds its shape. The same Birkin in a different leather is a different price.",
       "th": "หนังของแอร์เมส — Togo และ Clemence เป็นหนังลายเม็ดที่จะนิ่มลงตามอายุ ส่วน Epsom แข็งและคงทรง เบอร์กินใบเดียวกันแต่คนละหนัง ราคาไม่เท่ากัน",
       "count": 8
+    },
+    {
+      "term": "Chevron",
+      "en": "V-shaped quilting instead of the usual diamond. Produced in far smaller numbers, so comparable pieces are thinner on the ground.",
+      "th": "การเย็บลายตัว V แทนลายข้าวหลามตัดปกติ ผลิตจำนวนน้อยกว่ามาก ของเทียบเคียงในตลาดจึงหายากกว่า",
+      "count": 5
     }
   ]
 }
