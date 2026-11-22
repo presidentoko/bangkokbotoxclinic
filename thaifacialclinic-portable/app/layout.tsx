@@ -41,9 +41,8 @@ export async function generateMetadata(): Promise<Metadata> {
   description: `Compare ${total} hair transplant clinics in Bangkok, Phuket and Chiang Mai — FUE, DHI, SMP and PRP — ranked by Trust Score from each clinic's own Google reviews.`,
   openGraph: {
     type: "website",
-    url: SITE.origin,
     siteName: SITE.name,
-    // title/description 은 비워 둔다 — 자체 openGraph 가 없는 페이지(about·contact·privacy 등)가
+    // url·title/description 은 비워 둔다 — 자체 openGraph 가 없는 페이지(about·contact·privacy 등)가
     // 홈 문구를 og:title 로 상속하지 않고 각자의 title/description 을 쓰게 한다(2026-11-22).
     // images intentionally omitted — app/opengraph-image.tsx provides the default via Next's file convention
   },
