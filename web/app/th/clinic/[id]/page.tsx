@@ -44,9 +44,24 @@ export async function generateMetadata(
   const title = `${dispName} — รีวิว & ราคา | ${c.district || c.city_label}`;
   const lic = getClinicLicense(c.id);
   const licBit = lic ? ` เลขที่ใบอนุญาตสถานพยาบาล ${lic.license_no}.` : "";
-  const description = c.address
-    ? `${c.name} ใน ${c.district || c.city_label} — คะแนน ${c.rating.toFixed(1)} จาก ${c.total_reviews.toLocaleString()} รีวิว Google.${licBit} ที่อยู่: ${c.address.slice(0, 70)}.`
-    : `${c.name} — คะแนน ${c.rating.toFixed(1)} จาก ${c.total_reviews.toLocaleString()} รีวิว Google.${licBit}`;
+  // 2026-11-22 감사: 주소에 개행이 들어 있어 meta description 에 줄바꿈이 박혔고(344/344),
+  // slice(0,70) 이 단어 중간("Khwaeng Path.")에서 잘랐다. 공백 정리 후 160자 안에서
+  // 쉼표·공백 경계로만 자르고, 들어갈 자리가 모자라면 주소를 통째로 뺀다.
+  const baseDesc = `${c.name} ใน ${c.district || c.city_label} — คะแนน ${c.rating.toFixed(1)} จาก ${c.total_reviews.toLocaleString()} รีวิว Google.${licBit}`;
+  const addrLead = " ที่อยู่: ";
+  const room = 160 - baseDesc.length - addrLead.length - 1;
+  const addrClean = (c.address ?? "").replace(/\s+/g, " ").trim();
+  let addrFit = "";
+  if (addrClean && room >= 25) {
+    if (addrClean.length <= room) addrFit = addrClean;
+    else {
+      const head = addrClean.slice(0, room);
+      const cut = Math.max(head.lastIndexOf(", "), head.lastIndexOf(" "));
+      addrFit = cut >= 15 ? head.slice(0, cut) : "";
+    }
+    addrFit = addrFit.replace(/[,\s.]+$/, "");
+  }
+  const description = (addrFit ? `${baseDesc}${addrLead}${addrFit}.` : baseDesc).replace(/\s+/g, " ").trim();
 
   // EN 페이지와 동일 가드 — parentGSP가 이제 사이트 소관 클리닉만 prerender
   // 하므로(2026-07-17 감사) 실질적으론 도달 불가하지만, 방어적으로 유지.

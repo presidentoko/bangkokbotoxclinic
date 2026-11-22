@@ -26,6 +26,10 @@ export async function loadMasterDb(): Promise<MasterDb> {
     if (c.trust_score > 100) c.trust_score = 100;
     if (c.trust_score < 0) c.trust_score = 0;
     if (!c.rating_trend) c.rating_trend = DEFAULT_TREND;
+    // 2026-11-22 감사: 스크래퍼가 구글맵 주소 줄의 아이콘 글리프(U+E0C8, 사설 영역)와 개행을
+    // 그대로 저장한다(5,489 중 5,482건). 그대로 두면 JSON-LD streetAddress 와 본문, 메타
+    // 설명에 깨진 문자가 나간다(클리닉 688페이지). 읽는 지점에서 한 번 정리한다.
+    if (c.address) c.address = c.address.replace(/[-]/g, "").replace(/\s+/g, " ").trim();
   }
 
   // 추가 stub 클리닉 (outreach import 결과) 머지. master_db에 이미 있으면 skip

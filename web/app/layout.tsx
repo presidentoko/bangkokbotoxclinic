@@ -42,11 +42,12 @@ export const metadata: Metadata = {
       },
     ],
   },
+  // 2026-11-22 감사: title/description/images 를 여기 박아 두면 Next 가 페이지별 openGraph 에서
+  // 자동으로 채워 주지 않아(postProcessMetadata 는 twitter 에 값이 없을 때만 채움)
+  // 클리닉 EN 외 ~800페이지의 twitter:title/description/image 가 전부 홈 값으로 나갔다.
+  // card 만 두면 페이지의 openGraph(없으면 title/description)에서 상속된다.
   twitter: {
     card: "summary_large_image",
-    title: cfg.title,
-    description: cfg.description,
-    images: [`${SITE}/opengraph-image`],
   },
   // robots: max-snippet/max-image/max-video=full → Google rich snippet
   // (긴 description, 큰 이미지 미리보기 → SERP CTR ↑)
