@@ -57,22 +57,12 @@ const BASE_METADATA: Metadata = {
     siteName: "BangkokFillers",
     locale: "th_TH",
     alternateLocale: ["en_US"],
-    title: {
-      default: "BangkokFillers — เชื่อข้อมูล ไม่ใช่อินฟลูเอนเซอร์",
-      template: "%s | BangkokFillers",
-    },
-    description:
-      "จัดอันดับผลิตภัณฑ์ดูแลผิวด้วยข้อมูลส่วนผสมและรีวิวจริง — สิว, ฝ้า กระ จุดด่างดำ",
-    url: "https://bangkokfillers.com",
+    // 2026-11-22 감사: title/description/url 을 여기 두면 자체 openGraph 가 없는 페이지
+    // (/th/acne/under-300 등 113개)의 og:title·og:description·og:url·twitter 카드가 전부
+    // 홈 값이었다. 비워 두면 Next 가 각 페이지의 title(템플릿 적용)/description 으로 채운다.
   },
   twitter: {
     card: "summary_large_image",
-    title: {
-      default: "BangkokFillers — เชื่อข้อมูล ไม่ใช่อินฟลูเอนเซอร์",
-      template: "%s | BangkokFillers",
-    },
-    description:
-      "จัดอันดับผลิตภัณฑ์ดูแลผิวด้วยข้อมูลส่วนผสมและรีวิวจริง — สิว, ฝ้า กระ จุดด่างดำ",
   },
 };
 
