@@ -155,11 +155,23 @@ export async function generateMetadata({
       ? `${found.place.name} — Reviews ★${found.place.rating.toFixed(1)} (${(found.place.reviewCount ?? 0).toLocaleString()})`
       : `${found.place.name} — ${SITE.name}`,
     // 2026-10-25: 155자 안으로 — 실측 225자라 검색 결과에서 잘려 끝이 "…" 였다.
-    description: reviewExcerpt(
-      summary ??
-        (found.place.rating != null
-          ? `${found.place.name}: ★${found.place.rating.toFixed(1)} (${found.place.reviewCount} reviews). ${found.place.address}`
-          : found.place.address),
+    // 2026-11-22 감사: 인사이트 문장이 없는 곳은 summary 가 "Rated 4.8 from 57 reviews." 한 줄
+    // 뿐이라 설명 195건이 70자 미만, 23종이 여러 페이지에서 똑같았다. 짧으면 업소명·주소를 붙인다.
+    // 주소는 reviewExcerpt 의 문장 경계 절단에 맡기면 "No." 같은 약어에서 잘리므로 쉼표 경계로 직접 자른다.
+    description: summary && summary.length < 80
+      ? (() => {
+          const full = `${found.place.name}: ${summary} ${found.place.address ?? ""}`.replace(/\s+/g, " ").trim();
+          if (full.length <= 155) return full;
+          const head = full.slice(0, 155);
+          const cut = head.lastIndexOf(", ");
+          return (cut > 80 ? head.slice(0, cut) : head.slice(0, head.lastIndexOf(" "))) + " …";
+        })()
+      : reviewExcerpt(
+      summary
+        ? summary
+        : found.place.rating != null
+            ? `${found.place.name}: ★${found.place.rating.toFixed(1)} (${found.place.reviewCount} reviews). ${found.place.address}`
+            : found.place.address,
       155,
     ),
     alternates: {

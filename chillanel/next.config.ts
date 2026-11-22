@@ -27,6 +27,19 @@ const config: NextConfig = {
   // skip the network entirely for repeat views within the window instead of
   // re-validating every time; still short enough that a stale build doesn't
   // linger long client-side.
+  // 2026-11-22 감사: Cloudflare Worker 가 apex·www 를 둘 다 서빙해 chillanel.com/en 이 200 으로
+  // 중복 서빙됐다(canonical 은 www). Vercel 시절의 도메인 리다이렉트를 앱에서 대신한다
+  // (thaifacialclinic-portable/next.config.mjs 와 같은 방식).
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "chillanel.com" }],
+        destination: "https://www.chillanel.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
