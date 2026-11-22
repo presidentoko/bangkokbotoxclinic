@@ -120,13 +120,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const licenceLine = licence && licence.license_class
     ? `ใบอนุญาตสถานพยาบาลสัตว์ ${licence.license_no} (${LICENSE_CLASS[licence.license_class].short})`
     : ''
-  const description = [
-    `${h.name_th}${serviceStr ? ` (${serviceStr})` : ''}`,
-    ratingPart,
-    hoursLine,
-    licenceLine,
-    h.address,
-  ].filter(Boolean).join(' · ') + `${priceInfo} · ${h.phone ? 'เบอร์โทร ' : ''}แผนที่ เส้นทาง`
+  // 2026-11-22 감사: 설명 599/817 이 165자 초과(최대 365자)라 검색결과에서 영업시간·면허
+  // 뒤가 잘렸다. 제목과 같은 예산 방식 — 이름·평점은 고정, 영업시간 → 면허 → 주소 순으로
+  // 예산(180자) 안에 들어가는 것만 붙인다. 주소의 사설영역 글리프(U+E000–F8FF)도 제거.
+  const DESC_BUDGET = 180
+  const descTail = `${priceInfo} · ${h.phone ? 'เบอร์โทร ' : ''}แผนที่ เส้นทาง`
+  const descParts = [`${h.name_th}${serviceStr ? ` (${serviceStr})` : ''}`, ratingPart].filter(Boolean)
+  const cleanAddress = (h.address ?? '').replace(/[-]/g, '').replace(/\s+/g, ' ').trim()
+  // 면허는 짧은 형태(등급 설명 없이 번호만)로 먼저 — 이 사이트의 핵심 신뢰 신호다.
+  const licenceShort = licence?.license_no ? `ใบอนุญาต ${licence.license_no}` : ''
+  for (const part of [licenceShort, hoursLine, cleanAddress]) {
+    if (!part) continue
+    if ([...descParts, part].join(' · ').length + descTail.length > DESC_BUDGET) continue
+    descParts.push(part)
+  }
+  const description = descParts.join(' · ') + descTail
 
   const hasEnName = h.name_en && h.name_en !== h.name_th
   const keywords = [h.name_th, ...(hasEnName ? [h.name_en!] : []), 'โรงพยาบาลสัตว์', 'สัตวแพทย์', ...services]

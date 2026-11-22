@@ -31,15 +31,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'th_TH',
-    url: 'https://www.thailandpethub.com',
     siteName: 'ThailandPetHub',
-    title: 'ThailandPetHub — ตรวจสอบอาหารและโรงพยาบาลสัตว์เลี้ยง',
-    description: 'ตรวจสอบส่วนประกอบอาหารสัตว์เลี้ยง เกรด A-F ค้นหาโรงพยาบาลสัตว์ใกล้คุณ ฟรี 100%',
+    // 2026-11-22 감사: title/description/url 을 여기 두면 자체 openGraph 가 없는 페이지가 홈 값을
+    // 상속하고, twitter 에 박힌 제목은 사이트맵 914페이지 전부의 twitter:title 을 홈 문구로
+    // 만들었다. 비워 두면 Next 가 각 페이지의 openGraph → title/description 순으로 채운다.
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ThailandPetHub — ดูแลสัตว์เลี้ยงครบจบที่นี่',
-    description: 'ตรวจสอบอาหาร หาโรงพยาบาล เครื่องมือครบสำหรับเจ้าของสัตว์เลี้ยง ฟรี 100%',
   },
   robots: {
     index: true,
