@@ -43,14 +43,14 @@ export async function generateMetadata(): Promise<Metadata> {
     type: "website",
     url: SITE.origin,
     siteName: SITE.name,
-    title: "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Verified Reviews 2026",
-    description: `Compare ${total} hair transplant clinics in Thailand, ranked by Trust Score from real Google reviews.`,
+    // title/description 은 비워 둔다 — 자체 openGraph 가 없는 페이지(about·contact·privacy 등)가
+    // 홈 문구를 og:title 로 상속하지 않고 각자의 title/description 을 쓰게 한다(2026-11-22).
     // images intentionally omitted — app/opengraph-image.tsx provides the default via Next's file convention
   },
+  // 2026-11-22 감사: title/description 을 여기 박으면 Next 가 페이지 openGraph 에서 채우지 않아
+  // 가이드·서비스·도시 등 40페이지의 twitter 카드가 전부 홈 문구였다. card 만 둔다.
   twitter: {
     card: "summary_large_image",
-    title: "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Verified Reviews 2026",
-    description: `${total} clinics · Trust Score ranked from real Google reviews.`,
   },
   alternates: {
     canonical: SITE.origin,

@@ -13,7 +13,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang }> }): Promise<Metadata> {
   const { lang } = await params;
   return {
-    title: `Contact — ${SITE.name}`,
+    // 레이아웃 템플릿("%s — SITE.name")이 브랜드를 붙이므로 여기서 또 붙이면 두 번 나온다.
+    title: "Contact",
     description: `Send ${SITE.name} a message through our contact form.`,
     alternates: {
       canonical: `${SITE.origin}/${lang}/contact/`,

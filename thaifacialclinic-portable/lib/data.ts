@@ -53,7 +53,13 @@ export function loadClinics(): ClinicsBundle {
   }
   const raw = fs.readFileSync(p, "utf-8");
   const raw_bundle = JSON.parse(raw) as ClinicsBundle;
-  const filtered = raw_bundle.clinics.filter((c) => isHairClinicLike(c) && isInThailand(c));
+  // 2026-11-22 감사: 주소에 구글맵 아이콘 글리프(U+E0C8)+개행이 붙어 클리닉·목록 87페이지
+  // (JSON-LD 포함)에 깨진 문자가 나갔다. 원본 번들을 건드리지 않고 사본에서 정리.
+  const filtered = raw_bundle.clinics
+    .filter((c) => isHairClinicLike(c) && isInThailand(c))
+    .map((c) => (c.address
+      ? { ...c, address: c.address.replace(/[-]/g, "").replace(/\s+/g, " ").trim() }
+      : c));
   cache = {
     ...raw_bundle,
     clinics: filtered,
