@@ -22,6 +22,9 @@ export async function loadMasterDb(): Promise<MasterDb> {
     // The build labels a trend on any sample size; one rule, applied once,
     // so no badge can disagree with the rating-changes page (lib/ratingChange.ts).
     if (r.rating_trend) r.rating_trend.trend = reliableTrend(r.rating_trend);
+    // 2026-11-22 감사: 구글맵 주소 아이콘 글리프(U+E0C8)+개행이 식당 3,255장의 JSON-LD
+    // streetAddress·본문에 그대로 나갔다. 읽는 지점에서 한 번 정리한다.
+    if (r.address) r.address = r.address.replace(/[-]/g, "").replace(/\s+/g, " ").trim();
   }
   _cache = db;
   return _cache;

@@ -179,6 +179,9 @@ export async function loadNicheDb(niche: NicheSlug): Promise<NicheDb> {
   const db = JSON.parse(raw) as NicheDb;
   for (const p of db.places) {
     p.trust_score = Math.max(0, Math.min(100, p.trust_score));
+    // 2026-11-22 감사: 구글맵 주소 아이콘 글리프(U+E0C8)+개행 제거 — 활동 페이지 425장에 노출.
+    // correctedCity 가 주소로 도시를 판정하므로 그보다 먼저 정리한다.
+    if (p.address) p.address = p.address.replace(/[-]/g, "").replace(/\s+/g, " ").trim();
     p.city = correctedCity(p);
   }
   _nicheCache.set(niche, db);

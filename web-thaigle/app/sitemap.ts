@@ -64,7 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/about`, lastModified: updated, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/contact`, lastModified: updated, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/terms`, lastModified: updated, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE}/takedown`, lastModified: updated, changeFrequency: "monthly", priority: 0.4 },
+    // /takedown 은 noindex 라 사이트맵에서 뺐다(2026-11-22 감사 — 사이트맵 내 유일한 noindex).
     { url: `${SITE}/for-venues`, lastModified: updated, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/methodology`, lastModified: updated, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/privacy`, lastModified: updated, changeFrequency: "yearly", priority: 0.3 },

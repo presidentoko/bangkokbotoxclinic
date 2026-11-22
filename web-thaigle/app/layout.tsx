@@ -35,12 +35,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: cfg.brand,
     locale: "en_US",
-    url: SITE,
+    // 2026-11-22 감사: url 을 여기 두면 자체 openGraph 가 없는 페이지의 og:url 이 홈이 되고,
+    // twitter title/description 은 사이트맵 6,937페이지 전부의 twitter 카드를 홈 문구로 만들었다.
+    // 비워 두면 Next 가 페이지별 openGraph → title/description 으로 채운다.
   },
   twitter: {
     card: "summary_large_image",
-    title: cfg.title,
-    description: cfg.description,
   },
   robots: {
     index: true,
