@@ -260,7 +260,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/editorial", priority: 0.6, changeFrequency: "monthly" },
     // /for-clinics is deliberately noindex (B2B pitch page) — listing a
     // noindexed URL here is a contradictory signal, so it stays out.
-    { path: "/privacy", priority: 0.1, changeFrequency: "yearly" },
+    // /privacy is noindex too (app/[locale]/privacy/page.tsx) — removed 2026-11-22
+    // after the live crawl found it as the only noindexed URL in the sitemap.
   ];
 
   for (const cat of CATEGORIES) {
