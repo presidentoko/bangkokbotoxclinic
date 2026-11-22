@@ -31,13 +31,13 @@ const config: NextConfig = {
   // 중복 서빙됐다(canonical 은 www). Vercel 시절의 도메인 리다이렉트를 앱에서 대신한다
   // (thaifacialclinic-portable/next.config.mjs 와 같은 방식).
   async redirects() {
+    // OpenNext 는 has.value 를 앵커 없이 new RegExp(value).test(host) 로 검사한다 →
+    // "chillanel.com" 이 www.chillanel.com 에도 맞아 www 가 자기 자신으로 308 루프(2026-11-22 롤백).
+    // 또 "/" 는 :path* 파라미터가 비어 destination 이 치환되지 않고 리터럴 ":path*" 로 나간다 → 루트 규칙 분리.
+    const apex = [{ type: "host" as const, value: "^chillanel\\.com$" }];
     return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "chillanel.com" }],
-        destination: "https://www.chillanel.com/:path*",
-        permanent: true,
-      },
+      { source: "/", has: apex, destination: "https://www.chillanel.com/", permanent: true },
+      { source: "/:path+", has: apex, destination: "https://www.chillanel.com/:path+", permanent: true },
     ];
   },
   async headers() {
