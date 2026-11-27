@@ -4,10 +4,9 @@ import { getSiteConfig } from "@/lib/site";
 import { RfqForm } from "@/components/RfqForm";
 import { SupplierVerifiedCTA } from "@/components/SupplierVerifiedCTA";
 import { FreeListingForm } from "@/components/FreeListingForm";
+import { FindMyCompany } from "@/components/FindMyCompany";
 import type { Metadata } from "next";
 
-const CONTACT_EMAIL =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "inquiry@thaisupplyhub.com";
 
 export const metadata: Metadata = {
   title: "For Suppliers — Featured Listings & Lead Generation",
@@ -51,6 +50,16 @@ export default async function ForSuppliersPage() {
         </p>
       </header>
 
+      {/* 대부분은 이미 디렉터리에 있다 → 신규 등록보다 "내 회사 찾기 → 인수" 가 먼저 (2026-11-10) */}
+      <section id="find" className="mb-12 scroll-mt-20 rounded-2xl border-2 border-teal-600 bg-teal-50 p-5 sm:p-7">
+        <h2 className="text-2xl font-bold tracking-tight mb-1">You are probably already listed</h2>
+        <p lang="th" className="text-base text-stone-700 mb-1">บริษัทของคุณอาจอยู่ในรายชื่อแล้ว ค้นหาและยืนยันโปรไฟล์ได้ฟรี</p>
+        <p className="text-sm text-[var(--muted)] mb-5">
+          Search your company name, then claim the profile for free. It takes about a minute.
+        </p>
+        <FindMyCompany />
+      </section>
+
       <section className="grid sm:grid-cols-3 gap-4 mb-16">
         <Stat n={db.total_suppliers.toLocaleString()} label="Suppliers indexed" />
         <Stat n={db.with_website.toLocaleString()} label="With direct website" />
@@ -71,7 +80,7 @@ export default async function ForSuppliersPage() {
           <p className="text-[var(--muted)] leading-relaxed max-w-2xl">
             Most Thai manufacturers here were found through their public Google Business Profile, so
             if you have one you may already be in the directory —{" "}
-            <a className="underline hover:text-[var(--fg)]" href="/">search your company name first</a>.
+            <a className="underline hover:text-[var(--fg)]" href="#find">search your company name first</a>.
             If you are not there, send the details below and we will add you. Nothing on this page is
             required to be listed; everything below the form is optional paid placement.
           </p>
@@ -212,14 +221,14 @@ export default async function ForSuppliersPage() {
         <div className="bg-white border border-[var(--border)] rounded-xl p-6">
           <h3 className="font-bold text-lg mb-2">Other tiers — contact us</h3>
           <p className="text-[var(--muted)] text-sm mb-4">
-            For Editor&apos;s Pick, International Buyer Channel, or Lead Generation, email with your company name and target tier. Response within one business day.
+            For Editor&apos;s Pick, International Buyer Channel, or Lead Generation, send a message with your company name and target tier. Response within one business day.
           </p>
           <div className="flex flex-wrap gap-3">
             <a
-              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Featured listing inquiry — supplier")}`}
+              href="/contact"
               className="inline-flex items-center gap-2 bg-black text-white py-2.5 px-5 rounded-lg font-bold hover:bg-gray-800"
             >
-              ✉ {CONTACT_EMAIL}
+              ✉ Contact us
             </a>
             {process.env.NEXT_PUBLIC_LINE_OA_URL && (
               <a
@@ -232,9 +241,6 @@ export default async function ForSuppliersPage() {
               </a>
             )}
           </div>
-          <p className="text-xs text-[var(--muted)] mt-3">
-            To avoid Cloudflare email obfuscation, copy the address manually if the link doesn&apos;t open your mail app.
-          </p>
         </div>
       </section>
 

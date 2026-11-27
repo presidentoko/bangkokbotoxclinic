@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics, AdSenseLoader } from "@/components/Analytics";
+import { FloatingContact } from "@/components/FloatingContact";
 import "./globals.css";
 import { OrgJsonLd, WebsiteJsonLd } from "@/components/JsonLd";
 import { getSiteConfig } from "@/lib/site";
@@ -89,6 +90,7 @@ export default function RootLayout({
           </div>
         </header>
         <main>{children}</main>
+        <FloatingContact />
         <footer className="border-t border-[var(--border)] mt-16 bg-white">
           <div className="max-w-5xl mx-auto px-4 py-8 text-sm text-[var(--muted)]">
             <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 mb-6">
@@ -135,6 +137,7 @@ export default function RootLayout({
                   <li><a href="/compare" className="hover:text-black">Compare Suppliers</a></li>
                   <li><a href="/favorites" className="hover:text-black">Saved Suppliers</a></li>
                   <li><a href="/trust-score" className="hover:text-black">Trust Score Methodology</a></li>
+                  <li><a href="/data" className="hover:text-black">Data &amp; Statistics</a></li>
                   <li><a href="/privacy" className="hover:text-black">Privacy</a></li>
                   <li><a href="/terms" className="hover:text-black">Terms &amp; Ad Policy</a></li>
                   <li><a href="/sitemap.xml" className="hover:text-black">Sitemap</a></li>

@@ -136,7 +136,7 @@ export default async function HomePage() {
             <span className="opacity-50 line-through decoration-[var(--gold)] decoration-4">— not agents.</span>
           </h1>
           <p className="text-lg md:text-xl text-[var(--muted)] mb-8 max-w-2xl mx-auto text-balance">
-            <span className="font-bold text-[var(--gold-deep)]">{verifiedCount.toLocaleString()}</span> manufacturers cross-checked with Thailand&apos;s official business registry (DBD). Plus{" "}
+            <span className="font-bold text-[var(--gold-deep)]">{verifiedCount.toLocaleString()}</span> companies cross-checked with Thailand&apos;s official business registry (DBD). Plus{" "}
             <span className="font-bold text-[var(--fg)]">{db.total_suppliers.toLocaleString()}</span> B2B suppliers across{" "}
             <span className="font-bold text-[var(--fg)]">{provinces}</span> provinces — capital, registered date, TSIC code, photos, real Google reviews.
           </p>
@@ -145,6 +145,17 @@ export default async function HomePage() {
             hrefBase="/supplier"
             popularSearches={popularSearches}
           />
+
+          {/* 공급사용 입구 (2026-11-10) — 바이어 검색과 섞지 않고 한 줄로만. */}
+          <p className="mt-6 text-sm text-[var(--muted)]">
+            Thai manufacturer or supplier?{" "}
+            <a href="/for-suppliers#find" className="font-bold text-teal-800 underline underline-offset-2 hover:text-teal-950">
+              Find and claim your company profile — free
+            </a>
+            <span lang="th" className="block sm:inline sm:ml-2 mt-1 sm:mt-0">
+              <a href="/th/for-suppliers#find" className="underline underline-offset-2 hover:text-[var(--fg)]">ซัพพลายเออร์ไทย ค้นหาและยืนยันโปรไฟล์ฟรี</a>
+            </span>
+          </p>
         </div>
       </section>
 

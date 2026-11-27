@@ -114,6 +114,12 @@ export default async function ThHomePage() {
             popularLabel="ค้นหายอดนิยม"
             searchLang="th"
           />
+          <a
+            href="/th/for-suppliers#find"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-teal-700 bg-white px-5 py-2.5 text-sm font-bold text-teal-800 hover:bg-teal-50"
+          >
+            เป็นซัพพลายเออร์ไทย? ค้นหาและยืนยันโปรไฟล์บริษัทของคุณฟรี →
+          </a>
         </div>
       </section>
 

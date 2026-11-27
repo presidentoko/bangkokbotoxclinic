@@ -46,9 +46,9 @@ Pinthong, Amata, WHA (post-Hemaraj merger), and Rojana. They differ on location-
 
 The closest cluster — Pinthong / Bowin — sits within a half-hour truck ride of Laem Chabang container port. Logistics economics are unbeatable.
 
-## 5. ~3,000 active manufacturers in the directory
+## 5. 3,033 suppliers in our directory, 352 registry-verified
 
-Our directory currently surfaces ~3,000 verified Thai manufacturers, the bulk concentrated in this belt. Filter by [auto parts](/c/auto_parts), [industrial estate](/c/industrial_estate), or [warehouse](/c/warehouse) to drill down.`,
+Our directory lists 2,125 industrial suppliers in Chon Buri and 908 in Rayong. Of those, 352 (246 + 106) match the official DBD company registry by exact name, which is more than Bangkok's 207. Full numbers are in our [November 2026 supplier snapshot](/blog/thailand-supplier-snapshot-2026-11). Filter by [auto parts](/c/auto_parts), [industrial estate](/c/industrial_estate), or [warehouse](/c/warehouse) to drill down.`,
     related: ["sourcing-agent-markup-real-cost", "korean-smes-thailand-quick-map"],
   },
   {
@@ -711,6 +711,196 @@ Common delays buyers should budget for:
 Most Thai exporters use a freight forwarder (ตัวแทนขนส่ง) to handle booking, documentation, and port coordination. Fees: $100-300 per FCL. For first-time importers, using an experienced forwarder with Laem Chabang experience is strongly recommended.
 
 Browse [logistics and 3PL suppliers](/c/logistics) in our directory or [warehouse operators near Laem Chabang](/c/warehouse) for bonded storage options.`,
+    related: ["eastern-seaboard-by-the-numbers", "chon-buri-vs-rayong-manufacturing"],
+  },
+  {
+    slug: "thai-manufacturer-finances-by-industry-2026",
+    title: "How Much Do Thai Factories Earn? Revenue, Profit and Capital by Industry",
+    metaTitle: "Thai Manufacturer Revenue & Profit Margin by Industry — 1,167 DBD Filings",
+    metaDescription:
+      "Median revenue, net margin, capital and age of Thai suppliers by industry, from 1,167 companies matched to DBD registry filings. 43% are registered as traders or service firms, not manufacturers.",
+    category: "Industry",
+    published: "2026-11-08",
+    body: `Most supplier directories tell you a factory exists. Thailand's company registry (DBD) tells you much more: what the company is registered to do, how much it earns, and whether it makes a profit. We matched 1,167 suppliers in our directory to their DBD records by exact registered name and summarised the filings by industry.
+
+More numbers from the same data: [Thailand supplier statistics](/data). Charts: [revenue by industry](/report/5_revenue_by_industry.png), [net margin by industry](/report/6_margin_by_industry.png). Data: [CSV download](/report/industry_finances_2026-11.csv). Free to cite with a link to this page.
+
+## 4 in 10 "suppliers" are not registered as manufacturers
+
+Of the 1,167 registry-matched companies, 668 (57%) are registered under a manufacturing industry code. The other 499 (43%) are registered as something else: 191 as wholesalers, 59 in warehousing, 52 in road transport, 41 as retailers, and the rest in services.
+
+Many of these are legitimate distributors or logistics firms, and some factories register their sales arm separately. But if you are looking for the company that actually makes your product, check the registered industry code (TSIC) before you assume. A company that calls itself a "factory" on its website may be registered as a trader.
+
+## The typical Thai manufacturer
+
+For the 668 manufacturers, the medians are:
+
+- Annual revenue: THB 262 million
+- Registered capital: THB 60 million
+- Age: 22 years
+- Profitable in the latest year filed: 70%
+- Net profit margin: 2.3%
+
+Size varies a lot. Among the 607 manufacturers with revenue on file, 25% report THB 1 billion or more, and 12% report under THB 10 million.
+
+## Revenue by industry
+
+Median annual revenue, manufacturing industries with at least 20 matched companies:
+
+- Basic metals: THB 584M (21 companies)
+- Chemicals and cosmetics: THB 415M (59)
+- Electronics: THB 412M (50)
+- Food products: THB 398M (56)
+- Electrical equipment: THB 373M (23)
+- Motor vehicles and parts: THB 352M (69)
+- Fabricated metal products: THB 290M (56)
+- Textiles: THB 237M (26)
+- Apparel: THB 201M (21)
+- Rubber and plastics: THB 187M (106)
+- Other manufacturing: THB 160M (32)
+- Machinery: THB 138M (70)
+
+## Margins are thin
+
+The median net profit margin is below 6% in every manufacturing industry we could measure:
+
+- Fabricated metal products: 5.2%
+- Food products: 3.2%
+- Basic metals: 3.0%
+- Motor vehicles and parts: 2.6%
+- Chemicals and cosmetics: 2.6%
+- Rubber and plastics: 2.3%
+- Machinery: 1.6%
+- Electrical equipment: 1.6%
+- Apparel: 1.2%
+- Electronics: 1.1%
+- Textiles: 0.5%
+
+For buyers, this matters in negotiation. A factory working on a 2% margin has little room to cut its price. When a quote looks high, the difference is more likely to be in the layers between you and the factory than in the factory's own margin.
+
+## Older industries, younger industries
+
+Textile makers in the sample are the oldest, with a median age of 37 years, followed by apparel at 34. Motor vehicle and parts makers are the youngest manufacturing group at 17 years. Wholesalers (14 years), retailers (13), road transport (13) and warehousing firms (11) are younger than any manufacturing group.
+
+## Method
+
+- Source: DBD Thailand company records, matched to our directory by exact registered company name only. Fuzzy matches are excluded.
+- Financials are from the latest year each company filed with DBD (mostly BE 2568). 1,031 of the 1,167 companies have revenue on file.
+- Industry is the company's registered TSIC code, grouped to its two-digit division. Only divisions with at least 20 matched companies are shown.
+- Age is counted from the registration date to 2026.
+- This is a sample of companies listed on Google Maps, not a census of Thai industry. Groups of 20 to 60 companies give a rough picture, not a precise one.
+
+Related: [Thailand supplier snapshot, November 2026](/blog/thailand-supplier-snapshot-2026-11) and [how DBD verification works](/trust-score).`,
+    related: ["thailand-supplier-snapshot-2026-11", "finding-cosmetics-oem-factory-thailand-without-agent"],
+  },
+  {
+    slug: "finding-cosmetics-oem-factory-thailand-without-agent",
+    title: "What Went Wrong When I Looked for a Cosmetics Factory in Thailand",
+    metaTitle: "Finding a Cosmetics OEM Factory in Thailand Without an Agent",
+    metaDescription:
+      "A founder's notes on sourcing a Thai cosmetics OEM: slow email replies, the Thai-language gap, and sourcing agents who hide the factory and the real price.",
+    category: "Sourcing",
+    published: "2026-11-08",
+    body: `I'm Yunmin Shin, and I run this site. Before I built it, I was trying to start my own skincare brand and needed a Thai OEM factory to make it. This is what I ran into, and why the directory works the way it does.
+
+## Email barely works
+
+My first plan was the obvious one: find factories online, send a short email, compare quotes. I contacted 10 factories. Replies were very slow, and some never came.
+
+Looking at the data later, that made sense. Of the roughly 115 cosmetics manufacturers in our directory, fewer than 1 in 10 shows a public email address, while almost all of them list a phone number. Across all 14,198 Thai suppliers we track, only 12% list an email ([full numbers](/blog/thailand-supplier-snapshot-2026-11)). Many Thai factories simply don't run sales through an inbox.
+
+## You need to work in Thai
+
+The second problem was language. English-language enquiries were a separate, slower track. To get a real answer I had to handle things in Thai, by phone or LINE. For a foreign founder, that is the step where most people stop and hire someone.
+
+## The problem with sourcing agents
+
+So I talked to sourcing agents. I don't mind paying an agent. If someone says "I'll find you a factory and take a fixed commission", that's a fair deal and I'd take it.
+
+That isn't what I saw. The pattern was:
+
+- The agent contacts the factory for you.
+- The factory's name and details are removed before anything reaches you, so you can't contact them directly.
+- You get one price, with the agent's margin hidden inside it. You don't know what the factory actually charges, so you don't know what you're paying for the introduction.
+
+In my case, the gap between an agent's quote and the factory's own price was as much as THB 3 per unit. On a first run of 5,000 units, that's THB 15,000 you never agreed to pay.
+
+The problem isn't the fee. It's that you can't see it, and you can't check the factory either.
+
+## What I'd do now
+
+If you're looking for a cosmetics OEM in Thailand:
+
+- Get the factory's registered company name, and look it up in the DBD company registry. Registered capital and founding date tell you whether you're dealing with a manufacturer or a trader.
+- Call or message on LINE instead of waiting on email. A short message in Thai with product type, quantity and target date gets answered much faster.
+- If you use an agent, ask two questions up front: which factory is it, and what is your commission? An agent who won't answer either is the setup described above.
+- Ask for MOQ, sampling time and Thai FDA (อย.) notification support in writing before you pay for samples.
+
+## How it ended
+
+I did find my factory in the end, through someone I knew. Not through an agent, and not through a search engine. That's the part that bothered me: it worked because I had a personal connection, and most foreign founders don't.
+
+## Why this site exists
+
+This site is my attempt to give people that connection without the middleman. Every supplier page here shows the real company name, the registry data where we could match it, and the factory's own phone and website. You contact the factory directly. Start with our [cosmetics OEM factories in Thailand](/oem/cosmetics), or [send an RFQ](/quote) if you'd rather we match you.`,
+    related: ["sourcing-agent-markup-real-cost", "thailand-supplier-snapshot-2026-11"],
+  },
+  {
+    slug: "thailand-supplier-snapshot-2026-11",
+    title: "Thailand Manufacturing Supplier Snapshot — November 2026",
+    metaTitle: "Thailand Supplier Snapshot 2026 — 14,198 Listed, 1,167 Registry-Verified",
+    metaDescription:
+      "Where Thai industrial suppliers are, how big and how old they are, and how to reach them. 14,198 listings, 1,167 matched to the DBD company registry.",
+    category: "Industry",
+    published: "2026-11-06",
+    body: `We mapped 14,198 industrial suppliers, factories, warehouses and logistics firms across Thailand and matched 1,167 of them to the official DBD company registry. Here is what the data says. Free to cite with a link back to this page.
+
+## What this covers (and what it does not)
+
+- 14,198 suppliers listed across 94 cities and provinces, from Google Maps listings (data as of 26 Oct 2026).
+- 1,167 are matched to an exact DBD registry record: registered name, capital, incorporation date and TSIC industry code. Only exact name matches are counted.
+- This is a directory sample, not a census of Thai manufacturers. Firms without a Google Maps listing are not included.
+
+## Where the suppliers are
+
+- Bangkok: 2,169 listed, 207 registry-verified
+- Chon Buri: 2,125 listed, 246 registry-verified
+- Samut Prakan: 1,399 listed, 164 registry-verified
+- Pathum Thani: 1,126 listed, 77 registry-verified
+- Rayong: 908 listed, 106 registry-verified
+- Samut Sakhon: 684 listed, 53 registry-verified
+
+Chon Buri, on the Eastern Seaboard, has the most registry-verified firms, ahead of Bangkok itself: about 21% of the verified set. See [Chon Buri vs Rayong](/blog/chon-buri-vs-rayong-manufacturing) for how the two provinces differ.
+
+## What a typical verified supplier looks like
+
+- Median registered capital: THB 29 million.
+- 33% (385 firms) have capital of THB 100 million or more. 12% (144 firms) have THB 1 million or less, so check before assuming size.
+- Median company age: 19 years. 49% are 20+ years old.
+- 48% are VAT-registered.
+
+## Biggest industries among verified firms
+
+- Automotive parts and accessories: 55
+- Other plastic products: 46
+- Freight transport and handling: 40
+- Wholesale of machinery and equipment: 28
+- Plastic packaging: 24
+- Electronic components: 23
+- Customs brokerage and freight forwarding: 21
+- Medical equipment (non-dental) and metalworking machinery: 19 each
+
+## Contactability gap
+
+- Only 41% of listed suppliers have a website (5,837).
+- Only 12% have a public email (1,753).
+- 108 firms are mapped to a named industrial estate.
+
+Practical takeaway: for most Thai factories you will reach them by phone or LINE, not by email.
+
+## Method
+
+Counts come from our supplier database (generated 2026-10-26). Registry fields are from DBD Thailand, exact-match records only. Our homepage counts every supplier with any registry record attached (1,483); this report uses only the 1,167 with an exact registered-name match, which is the stricter test. Browse the directory by [manufacturer](/c/manufacturer), [auto parts](/c/auto_parts) or [plastic](/c/plastic), or [send an RFQ](/quote) and we will match you with suppliers.`,
     related: ["eastern-seaboard-by-the-numbers", "chon-buri-vs-rayong-manufacturing"],
   },
 ];

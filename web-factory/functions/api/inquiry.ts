@@ -6,9 +6,99 @@
 // (봇 이름이 "BEST CASINO MINI-APP", description 이 크립토 광고로 변조된 것을 확인).
 // 리터럴 폴백은 아래 "미설정이면 503" 가드까지 죽여서, 환경변수가 빠진 배포도
 // 조용히 성공한 것처럼 보이게 만든다. 값은 Cloudflare Pages 환경변수에만 둔다.
+import {
+  guessCategories, MAX_PHOTO_BYTES, MAX_PHOTOS, photoKey, photoPath, provinceSlug, safeUrl,
+  signAction, slugify, sniffImage,
+  type ListingRecord,
+} from "../_lib/listings";
+
+// 폼의 업종 칩 값 중 우리 카테고리 슬러그로 받아주는 것 (나머지는 버린다).
+const ALLOWED_CATS = new Set([
+  "food_mfg", "auto_parts", "electronics", "chemical", "plastic", "steel", "machining",
+  "packaging", "rubber", "textile", "machinery", "logistics", "warehouse", "exporter",
+]);
+const listOf = (fd: FormData, k: string, max: number, each = 40) =>
+  fd.getAll(k).map((v) => String(v).trim().slice(0, each)).filter(Boolean).slice(0, max);
+
 interface Env {
   TELEGRAM_BOT_TOKEN: string;
   TELEGRAM_CHAT_ID: string;
+  // 무료 등재 승인 흐름 (functions/_lib/listings.ts). 없으면 예전처럼 알림만 간다.
+  LISTINGS?: KVNamespace;
+  APPROVE_SECRET?: string;
+}
+
+// 무료 등재 폼(components/FreeListingForm.tsx)이 보낸 값을 KV 에 대기 상태로 저장하고
+// 텔레그램에 달 승인·거절 링크를 돌려준다. 폼이 아니거나 필수값이 비면 null.
+async function queueFreeListing(
+  env: Env, fd: FormData, origin: string,
+): Promise<{ approve: string; reject: string; id: string; photos: number } | null> {
+  if (!env.LISTINGS || !env.APPROVE_SECRET) return null;
+  if (String(fd.get("_subject") ?? "") !== "Free listing request — supplier") return null;
+
+  const f = (k: string, max: number) => String(fd.get(k) ?? "").trim().slice(0, max);
+  const company = f("company", 160);
+  const phone = f("phone", 60);
+  const products = f("products", 1200);
+  const province = f("province", 80);
+  if (company.length < 2 || !phone || !products) return null;
+
+  let id = `m-${slugify(company)}`;
+  if ((await env.LISTINGS.get(`pending:${id}`)) || (await env.LISTINGS.get(`live:${id}`))) {
+    id = `${id}-${crypto.randomUUID().slice(0, 4)}`;
+  }
+
+  // 사진: 매직바이트가 jpeg/png/webp 이고 크기 제한 안인 것만, 순서대로 최대 6장.
+  // 잘못된 파일은 조용히 건너뛴다 (신청 자체는 받는다).
+  const photos: string[] = [];
+  const pending60d = { expirationTtl: 60 * 60 * 24 * 60 };
+  for (const v of fd.getAll("photos").slice(0, MAX_PHOTOS)) {
+    if (typeof v === "string" || v.size === 0 || v.size > MAX_PHOTO_BYTES) continue;
+    const buf = new Uint8Array(await v.arrayBuffer());
+    const type = sniffImage(buf);
+    if (!type) continue;
+    const n = photos.length;
+    await env.LISTINGS.put(photoKey(id, n), buf, { ...pending60d, metadata: { type } });
+    photos.push(photoPath(id, n));
+  }
+
+  const chosenCats = listOf(fd, "industry", 8).filter((c) => ALLOWED_CATS.has(c));
+  const certs = [...listOf(fd, "cert", 15), f("cert_other", 160)].filter(Boolean).join(", ");
+  const exportMarkets = [...listOf(fd, "export", 12), f("export_other", 80)].filter(Boolean);
+  const address = f("address", 200);
+
+  const rec: ListingRecord = {
+    id,
+    name: company,
+    primary_type: f("business_type", 40) || "Manufacturer",
+    address: [address, province, "Thailand"].filter(Boolean).join(", "),
+    city: provinceSlug(province),
+    city_label: province,
+    phone,
+    website: safeUrl(f("website", 300)),
+    categories: [...new Set([...chosenCats, ...guessCategories(products, company)])],
+    raw_categories: [],
+    verified: false,
+    dbd: null,
+    supplier_about: products,
+    certs: certs || undefined,
+    oem_odm: f("oem_odm", 40) || undefined,
+    photos: photos.length ? photos : undefined,
+    line_id: f("line_id", 40) || undefined,
+    year_established: f("year_established", 4).replace(/\D/g, "") || undefined,
+    employees: f("employees", 20) || undefined,
+    moq: f("moq", 120) || undefined,
+    capacity: f("capacity", 120) || undefined,
+    export_markets: exportMarkets.length ? exportMarkets : undefined,
+    source: `supplier submission via /for-suppliers ${new Date().toISOString().slice(0, 10)}; DBD reg. no. ${f("dbd_reg_no", 40) || "not provided"} — verified stays false`,
+    submitted_at: new Date().toISOString().slice(0, 10),
+    _contact: { name: f("name", 120), email: f("email", 200) },
+  };
+  await env.LISTINGS.put(`pending:${id}`, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 60 });
+
+  const link = async (a: "approve" | "reject") =>
+    `${origin}/api/approve?id=${encodeURIComponent(id)}&a=${a}&sig=${await signAction(env.APPROVE_SECRET!, id, a)}`;
+  return { approve: await link("approve"), reject: await link("reject"), id, photos: photos.length };
 }
 
 // 텔레그램은 메시지 4096자 제한. 필드별로 미리 자른다 (초과 시 sendMessage 가 400).
@@ -78,6 +168,14 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     return json({ ok: false, error: "Invalid email address" }, 400);
   }
 
+  let queued: Awaited<ReturnType<typeof queueFreeListing>> = null;
+  try {
+    queued = await queueFreeListing(context.env, fd, site);
+  } catch (err) {
+    console.error("queueFreeListing failed", err);
+    queued = null; // 대기열 저장이 실패해도 알림은 반드시 간다
+  }
+
   const lines = [
     `🔔 New Inquiry — ThaiSupplyHub`,
     ``,
@@ -102,7 +200,13 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     message,
     ``,
     `via thaisupplyhub.com`,
-  ].filter(Boolean).join("\n");
+    queued && ``,
+    queued && `📷 Photos: ${queued.photos} (shown on the confirm page)`,
+    queued && `✅ Approve (opens a confirm page):`,
+    queued && queued.approve,
+    queued && `❌ Reject:`,
+    queued && queued.reject,
+  ].filter((x) => x !== false && x !== null && x !== undefined).join("\n");
 
   const res = await fetch(
     `https://api.telegram.org/bot${botToken}/sendMessage`,

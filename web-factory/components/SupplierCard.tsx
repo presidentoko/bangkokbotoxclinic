@@ -102,6 +102,12 @@ export function SupplierCard({ r, rank }: { r: Supplier; rank?: number }) {
                 {r.city_label && (
                   <span className="text-[var(--muted)]">{r.city_label}</span>
                 )}
+                {r.registry_closed && (
+                  <span className="flex items-center gap-1 text-red-700 font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                    Registry: closed
+                  </span>
+                )}
                 {r.business_status === "Open" && (
                   <span className="flex items-center gap-1 text-green-700">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-500" />

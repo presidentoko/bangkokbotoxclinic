@@ -1,0 +1,328 @@
+{
+ "generated_at": "2026-11-27T01:22:09.870123+00:00",
+ "year": 2026,
+ "total": 14196,
+ "province_count": 94,
+ "provinces": [
+  {
+   "name": "Bangkok",
+   "count": 2166,
+   "share": 15.3
+  },
+  {
+   "name": "Chon Buri",
+   "count": 2125,
+   "share": 15.0
+  },
+  {
+   "name": "Samut Prakan",
+   "count": 1399,
+   "share": 9.9
+  },
+  {
+   "name": "Pathum Thani",
+   "count": 1126,
+   "share": 7.9
+  },
+  {
+   "name": "Rayong",
+   "count": 908,
+   "share": 6.4
+  },
+  {
+   "name": "Samut Sakhon",
+   "count": 684,
+   "share": 4.8
+  },
+  {
+   "name": "Phra Nakhon Si Ayutthaya",
+   "count": 438,
+   "share": 3.1
+  },
+  {
+   "name": "Chachoengsao",
+   "count": 372,
+   "share": 2.6
+  },
+  {
+   "name": "Songkhla",
+   "count": 370,
+   "share": 2.6
+  },
+  {
+   "name": "Nakhon Ratchasima",
+   "count": 325,
+   "share": 2.3
+  }
+ ],
+ "top5_share": 54.4,
+ "contact_overall": {
+  "phone": 82.6,
+  "website": 41.1,
+  "email": 12.3,
+  "none": 14.5
+ },
+ "contact": [
+  {
+   "key": "manufacturer",
+   "label": "Manufacturers (general)",
+   "n": 5840,
+   "website": 45.2,
+   "phone": 80.4,
+   "email": 13.6
+  },
+  {
+   "key": "warehouse",
+   "label": "Warehouses",
+   "n": 1855,
+   "website": 30.6,
+   "phone": 72.8,
+   "email": 7.8
+  },
+  {
+   "key": "logistics",
+   "label": "Logistics & 3PL",
+   "n": 1089,
+   "website": 35.9,
+   "phone": 79.2,
+   "email": 10.9
+  },
+  {
+   "key": "auto_parts",
+   "label": "Auto parts",
+   "n": 623,
+   "website": 48.0,
+   "phone": 84.3,
+   "email": 13.0
+  },
+  {
+   "key": "food_mfg",
+   "label": "Food manufacturing",
+   "n": 503,
+   "website": 42.5,
+   "phone": 85.3,
+   "email": 11.9
+  },
+  {
+   "key": "steel",
+   "label": "Steel & metal",
+   "n": 491,
+   "website": 49.1,
+   "phone": 87.2,
+   "email": 12.6
+  },
+  {
+   "key": "equipment",
+   "label": "Industrial equipment",
+   "n": 469,
+   "website": 62.5,
+   "phone": 93.2,
+   "email": 18.6
+  },
+  {
+   "key": "plastic",
+   "label": "Plastics",
+   "n": 447,
+   "website": 52.8,
+   "phone": 85.7,
+   "email": 17.9
+  },
+  {
+   "key": "packaging",
+   "label": "Packaging",
+   "n": 396,
+   "website": 53.5,
+   "phone": 87.1,
+   "email": 19.4
+  },
+  {
+   "key": "electronics",
+   "label": "Electronics",
+   "n": 361,
+   "website": 37.7,
+   "phone": 92.5,
+   "email": 13.9
+  },
+  {
+   "key": "exporter",
+   "label": "Exporters",
+   "n": 251,
+   "website": 53.4,
+   "phone": 76.9,
+   "email": 24.3
+  },
+  {
+   "key": "machinery",
+   "label": "Machinery",
+   "n": 247,
+   "website": 51.0,
+   "phone": 83.0,
+   "email": 10.9
+  },
+  {
+   "key": "chemical",
+   "label": "Chemicals",
+   "n": 191,
+   "website": 53.4,
+   "phone": 82.7,
+   "email": 20.9
+  },
+  {
+   "key": "machining",
+   "label": "Machining",
+   "n": 186,
+   "website": 58.6,
+   "phone": 89.8,
+   "email": 22.6
+  },
+  {
+   "key": "textile",
+   "label": "Textiles",
+   "n": 184,
+   "website": 53.8,
+   "phone": 85.3,
+   "email": 29.9
+  },
+  {
+   "key": "rubber",
+   "label": "Rubber",
+   "n": 116,
+   "website": 50.9,
+   "phone": 74.1,
+   "email": 25.0
+  }
+ ],
+ "website": {
+  "checked_at": "2026-09-01",
+  "own_sites": 3102,
+  "ok": 2735,
+  "ok_pct": 88.2,
+  "dead": 238,
+  "dead_pct": 7.7,
+  "error": 129,
+  "error_pct": 4.2,
+  "platform_links": 493
+ },
+ "languages": {
+  "total": 24240,
+  "th": 78.8,
+  "en": 18.2,
+  "ja": 0.3,
+  "ko": 0.2,
+  "other": 2.5
+ },
+ "registry": {
+  "matched": 1131,
+  "with_financials": 1029,
+  "status_known": 1165,
+  "inactive": 34,
+  "inactive_pct": 2.9,
+  "with_website_pct": 56.9
+ },
+ "capital": [
+  {
+   "name": "Rayong",
+   "n": 105,
+   "median_m": 200.0
+  },
+  {
+   "name": "Prachin Buri",
+   "n": 32,
+   "median_m": 183.5
+  },
+  {
+   "name": "Chachoengsao",
+   "n": 46,
+   "median_m": 131.5
+  },
+  {
+   "name": "Phra Nakhon Si Ayutthaya",
+   "n": 60,
+   "median_m": 105.1
+  },
+  {
+   "name": "Chon Buri",
+   "n": 237,
+   "median_m": 32.5
+  },
+  {
+   "name": "Songkhla",
+   "n": 33,
+   "median_m": 21.5
+  },
+  {
+   "name": "Samut Sakhon",
+   "n": 52,
+   "median_m": 20.0
+  },
+  {
+   "name": "Samut Prakan",
+   "n": 161,
+   "median_m": 20.0
+  },
+  {
+   "name": "Pathum Thani",
+   "n": 74,
+   "median_m": 10.0
+  },
+  {
+   "name": "Bangkok",
+   "n": 198,
+   "median_m": 5.0
+  },
+  {
+   "name": "Nonthaburi",
+   "n": 23,
+   "median_m": 5.0
+  }
+ ],
+ "age": [
+  {
+   "label": "Under 10 years",
+   "n": 310,
+   "profitable": 50.6
+  },
+  {
+   "label": "10–19 years",
+   "n": 252,
+   "profitable": 66.3
+  },
+  {
+   "label": "20–29 years",
+   "n": 227,
+   "profitable": 78.9
+  },
+  {
+   "label": "30 years or more",
+   "n": 321,
+   "profitable": 77.6
+  }
+ ],
+ "web_rev": {
+  "with": {
+   "n": 600,
+   "median_m": 211.2
+  },
+  "without": {
+   "n": 429,
+   "median_m": 78.9
+  }
+ },
+ "rating": [
+  {
+   "label": "Under THB 50M",
+   "n": 60,
+   "avg": 4.42
+  },
+  {
+   "label": "THB 50M–500M",
+   "n": 202,
+   "avg": 4.39
+  },
+  {
+   "label": "THB 500M or more",
+   "n": 276,
+   "avg": 4.29
+  }
+ ]
+}

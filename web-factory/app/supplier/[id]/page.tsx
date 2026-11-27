@@ -36,6 +36,9 @@ import { CopySupplierInfo } from "@/components/CopySupplierInfo";
 import { EmbedBadgeCTA } from "@/components/EmbedBadgeCTA";
 import { SupplierActionBar } from "@/components/SupplierActionBar";
 import { NoContactNotice } from "@/components/NoContactNotice";
+import { ClaimBanner } from "@/components/ClaimBanner";
+import { FinancialBenchmark } from "@/components/FinancialBenchmark";
+import { financeBenchmark } from "@/lib/industryFinance";
 import type { Metadata } from "next";
 
 // Static export 호환: dynamicParams=false 필수. 모든 supplier 를 prebuild —
@@ -178,6 +181,7 @@ export default async function SupplierPage(
   const foundedYear = founded ? parseInt(founded) : null;
   const years = r.years_in_business || (foundedYear ? new Date().getFullYear() - foundedYear : null);
   const tsic = r.dbd?.tsic_code || null;
+  const finBench = financeBenchmark(db, r);
   const confidence = dbdConfidence(r.dbd?.match_score);
 
   // Related suppliers (same industry / nearby region) — server-rendered, no client JS.
@@ -398,6 +402,22 @@ export default async function SupplierPage(
       </div>
 
       <div className="max-w-6xl mx-auto px-4 mt-4">
+        {r.registry_closed && (
+          <div role="alert" className="mb-4 rounded-xl border-2 border-red-300 bg-red-50 p-4 text-red-900">
+            <p className="font-bold">Registry warning: a company with this name is closed</p>
+            <p className="text-sm leading-relaxed mt-1">
+              Thailand&apos;s Department of Business Development (DBD) lists a company registered under this name
+              {r.registry_closed.legal_name && <span lang="th"> ({r.registry_closed.legal_name})</span>} as{" "}
+              <strong>{r.registry_closed.status}</strong>
+              <span lang="th"> ({r.registry_closed.status_th})</span>
+              {r.registry_closed.reg_no && <>, registration no. <span className="font-mono">{r.registry_closed.reg_no}</span></>}.
+              We matched by name only, and the Google Maps listing is still online, so a newer company may be
+              trading under the same name. Ask for the 13-digit registration number and check it before you
+              send an order or a deposit. If this is your company and the match is wrong,{" "}
+              <a className="underline" href="/contact">tell us</a>.
+            </p>
+          </div>
+        )}
         {(tier || isSourcingPartner(r.id)) && (
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {tier && <SponsoredBadge id={r.id} />}
@@ -445,6 +465,8 @@ export default async function SupplierPage(
             지우거나 noindex 하는 대신 RFQ 로 연결한다 (components/NoContactNotice.tsx
             주석 참고). 해당 1,664곳 중 758곳은 DBD 검증된 A 등급이다. */}
         {!r.phone && !r.website && <NoContactNotice r={r} />}
+
+        <ClaimBanner id={r.id} name={r.name} locale={hasThaiScript(r.name) ? "th" : "en"} />
 
         {/* Overall composite score — big circular scoreboard */}
         <section className="mb-8">
@@ -508,6 +530,13 @@ export default async function SupplierPage(
         {medals.some((m) => m.active) && (
           <section className="mb-8">
             <MedalWall medals={medals} />
+          </section>
+        )}
+
+        {/* 업종 중앙값 대비 재무 — DBD 완전일치 회사만 (lib/industryFinance.ts) */}
+        {finBench && (
+          <section className="mb-8">
+            <FinancialBenchmark b={finBench} />
           </section>
         )}
 

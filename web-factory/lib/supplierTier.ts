@@ -48,10 +48,17 @@ export function hasSearchDemand(r: Supplier): boolean {
   return `/supplier/${r.id}` in GSC_PAGES;
 }
 
-/** 사이트맵에 제출할 가치가 있는가 — A–C, 또는 구글이 이미 노출해준 페이지. */
+/**
+ * 사이트맵에 제출할 가치가 있는가 — A(등기), 또는 구글이 이미 노출해준 페이지.
+ *
+ * 2026-11-08: A–C 에서 A 로 좁혔다. A–C 는 공급사 6,825개를 제출했는데 GSC 색인은
+ * 사이트 전체 683, Discovered-not-indexed 6,543 이었다. B(리뷰 본문)·C(웹사이트+사진)는
+ * 결국 Maps 에 있는 내용이라 구글이 크롤할 이유가 약하다. 제출을 ~2.3k 로 줄여
+ * 등기 데이터가 있는 페이지와 이미 노출된 페이지가 대기열 앞에 오게 한다.
+ * B·C 페이지는 그대로 빌드되고 색인도 허용된다 — 내부 링크로는 계속 발견된다.
+ */
 export function inSitemap(r: Supplier): boolean {
-  const t = supplierTier(r);
-  return t === "A" || t === "B" || t === "C" || hasSearchDemand(r);
+  return supplierTier(r) === "A" || hasSearchDemand(r);
 }
 
 /** 색인 허용 여부. 위 설명대로 전 등급 허용. */

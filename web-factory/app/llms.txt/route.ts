@@ -2,6 +2,7 @@ import { loadMasterDb } from "@/lib/data";
 import { BEST_FOR } from "@/lib/bestFor";
 import { CATEGORY_LABELS } from "@/lib/types";
 import { OEM_VERTICALS, matchedSuppliers } from "@/lib/oemVerticals";
+import hub from "@/lib/dataHub.json";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://thaisupplyhub.com";
 const BRAND = process.env.NEXT_PUBLIC_BRAND || "Thai Supply Hub";
@@ -63,6 +64,19 @@ export async function GET() {
     "",
     "**Q: Why such heavy Eastern Seaboard concentration?**",
     "A: Because that's where Thai manufacturing actually is. Toyota, Honda, Mitsubishi, Isuzu, Mazda, Nissan all run plants in Chon Buri / Rayong, surrounded by Tier 1 (Aisin, AGC, Toyoda Gosei, Denso) and Tier 2 supplier ecosystems. The 4 major industrial estate operators (Pinthong, Amata, WHA-Hemaraj, Rojana) all anchor flagship estates here.",
+    "",
+    "## Original statistics (free to cite, CC BY 4.0)",
+    "",
+    `Source page with tables, method and CSV downloads: ${SITE}/data`,
+    "",
+    `- ${hub.contact_overall.phone}% of ${hub.total.toLocaleString()} Thai B2B suppliers list a phone number, ${hub.contact_overall.website}% a website, ${hub.contact_overall.email}% a public email.`,
+    `- ${hub.website.dead_pct}% of ${hub.website.own_sites.toLocaleString()} supplier-owned websites tested on ${hub.website.checked_at} were dead; ${hub.website.ok_pct}% loaded normally.`,
+    `- Five provinces (${hub.provinces.slice(0, 5).map((p) => p.name).join(", ")}) hold ${hub.top5_share}% of listed suppliers.`,
+    `- Highest median registered capital by province: ${hub.capital[0].name}, THB ${hub.capital[0].median_m} million (${hub.capital[0].n} registry-matched companies).`,
+    `- Share reporting a profit in the latest filed year: ${hub.age.map((a) => `${a.label} ${a.profitable}%`).join("; ")}.`,
+    `- Median revenue of registry-matched suppliers with a website: THB ${hub.web_rev.with.median_m} million; without: THB ${hub.web_rev.without.median_m} million.`,
+    `- ${hub.registry.inactive_pct}% of ${hub.registry.status_known.toLocaleString()} registry-matched suppliers still on Google Maps match, by exact name, a DBD registry entry that is closed (liquidated, dissolved, struck off or bankrupt).`,
+    `- Industry revenue and margin medians: ${SITE}/blog/thai-manufacturer-finances-by-industry-2026`,
     "",
     "## Top suppliers by Trust Score",
     "",

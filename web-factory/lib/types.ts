@@ -80,6 +80,8 @@ export type Supplier = {
   external_reviews?: ExternalReview[]; // CSV reviews_json 파싱본
   verified?: boolean;                  // DBD 법인 검증 완료 + 매치 80+
   dbd?: DbdEnrichment | null;
+  // DBD 등기상 청산·폐업·파산. rebuild_master_db.py mark_registry_closed 가 채운다 (dbd 는 비운다).
+  registry_closed?: { status: string; status_th: string; reg_no?: string | null; legal_name?: string | null; exact?: boolean } | null;
   yp?: YpEnrichment | null;
   halal_certified?: boolean;
   estate_name?: string | null;

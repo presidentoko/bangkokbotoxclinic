@@ -291,6 +291,82 @@ def dbd_name_ok(name: str, legal: str) -> bool:
     return bool(_OK_LEFTOVER.match(long_[len(short):]))
 
 
+DBD_ENRICHMENT = WEB / "data" / "dbd" / "enrichment.json"
+# 2026-11-17 리빌드가 DBD 매칭을 1,483 → 296 으로 줄인 채 배포됐다. 이 선 아래면 중단.
+MIN_DBD = 1000
+
+
+def apply_dbd_enrichment(suppliers: list[dict]) -> int:
+    """2026-10-31 DBD 재매칭·재무 보강을 다시 붙인다.
+
+    그 결과는 master_db.json 안에만 있었는데, 리빌드는 CSV 에서 새로 시작한다.
+    그래서 2026-11-17 리빌드 때 1,186곳의 등기·재무가 통째로 사라졌다.
+    이제 data/dbd/enrichment.json 에 따로 두고 매번 붙인다. 이름 검사는
+    뒤따르는 reject_bad_dbd_matches 가 그대로 한다.
+    """
+    if not DBD_ENRICHMENT.exists():
+        print("\nDBD enrichment 파일 없음 — 건너뜀")
+        return 0
+    enr = json.loads(DBD_ENRICHMENT.read_text(encoding="utf-8"))["dbd"]
+    n = 0
+    for s in suppliers:
+        d = enr.get(s.get("id"))
+        if d and not (s.get("dbd") or {}).get("match_kind"):
+            s["dbd"] = d
+            s["verified"] = True
+            n += 1
+    print(f"\nDBD enrichment 재적용: {n:,} / {len(enr):,}")
+    return n
+
+
+# DBD 등기 상태가 "끝난 회사" 인 것들. แปรสภาพ(법인 형태 전환)·ควบ(합병)은 사업이
+# 이어지므로 넣지 않는다.
+REGISTRY_CLOSED = {
+    "เสร็จการชำระบัญชี": "Liquidation completed",
+    "ร้าง": "Struck off (abandoned)",
+    "เลิก": "Dissolved",
+    "พิทักษ์ทรัพย์เด็ดขาด": "Under absolute receivership",
+    "ล้มละลาย": "Bankrupt",
+}
+
+
+def mark_registry_closed(suppliers: list[dict]) -> set[str]:
+    """등기상 끝난 회사는 Verified 배지를 떼고 Closed 로 표시한다 (2026-11-27 사용자 결정).
+
+    구글맵 프로필은 살아 있어서 그대로 두면 청산된 회사에 "DBD Verified" 가 붙는다.
+    페이지는 남긴다 — 그 이름을 검색한 바이어가 경고를 봐야 한다. 등기 정보는
+    registry_closed 로 옮겨서 재무 비교·Trust Score·통계에 섞이지 않게 한다.
+
+    매칭은 이름뿐이라 "이 회사가 폐업했다" 고 단정하지 않는다. 같은 이름의 옛 법인이
+    폐업하고 새 법인이 영업 중일 수 있다. 화면 문구도 "같은 이름의 등기가 종료
+    상태" 까지만 말한다. business_status 도 건드리지 않는다.
+    """
+    closed: set[str] = set()
+    for s in suppliers:
+        d = s.get("dbd") or {}
+        en = REGISTRY_CLOSED.get(d.get("status") or "")
+        if not en:
+            continue
+        # 상장사(มหาชน / Public Company)인데 등기 쪽은 일반 จำกัด 이면 이름만 같은
+        # 다른 법인이다 — CPF (Thailand) PCL 이 1978년 자본금 10만 바트짜리 폐업
+        # 법인에 붙어 있었다. 경고 없이 매칭만 뗀다.
+        plc_name = bool(re.search(r"public company|มหาชน", s.get("name", ""), re.I))
+        if plc_name != ("มหาชน" in (d.get("legal_name") or "")):
+            s["dbd"] = None
+            s["verified"] = False
+            continue
+        s["registry_closed"] = {
+            "status": en, "status_th": d["status"],
+            "reg_no": d.get("reg_no"), "legal_name": d.get("legal_name"),
+            "exact": d.get("match_kind") == "exact",
+        }
+        s["dbd"] = None
+        s["verified"] = False
+        closed.add(s["id"])
+    print(f"등기상 영업 종료 표시: {len(closed):,}")
+    return closed
+
+
 def reject_bad_dbd_matches(suppliers: list[dict]) -> set[str]:
     """이름이 맞지 않는 DBD 매칭을 떼어낸다. 뗀 supplier id 를 돌려준다 —
     이번 정정으로 페이지까지 사라지지 않게 dead-lead 판정에서 면제하는 데 쓴다."""
@@ -358,7 +434,8 @@ def finalize() -> dict:
     # 수동 등재는 사람이 이미 확인한 레코드라 dead-lead 판정에서 면제한다.
     manual_ids = merge_manual_suppliers(before)
     # 검증 해제는 데이터 정정이지 페이지 삭제 사유가 아니다 — 면제 목록에 넣는다.
-    keep_ids = manual_ids | reject_bad_dbd_matches(before)
+    apply_dbd_enrichment(before)
+    keep_ids = manual_ids | reject_bad_dbd_matches(before) | mark_registry_closed(before)
     untag_food_retail(before)
     suppliers = [s for s in before if s.get("id") in keep_ids or has_signal(s)]
     print(f"\ndead-lead 제거: {len(before):,} → {len(suppliers):,}  (-{len(before) - len(suppliers):,})")
@@ -433,6 +510,12 @@ def main() -> int:
             f"data/apify_raw/ 가 비었거나 CSV 가 잘렸을 가능성이 높습니다.\n"
             f"이 상태로 빌드·배포하면 2026-08-09 사고가 반복됩니다."
         )
+    if not skip_apify and db["with_dbd"] < MIN_DBD:
+        sys.exit(
+            f"\nABORT — DBD 매칭 {db['with_dbd']:,} 곳은 하한 {MIN_DBD:,} 미만입니다.\n"
+            f"data/dbd/enrichment.json 이 없거나 깨졌습니다. 이 상태로 배포하지 말 것."
+        )
+    run("build_data_hub.py")  # /data 페이지 통계 — 숫자가 DB 와 어긋나지 않게 매번 다시 뽑는다
     print("\n[OK] master_db.json 재생성 완료")
     return 0
 

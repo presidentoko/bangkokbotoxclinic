@@ -42,9 +42,28 @@ const PAGE = `<!doctype html>
 </body>
 </html>`;
 
-export const onRequest: PagesFunction = async (context) => {
+import { renderListingPage, type ListingEnv, type ListingRecord } from "../_lib/listings";
+
+export const onRequest: PagesFunction<ListingEnv> = async (context) => {
   const response = await context.next();
   if (response.status !== 404) return response;
+
+  // 텔레그램에서 승인돼 KV 에만 있는 공급사 (functions/_lib/listings.ts).
+  // 정적 페이지가 있으면 위에서 이미 반환됐으므로, 다음 정기 빌드가 흡수한 뒤에는
+  // 이 경로를 타지 않는다.
+  const m = new URL(context.request.url).pathname.match(/^\/supplier\/(m-[a-z0-9-]{1,80})\/?$/);
+  if (m && context.env.LISTINGS) {
+    const raw = await context.env.LISTINGS.get(`live:${m[1]}`);
+    if (raw) {
+      try {
+        const rec = JSON.parse(raw) as ListingRecord;
+        return new Response(renderListingPage(rec, new URL(context.request.url).origin), {
+          status: 200,
+          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" },
+        });
+      } catch { /* 깨진 레코드는 아래 410 으로 */ }
+    }
+  }
 
   // /supplier/{id}/opengraph-image — 전용 공유 카드는 색인되는 supplier 만 굽는다
   // (app/supplier/[id]/opengraph-image.tsx 의 generateStaticParams 참고: CF Pages

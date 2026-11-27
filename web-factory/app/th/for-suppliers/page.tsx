@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 
 import { RfqForm } from "@/components/RfqForm";
 import { SupplierVerifiedCTA } from "@/components/SupplierVerifiedCTA";
+import { FindMyCompany } from "@/components/FindMyCompany";
+import { FreeListingForm } from "@/components/FreeListingForm";
 
 export const metadata: Metadata = {
   title: "สำหรับซัพพลายเออร์ — ลงประกาศพิเศษและรับลีด",
@@ -45,6 +47,47 @@ export default async function ThForSuppliersPage() {
           ซัพพลายเออร์ {db.total_suppliers.toLocaleString()} แห่ง ใน {Object.keys(db.city_counts).length} จังหวัด เปิดเผยเว็บไซต์ {db.with_website.toLocaleString()} ราย
         </p>
       </header>
+
+      {/* 2026-11-10: 태국 공급사 대상 영업 — 무료 등재·프로필 인수가 유료 상품보다 먼저 온다 (EN 페이지와 같은 순서). */}
+      <section id="find" className="mb-12 scroll-mt-20 rounded-2xl border-2 border-teal-600 bg-teal-50 p-5 sm:p-7">
+        <h2 className="text-2xl font-bold tracking-tight mb-1">บริษัทของคุณอาจอยู่ในรายชื่อแล้ว</h2>
+        <p className="text-sm text-[var(--muted)] mb-5 leading-relaxed">
+          ซัพพลายเออร์ส่วนใหญ่ในไดเรกทอรีนี้มาจาก Google Business Profile สาธารณะ ค้นหาชื่อบริษัท แล้วกด &quot;ยืนยันฟรี&quot;
+          เพื่อแก้ไขเบอร์โทร สินค้า และใบรับรองให้ถูกต้อง ใช้เวลาประมาณหนึ่งนาที
+        </p>
+        <FindMyCompany locale="th" />
+      </section>
+
+      {/* 2026-11-26: 예전엔 영어 폼으로 보냈다. 이제 태국어 폼을 이 페이지에 바로 둔다. */}
+      <section id="free-listing" className="mb-12 scroll-mt-20">
+        <div className="mb-5">
+          <div className="inline-flex px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold mb-3">ฟรี ไม่มีค่าใช้จ่าย ทั้งตอนนี้และในอนาคต</div>
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">ยังไม่มีในรายชื่อ? ลงฟรี</h2>
+          <p className="text-[var(--muted)] leading-relaxed max-w-2xl">
+            กรอกข้อมูลและแนบรูปโรงงานหรือสินค้า เราตรวจทุกวันและมักเปิดหน้าบริษัทให้ภายในวันเดียวกัน กรอกเป็นภาษาไทยได้
+          </p>
+        </div>
+        <FreeListingForm locale="th" />
+      </section>
+
+      <section className="mb-12">
+        <div className="bg-white border border-[var(--border)] rounded-xl p-6">
+          <div className="inline-flex px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold mb-3">ไม่มีค่าใช้จ่ายล่วงหน้า</div>
+          <h3 className="text-xl font-bold mb-2">Sourcing Partner</h3>
+          <p className="text-sm text-[var(--muted)] leading-relaxed">
+            ผู้ซื้อต่างประเทศที่ต้องการให้เราช่วยจัดหา จะส่งคำขอใบเสนอราคามาที่เรา เราคัดเลือกโรงงาน ดูแลการติดต่อภาษาอังกฤษ-ไทย
+            เปรียบเทียบราคา และประสานงานตัวอย่างสินค้าและการตรวจคุณภาพ คุณจ่ายค่าธรรมเนียมเฉพาะเมื่อคำสั่งซื้อปิดได้จริงเท่านั้น
+            เบอร์โทรและเว็บไซต์ของคุณยังแสดงอยู่เสมอ ผู้ซื้อติดต่อคุณโดยตรงได้ฟรี
+          </p>
+        </div>
+      </section>
+
+      <div className="mb-8 border-t border-[var(--border)] pt-10">
+        <h2 className="text-2xl font-bold mb-2">ตัวเลือกแบบชำระเงิน (ไม่บังคับ)</h2>
+        <p className="text-sm text-[var(--muted)] leading-relaxed">
+          ไม่มีผลต่อการลงรายชื่อหรืออันดับปกติ อันดับ Trust Score คำนวณจากข้อมูลสาธารณะและไม่มีขาย
+        </p>
+      </div>
 
       <section className="space-y-8 mb-16">
         <Offering tag="01 — Editor's Pick" title="อันดับ 1 ทุกหน้าหมวดหมู่และจังหวัด" price="฿15,000 / เดือน" body="ตำแหน่งบนสุดของลิสต์ทั้งหมดพร้อมป้ายทอง อันดับปกติยังอยู่ด้านล่าง ไม่ลบ ไม่ลดอันดับ" accent="#ca8a04" />
