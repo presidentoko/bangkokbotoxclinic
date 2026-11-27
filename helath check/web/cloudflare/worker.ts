@@ -13,7 +13,7 @@
 // Moved off Vercel because the yunmin Hobby team was soft-blocked for
 // fastOriginTransfer on 2026-11-25 (402 DEPLOYMENT_DISABLED until 12-25).
 
-import { getAllPackages, getHospitals, DATA_GENERATED_AT } from "../lib/db";
+import { getAllPackages, getHospital, getHospitals, DATA_GENERATED_AT } from "../lib/db";
 import { SLUG_REDIRECTS } from "../lib/slug-redirects";
 import { RENAMED_HOSPITALS, MOVED_TO_GUIDE } from "../lib/hospital-redirects";
 import { LOCALES } from "../lib/i18n";
@@ -235,6 +235,14 @@ async function search(url: URL): Promise<Response> {
   return json({ hospitals, packages: pkgs }, 200, { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600" });
 }
 
+// ── /api/hospital ───────────────────────────────────────────────────────
+async function hospital(url: URL): Promise<Response> {
+  const slug = (url.searchParams.get("slug") ?? "").slice(0, 200);
+  const h = slug ? await getHospital(slug) : null;
+  if (!h) return json({ error: "Not found" }, 404);
+  return json(h, 200, { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" });
+}
+
 // ── /api/track ──────────────────────────────────────────────────────────
 function track(url: URL): Response {
   const pkgId = url.searchParams.get("pkg") ?? "";
@@ -267,6 +275,7 @@ export default {
       if (p === "/api/prices" && get) return prices(url);
       if (p === "/api/search" && get) return search(url);
       if (p === "/api/track" && get) return track(url);
+      if (p === "/api/hospital" && get) return hospital(url);
     }
 
     const cfg = configRedirect(url);

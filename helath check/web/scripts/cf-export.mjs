@@ -152,11 +152,9 @@ walk(
 if (!owner.has("404.html")) throw new Error("no _not-found.html — the 404 page would be Cloudflare's");
 
 // 2b. Routes Next renders on demand (ƒ in the build table) that pages still
-//     link to: the OG cards (every page's og:image) and the bare
-//     /compare-hospitals picker. They depend on nothing but the bundled data,
-//     so render each once from a local `next start` and ship the result as a
-//     file. The ?a=&b= pairings of compare-hospitals are noindexed and are
-//     not reproduced — the picker is what a file can serve.
+//     link to: the OG cards (every page's og:image). They depend on nothing
+//     but the bundled data, so render each once from a local `next start` and
+//     ship the result as a file.
 {
   const PORT = 3917;
   const wanted = new Set();
@@ -167,7 +165,6 @@ if (!owner.has("404.html")) throw new Error("no _not-found.html — the 404 page
       wanted.add(m[1]);
     }
   }
-  for (const l of ["en", "zh", "ar", "ja", "th", "ko"]) wanted.add(`/${l}/compare-hospitals`);
 
   const { spawn, execSync } = await import("node:child_process");
   const server = spawn(`npx next start -p ${PORT}`, { cwd: ROOT, shell: true, stdio: "ignore" });
