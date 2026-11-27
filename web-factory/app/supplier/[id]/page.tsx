@@ -18,7 +18,7 @@ import { MedalWall } from "@/components/MedalWall";
 import { CompanyTimeline } from "@/components/CompanyTimeline";
 import { OverallScore } from "@/components/OverallScore";
 import { computeTrustScore } from "@/lib/trustScore";
-import { isIndexable } from "@/lib/supplierTier";
+import { isIndexable, supplierTier } from "@/lib/supplierTier";
 import { isSourcingPartner } from "@/lib/partners";
 import { CATEGORY_LABELS_TH, hasThaiScript, provinceTh, provinceThFull } from "@/lib/thaiNames";
 import { CapitalHistogram } from "@/components/CapitalHistogram";
@@ -40,6 +40,7 @@ import { ClaimBanner } from "@/components/ClaimBanner";
 import { FinancialBenchmark } from "@/components/FinancialBenchmark";
 import { financeBenchmark } from "@/lib/industryFinance";
 import type { Metadata } from "next";
+import { geoFacts } from "@/lib/geoFacts";
 
 // Static export 호환: dynamicParams=false 필수. 모든 supplier 를 prebuild —
 // 그래야 즐겨찾기/비교/검색에서 어떤 supplier 로 가도 404 가 안 난다.
@@ -150,6 +151,10 @@ export default async function SupplierPage(
   if (!r) notFound();
 
   const tier = sponsoredTier(r.id);
+  // 광고는 정보가 있는 페이지에만 (2026-11-27 사용자 결정). A 등기 · B 리뷰 본문 ·
+  // C 웹사이트+사진. 이름·전화뿐인 페이지에 광고를 붙이면 애드센스가 "가치 낮은
+  // 콘텐츠" 로 거절한다. 등기상 종료 경고가 뜨는 페이지도 뺀다.
+  const showAds = ["A", "B", "C"].includes(supplierTier(r)) && !r.registry_closed;
   // /city/[name] 은 citySlugFromDisplay(city_label) 로 슬러그를 만든다. 예전에는
   // 여기서 원시 필드 r.city 를 그대로 링크에 써서, 두 값이 다른 공급사 22곳의
   // 빵부스러기가 404 였다 (city="thailand" 20곳, "city" 1곳, "pathumthanee" 1곳).
@@ -336,6 +341,9 @@ export default async function SupplierPage(
     const mid = (foundedYear || 0) + Math.floor((years || 0) / 2);
     if (mid > 0) timelineEvents.push({ year: mid, label: "Decade mark" });
   }
+
+  const geo = geoFacts(db, r, (c) => CATEGORY_LABELS[c] ?? c);
+  const site = r.site_info;
 
   // ── Similar suppliers ────────────────────────────────────────
   const similar = (() => {
@@ -674,6 +682,71 @@ export default async function SupplierPage(
               </section>
             )}
 
+            {site && (site.description || site.products?.length || site.certs?.length || site.export_markets?.length) && (
+              <section className="bg-white border border-stone-200 rounded-2xl p-6">
+                <h2 className="text-xl font-bold mb-1 text-stone-900 font-display">From the company website</h2>
+                <div className="text-xs text-stone-500 mb-4">
+                  As published on{" "}
+                  <a href={site.url} rel="nofollow noopener" target="_blank" className="underline">
+                    {site.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                  </a>{" "}
+                  (read {site.checked}). Stated by the company, not checked by us.
+                </div>
+                {site.description && (
+                  <blockquote className="text-sm leading-relaxed text-stone-700 border-l-4 border-stone-300 pl-4 mb-4">
+                    {site.description}
+                  </blockquote>
+                )}
+                <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                  {site.products && site.products.length >= 2 && (
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs uppercase tracking-wider text-stone-500 font-semibold mb-1.5">Products and services listed</dt>
+                      <dd className="flex flex-wrap gap-1.5">
+                        {site.products.map((p) => (
+                          <span key={p} className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 text-xs">{p}</span>
+                        ))}
+                      </dd>
+                    </div>
+                  )}
+                  {site.certs && site.certs.length > 0 && (
+                    <Detail label="Certifications mentioned">{site.certs.join(" · ")}</Detail>
+                  )}
+                  {site.export_markets && site.export_markets.length > 0 && (
+                    <Detail label="Export markets mentioned">{site.export_markets.join(" · ")}</Detail>
+                  )}
+                  {site.established && !r.dbd?.registered_date && (
+                    <Detail label="In business since (per website)">{site.established}</Detail>
+                  )}
+                </dl>
+              </section>
+            )}
+
+            {geo && (
+              <section className="bg-white border border-stone-200 rounded-2xl p-6">
+                <h2 className="text-xl font-bold mb-1 text-stone-900 font-display">Location and logistics</h2>
+                <div className="text-xs text-stone-500 mb-4">Straight-line distances from the map pin. Road distance is longer.</div>
+                <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm mb-4">
+                  {geo.hubs.map((h) => (
+                    <Detail key={h.name} label={h.name}>{h.km < 1 ? "under 1" : Math.round(h.km).toLocaleString()} km</Detail>
+                  ))}
+                </dl>
+                <p className="text-sm leading-relaxed text-stone-700">
+                  {geo.nearbyTotal.toLocaleString()} other suppliers in this directory are within {geo.radiusKm} km
+                  {geo.categoryLabel && <>, {geo.nearbySameCategory.toLocaleString()} of them in {geo.categoryLabel.toLowerCase()}</>}.
+                </p>
+                {geo.nearest.length > 0 && (
+                  <ul className="mt-3 space-y-1 text-sm">
+                    {geo.nearest.map(({ s, km }) => (
+                      <li key={s.id}>
+                        <a href={`/supplier/${s.id}`} className="underline text-stone-800">{s.name}</a>
+                        <span className="text-stone-500"> · {km < 1 ? "under 1" : km.toFixed(1)} km</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
+
             {!r.dbd?.purpose && r.yp?.description && (
               <section className="bg-white border border-stone-200 rounded-2xl p-6">
                 <h2 className="text-xl font-bold mb-3 text-stone-900 font-display">About</h2>
@@ -728,7 +801,7 @@ export default async function SupplierPage(
               </section>
             )}
 
-            <AdSlot slot="supplier-detail-mid" />
+            {showAds && <AdSlot slot="supplier-detail-mid" />}
 
             {/* RFQ — gold heavy CTA */}
             <section id="rfq" className="scroll-mt-20">
@@ -801,7 +874,7 @@ export default async function SupplierPage(
               <EmbedBadgeCTA supplierId={r.id} verified={!!r.dbd} />
             )}
 
-            <AdSlot slot="supplier-sidebar" />
+            {showAds && <AdSlot slot="supplier-sidebar" />}
 
             <RecentlyViewed excludeId={r.id} layout="col" maxItems={5} />
 

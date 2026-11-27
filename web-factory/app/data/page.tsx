@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import hub from "@/lib/dataHub.json";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
+import { AdSlot } from "@/components/AffiliateSlot";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://thaisupplyhub.com";
 const n = (x: number) => x.toLocaleString("en-US");
@@ -318,6 +319,7 @@ export default function DataPage() {
         </p>
       </section>
 
+      <AdSlot slot="data-end" />
       <BreadcrumbJsonLd items={[{ name: "Home", url: "/" }, { name: "Data", url: "/data" }]} />
       <FaqJsonLd faqs={FAQS} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset) }} />

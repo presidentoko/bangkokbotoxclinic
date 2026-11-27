@@ -4,6 +4,7 @@ import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { loadMasterDb, topByTrust } from "@/lib/data";
 import { SupplierCard } from "@/components/SupplierCard";
 import { ShareButton } from "@/components/ShareButton";
+import { AdSlot } from "@/components/AffiliateSlot";
 import type { Metadata } from "next";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://thaisupplyhub.com";
@@ -188,6 +189,7 @@ export default async function GuidePage(
           </section>
         )}
       </article>
+      <AdSlot slot="article-end" />
 
       {bestFor && (
         <section className="mt-12 bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-center justify-between gap-4 flex-wrap">

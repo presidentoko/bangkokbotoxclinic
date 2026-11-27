@@ -34,10 +34,17 @@ function hasReviewText(r: Supplier): boolean {
   );
 }
 
+export function hasSiteInfo(r: Supplier): boolean {
+  const i = r.site_info;
+  return Boolean(i && (i.description || (i.products && i.products.length >= 2) || i.certs?.length));
+}
+
 export function supplierTier(r: Supplier): SupplierTier {
   if (r.verified) return "A";
   if (hasReviewText(r)) return "B";
   if (r.website && r.hero_image) return "C";
+  // 2026-11-27: 자사 웹사이트에서 소개·품목·인증을 가져온 곳도 C — 구글맵에 없는 내용이다.
+  if (hasSiteInfo(r)) return "C";
   if (r.website || r.email) return "D";
   if (r.hero_image) return "E";
   return "F";

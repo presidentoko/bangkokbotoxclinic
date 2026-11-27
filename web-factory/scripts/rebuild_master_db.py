@@ -367,6 +367,53 @@ def mark_registry_closed(suppliers: list[dict]) -> set[str]:
     return closed
 
 
+SITE_ENRICHMENT = WEB / "data" / "site_enrichment.json"
+
+
+def apply_site_enrichment(suppliers: list[dict]) -> int:
+    """자사 웹사이트에서 뽑은 소개·품목·인증 (scripts/crawl_supplier_sites.py) 을 붙인다.
+    현재 website 와 같은 사이트에서 읽은 것만 — 링크가 바뀌었으면 옛 내용을 쓰지 않는다."""
+    if not SITE_ENRICHMENT.exists():
+        return 0
+    sites = json.loads(SITE_ENRICHMENT.read_text(encoding="utf-8"))["sites"]
+    keys = ("description", "products", "certs", "export_markets", "established")
+    # 서로 다른 3개 이상 호스트가 같은 소개문을 쓰면 그건 회사 글이 아니라 입점형
+    # 디렉토리(xxx.yellowpages.co.th 등)의 공통 문구다.
+    hosts_by_desc: dict[str, set[str]] = {}
+    for info in sites.values():
+        if info.get("description"):
+            h = re.sub(r"^https?://", "", info.get("url", "")).split("/")[0]
+            hosts_by_desc.setdefault(info["description"], set()).add(h)
+    shared = {d for d, hs in hosts_by_desc.items() if len(hs) >= 3}
+    junk = re.compile(r"สินค้าของเรา|our products|order|overview|quality standard|contact|about us|"
+                      r"เกี่ยวกับ|ติดต่อ|…$|\.\.\.$", re.I)
+    n = 0
+    for s in suppliers:
+        s.pop("site_info", None)
+        info = sites.get(s.get("id"))
+        web = (s.get("website") or "").lower()
+        if not info or not info.get("ok") or not web:
+            continue
+        # 리다이렉트로 다른 도메인에 갔으면(호스팅 회사 첫 화면 등) 그 회사 내용이 아니다.
+        host = re.sub(r"^https?://(www\.)?", "", info["url"].lower()).split("/")[0].split(":")[0]
+        if host not in web:
+            continue
+        kept = {k: info[k] for k in keys if info.get(k)}
+        if kept.get("description") in shared:
+            kept.pop("description")
+        if kept.get("products"):
+            prods = [p for p in kept["products"] if not junk.search(p)]
+            if len(prods) >= 2:
+                kept["products"] = prods
+            else:
+                kept.pop("products")
+        if kept:
+            s["site_info"] = {"url": info["url"], "checked": info.get("checked", ""), **kept}
+            n += 1
+    print(f"\n자사 웹사이트 정보 붙임: {n:,}")
+    return n
+
+
 def reject_bad_dbd_matches(suppliers: list[dict]) -> set[str]:
     """이름이 맞지 않는 DBD 매칭을 떼어낸다. 뗀 supplier id 를 돌려준다 —
     이번 정정으로 페이지까지 사라지지 않게 dead-lead 판정에서 면제하는 데 쓴다."""
@@ -435,6 +482,7 @@ def finalize() -> dict:
     manual_ids = merge_manual_suppliers(before)
     # 검증 해제는 데이터 정정이지 페이지 삭제 사유가 아니다 — 면제 목록에 넣는다.
     apply_dbd_enrichment(before)
+    apply_site_enrichment(before)
     keep_ids = manual_ids | reject_bad_dbd_matches(before) | mark_registry_closed(before)
     untag_food_retail(before)
     suppliers = [s for s in before if s.get("id") in keep_ids or has_signal(s)]

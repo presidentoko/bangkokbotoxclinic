@@ -3,6 +3,7 @@ import { POSTS_KO, findPostKo } from "@/lib/posts_ko";
 import { renderBody, inlineMd } from "@/lib/posts";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
+import { AdSlot } from "@/components/AffiliateSlot";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://thaisupplyhub.com";
 const BRAND = process.env.NEXT_PUBLIC_BRAND || "Thai Supply Hub";
@@ -139,6 +140,7 @@ export default async function KoBlogPostPage(
           })}
         </div>
       </article>
+      <AdSlot slot="article-end" />
 
       {/* 소싱 CTA */}
       <section className="mt-12 bg-emerald-50 border border-emerald-200 rounded-2xl p-6 md:p-8">

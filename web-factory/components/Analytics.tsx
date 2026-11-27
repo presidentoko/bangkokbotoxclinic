@@ -26,8 +26,10 @@ export function Analytics() {
 }
 
 // AdSense 로더. client ID 가 없으면 렌더되지 않는다.
-// AdSlot 의 <ins> 만으로는 광고가 절대 채워지지 않는다 — 이 스크립트가 필요하다.
-// (지금은 미사용: AdSense 신청 전이고, 색인 회복 후 재검토 대상.)
+// 2026-11-27: 레이아웃 전역에서 빼고 AdSlot 안에서만 그린다. 그래서 AdSlot 을 둔
+// 페이지에만 광고(자동 광고 포함)가 뜬다. 정보가 적은 공급사 페이지(supplierTier D–F)는
+// AdSlot 을 그리지 않으므로 스크립트도 없다. React 19 가 같은 src 의 async 스크립트를
+// <head> 로 올리고 한 번만 넣는다.
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "";
 
 export function AdSenseLoader() {

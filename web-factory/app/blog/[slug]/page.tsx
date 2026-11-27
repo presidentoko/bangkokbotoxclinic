@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { POSTS, findPost, renderBody, inlineMd } from "@/lib/posts";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { ShareButton } from "@/components/ShareButton";
+import { AdSlot } from "@/components/AffiliateSlot";
 import type { Metadata } from "next";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://thaisupplyhub.com";
@@ -159,6 +160,7 @@ export default async function BlogPostPage(
           })}
         </div>
       </article>
+      <AdSlot slot="article-end" />
 
       {/* Sourcing CTA */}
       <section className="mt-12 bg-emerald-50 border border-emerald-200 rounded-2xl p-6 md:p-8">

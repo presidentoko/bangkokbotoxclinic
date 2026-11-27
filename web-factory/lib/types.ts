@@ -81,6 +81,12 @@ export type Supplier = {
   verified?: boolean;                  // DBD 법인 검증 완료 + 매치 80+
   dbd?: DbdEnrichment | null;
   // DBD 등기상 청산·폐업·파산. rebuild_master_db.py mark_registry_closed 가 채운다 (dbd 는 비운다).
+  // 회사 자체 웹사이트에서 뽑은 정보 (scripts/crawl_supplier_sites.py → data/site_enrichment.json).
+  // 회사가 스스로 적은 내용이라 화면에 "From the company website" 로 출처를 단다.
+  site_info?: {
+    url: string; checked: string; description?: string; products?: string[];
+    certs?: string[]; export_markets?: string[]; established?: number;
+  } | null;
   registry_closed?: { status: string; status_th: string; reg_no?: string | null; legal_name?: string | null; exact?: boolean } | null;
   yp?: YpEnrichment | null;
   halal_certified?: boolean;

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics, AdSenseLoader } from "@/components/Analytics";
+import { Analytics } from "@/components/Analytics";
 import { FloatingContact } from "@/components/FloatingContact";
 import "./globals.css";
 import { OrgJsonLd, WebsiteJsonLd } from "@/components/JsonLd";
@@ -69,7 +69,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <Analytics />
-        <AdSenseLoader />
+        {/* AdSense 로더는 광고를 허용한 페이지에만 들어간다 — components/AffiliateSlot.tsx AdSlot. */}
         <OrgJsonLd />
         <WebsiteJsonLd />
         <header className="border-b border-[var(--border)] bg-white sticky top-0 z-30 shadow-sm">
