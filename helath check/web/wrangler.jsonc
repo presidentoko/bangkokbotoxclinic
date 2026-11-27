@@ -1,0 +1,24 @@
+{
+  // bangkoktopclinic.com on Cloudflare Workers, free plan. Pages are static
+  // assets from scripts/cf-export.mjs; cloudflare/worker.ts runs only for the
+  // API routes, redirects and 404s. Deploy:
+  //   npx next build && node scripts/cf-export.mjs && npx wrangler deploy
+  // (and once: cd cloudflare/apex && npx wrangler deploy)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bangkoktopclinic",
+  "account_id": "422d83661aee2c16bab92a8981fd605e",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": ".cf-dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    // /:locale/compare has a page *and* a legacy ?category= redirect; the
+    // redirect has to see the request before the file is served.
+    "run_worker_first": ["/en/compare", "/zh/compare", "/ar/compare", "/ja/compare", "/th/compare", "/ko/compare"]
+  },
+  "routes": [{ "pattern": "www.bangkoktopclinic.com/*", "zone_id": "4b7e9965ec174e8e1a3d7c9ab1511072" }],
+  // Off: a *.workers.dev copy is a duplicate host Google can index (the old
+  // *.vercel.app alias trap).
+  "workers_dev": false
+}

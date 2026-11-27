@@ -1,0 +1,9 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "bangkoktopclinic-apex",
+  "account_id": "422d83661aee2c16bab92a8981fd605e",
+  "main": "worker.js",
+  "compatibility_date": "2026-08-01",
+  "routes": [{ "pattern": "bangkoktopclinic.com/*", "zone_id": "4b7e9965ec174e8e1a3d7c9ab1511072" }],
+  "workers_dev": false
+}
