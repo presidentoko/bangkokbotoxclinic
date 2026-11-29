@@ -1,0 +1,98 @@
+{
+  "result": {
+    "description": "",
+    "id": "b5d4c1f651214393922f3592a57be80c",
+    "kind": "zone",
+    "last_updated": "2026-11-09T02:56:28.515918Z",
+    "name": "default",
+    "phase": "http_request_cache_settings",
+    "rules": [
+      {
+        "action": "set_cache_settings",
+        "action_parameters": {
+          "browser_ttl": {
+            "mode": "respect_origin"
+          },
+          "cache": true,
+          "edge_ttl": {
+            "default": 86400,
+            "mode": "override_origin"
+          },
+          "serve_stale": {
+            "disable_stale_while_updating": false
+          }
+        },
+        "description": "Cache all public pages/assets at edge, 24h TTL, bypass admin+api",
+        "enabled": true,
+        "expression": "not starts_with(http.request.uri.path, \"/admin\") and not starts_with(http.request.uri.path, \"/api/\")",
+        "id": "bc5df7d2da2343fa8042093c20a3e336",
+        "last_updated": "2026-08-06T10:49:38.592649Z",
+        "ref": "bc5df7d2da2343fa8042093c20a3e336",
+        "version": "1"
+      },
+      {
+        "action": "set_cache_settings",
+        "action_parameters": {
+          "browser_ttl": {
+            "mode": "respect_origin"
+          },
+          "cache": true,
+          "edge_ttl": {
+            "mode": "respect_origin"
+          }
+        },
+        "description": "HTML edge cache",
+        "enabled": true,
+        "expression": "(http.host eq \"bangkokfillers.com\" and not starts_with(http.request.uri.path, \"/api\") and not starts_with(http.request.uri.path, \"/admin\"))",
+        "id": "6123b3c8e4c541ea92737532cfe1143b",
+        "last_updated": "2026-08-19T11:15:17.632531Z",
+        "ref": "6123b3c8e4c541ea92737532cfe1143b",
+        "version": "1"
+      },
+      {
+        "action": "set_cache_settings",
+        "action_parameters": {
+          "browser_ttl": {
+            "default": 14400,
+            "mode": "override_origin"
+          },
+          "cache": true,
+          "edge_ttl": {
+            "default": 2678400,
+            "mode": "override_origin",
+            "status_code_ttl": [
+              {
+                "status_code": 404,
+                "value": 0
+              }
+            ]
+          }
+        },
+        "description": "Serve HTML from edge",
+        "enabled": true,
+        "expression": "(http.request.uri.path eq \"/th\" or http.request.uri.path eq \"/en\" or starts_with(http.request.uri.path, \"/th/\") or\n  starts_with(http.request.uri.path, \"/en/\")) and not any(http.request.headers.names[*] eq \"rsc\")",
+        "id": "77abfaf774ed4a35b6a70d4d9f318860",
+        "last_updated": "2026-11-09T02:48:22.469054Z",
+        "ref": "77abfaf774ed4a35b6a70d4d9f318860",
+        "version": "1"
+      },
+      {
+        "action": "set_cache_settings",
+        "action_parameters": {
+          "cache": false
+        },
+        "description": "Bypass RSC (flight payloads must never be cached as HTML)",
+        "enabled": true,
+        "expression": "len(http.request.headers[\"rsc\"]) \u003e 0 or any(http.request.headers[\"accept\"][*] contains \"text/x-component\")",
+        "id": "6d3d0d94a0af4d648c9da97a2e65064b",
+        "last_updated": "2026-11-09T02:56:28.515918Z",
+        "ref": "6d3d0d94a0af4d648c9da97a2e65064b",
+        "version": "2"
+      }
+    ],
+    "version": "6"
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}

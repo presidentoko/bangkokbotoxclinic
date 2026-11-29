@@ -36,7 +36,7 @@ export interface Matched {
 }
 
 const EFFICACY_CAP = 4.5;
-const FLAG_PENALTY = 6;
+export const FLAG_PENALTY = 6;
 const BASE = 10;
 const STACK_WEIGHTS = [1.0, 0.5, 0.25];
 const BELOW_LINE_WEIGHT = 0.5;
@@ -122,8 +122,12 @@ export function parseInci(text: string): string[] {
   const body = (text ?? "")
     .replace(/^\s*(ingredients?|inci|ส่วนผสม|ส่วนประกอบ)\s*[:：]/i, "")
     .replace(/\r/g, "");
+  // A comma between two digits is part of a name ("1,2-Hexanediol") or a decimal
+  // ("Niacinamide 2,5%"), not a separator. Splitting there shifted every later position.
   return body
+    .replace(/(\d)\s*,\s*(?=\d)/g, "$1\u0000")
     .split(/[,;\n|•·、，]+/)
+    .map((s) => s.replace(/\u0000/g, ","))
     .map((s) => s.replace(/[*†‡]+/g, "").replace(/\.\s*$/, "").trim())
     .filter(Boolean);
 }

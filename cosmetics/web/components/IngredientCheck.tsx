@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { CONCERN_KEYS, checkInci, type CheckDbEntry, type ConcernKey } from "@/lib/ingredient-check";
+import { CONCERN_KEYS, FLAG_PENALTY, checkInci, type CheckDbEntry, type ConcernKey } from "@/lib/ingredient-check";
 
 const LABEL: Record<ConcernKey, { th: string; en: string }> = {
   acne: { th: "สิว", en: "Acne" },
@@ -111,8 +111,12 @@ export function IngredientCheck({ db, locale }: { db: CheckDbEntry[]; locale: "t
                 })}
                 <p className="text-xs text-[#8a7a76] leading-relaxed">
                   {th
-                    ? "คะแนน 10 = ไม่พบสารออกฤทธิ์ที่ตรงกับปัญหานั้น ไม่ได้แปลว่าสินค้าไม่ดี"
-                    : "A score of 10 means no matching active was found for that concern, not that the product is bad."}
+                    ? result.flags.length
+                      ? `ถ้าไม่พบสารออกฤทธิ์ที่ตรงกับปัญหา คะแนนเริ่มที่ 10 แล้วหัก ${FLAG_PENALTY * result.flags.length} จากสารที่ต้องระวังในรายการนี้ — คะแนนต่ำไม่ได้แปลว่าสินค้าไม่ดี`
+                      : "คะแนน 10 = ไม่พบสารออกฤทธิ์ที่ตรงกับปัญหานั้น ไม่ได้แปลว่าสินค้าไม่ดี"
+                    : result.flags.length
+                      ? `With no matching active, a concern starts at 10 and loses ${FLAG_PENALTY * result.flags.length} for the flagged ingredients in this list — a low score does not mean the product is bad.`
+                      : "A score of 10 means no matching active was found for that concern, not that the product is bad."}
                 </p>
               </div>
 

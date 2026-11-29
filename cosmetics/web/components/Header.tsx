@@ -11,14 +11,14 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-50 border-b border-[#efe1db] bg-[#fbf4f1]/90 backdrop-blur-sm">
       {/* ── Row 1: wordmark + locale toggle ── */}
-      <div className="mx-auto max-w-5xl flex items-center justify-between px-4 pt-3 pb-1 sm:hidden">
+      <div className="mx-auto max-w-5xl flex items-center justify-between gap-2 px-3 pt-3 pb-1 sm:hidden">
         <Link
           href={`/${locale}`}
-          className="font-serif-display text-lg font-semibold text-[#2b2222] hover:text-rose-500 transition-colors"
+          className="min-w-0 truncate font-serif-display text-lg font-semibold text-[#2b2222] hover:text-rose-500 transition-colors"
         >
           {t(locale, "site_name")}
         </Link>
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <Link
             href={`/${locale}/search`}
             className="flex items-center justify-center w-11 h-11 rounded-full border border-[#efe1db] text-[#8a7a76] hover:border-rose-400 hover:text-rose-500 transition-colors"
@@ -44,12 +44,8 @@ export function Header({ locale }: { locale: Locale }) {
           >
             {isTh ? "ทดสอบ 🌸" : "Quiz 🌸"}
           </Link>
-          <Link
-            href={`/${locale}/media-kit`}
-            className="min-h-[44px] flex items-center text-[10px] font-bold uppercase tracking-wider px-2 rounded-full border border-[#c9a86a]/50 text-[#c9a86a] hover:bg-[#c9a86a]/10 transition-colors"
-          >
-            {isTh ? "โฆษณา" : "Ads"}
-          </Link>
+          {/* The advertiser link lives in the footer on phones: in this row it pushed
+              the header past 360px and made every page scroll sideways. */}
           <LocaleToggle locale={locale} />
         </div>
       </div>

@@ -80,6 +80,16 @@ describe("pasting a label", () => {
     expect(parseInci("Aqua\nGlycerin\nNiacinamide")).toHaveLength(3);
   });
 
+  it("keeps commas between digits inside a name or decimal", () => {
+    expect(parseInci("Aqua, 1,2-Hexanediol, Niacinamide 2,5%, Glycerin")).toEqual([
+      "Aqua",
+      "1,2-Hexanediol",
+      "Niacinamide 2,5%",
+      "Glycerin",
+    ]);
+    expect(parseInci("Aqua,1,2-Hexanediol,Glycerin")).toHaveLength(3);
+  });
+
   it("recognises an active written with a percentage and scores it", () => {
     const r = checkInci("Aqua, Glycerin, Niacinamide 5%, Phenoxyethanol, Parfum", DB);
     expect(r.matched.map((m) => m.inci)).toContain("Niacinamide");

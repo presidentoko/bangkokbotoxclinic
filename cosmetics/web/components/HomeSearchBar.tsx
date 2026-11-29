@@ -60,7 +60,7 @@ export function HomeSearchBar({ locale }: { locale: Locale }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={isTh ? "ค้นหาสกินแคร์..." : "Search skincare products..."}
-          className="flex-1 bg-transparent outline-none text-base text-[#2b2222] placeholder-[#8a7a76]"
+          className="min-w-0 flex-1 bg-transparent outline-none text-base text-[#2b2222] placeholder-[#8a7a76]"
           autoComplete="off"
         />
 
