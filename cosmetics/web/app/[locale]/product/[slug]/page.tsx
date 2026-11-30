@@ -1312,7 +1312,8 @@ export default async function ProductPage({
           },
           "url": pageUrl,
         }} />
-        <JsonLd data={productLd(p, pageUrl)} />
+        {/* Same badge score and summary the hero renders above. */}
+        <JsonLd data={productLd(p, pageUrl, { score: totalScore, body: summary })} />
         {/* Same `faqs` array the FaqModule above renders — the answers are on
             the page, which is what FAQPage requires. */}
         {faqs.length > 0 && <JsonLd data={faqLd(faqs)} />}

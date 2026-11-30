@@ -35,7 +35,15 @@ function sellerFromUrl(url: string | undefined): string | null {
   return null;
 }
 
-export function productLd(p: Product, pageUrl: string) {
+/** The site's own verdict as shown at the top of the product page. */
+export interface EditorialReview {
+  /** The big score badge (0 means "no reviews yet" and is never marked up). */
+  score: number;
+  /** The one-line summary rendered under the badge (.product-summary). */
+  body: string;
+}
+
+export function productLd(p: Product, pageUrl: string, editorial?: EditorialReview) {
   // Derive concern-based category
   const concernSeed = Array.isArray(p.concern_seeds)
     ? p.concern_seeds[0]
@@ -99,6 +107,25 @@ export function productLd(p: Product, pageUrl: string) {
   // are issued for. The Konvy rating and the Watsons quotes stay visible on the
   // page (ReviewModule, WatsonsModule) with their source named — showing them is
   // fine, claiming them in schema is not.
+  //
+  // What the site did write is its own verdict: the X/100 badge and the
+  // one-line summary under it, both visible at the top of the page. That is
+  // marked up as a single editorial Review by BangkokFillers — never with a
+  // person's name, never when the badge shows "—" (score 0 = no reviews yet).
+  // There is still no aggregateRating: this site collects no user ratings.
+  if (editorial && editorial.score > 0 && editorial.body.trim()) {
+    ld.review = {
+      "@type": "Review",
+      author: { "@type": "Organization", name: "BangkokFillers", url: "https://bangkokfillers.com" },
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: Math.round(editorial.score),
+        bestRating: 100,
+        worstRating: 0,
+      },
+      reviewBody: editorial.body.trim(),
+    };
+  }
   return ld;
 }
 

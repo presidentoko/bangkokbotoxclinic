@@ -20,6 +20,16 @@ describe("schema", () => {
     expect(ld.aggregateRating).toBeUndefined();
     expect(ld.review).toBeUndefined();
   });
+  it("the site's own visible verdict is one editorial Review, never retailer stars", () => {
+    const ld = productLd(P, "https://site/th/product/1", { score: 78.4, body: "Good for oily skin." });
+    expect(ld.aggregateRating).toBeUndefined();
+    expect(ld.review.author).toEqual({ "@type": "Organization", name: "BangkokFillers", url: "https://bangkokfillers.com" });
+    expect(ld.review.reviewRating).toEqual({ "@type": "Rating", ratingValue: 78, bestRating: 100, worstRating: 0 });
+    expect(ld.review.reviewBody).toBe("Good for oily skin.");
+    // The badge shows "—" at 0 (no reviews yet): nothing to mark up.
+    expect(productLd(P, "https://site/th/product/1", { score: 0, body: "x" }).review).toBeUndefined();
+    expect(productLd(P, "https://site/th/product/1", { score: 80, body: "  " }).review).toBeUndefined();
+  });
   it("ingredient is DefinedTerm", () => {
     expect(ingredientLd({inci:"Niacinamide",en_name:"Niacinamide",mechanism_en:"m"} as any,"https://site/th/ingredient/niacinamide")["@type"]).toBe("DefinedTerm");
   });
