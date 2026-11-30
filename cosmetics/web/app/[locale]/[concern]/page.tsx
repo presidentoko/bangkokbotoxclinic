@@ -262,7 +262,7 @@ export default async function ConcernHub({
   const title =
     locale === "th"
       ? `${concernLabel(locale, concern)} : ผลิตภัณฑ์ที่ดีที่สุดจัดอันดับด้วยส่วนผสม + รีวิวจริง`
-      : `Best products for ${concernLabel(locale, concern)} — ranked by ingredients + real reviews`;
+      : `Best ${concernLabel(locale, concern).toLowerCase()} skincare in Thailand — ranked by ingredients + real reviews`;
 
   const intro =
     locale === "th"

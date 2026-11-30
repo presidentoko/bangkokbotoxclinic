@@ -113,8 +113,12 @@ export default async function BrandPage({
           <span>›</span>
           <span className="text-neutral-600">{brand}</span>
         </nav>
+        {/* The words people search ("srichand skin care", "lancome thailand",
+            "ศรีจันทร์ ดีไหม") — the H1 used to be the bare brand name. */}
         <h1 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2b2222]">
-          {brand}
+          {isTh
+            ? `${brand}${brandThai(brand) ? ` (${brandThai(brand)})` : ""} ดีไหม? รีวิวสกินแคร์`
+            : `${brand} skincare in Thailand`}
         </h1>
         {isTh && brandThai(brand) && (
           <p className="text-sm text-[#8a7a76]">หรือที่เรียกกันว่า {brandThai(brand)}</p>
