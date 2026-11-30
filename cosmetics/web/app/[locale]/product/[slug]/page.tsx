@@ -20,6 +20,7 @@ import { hasLiveDiscount, priceAsOfLabel } from "@/lib/priceFreshness";
 import { hasIngredientEvidence } from "@/lib/scoreCoverage";
 import { fdaRecord, originLabel, type FdaRecord } from "@/lib/fda";
 import { productVerdict, productFaqs, cleanName } from "@/lib/product-verdict";
+import { comparePairsFor } from "@/lib/compare-pairs";
 import { JsonLd } from "@/components/JsonLd";
 import { FaqSection } from "@/components/FaqSection";
 import { AdvertiseCta } from "@/components/AdvertiseCta";
@@ -904,6 +905,37 @@ function CheaperAlternativesModule({
 /* ─────────────────────────────────────────
    PAGE
 ───────────────────────────────────────── */
+function CompareLinks({ productId, locale }: { productId: string; locale: Locale }) {
+  const pairs = comparePairsFor(productId);
+  if (!pairs.length) return null;
+  const isTh = toBaseLocale(locale) === "th";
+  return (
+    <section className="space-y-3">
+      <h2 className="font-serif-display text-lg font-semibold text-neutral-800">
+        {isTh ? "เปรียบเทียบแบบตัวต่อตัว" : "Head-to-head comparisons"}
+      </h2>
+      <ul className="space-y-2">
+        {pairs.map(([idA, idB]) => {
+          const pA = getProduct(idA)!;
+          const pB = getProduct(idB)!;
+          const other = idA === productId ? pB : pA;
+          return (
+            <li key={`${idA}~${idB}`}>
+              <Link
+                href={`/${locale}/compare/${productSlug(pA)}-vs-${productSlug(pB)}`}
+                className="block rounded-xl border border-[#efe1db] bg-white px-4 py-3 text-sm text-neutral-800 hover:border-rose-300 transition-colors"
+              >
+                {isTh ? "เทียบกับ " : "vs "}
+                <span className="font-medium">{other.brand} {cleanName(other.name)}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export default async function ProductPage({
   params,
 }: {
@@ -1241,6 +1273,9 @@ export default async function ProductPage({
             MODULE 6 — CHEAPER ALTERNATIVES
         ══════════════════════════════════════ */}
         <CheaperAlternativesModule p={p} concern={concern} locale={locale} />
+
+        {/* Head-to-head pages this product appears in (otherwise unlinked). */}
+        <CompareLinks productId={p.product_id} locale={locale} />
 
         {/* ══════════════════════════════════════
             MODULE 8 — FAQ (mirrors the FAQPage JSON-LD below)

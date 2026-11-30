@@ -5,7 +5,7 @@ import { CONCERNS, getRanking, getProduct, productSlug, productIdFromSlug } from
 import { STATIC_LOCALES, localeAlternates, type Locale, concernLabel, concernLabelShort } from "@/lib/i18n";
 import { baht, scoreColor } from "@/lib/format";
 import { JsonLd } from "@/components/JsonLd";
-import compareKeep from "@/data/compare-keep.json";
+import { comparePairs } from "@/lib/compare-pairs";
 import { faqLd, breadcrumbLd } from "@/lib/schema";
 import { buildComparablePairs } from "@/lib/search-index";
 import {
@@ -49,27 +49,13 @@ export function generateStaticParams() {
     for (const locale of STATIC_LOCALES) result.push({ locale, slugs });
   };
 
-  // Pairs Google already has indexed, kept regardless of today's top five.
-  // The August scoring rebuild reshuffled the rankings and silently 404'd
-  // these: /en/compare/cetaphil-113796-vs-vaseline-110238 was drawing 29
-  // impressions at position 9.0 when it stopped existing. A pair drops out
-  // only when one of its products leaves the catalogue.
-  for (const [idA, idB] of compareKeep.pairs) {
-    const pA = getProduct(idA);
-    const pB = getProduct(idB);
-    if (pA && pB) push(pA, pB, idA, idB);
-  }
-
-  for (const concern of CONCERNS) {
-    const top = getRanking(concern).slice(0, 5);
-    for (let i = 0; i < top.length; i++) {
-      for (let j = i + 1; j < top.length; j++) {
-        const pA = getProduct(top[i].product_id);
-        const pB = getProduct(top[j].product_id);
-        if (!pA || !pB) continue;
-        push(pA, pB, top[i].product_id, top[j].product_id);
-      }
-    }
+  // Pairs Google already has indexed (compare-keep.json) are kept regardless of
+  // today's top five: the August scoring rebuild reshuffled the rankings and
+  // silently 404'd them (/en/compare/cetaphil-113796-vs-vaseline-110238 was
+  // drawing 29 impressions at position 9.0 when it stopped existing). The same
+  // list feeds the product-page links, so every generated pair is linked.
+  for (const [idA, idB] of comparePairs()) {
+    push(getProduct(idA)!, getProduct(idB)!, idA, idB);
   }
   return result;
 }
