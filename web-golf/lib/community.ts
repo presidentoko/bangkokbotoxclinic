@@ -45,6 +45,9 @@ let _pantip: CommunityDataset<PantipThreadEntry> | null = null;
 // (the query "ออกรอบ" also means "a round" of anything). An entry is kept
 // only when its own title, tags or summary talk about golf.
 const PANTIP_GOLF = /กอล์ฟ|golf|แคดดี้|caddy|สนามไดร์ฟ|สนามไดรฟ์|กรีนฟี/i;
+// "[เกมนี้ กี่โมง]" is Pantip's daily TV sports listing — it names golf when a
+// tournament is on air, so the golf test alone lets it through.
+const PANTIP_TV_SCHEDULE = /^\s*\[เกมนี้/;
 const NAVER_GOLF = /골프|golf|goif|라운딩|라운드|그린피|캐디|CC|컨트리\s?클럽|country\s?club|티업|필드/i;
 
 // Pantip's search highlighter left "{{em}} {{eem}}" around every word break in
@@ -84,6 +87,8 @@ export async function loadPantipCommunity(): Promise<CommunityDataset<PantipThre
       e.summary = stripHighlight(e.summary);
     }
   }
-  _pantip = keepGroups(ds, (e) => PANTIP_GOLF.test(`${e.title ?? ""} ${e.tags ?? ""} ${e.summary ?? ""}`));
+  _pantip = keepGroups(ds, (e) =>
+    !PANTIP_TV_SCHEDULE.test(e.title ?? "") && PANTIP_GOLF.test(`${e.title ?? ""} ${e.tags ?? ""} ${e.summary ?? ""}`),
+  );
   return _pantip;
 }

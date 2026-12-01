@@ -9,7 +9,7 @@ import { BEST_FOR } from "@/lib/bestFor";
 import { HeroSearch } from "@/components/HeroSearch";
 import { GUIDES_KO } from "@/lib/guides_ko";
 import type { Metadata } from "next";
-import { indexableDistricts, allDistricts } from "@/lib/crawlGate";
+import { indexableDistricts, allDistricts, indexableCities } from "@/lib/crawlGate";
 import { coursePath, courseSlug } from "@/lib/courseSlug";
 import { koFeeAreas, koCoursePath, baht } from "@/lib/koCourse";
 
@@ -72,7 +72,12 @@ export default async function KoHomePage() {
     trust_score: r.trust_score,
   }));
 
-  const cities = Object.entries(db.city_counts).sort((a, b) => b[1] - a[1]);
+  // Only /city pages that are built: a destination alias can empty its
+  // province (prachuap_khiri_khan -> hua_hin, songkhla -> hat_yai).
+  const publishedCities = new Set(indexableCities(db.restaurants, Object.keys(db.city_counts)));
+  const cities = Object.entries(db.city_counts)
+    .filter(([city]) => publishedCities.has(city.toLowerCase().replace(/\s+/g, "_")))
+    .sort((a, b) => b[1] - a[1]);
 
   const districtMap = new Map<string, number>();
   for (const r of db.restaurants) {
