@@ -123,14 +123,74 @@ let _klookCache: KlookMap | null = null;
 const _nicheCache = new Map<string, NicheDb>();
 const _communityCache = new Map<string, CommunityDb>();
 
+// per_place_klook.json is Klook's site search for each venue's name, and when
+// Klook has nothing for a gym it returns its bestsellers instead. Measured
+// 2026-12-01: 46% of the products on Muay Thai venues were Sea Life, river
+// cruises and Safari World; 97% on yoga studios. A Muay Thai reader offered an
+// aquarium ticket does not book it, so a product only stays on a venue if its
+// title is about that venue's activity. A venue left with none falls back to
+// the venue-name Klook search link, which every caller already handles.
+export const KLOOK_RELEVANT: Record<string, RegExp> = {
+  "muay-thai": /muay|boxing|kickbox/i,
+  cooking: /cook|culinar|kitchen|baking|chef|food tour/i,
+  spa: /\bspa\b|massage|onsen|treatment|therap|reflexolog/i,
+  wellness: /\bspa\b|massage|wellness|retreat|yoga|detox|onsen|treatment|therap/i,
+  "yoga-pilates": /yoga|pilates/i,
+  diving: /div(e|ing)|scuba|snorkel/i,
+  coworking: /cowork|office|workspace/i,
+};
+
+// The same search also returns a Chiang Mai cooking school for a Bangkok one.
+// Only cities a product title can name are listed; a title naming none passes.
+const KLOOK_CITIES = ["Bangkok", "Chiang Mai", "Phuket", "Pattaya", "Krabi", "Chiang Rai", "Koh Samui", "Samui", "Hua Hin", "Kanchanaburi", "Ayutthaya", "Koh Tao", "Koh Phangan", "Khao Lak", "Koh Lanta", "Koh Phi Phi", "Phi Phi"];
+function namesOtherCity(title: string, venueCity: string | undefined): boolean {
+  if (!venueCity) return false;
+  const vc = venueCity.toLowerCase();
+  const t = title.toLowerCase();
+  return KLOOK_CITIES.some((c) => {
+    const lc = c.toLowerCase();
+    return t.includes(lc) && !vc.includes(lc) && !lc.includes(vc);
+  });
+}
+
 async function loadKlook(): Promise<KlookMap> {
   if (_klookCache) return _klookCache;
+  let raw: KlookMap;
   try {
-    const raw = await fs.readFile(path.join(process.cwd(), "data", "per_place_klook.json"), "utf-8");
-    _klookCache = JSON.parse(raw) as KlookMap;
+    raw = JSON.parse(await fs.readFile(path.join(process.cwd(), "data", "per_place_klook.json"), "utf-8")) as KlookMap;
   } catch {
-    _klookCache = {};
+    raw = {};
   }
+  // A venue can sit in more than one niche; a product relevant to any of them stays.
+  const nichesOf = new Map<string, string[]>();
+  const cityOf = new Map<string, string>();
+  for (const n of NICHES) {
+    try {
+      const db = JSON.parse(
+        await fs.readFile(path.join(process.cwd(), "data", "by-niche", `${n.slug}.json`), "utf-8"),
+      ) as NicheDb;
+      for (const p of db.places) {
+        nichesOf.set(p.id, [...(nichesOf.get(p.id) ?? []), n.slug]);
+        if (p.city) cityOf.set(p.id, p.city);
+      }
+    } catch {
+      /* niche file missing: its venues simply keep no filtering below */
+    }
+  }
+  const out: KlookMap = {};
+  for (const [id, entry] of Object.entries(raw)) {
+    const res = (nichesOf.get(id) ?? []).map((s) => KLOOK_RELEVANT[s]).filter(Boolean);
+    const city = cityOf.get(id);
+    out[id] = res.length
+      ? {
+          ...entry,
+          products: (entry.products ?? []).filter(
+            (pr) => res.some((re) => re.test(pr.title)) && !namesOtherCity(pr.title, city),
+          ),
+        }
+      : entry;
+  }
+  _klookCache = out;
   return _klookCache;
 }
 
