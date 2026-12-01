@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GUIDE_TOPICS } from "@/lib/guideTopics";
+import { GUIDE_TOPICS, guideShortTitle } from "@/lib/guideTopics";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { ShareButton } from "@/components/ShareButton";
 
@@ -14,10 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/guide/bangkok" },
 };
 
-function shortTitle(title: string): string {
-  const head = title.split("—")[0].trim();
-  return head.length >= 15 ? head : title;
-}
+const shortTitle = guideShortTitle;
 
 export default function BangkokTopicIndex() {
   // Group by first letter so 253 links scan as an index rather than a wall.

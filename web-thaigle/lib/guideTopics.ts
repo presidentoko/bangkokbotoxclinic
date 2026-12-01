@@ -274,3 +274,23 @@ const BY_SLUG = new Map(GUIDE_TOPICS.map((t) => [t.slug, t]));
 export function findGuideTopic(slug: string): GuideTopic | undefined {
   return BY_SLUG.get(slug);
 }
+
+// The registry title is a full headline ("Bangkok money essentials — ATM fees
+// & exchange rates, …"), too long for a <title>, so pages cut it at the em
+// dash. Several topics share the part before the dash ("Bangkok waterways" ×3,
+// "Bangkok museums" ×2 …): 16 headings, 34 pages with identical titles. When a
+// head is shared, keep the first clause after the dash so each title differs.
+const HEAD_COUNT = new Map<string, number>();
+for (const t of GUIDE_TOPICS) {
+  const h = t.title.split("—")[0].trim();
+  HEAD_COUNT.set(h, (HEAD_COUNT.get(h) ?? 0) + 1);
+}
+
+export function guideShortTitle(title: string): string {
+  const [headRaw, ...rest] = title.split("—");
+  const head = headRaw.trim();
+  if (head.length < 15) return title;
+  if ((HEAD_COUNT.get(head) ?? 0) < 2 || rest.length === 0) return head;
+  const clause = rest.join("—").split(",")[0].trim();
+  return clause ? `${head}: ${clause}` : head;
+}

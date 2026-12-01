@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { GUIDE_TOPICS, findGuideTopic } from "@/lib/guideTopics";
+import { GUIDE_TOPICS, findGuideTopic, guideShortTitle } from "@/lib/guideTopics";
 import { GUIDE_TOPIC_LOADERS } from "@/lib/guideTopicLoaders";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { ShareButton } from "@/components/ShareButton";
@@ -16,14 +16,7 @@ export function generateStaticParams() {
   return GUIDE_TOPICS.map((t) => ({ topic: t.slug }));
 }
 
-// The registry title is a full sentence-style headline ("Bangkok money
-// essentials — ATM fees & exchange rates, PromptPay digital payments & real
-// cost of living"), which is longer than a good <title>. Cut at the em dash
-// for the tab title and keep the whole thing as the on-page H1.
-function shortTitle(title: string): string {
-  const head = title.split("—")[0].trim();
-  return head.length >= 15 ? head : title;
-}
+const shortTitle = guideShortTitle;
 
 export async function generateMetadata(
   { params }: { params: Promise<{ topic: string }> }
