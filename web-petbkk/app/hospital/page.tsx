@@ -219,6 +219,16 @@ function SpecialPets() {
           <span className="text-orange-700 font-semibold"> ดูรายชื่อ →</span>
         </p>
       </a>
+      <a
+        href="/hospital/cat"
+        className="block mt-3 bg-white border border-gray-200 rounded-2xl p-4 hover:border-orange-300 transition-colors"
+      >
+        <h2 className="text-base font-bold text-gray-900 mb-1">🐱 หมอรักษาแมว ไปที่ไหนดี</h2>
+        <p className="text-sm text-gray-600 leading-relaxed">
+          คลินิกที่เจ้าของแมวรีวิวถึงมากที่สุด กรุงเทพ เชียงใหม่ พัทยา ภูเก็ต
+          <span className="text-orange-700 font-semibold"> ดูรายชื่อ →</span>
+        </p>
+      </a>
       {/* The research page: the one thing on this site that is analysis rather
           than a listing, linked from the hub so it is not an orphan. */}
       <a

@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/hospital/24h`,             priority: 0.9,  changeFrequency: 'weekly'  },
     { url: `${BASE}/hospital/emergency`,       priority: 0.9,  changeFrequency: 'weekly'  },
     { url: `${BASE}/hospital/exotic`,          priority: 0.9,  changeFrequency: 'weekly'  },
+    { url: `${BASE}/hospital/cat`,             priority: 0.9,  changeFrequency: 'weekly'  },
     { url: `${BASE}/hospital/report`,          priority: 0.9,  changeFrequency: 'monthly' },
     { url: `${BASE}/hospital/prices`,          priority: 0.9,  changeFrequency: 'weekly'  },
     { url: `${BASE}/english-speaking-vets`,    priority: 0.8,  changeFrequency: 'monthly' },
