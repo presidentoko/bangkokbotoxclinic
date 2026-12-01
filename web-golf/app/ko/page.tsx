@@ -9,6 +9,9 @@ import { BEST_FOR } from "@/lib/bestFor";
 import { HeroSearch } from "@/components/HeroSearch";
 import { GUIDES_KO } from "@/lib/guides_ko";
 import type { Metadata } from "next";
+import { indexableDistricts, allDistricts } from "@/lib/crawlGate";
+import { coursePath, courseSlug } from "@/lib/courseSlug";
+import { koFeeAreas, koCoursePath, baht } from "@/lib/koCourse";
 
 export const metadata: Metadata = {
   title: "태국 골프 가이드 — 한국 골퍼 위한 진짜 후기",
@@ -57,9 +60,11 @@ export default async function KoHomePage() {
   const totalReviews = db.restaurants.reduce((s, r) => s + r.total_reviews, 0);
   const withScraped = db.restaurants.filter((r) => r.scraped_review_count > 0).length;
   const koCourses = db.restaurants.filter((c) => (c.language_breakdown?.ko ?? 0) > 0).length;
+  // 지역별 그린피 비교 허브(/ko/green-fees/[area]) — 한국어 홈이 이 페이지들의 진입점이다.
+  const feeAreas = koFeeAreas(db.restaurants);
 
   const searchIndex = db.restaurants.map((r) => ({
-    id: r.id,
+    id: courseSlug(r.id), // SearchBar links to `${hrefBase}/${id}`
     name: r.name,
     district: r.district,
     city_label: r.city_label,
@@ -73,7 +78,13 @@ export default async function KoHomePage() {
   for (const r of db.restaurants) {
     if (r.district) districtMap.set(r.district, (districtMap.get(r.district) ?? 0) + 1);
   }
-  const districts = [...districtMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  // Only districts /d/[district] actually publishes (lib/crawlGate) — this list
+  // linked /d/เมือง, a Thai-script slug that is never built.
+  const publishedDistricts = new Set(indexableDistricts(db.restaurants, allDistricts(db.district_counts)).map((d) => d.district));
+  const districts = [...districtMap.entries()]
+    .filter(([d]) => publishedDistricts.has(d))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 12);
 
   const categories = Object.entries(db.cuisine_counts).sort((a, b) => b[1] - a[1]);
 
@@ -95,9 +106,9 @@ export default async function KoHomePage() {
         hero="인플루언서 말고 진짜 후기로 태국 골프장 찾자"
         heroSub={`${db.total_restaurants.toLocaleString()}개 코스 · ${totalReviews.toLocaleString()}개 Google 리뷰 분석 · ${koCourses}개 코스에 한국어 리뷰`}
         popularSearches={[
-          { label: "방콕", href: "/city/bangkok" },
-          { label: "파타야", href: "/city/chon_buri" },
-          { label: "후아힌", href: "/city/prachuap_khiri_khan" },
+          { label: "방콕 그린피", href: "/ko/green-fees/bangkok" },
+          { label: "파타야 그린피", href: "/ko/green-fees/pattaya" },
+          { label: "후아힌 그린피", href: "/ko/green-fees/hua_hin" },
           { label: "한국어 캐디", href: "/best/korean-friendly" },
         ]}
         popularLabel="인기"
@@ -114,6 +125,40 @@ export default async function KoHomePage() {
       />
 
       <div className="max-w-5xl mx-auto px-4 py-8">
+        {feeAreas.length > 0 && (
+          <section className="mb-10">
+            <h2 className="text-xl font-bold mb-1">지역별 골프장 그린피 비교</h2>
+            <p className="text-sm text-[var(--muted)] mb-4">
+              예약 사이트가 공개한 실제 평일·주말 그린피를 골프장별로 나란히 놓았습니다. 추정치 없음.
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {feeAreas.map((a) => {
+                const cheapest = a.rows.find((r) => r.weekday !== null);
+                return (
+                  <a
+                    key={a.slug}
+                    href={`/ko/green-fees/${a.slug}`}
+                    className="block p-4 rounded-xl border border-[var(--border)] hover:border-emerald-500 transition"
+                  >
+                    <span className="font-bold">{a.name} 그린피 비교</span>
+                    <span className="block text-sm text-[var(--muted)]">
+                      골프장 {a.rows.length}곳
+                      {cheapest ? ` · 평일 최저 ${baht(cheapest.weekday)}` : ""}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+              {feeAreas.flatMap((a) => a.rows.slice(0, 3)).map((r) => (
+                <li key={r.course.id}>
+                  <a href={koCoursePath(r.course.id)} className="text-emerald-700 hover:underline">{r.course.name}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Korean-verified courses — featured */}
         {koTop.length >= 6 && (
           <section className="mb-10">
@@ -252,7 +297,7 @@ export default async function KoHomePage() {
         <FaqJsonLd faqs={KO_FAQS} />
         <ItemListJsonLd
           name="태국 골프장 신뢰도 Top 20"
-          items={top.slice(0, 20).map((r) => ({ name: r.name, url: `/course/${r.id}` }))}
+          items={top.slice(0, 20).map((r) => ({ name: r.name, url: `${coursePath(r.id)}` }))}
         />
       </div>
     </>

@@ -7,6 +7,7 @@ import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { sortWithSponsored } from "@/lib/sponsored";
 import { indexableDistricts, retiredDistricts, allDistricts } from "@/lib/crawlGate";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 export const revalidate = 604800; // 7 days
 
@@ -116,7 +117,7 @@ export default async function DistrictPage(
       ]} />
       <ItemListJsonLd
         name={`Golf Courses in ${districtName}`}
-        items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `/course/${r.id}` }))}
+        items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `${coursePath(r.id)}` }))}
       />
     </div>
   );

@@ -398,7 +398,7 @@ Golf Courses are the **#1 largest** golf category in Hua Hin by venue count with
 ## Where to dig deeper
 
 - [All golf courses across Thailand](/c/course)
-- [Every golf venue in Hua Hin](/city/prachuap_khiri_khan)
+- [Every golf venue in Hua Hin](/city/hua_hin)
 - [Booking guide — packages, lead times, what's included](/guide/booking-thai-golf)
 
 Booking note: green fees on this list reflect a recent snapshot of Google business data; confirm tee time availability and current rates directly with the course or through a booking partner (Golfsavers, Sawasdee Bangkok Golf, Klook).`,

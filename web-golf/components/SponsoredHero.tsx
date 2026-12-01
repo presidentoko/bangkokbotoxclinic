@@ -4,6 +4,7 @@
 import type { Restaurant } from "@/lib/types";
 import { CATEGORY_LABELS, CATEGORY_ICONS } from "@/lib/types";
 import { sponsoredTier, SPONSORED_BADGE } from "@/lib/sponsored";
+import { coursePath } from "@/lib/courseSlug";
 
 export function SponsoredHero({ r }: { r: Restaurant }) {
   const tier = sponsoredTier(r.id);
@@ -105,7 +106,7 @@ export function SponsoredHero({ r }: { r: Restaurant }) {
 
               <div className="flex gap-2 flex-wrap">
                 <a
-                  href={`/course/${r.id}`}
+                  href={`${coursePath(r.id)}`}
                   className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white text-sm font-bold ${styles.badgeBg} hover:opacity-90 transition shadow-md`}
                 >
                   View details

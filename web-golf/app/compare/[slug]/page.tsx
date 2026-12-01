@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
-import { loadMasterDb, getRestaurantById } from "@/lib/data";
+import { loadMasterDb, getRestaurantById, cityPageOf } from "@/lib/data";
 import { buildComparePairs } from "@/lib/comparePairs";
 import { CATEGORY_LABELS } from "@/lib/types";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { TravelStackAffiliate } from "@/components/TravelStackAffiliate";
 import { AdSlot } from "@/components/AffiliateSlot";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 
@@ -95,7 +96,7 @@ export default async function ComparePage(
       <nav className="text-sm text-[var(--muted)] mb-4">
         <a href="/" className="hover:text-[var(--fg)]">Home</a>
         <span className="mx-2">›</span>
-        <a href={`/city/${pair.city}`} className="hover:text-[var(--fg)]">{pair.cityLabel}</a>
+        <a href={`/city/${cityPageOf(a).slug}`} className="hover:text-[var(--fg)]">{cityPageOf(a).label}</a>
         <span className="mx-2">›</span>
         <span>Compare</span>
       </nav>
@@ -163,7 +164,7 @@ export default async function ComparePage(
       {/* CTA row */}
       <section className="grid sm:grid-cols-2 gap-3 mb-10">
         <a
-          href={`/course/${a.id}`}
+          href={`${coursePath(a.id)}`}
           className="block p-5 bg-emerald-50 border-2 border-emerald-200 rounded-xl hover:border-emerald-400 transition"
         >
           <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">View full detail →</div>
@@ -171,7 +172,7 @@ export default async function ComparePage(
           <div className="text-xs text-[var(--muted)] mt-1">Photos, reviews, videos, map, contact info</div>
         </a>
         <a
-          href={`/course/${b.id}`}
+          href={`${coursePath(b.id)}`}
           className="block p-5 bg-emerald-50 border-2 border-emerald-200 rounded-xl hover:border-emerald-400 transition"
         >
           <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">View full detail →</div>
@@ -197,7 +198,7 @@ export default async function ComparePage(
 
       <BreadcrumbJsonLd items={[
         { name: "Home", url: "/" },
-        { name: pair.cityLabel, url: `/city/${pair.city}` },
+        { name: cityPageOf(a).label, url: `/city/${cityPageOf(a).slug}` },
         { name: `${a.name} vs ${b.name}`, url: `/compare/${slug}` },
       ]} />
       <FaqJsonLd faqs={faqs} />
@@ -212,7 +213,7 @@ export default async function ComparePage(
               "@type": "ListItem",
               position: i + 1,
               name: c.name,
-              url: `${SITE}/course/${c.id}`,
+              url: `${SITE}${coursePath(c.id)}`,
             })),
           }),
         }}
@@ -227,7 +228,7 @@ function CourseScorecard({ course, winner }: { course: import("@/lib/types").Cou
     course.trust_score >= 60 ? "#059669" : "#ca8a04";
   return (
     <a
-      href={`/course/${course.id}`}
+      href={`${coursePath(course.id)}`}
       className={`block p-4 md:p-6 rounded-2xl border-2 ${winner ? "border-emerald-400 bg-emerald-50/40" : "border-[var(--border)] bg-white"} hover:shadow-md transition`}
     >
       {winner && (

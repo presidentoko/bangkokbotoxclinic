@@ -1,4 +1,5 @@
 import { loadMasterDb } from "@/lib/data";
+import { courseSlug } from "@/lib/courseSlug";
 import type { SearchableEntity } from "@/components/SearchBar";
 
 // The hero search box's index.
@@ -16,7 +17,9 @@ export async function buildSearchIndex(): Promise<SearchableEntity[]> {
   const db = await loadMasterDb();
   return db.restaurants
     .map((r) => ({
-      id: r.id,
+      // SearchBar (shared, generated) links to `${hrefBase}/${id}`, so the slug
+      // goes in `id` — that is all the client uses it for.
+      id: courseSlug(r.id),
       name: r.name,
       district: r.district,
       city_label: r.city_label,

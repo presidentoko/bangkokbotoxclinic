@@ -12,6 +12,7 @@ import { TravelStackAffiliate } from "@/components/TravelStackAffiliate";
 import { getCityContent } from "@/lib/cityContent";
 import { BEST_FOR } from "@/lib/bestFor";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 export const dynamic = "force-static";
 
@@ -278,7 +279,7 @@ export default async function CityPage(
       ]} />
       <ItemListJsonLd
         name={`Top ${display} golf courses`}
-        items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `/course/${r.id}` }))}
+        items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `${coursePath(r.id)}` }))}
       />
       <FaqJsonLd faqs={content.faqs} />
     </div>

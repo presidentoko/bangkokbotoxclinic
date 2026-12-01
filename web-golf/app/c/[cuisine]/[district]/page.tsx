@@ -7,6 +7,7 @@ import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { sortWithSponsored } from "@/lib/sponsored";
 import { indexableCategoryDistricts, retiredCategoryDistricts, allDistricts } from "@/lib/crawlGate";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 const VALID_CUISINES = new Set(Object.keys(CATEGORY_LABELS));
 
@@ -117,7 +118,7 @@ export default async function CategoryDistrictPage(
       ]} />
       <ItemListJsonLd
         name={`${label}s in ${districtName}`}
-        items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `/course/${r.id}` }))}
+        items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `${coursePath(r.id)}` }))}
       />
     </div>
   );

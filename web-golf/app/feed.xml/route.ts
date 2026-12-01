@@ -1,4 +1,5 @@
 import { loadMasterDb } from "@/lib/data";
+import { coursePath } from "@/lib/courseSlug";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 const BRAND = process.env.NEXT_PUBLIC_BRAND || "Thailand Golf Guide";
@@ -34,8 +35,8 @@ export async function GET() {
   const items = top.map((r) => `
     <item>
       <title>${escape(asciiSafe(`${r.name} - Trust ${r.trust_score} - ${r.rating} stars (${r.total_reviews} reviews)`))}</title>
-      <link>${SITE}/course/${r.id}</link>
-      <guid isPermaLink="true">${SITE}/course/${r.id}</guid>
+      <link>${SITE}${coursePath(r.id)}</link>
+      <guid isPermaLink="true">${SITE}${coursePath(r.id)}</guid>
       <description>${escape(asciiSafe(`${r.primary_type}${r.district ? ` in ${r.district}` : ""}, ${r.city_label}. ${r.categories.join(", ")}.`))}</description>
       <pubDate>${updated}</pubDate>
       <category>${escape(asciiSafe(r.district || r.city_label))}</category>

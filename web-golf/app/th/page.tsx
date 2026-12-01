@@ -9,6 +9,8 @@ import { BEST_FOR } from "@/lib/bestFor";
 import { HeroSearch } from "@/components/HeroSearch";
 import { GUIDES_TH } from "@/lib/guides_th";
 import type { Metadata } from "next";
+import { indexableDistricts, allDistricts } from "@/lib/crawlGate";
+import { coursePath, courseSlug } from "@/lib/courseSlug";
 
 export const metadata: Metadata = {
   title: "สนามกอล์ฟไทย — รีวิวและคะแนนความน่าเชื่อถือ",
@@ -49,12 +51,18 @@ export default async function ThHomePage() {
   for (const r of db.restaurants) {
     if (r.district) districtMap.set(r.district, (districtMap.get(r.district) ?? 0) + 1);
   }
-  const districts = [...districtMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  // Only districts /d/[district] actually publishes (lib/crawlGate) — this list
+  // linked /d/เมือง, a Thai-script slug that is never built.
+  const publishedDistricts = new Set(indexableDistricts(db.restaurants, allDistricts(db.district_counts)).map((d) => d.district));
+  const districts = [...districtMap.entries()]
+    .filter(([d]) => publishedDistricts.has(d))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 12);
 
   const categories = Object.entries(db.cuisine_counts).sort((a, b) => b[1] - a[1]);
 
   const searchIndex = db.restaurants.map((r) => ({
-    id: r.id,
+    id: courseSlug(r.id), // SearchBar links to `${hrefBase}/${id}`
     name: r.name,
     district: r.district,
     city_label: r.city_label,
@@ -74,8 +82,8 @@ export default async function ThHomePage() {
         heroSub={`${db.total_restaurants.toLocaleString()} สนาม · วิเคราะห์รีวิว Google ${totalReviews.toLocaleString()} รายการ`}
         popularSearches={[
           { label: "กรุงเทพ", href: "/city/bangkok" },
-          { label: "พัทยา", href: "/city/chon_buri" },
-          { label: "หัวหิน", href: "/city/prachuap_khiri_khan" },
+          { label: "พัทยา", href: "/city/pattaya" },
+          { label: "หัวหิน", href: "/city/hua_hin" },
           { label: "ภูเก็ต", href: "/city/phuket" },
         ]}
         popularLabel="ยอดนิยม"
@@ -210,7 +218,7 @@ export default async function ThHomePage() {
         <FaqJsonLd faqs={TH_FAQS} />
         <ItemListJsonLd
           name="สนามกอล์ฟไทย Top 20 ตามคะแนนความน่าเชื่อถือ"
-          items={top.slice(0, 20).map((r) => ({ name: r.name, url: `/course/${r.id}` }))}
+          items={top.slice(0, 20).map((r) => ({ name: r.name, url: `${coursePath(r.id)}` }))}
         />
       </div>
     </>

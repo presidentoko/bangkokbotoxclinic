@@ -6,6 +6,7 @@ import { providerNames, formatScrapeDate } from "@/lib/providers";
 import { indexableCities } from "@/lib/crawlGate";
 import { BreadcrumbJsonLd, ItemListJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 
@@ -134,7 +135,7 @@ export default async function GreenFeesCityPage(
                 <tr key={row.course_id} className="border-t border-[var(--border)] hover:bg-emerald-50/30 transition">
                   <td className="px-4 py-3 text-[var(--muted)] tabular-nums">{i + 1}</td>
                   <td className="px-4 py-3">
-                    <a href={`/course/${row.course_id}`} className="font-medium hover:text-emerald-700 hover:underline">
+                    <a href={`${coursePath(row.course_id)}`} className="font-medium hover:text-emerald-700 hover:underline">
                       {course?.name ?? row.course_id}
                     </a>
                     <div className="text-xs text-[var(--muted)]">{course?.district || course?.city_label}</div>
@@ -177,7 +178,7 @@ export default async function GreenFeesCityPage(
         name={`${display} golf green fees`}
         items={sorted.map((r) => {
           const c = getCourseById(db.restaurants, r.course_id);
-          return { name: c?.name ?? r.course_id, url: `/course/${r.course_id}` };
+          return { name: c?.name ?? r.course_id, url: `${coursePath(r.course_id)}` };
         })}
       />
       <FaqJsonLd faqs={[

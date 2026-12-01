@@ -12,6 +12,7 @@ import { SponsoredHero } from "@/components/SponsoredHero";
 import { BEST_FOR } from "@/lib/bestFor";
 import { buildSearchIndex } from "@/lib/searchIndex";
 import { GUIDES } from "@/lib/guides";
+import { coursePath } from "@/lib/courseSlug";
 
 export const dynamic = "force-static";
 
@@ -187,7 +188,7 @@ export default async function HomePage() {
               {featuredFinal.map((r, i) => (
                 <a
                   key={r.id}
-                  href={`/course/${r.id}`}
+                  href={`${coursePath(r.id)}`}
                   className="group block border border-[var(--border)] rounded-2xl bg-white hover:shadow-xl hover:border-emerald-300 hover:-translate-y-0.5 transition relative overflow-hidden"
                 >
                   {(r.hero_image || r.top_photo_url) ? (
@@ -254,7 +255,7 @@ export default async function HomePage() {
             </div>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
               {koTop.map((r, i) => (
-                <a key={r.id} href={`/course/${r.id}`} className="block bg-white rounded-xl border border-[var(--border)] p-3 hover:border-emerald-300 transition">
+                <a key={r.id} href={`${coursePath(r.id)}`} className="block bg-white rounded-xl border border-[var(--border)] p-3 hover:border-emerald-300 transition">
                   <div className="text-xs text-[var(--muted)] mb-1">
                     #{i + 1} · ko score {(r.korean_score ?? 0).toFixed(0)}
                     {(r.language_breakdown?.ko ?? 0) > 0 ? ` · ${r.language_breakdown.ko} KO 리뷰` : ""}
@@ -399,7 +400,7 @@ export default async function HomePage() {
         <FaqJsonLd faqs={HOME_FAQS} />
         <ItemListJsonLd
           name="Best Golf Courses in Thailand — Top 20 by Trust Score"
-          items={top.slice(0, 20).map((r) => ({ name: r.name, url: `/course/${r.id}` }))}
+          items={top.slice(0, 20).map((r) => ({ name: r.name, url: `${coursePath(r.id)}` }))}
         />
         <script
           type="application/ld+json"

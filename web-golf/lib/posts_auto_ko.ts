@@ -541,7 +541,7 @@ Google 공개 리뷰 데이터로 계산했어요 — 별점, 리뷰 수, 리뷰
 ## 더 깊게 보려면
 
 - [태국 전국 골프장 전체 리스트](/c/course)
-- [후아힌 모든 골프 시설](/city/prachuap_khiri_khan)
+- [후아힌 모든 골프 시설](/city/hua_hin)
 - [태국 골프 예약 한국어 가이드 — 그린피, 캐디팁, 패키지 비교](/ko/guide/booking-thai-golf)
 - [태국 한국 골프 투어 가이드](/ko/guide/korean-golf-tour-thailand)
 
@@ -1889,6 +1889,6 @@ Google 공개 리뷰 데이터로 계산했어요 — 별점, 리뷰 수, 리뷰
 - [파타야 골프장 TOP 10](/ko/blog/top-course-in-chon-buri)
 - [후아힌 골프장 TOP 10](/ko/blog/top-course-in-prachuap-khiri-khan)
 - [파타야 모든 골프 시설](/city/chon_buri)
-- [후아힌 모든 골프 시설](/city/prachuap_khiri_khan)`,
+- [후아힌 모든 골프 시설](/city/hua_hin)`,
   },
 ];

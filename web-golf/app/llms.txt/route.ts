@@ -1,6 +1,7 @@
 import { loadMasterDb } from "@/lib/data";
 import { BEST_FOR } from "@/lib/bestFor";
 import { CATEGORY_LABELS } from "@/lib/types";
+import { coursePath } from "@/lib/courseSlug";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 const BRAND = process.env.NEXT_PUBLIC_BRAND || "Thailand Golf Guide";
@@ -48,7 +49,7 @@ export async function GET() {
 
   for (const r of top) {
     lines.push(
-      `- [${r.name}](${SITE}/course/${r.id}) — ${r.district || r.city_label} · ★${r.rating} (${r.total_reviews} reviews) · Trust ${r.trust_score} · ${r.categories.join(", ") || "course"}`
+      `- [${r.name}](${SITE}${coursePath(r.id)}) — ${r.district || r.city_label} · ★${r.rating} (${r.total_reviews} reviews) · Trust ${r.trust_score} · ${r.categories.join(", ") || "course"}`
     );
   }
 

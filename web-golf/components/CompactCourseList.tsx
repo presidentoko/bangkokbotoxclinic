@@ -1,4 +1,5 @@
 import type { Course } from "@/lib/types";
+import { coursePath } from "@/lib/courseSlug";
 
 // 목록 페이지가 1MB HTML 로 나가던 문제 대응 (2026-08-19 측정: /c/course 998KB,
 // /city/bangkok 972KB). RestaurantCard 를 100장 깔면 HTML 과 RSC flight payload 에
@@ -21,7 +22,7 @@ export function CompactCourseList({
       {courses.map((r, i) => (
         <li key={r.id}>
           <a
-            href={`/course/${r.id}`}
+            href={`${coursePath(r.id)}`}
             className="flex items-baseline gap-3 px-4 py-2.5 hover:bg-emerald-50/50 transition"
           >
             <span className="w-8 shrink-0 text-xs tabular-nums text-[var(--muted)]">

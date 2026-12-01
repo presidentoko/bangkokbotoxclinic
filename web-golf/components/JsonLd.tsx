@@ -2,6 +2,7 @@
 
 import type { Restaurant, VideoRef } from "@/lib/types";
 import type { PriceRow } from "@/lib/priceMatrix";
+import { coursePath } from "@/lib/courseSlug";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 const BRAND = process.env.NEXT_PUBLIC_BRAND || "Thailand Golf Guide";
@@ -87,7 +88,7 @@ export function RestaurantJsonLd({ r }: { r: Restaurant }) {
     "@context": "https://schema.org",
     "@type": type,
     name: r.name,
-    url: `${SITE}/course/${r.id}`,
+    url: `${SITE}${coursePath(r.id)}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: r.address,
@@ -210,7 +211,7 @@ export function CourseVideosJsonLd({ r }: { r: Restaurant }) {
     ...(v.published ? { uploadDate: v.published } : {}),
     ...(v.duration ? { duration: v.duration } : {}),
     publisher: { "@type": "Organization", name: v.channel || "YouTube" },
-    about: { "@type": "GolfCourse", name: r.name, url: `${SITE}/course/${r.id}` },
+    about: { "@type": "GolfCourse", name: r.name, url: `${SITE}${coursePath(r.id)}` },
   }));
   return (
     <>
@@ -304,7 +305,7 @@ export function CoursePriceJsonLd({ r, priceRow }: { r: Restaurant; priceRow: Pr
     "@context": "https://schema.org",
     "@type": "GolfCourse",
     name: r.name,
-    url: `${SITE}/course/${r.id}`,
+    url: `${SITE}${coursePath(r.id)}`,
     offers,
   });
 }

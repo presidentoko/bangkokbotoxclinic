@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { POSTS_KO, findPostKo } from "@/lib/posts_ko";
-import { renderBody, inlineMd } from "@/lib/posts";
+import { renderBody, inlineMd, POSTS } from "@/lib/posts";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { AffiliateInline } from "@/components/AffiliateSlot";
 import { TravelStackAffiliate } from "@/components/TravelStackAffiliate";
@@ -26,7 +26,11 @@ export async function generateMetadata(
     description: p.metaDescription,
     alternates: {
       canonical: `/ko/blog/${slug}`,
-      languages: { "en-US": `/blog/${slug}`, "ko-KR": `/ko/blog/${slug}` },
+      // Most Korean posts have no English twin; pointing hreflang at a missing
+      // /blog/<slug> sent 22 pages' alternates to 404s.
+      languages: POSTS.some((e) => e.slug === slug)
+        ? { "en-US": `/blog/${slug}`, "ko-KR": `/ko/blog/${slug}` }
+        : { "ko-KR": `/ko/blog/${slug}` },
     },
     openGraph: {
       title: p.metaTitle,

@@ -4,6 +4,7 @@
 
 import { ImageResponse } from "next/og";
 import { loadMasterDb, getRestaurantById } from "@/lib/data";
+import { courseSlug, courseIdForSlug } from "@/lib/courseSlug";
 
 export const alt = "Golf course details — Thailand Golf Guide";
 export const size = { width: 1200, height: 630 };
@@ -11,7 +12,7 @@ export const contentType = "image/png";
 
 export async function generateStaticParams() {
   const db = await loadMasterDb();
-  return db.restaurants.map((r) => ({ id: r.id }));
+  return db.restaurants.map((r) => ({ id: courseSlug(r.id) }));
 }
 
 // 전 코스를 위에서 열거한다. false 로 잠가야 봇이 임의 id 를 찔렀을 때
@@ -19,7 +20,8 @@ export async function generateStaticParams() {
 export const dynamicParams = false;
 
 export default async function CourseOG({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+  const { id: segment } = await params;
+  const id = courseIdForSlug(segment) ?? segment;
   const db = await loadMasterDb();
   const r = getRestaurantById(db.restaurants, id);
 

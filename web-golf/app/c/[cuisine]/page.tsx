@@ -10,6 +10,7 @@ import { StatsBar } from "@/components/StatsBar";
 import { sortWithSponsored } from "@/lib/sponsored";
 import { indexableCategoryDistricts, allDistricts, indexableCities } from "@/lib/crawlGate";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 const VALID = new Set(Object.keys(CATEGORY_LABELS));
 
@@ -201,7 +202,7 @@ export default async function CategoryPage(
         <FaqJsonLd faqs={CUISINE_FAQS[cuisine] ?? []} />
         <ItemListJsonLd
           name={`Top ${label}s in Thailand`}
-          items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `/course/${r.id}` }))}
+          items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `${coursePath(r.id)}` }))}
         />
       </div>
     </>

@@ -11,6 +11,8 @@ import { GUIDES_KO } from "@/lib/guides_ko";
 import { GUIDES_TH } from "@/lib/guides_th";
 import { POSTS } from "@/lib/posts";
 import { POSTS_KO, findPostKo } from "@/lib/posts_ko";
+import { coursePath } from "@/lib/courseSlug";
+import { hasKoPage, koCoursePath, koFeeAreas } from "@/lib/koCourse";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 const CUISINES = Object.keys(CUISINE_LABELS);
@@ -245,12 +247,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 색인 자격은 lib/indexable 에서만 판단한다 — 코스 페이지의 robots 메타도 같은
     // 함수를 쓰므로 sitemap 이 noindex 페이지를 가리키는 일이 생기지 않는다.
     if (!isIndexableCourse(r)) continue;
+    const lastModified = priceScrapedAt.get(r.id) ? isoNoMs(priceScrapedAt.get(r.id)!) : updated;
+    const ko = hasKoPage(r);
+    const alternates = ko
+      ? { languages: { "x-default": `${SITE}${coursePath(r.id)}`, "en-US": `${SITE}${coursePath(r.id)}`, "ko-KR": `${SITE}${koCoursePath(r.id)}` } }
+      : undefined;
     items.push({
-      url: `${SITE}/course/${r.id}`,
-      lastModified: priceScrapedAt.get(r.id) ? isoNoMs(priceScrapedAt.get(r.id)!) : updated,
+      url: `${SITE}${coursePath(r.id)}`,
+      lastModified,
       changeFrequency: "weekly",
       priority: r.trust_score >= 70 ? 0.8 : r.trust_score >= 50 ? 0.6 : 0.4,
+      ...(alternates ? { alternates } : {}),
     });
+    // 한국어 상세 — lib/koCourse 의 hasKoPage 가 그 라우트의 generateStaticParams 와 같은 판단.
+    if (ko) {
+      items.push({ url: `${SITE}${koCoursePath(r.id)}`, lastModified, changeFrequency: "weekly", priority: 0.7, alternates });
+    }
+  }
+
+  // 한국어 지역별 그린피 비교.
+  for (const a of koFeeAreas(db.restaurants)) {
+    items.push({ url: `${SITE}/ko/green-fees/${a.slug}`, lastModified: updated, changeFrequency: "weekly", priority: 0.85 });
   }
 
   return items;

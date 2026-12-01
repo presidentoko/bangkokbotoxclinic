@@ -2,6 +2,7 @@
 
 import { loadMasterDb } from "@/lib/data";
 import { CATEGORY_LABELS, TOPIC_LABELS } from "@/lib/types";
+import { coursePath } from "@/lib/courseSlug";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 const BRAND = process.env.NEXT_PUBLIC_BRAND || "Thailand Golf Guide";
@@ -36,7 +37,7 @@ export async function GET() {
   for (const r of top) {
     lines.push(`### ${r.name}`);
     lines.push("");
-    lines.push(`- URL: ${SITE}/course/${r.id}`);
+    lines.push(`- URL: ${SITE}${coursePath(r.id)}`);
     lines.push(`- Location: ${r.district || "n/a"}, ${r.city_label}`);
     lines.push(`- Type: ${r.primary_type}`);
     lines.push(`- Categories: ${r.categories.map(c => CATEGORY_LABELS[c] ?? c).join(", ") || "course"}`);

@@ -9,6 +9,7 @@ import { loadPriceMatrix, toPriceRows, sortRowsByCheapest, medianWeekendPremiumP
 import { providerStats, providerNames, formatScrapeDate } from "@/lib/providers";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 export const dynamic = "force-static";
 
@@ -115,7 +116,7 @@ export default async function PriceComparePage() {
                 return (
                   <tr key={row.course_id} className="border-t border-[var(--border)]">
                     <td className="px-3 py-2">
-                      <a href={`/course/${c.id}`} className="font-medium hover:text-[var(--accent)]">
+                      <a href={`${coursePath(c.id)}`} className="font-medium hover:text-[var(--accent)]">
                         {c.name}
                       </a>
                       <div className="text-xs text-[var(--muted)]">{c.city_label}</div>

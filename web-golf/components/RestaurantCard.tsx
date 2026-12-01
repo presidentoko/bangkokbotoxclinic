@@ -3,6 +3,7 @@ import { CATEGORY_LABELS, CATEGORY_ICONS } from "@/lib/types";
 import { TrustBadge } from "./TrustBadge";
 import { AIVerifiedBadge } from "./Badges";
 import { sponsoredTier } from "@/lib/sponsored";
+import { coursePath } from "@/lib/courseSlug";
 
 export function RestaurantCard({ r, rank }: { r: Restaurant; rank?: number }) {
   const trend = r.rating_trend.trend;
@@ -30,7 +31,7 @@ export function RestaurantCard({ r, rank }: { r: Restaurant; rank?: number }) {
         </>
       )}
 
-      <a href={`/course/${r.id}`} className="block">
+      <a href={`${coursePath(r.id)}`} className="block">
         {photo && (
           <div className="relative h-40 bg-gray-100 overflow-hidden border-b border-[var(--border)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -108,7 +109,7 @@ export function RestaurantCard({ r, rank }: { r: Restaurant; rank?: number }) {
 
       <div className="px-5 pb-4 flex gap-2">
         <a
-          href={`/course/${r.id}`}
+          href={`${coursePath(r.id)}`}
           className="flex-1 text-center py-2 px-3 rounded-lg bg-black text-white text-xs font-bold hover:bg-gray-800 transition"
         >
           View details →

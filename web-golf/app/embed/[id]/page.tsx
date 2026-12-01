@@ -7,6 +7,7 @@ import { loadMasterDb, getRestaurantById } from "@/lib/data";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { EmbedSnippet } from "@/components/EmbedSnippet";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 
@@ -45,7 +46,7 @@ export default async function EmbedBadgePage(
   const r = getRestaurantById(db.restaurants, id);
   if (!r) notFound();
 
-  const courseUrl = `${SITE}/course/${r.id}`;
+  const courseUrl = `${SITE}${coursePath(r.id)}`;
   const trustColor =
     r.trust_score >= 75 ? "#16a34a" :
     r.trust_score >= 60 ? "#059669" :
@@ -70,7 +71,7 @@ export default async function EmbedBadgePage(
       <nav className="text-sm text-[var(--muted)] mb-4">
         <a href="/" className="hover:text-[var(--fg)]">Home</a>
         <span className="mx-2">›</span>
-        <a href={`/course/${r.id}`} className="hover:text-[var(--fg)]">{r.name}</a>
+        <a href={`${coursePath(r.id)}`} className="hover:text-[var(--fg)]">{r.name}</a>
         <span className="mx-2">›</span>
         <span>Embed badge</span>
       </nav>
@@ -124,7 +125,7 @@ export default async function EmbedBadgePage(
 
       <BreadcrumbJsonLd items={[
         { name: "Home", url: "/" },
-        { name: r.name, url: `/course/${r.id}` },
+        { name: r.name, url: `${coursePath(r.id)}` },
         { name: "Embed badge", url: `/embed/${r.id}` },
       ]} />
     </div>

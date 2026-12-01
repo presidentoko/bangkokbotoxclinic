@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
-import { loadMasterDb, getRestaurantById } from "@/lib/data";
+import { notFound, permanentRedirect } from "next/navigation";
+import { loadMasterDb, getRestaurantById, cityPageOf } from "@/lib/data";
 import { CATEGORY_LABELS, CATEGORY_ICONS } from "@/lib/types";
 import { BreadcrumbJsonLd, RestaurantJsonLd, CourseVideosJsonLd, FaqJsonLd, CoursePriceJsonLd } from "@/components/JsonLd";
 import { buildComparePairs } from "@/lib/comparePairs";
@@ -20,6 +20,8 @@ import { loadPriceMatrix, toPriceRows } from "@/lib/priceMatrix";
 import { BookingCompare } from "@/components/BookingCompare";
 import { offersForCourse, courseFacts, providerNames } from "@/lib/providers";
 import type { Metadata } from "next";
+import { coursePath, courseSlug, courseIdForSlug } from "@/lib/courseSlug";
+import { hasKoPage, koCoursePath } from "@/lib/koCourse";
 
 export const revalidate = 604800;
 
@@ -35,7 +37,23 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const db = await (await import("@/lib/data")).loadMasterDb();
-  return db.restaurants.map((r) => ({ id: r.id }));
+  return db.restaurants.flatMap((r) => {
+    const slug = courseSlug(r.id);
+    // The old place-id URL stays as a prerendered 308 stub (see resolveCourseId).
+    return slug === r.id ? [{ id: r.id }] : [{ id: slug }, { id: r.id }];
+  });
+}
+
+/**
+ * The route segment is a slug since 2026-12-01. A segment that is a course id
+ * with a slug is an old URL: 308 to the slug. Called from generateMetadata as
+ * well as the page, so the redirect wins before anything streams.
+ */
+function resolveCourseId(segment: string): string {
+  const id = courseIdForSlug(segment);
+  if (id) return id;
+  if (courseSlug(segment) !== segment) permanentRedirect(coursePath(segment));
+  return segment;
 }
 
 // Detect if a string is "mostly Latin" — used to decide whether top_review_text
@@ -67,7 +85,8 @@ function englishExcerpt(r: import("@/lib/types").Course): string | null {
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> }
 ): Promise<Metadata> {
-  const { id } = await params;
+  const { id: segment } = await params;
+  const id = resolveCourseId(segment);
   const db = await loadMasterDb();
   const r = getRestaurantById(db.restaurants, id);
   if (!r) return { title: "Course not found" };
@@ -88,7 +107,9 @@ export async function generateMetadata(
   return {
     title: `${r.name} — Reviews & Trust Score`,
     description,
-    alternates: { canonical: `/course/${id}` },
+    alternates: hasKoPage(r)
+      ? { canonical: coursePath(id), languages: { "en-US": coursePath(id), "ko-KR": koCoursePath(id), "x-default": coursePath(id) } }
+      : { canonical: coursePath(id) },
     robots: indexable ? undefined : { index: false, follow: true },
     openGraph: {
       title: `${r.name} - Thailand Golf Guide`,
@@ -101,7 +122,8 @@ export async function generateMetadata(
 export default async function CoursePage(
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await params;
+  const { id: segment } = await params;
+  const id = resolveCourseId(segment);
   const db = await loadMasterDb();
   const r = getRestaurantById(db.restaurants, id);
   if (!r) notFound();
@@ -207,7 +229,7 @@ export default async function CoursePage(
       <nav className="text-sm text-[var(--muted)] mb-4">
         <a href="/" className="hover:text-[var(--fg)]">Home</a>
         <span className="mx-2">›</span>
-        <a href={`/city/${r.city}`} className="hover:text-[var(--fg)]">{r.city_label}</a>
+        <a href={`/city/${cityPageOf(r).slug}`} className="hover:text-[var(--fg)]">{cityPageOf(r).label}</a>
         {r.district && (
           <>
             <span className="mx-2">›</span>
@@ -262,6 +284,11 @@ export default async function CoursePage(
                 </span>
               )}
               {r.price_symbol && <span className="text-[var(--muted)]">· {r.price_symbol}</span>}
+              {hasKoPage(r) && (
+                <a href={koCoursePath(r.id)} hrefLang="ko" lang="ko" className="text-emerald-700 hover:underline">
+                  · 한국어 그린피 보기
+                </a>
+              )}
             </p>
           </div>
           <div className="text-right">
@@ -646,7 +673,7 @@ export default async function CoursePage(
               Manage <span className="font-medium">{r.name}</span>? Claim this listing — free correction + featured options.
             </div>
             <a
-              href={`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL || "umma@xx.gg"}?subject=${encodeURIComponent(`Claim listing: ${r.name} (${r.id})`)}&body=${encodeURIComponent(`Hi — I represent ${r.name} and would like to claim our listing on Thailand Golf Guide.\n\nCourse URL: https://thailandgolfguide.com/course/${r.id}\nMy role:\nPhone:\n\nPlease let me know next steps.`)}`}
+              href={`mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL || "umma@xx.gg"}?subject=${encodeURIComponent(`Claim listing: ${r.name} (${r.id})`)}&body=${encodeURIComponent(`Hi — I represent ${r.name} and would like to claim our listing on Thailand Golf Guide.\n\nCourse URL: https://thailandgolfguide.com${coursePath(r.id)}\nMy role:\nPhone:\n\nPlease let me know next steps.`)}`}
               className="block text-center w-full bg-emerald-700 text-white text-xs font-bold py-2 px-3 rounded-md hover:bg-emerald-800 transition"
             >
               Claim this listing →
@@ -695,7 +722,7 @@ export default async function CoursePage(
               </h3>
               <div className="space-y-2">
                 {similar.map((s) => (
-                  <a key={s.id} href={`/course/${s.id}`} className="block group">
+                  <a key={s.id} href={`${coursePath(s.id)}`} className="block group">
                     <div className="font-medium text-sm group-hover:text-[var(--accent)] truncate transition">
                       {s.name}
                     </div>
@@ -768,9 +795,9 @@ export default async function CoursePage(
       <CourseVideosJsonLd r={r} />
       <BreadcrumbJsonLd items={[
         { name: "Home", url: "/" },
-        { name: r.city_label, url: `/city/${r.city}` },
+        { name: cityPageOf(r).label, url: `/city/${cityPageOf(r).slug}` },
         ...(districtPublished ? [{ name: r.district!, url: `/d/${districtSlug}` }] : []),
-        { name: r.name, url: `/course/${r.id}` },
+        { name: r.name, url: `${coursePath(r.id)}` },
       ]} />
       <FaqJsonLd faqs={[
         {

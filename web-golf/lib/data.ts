@@ -131,6 +131,17 @@ export function filterByCityOrAlias(courses: Course[], slug: string): Course[] {
   return courses.filter((c) => c.city === slug && !claimedByDestination(c));
 }
 
+/**
+ * The /city page a course is listed on. A destination alias (hua_hin, pattaya,
+ * koh_samui, hat_yai) takes the course away from its province page, and a
+ * province it empties is not published — linking `/city/${c.city}` sent 51
+ * pages to /city/prachuap_khiri_khan and /city/songkhla 404s (2026-12-01).
+ */
+export function cityPageOf(c: Course): { slug: string; label: string } {
+  const dest = claimedByDestination(c);
+  return dest ? { slug: dest.slug, label: dest.label } : { slug: c.city, label: c.city_label };
+}
+
 export function topByTrust(courses: Course[], n: number): Course[] {
   return [...courses].sort((a, b) => b.trust_score - a.trust_score).slice(0, n);
 }

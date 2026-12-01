@@ -5,6 +5,7 @@ import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { TravelStackAffiliate } from "@/components/TravelStackAffiliate";
 import { sortWithSponsored } from "@/lib/sponsored";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 export const dynamic = "force-static";
 
@@ -194,7 +195,7 @@ export default async function KoBestKoreanFriendlyPage() {
       <FaqJsonLd faqs={faqs} />
       <ItemListJsonLd
         name="한국어 캐디 있는 태국 골프장"
-        items={filtered.slice(0, 30).map((r) => ({ name: r.name, url: `/course/${r.id}` }))}
+        items={filtered.slice(0, 30).map((r) => ({ name: r.name, url: `${coursePath(r.id)}` }))}
       />
       <script
         type="application/ld+json"

@@ -6,6 +6,7 @@ import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { BEST_FOR, findBestFor } from "@/lib/bestFor";
 import { sortWithSponsored } from "@/lib/sponsored";
 import type { Metadata } from "next";
+import { coursePath } from "@/lib/courseSlug";
 
 export const revalidate = 604800; // 7 days — course data refreshes weekly
 
@@ -112,7 +113,7 @@ export default async function BestForPage(
       ]} />
       <ItemListJsonLd
         name={cfg.title}
-        items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `/course/${r.id}` }))}
+        items={filtered.slice(0, 20).map((r) => ({ name: r.name, url: `${coursePath(r.id)}` }))}
       />
     </div>
   );
