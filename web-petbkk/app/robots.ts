@@ -13,11 +13,10 @@ export default function robots(): MetadataRoute.Robots {
       // already disallows /api/.
       disallow: '/api/',
     },
-    sitemap: [
-      'https://www.thailandpethub.com/sitemap.xml',
-      // The moved clinic URLs, so Google revisits them and sees the 308 — see
-      // app/sitemap-legacy.xml/route.ts for why, and for when to remove it.
-      'https://www.thailandpethub.com/sitemap-legacy.xml',
-    ],
+    // sitemap-legacy.xml (187 moved clinic URLs, all 308) is no longer listed
+    // here: 2026-11-30 owner decision after GSC showed all 187 as redirects.
+    // The file and the redirects stay; removing its GSC submission is the
+    // owner's job.
+    sitemap: ['https://www.thailandpethub.com/sitemap.xml'],
   }
 }
