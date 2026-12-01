@@ -96,13 +96,13 @@ export default async function HomePage() {
     Promise.all(NICHES.map(async (n) => {
       const { qualifyingNichePlaces } = await import("@/lib/niches");
       const nd = await loadNicheDb(n.slug as NicheSlug);
-      // 50 (not 8) so the homepage search index below has real coverage per
-      // niche — SurpriseMe also draws from this same pool, which just means
-      // a bit more variety there too.
       // qualifying (not top) NichePlaces: every entry here becomes a link or a
       // search hit pointing at /activities/{niche}/{slug}, and only the
       // qualifying set actually has a page generated for it.
-      return { slug: n.slug, label: n.label, icon: n.icon, top: qualifyingNichePlaces(n.slug, nd.places).slice(0, 50) };
+      // 10 per niche: this pool only feeds SurpriseMe now, and every entry is
+      // serialised into the page's RSC payload. At 50 it was 88 KB of the
+      // homepage for a button that shows one venue at a time.
+      return { slug: n.slug, label: n.label, icon: n.icon, top: qualifyingNichePlaces(n.slug, nd.places).slice(0, 10) };
     })),
   ]);
   const top = sortWithSponsored(topByTrust(db.restaurants, 50));
@@ -658,11 +658,26 @@ export default async function HomePage() {
 
           <AffiliateInline />
 
-          <div className="grid gap-3 mt-3">
-            {top.slice(10).map((r, i) => (
-              <RestaurantCard key={r.id} r={r} rank={i + 11} slugMap={slugMap} />
-            ))}
-          </div>
+          {/* 11-50 as plain links, not cards. Forty full cards were 224 KB of
+              HTML plus the same again in the RSC payload — half the homepage —
+              and the links (what crawlers and readers need) survive as-is. */}
+          {top.length > 10 && (
+            <ol start={11} className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2 text-sm list-decimal list-inside">
+              {top.slice(10).map((r) => (
+                <li key={r.id} className="truncate">
+                  <a
+                    href={restaurantUrl(slugMap[r.id] ?? { city: r.city, district: r.district || "other", slug: r.id })}
+                    className="hover:underline"
+                  >
+                    {r.name}
+                  </a>{" "}
+                  <span className="text-[var(--muted)]">
+                    · {r.trust_score} · {r.district || r.city_label}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
         </section>
 
         <section className="mt-12">
