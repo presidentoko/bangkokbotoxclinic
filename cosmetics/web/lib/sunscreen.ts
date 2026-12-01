@@ -12,7 +12,13 @@ const OILY_ACNE = /acne|oil|matte|dry\s*touch|blemish|sebum|pore|สิว/i;
 export type Sunscreen = {
   p: Product;
   spf: number;
+  /** As printed: "SPF50+" keeps the plus. */
+  spfLabel: string;
   pa: string | null;
+  /** Name never says sunscreen/sun/UV — a moisturiser or lotion that carries an SPF. */
+  skincareWithSpf: boolean;
+  /** Same product in another size (e.g. 40ml + 7ml sachet) shares this key. */
+  key: string;
   score: number;
   ml: number | null;
   oilyAcne: boolean;
@@ -30,6 +36,32 @@ export function badgeScore(p: Product): number {
 export function parseSpf(name: string): number | null {
   const m = /spf\s*(\d{2})/i.exec(name);
   return m ? parseInt(m[1], 10) : null;
+}
+
+export function parseSpfLabel(name: string): string | null {
+  const m = /spf\s*(\d{2})\s*(\+)?/i.exec(name);
+  return m ? `SPF${m[1]}${m[2] ?? ""}` : null;
+}
+
+const SUN_WORD = /sunscreen|\bsun\b|\buv[ab]?\b|water fresh|กันแดด|anthelios|sunplay|sunlution/i;
+
+/** Brand + name with sizes, pack counts and "sachet" removed. */
+export function productKey(p: Product): string {
+  const base = p.name
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/\(.*?\)/g, " ")
+    .replace(/\b\d+(\.\d+)?\s*(ml|g|pcs)\b/gi, " ")
+    .replace(/\bsachet\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+  return `${p.brand.toLowerCase()}|${base}`;
+}
+
+/** Keeps the first (best-ranked) size of each product. */
+export function onePerProduct(list: Sunscreen[]): Sunscreen[] {
+  const seen = new Set<string>();
+  return list.filter((s) => (seen.has(s.key) ? false : (seen.add(s.key), true)));
 }
 
 export function parsePa(name: string): string | null {
@@ -60,7 +92,10 @@ export function faceSunscreens(): Sunscreen[] {
       return {
         p,
         spf: parseSpf(p.name)!,
+        spfLabel: parseSpfLabel(p.name)!,
         pa: parsePa(p.name),
+        skincareWithSpf: !SUN_WORD.test(p.name),
+        key: productKey(p),
         score: badgeScore(p),
         ml: parseVolumeMl(p.volume) ?? parseVolumeMl(p.name),
         oilyAcne: OILY_ACNE.test(p.name) || seeds.includes("acne") || seeds.includes("oilcontrol"),

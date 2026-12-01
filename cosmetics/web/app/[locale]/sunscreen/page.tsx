@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { STATIC_LOCALES, localeAlternates, localeOgImage, type Locale } from "@/lib/i18n";
 import { productSlug, generatedAt } from "@/lib/data";
-import { faceSunscreens, type Sunscreen } from "@/lib/sunscreen";
+import { faceSunscreens, onePerProduct, type Sunscreen } from "@/lib/sunscreen";
 import { baht, scoreColor } from "@/lib/format";
 import { JsonLd } from "@/components/JsonLd";
 import { faqLd, breadcrumbLd, itemListLd } from "@/lib/schema";
@@ -50,6 +50,9 @@ export async function generateMetadata({
 
 function Row({ s, idx, locale }: { s: Sunscreen; idx: number; locale: Locale }) {
   const p = s.p;
+  const isTh = locale === "th";
+  const perMl = s.ml ? p.price_thb / s.ml : null;
+  const perMlText = perMl ? `฿${perMl < 10 ? perMl.toFixed(1) : Math.round(perMl)}/${isTh ? "มล." : "ml"}` : null;
   return (
     <Link
       href={`/${locale}/product/${productSlug(p)}`}
@@ -61,16 +64,25 @@ function Row({ s, idx, locale }: { s: Sunscreen; idx: number; locale: Locale }) 
         <p className="text-sm font-semibold text-[#2b2222] leading-snug group-hover:text-rose-600 transition-colors line-clamp-2">
           {p.name}
         </p>
+        {s.skincareWithSpf && (
+          <p className="text-[11px] text-amber-700 mt-0.5">
+            {isTh ? "ครีม/โลชั่นบำรุงที่มี SPF (ไม่ใช่กันแดดโดยเฉพาะ)" : "Moisturiser/lotion with SPF (not a dedicated sunscreen)"}
+          </p>
+        )}
         <p className="sm:hidden text-xs text-neutral-500 mt-0.5">
-          SPF{s.spf}
+          {s.spfLabel}
           {s.pa ? ` ${s.pa}` : ""} · {baht(p.price_thb)}
+          {perMlText ? ` (${perMlText})` : ""}
         </p>
       </div>
       <span className="hidden sm:block text-xs text-neutral-600 text-center">
-        SPF{s.spf}
+        {s.spfLabel}
         {s.pa ? <><br />{s.pa}</> : null}
       </span>
-      <span className="hidden sm:block text-sm text-neutral-600 text-center">{baht(p.price_thb)}</span>
+      <span className="hidden sm:block text-sm text-neutral-600 text-center">
+        {baht(p.price_thb)}
+        {perMlText ? <><br /><span className="text-[11px] text-neutral-400">{perMlText}</span></> : null}
+      </span>
       <span className={`text-sm font-bold text-center ${scoreColor(s.score)}`}>{s.score}</span>
     </Link>
   );
@@ -107,10 +119,11 @@ export default async function SunscreenPage({ params }: { params: Promise<{ loca
 
   const all = faceSunscreens();
   if (all.length === 0) notFound();
-  const top = all.slice(0, 30);
-  const oily = all.filter((s) => s.oilyAcne).slice(0, 10);
+  const unique = onePerProduct(all);
+  const top = unique.slice(0, 30);
+  const oily = unique.filter((s) => s.oilyAcne).slice(0, 10);
   const sachet = all.filter((s) => s.ml != null && s.ml <= 10 && s.p.price_thb <= 100).slice(0, 10);
-  const under300 = all.filter((s) => s.p.price_thb <= 300).slice(0, 10);
+  const under300 = unique.filter((s) => s.p.price_thb <= 300).slice(0, 10);
   const best = all[0];
   const date = dataDate(isTh);
   const url = `${BASE}/${locale}/sunscreen`;

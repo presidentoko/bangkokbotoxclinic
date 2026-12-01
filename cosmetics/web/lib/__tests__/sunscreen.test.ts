@@ -27,3 +27,23 @@ describe("sunscreen selection", () => {
     expect(noSpf.some(isFaceSunscreen)).toBe(false);
   });
 });
+
+import { onePerProduct, parseSpfLabel } from "../sunscreen";
+describe("sunscreen display", () => {
+  it("keeps the plus in SPF50+", () => {
+    expect(parseSpfLabel("X SPF50+ PA++++")).toBe("SPF50+");
+    expect(parseSpfLabel("X SPF 30 PA+++")).toBe("SPF30");
+  });
+  it("lists each product once across sizes", () => {
+    const u = onePerProduct(faceSunscreens());
+    const srichandAcne = u.filter((s) => /Srichand Sunlution Acne Care/i.test(s.p.name));
+    expect(srichandAcne.length).toBe(1);
+    expect(new Set(u.map((s) => s.key)).size).toBe(u.length);
+  });
+  it("flags moisturisers that merely carry an SPF", () => {
+    const cerave = faceSunscreens().find((s) => /CeraVe Facial Moisturising Lotion/i.test(s.p.name));
+    expect(cerave?.skincareWithSpf).toBe(true);
+    const sri = faceSunscreens().find((s) => /Srichand Sunlution/i.test(s.p.name));
+    expect(sri?.skincareWithSpf).toBe(false);
+  });
+});
