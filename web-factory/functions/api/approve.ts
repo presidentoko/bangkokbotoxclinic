@@ -136,8 +136,25 @@ export const onRequestPost: PagesFunction<ListingEnv> = async (context) => {
   await keepPhotos(env.LISTINGS!, id);
   await env.LISTINGS!.put(`live:${id}`, JSON.stringify(rec));
   await env.LISTINGS!.delete(`pending:${id}`);
+  // 승인한 공급사에게 배지를 부탁하는 메시지를 바로 복사해 보낼 수 있게 한다.
+  // 2026-12-01 GSC 진단: 사이트에 부족한 건 외부 링크다. 등재해 준 회사가 자기 홈페이지에
+  // 링크를 다는 게 가장 자연스러운 첫 링크다 (components/EmbedBadgeCTA.tsx 와 같은 배지).
+  const pageUrl = `${site}/supplier/${id}`;
+  const snippet = `<a href="${pageUrl}" target="_blank" rel="noopener"><img src="${site}/badge/listed.svg" width="220" height="64" alt="Listed on Thai Supply Hub" /></a>`;
+  const ask = [
+    `สวัสดีครับ หน้าบริษัทของคุณเปิดแล้ว: ${pageUrl}`,
+    `ถ้าสะดวก ช่วยติดป้ายนี้บนเว็บไซต์ของบริษัท เพื่อให้ผู้ซื้อต่างประเทศมั่นใจและหาคุณเจอได้ง่ายขึ้น:`,
+    snippet,
+    ``,
+    `Your company page is live: ${pageUrl}`,
+    `If you can, please add this badge to your website so overseas buyers can find and trust your listing:`,
+    snippet,
+  ].join("\n");
   return html(confirmPage("Published", `
     <h1>Published</h1>
     <p><a class="btn p" href="/supplier/${esc(id)}">Open /supplier/${esc(id)}</a></p>
-    <p class="note">It is live now. The next regular site build also adds it to the category and city lists.</p>`));
+    <p class="note">It is live now. The next regular site build also adds it to the category and city lists.</p>
+    <h2 style="margin-top:24px;font-size:16px">Send this to the supplier (LINE or email)</h2>
+    <p class="note">Contact: ${esc(rec._contact?.name || "")} ${esc(rec._contact?.email || "")} · ${esc(rec.phone || "")}${rec.line_id ? ` · LINE ${esc(rec.line_id)}` : ""}</p>
+    <textarea readonly onclick="this.select()" style="width:100%;height:220px;font:13px/1.5 monospace;padding:8px">${esc(ask)}</textarea>`));
 };

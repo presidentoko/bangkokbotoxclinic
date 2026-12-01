@@ -1,3 +1,4 @@
+import hub from "@/lib/dataHub.json";
 import { loadMasterDb, topByTrust } from "@/lib/data";
 import { districtsForBuild } from "@/lib/districts";
 import { CATEGORY_ICONS } from "@/lib/types";
@@ -232,6 +233,28 @@ export default async function HomePage() {
               Compare suppliers →
             </span>
           </a>
+        </section>
+
+        {/* 2026-12-01: 인용용 통계(/data)로 가는 홈 링크. 숫자는 lib/dataHub.json. */}
+        <section className="mb-12 rounded-2xl border border-[var(--border)] bg-white p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+            <h2 className="text-xl font-bold tracking-tight">Thailand supplier data</h2>
+            <a href="/data" className="text-sm font-semibold underline">All statistics and CSV downloads →</a>
+          </div>
+          <div className="grid sm:grid-cols-3 gap-4">
+            <a href="/data#contact" className="block rounded-xl bg-[var(--gold-bg)]/40 p-4 hover:bg-[var(--gold-bg)]">
+              <div className="text-3xl font-bold tabular-nums">{hub.contact_overall.website}%</div>
+              <div className="text-sm text-[var(--muted)] mt-1">of Thai B2B suppliers list a website. Only {hub.contact_overall.email}% publish an email.</div>
+            </a>
+            <a href="/data#dead-websites" className="block rounded-xl bg-[var(--gold-bg)]/40 p-4 hover:bg-[var(--gold-bg)]">
+              <div className="text-3xl font-bold tabular-nums">{hub.website.dead_pct}%</div>
+              <div className="text-sm text-[var(--muted)] mt-1">of supplier-owned websites we tested were dead.</div>
+            </a>
+            <a href="/data#capital" className="block rounded-xl bg-[var(--gold-bg)]/40 p-4 hover:bg-[var(--gold-bg)]">
+              <div className="text-3xl font-bold tabular-nums">THB {hub.capital[0].median_m}M</div>
+              <div className="text-sm text-[var(--muted)] mt-1">median registered capital in {hub.capital[0].name}, the highest of any province.</div>
+            </a>
+          </div>
         </section>
 
         {/* MANIFESTO */}

@@ -10,6 +10,7 @@ import { findPost } from "@/lib/posts";
 import { ShareButton } from "@/components/ShareButton";
 import { SupplierAlertSignup } from "@/components/SupplierAlertSignup";
 import { EstateComparison } from "@/components/EstateComparison";
+import { DataFacts } from "@/components/DataFacts";
 import type { Metadata } from "next";
 
 const CRITERION_TO_POST: Record<string, string> = {
@@ -97,6 +98,7 @@ export default async function BestForPage(
         {filtered.length} suppliers matched. Refreshed continuously from public Google reviews.
       </p>
 
+      {criterion === "industrial-estates" && <DataFacts topic="industrial-estates" />}
       {criterion === "industrial-estates" && <EstateComparison db={db} />}
 
       {criterion === "industrial-estates" && filtered.length > 0 && (

@@ -109,6 +109,8 @@ export function lineHref(id: string): string {
 // KV 값 하나에 사진 하나 (photo:<id>:<n>). 폼이 브라우저에서 1600px JPEG 로 줄여 보내므로
 // 보통 200~500KB. 대기 중엔 60일 TTL, 승인 때 TTL 없이 다시 쓴다(approve.ts).
 export const MAX_PHOTOS = 6;
+// 무료 등재 신청의 최소 사진 수 (2026-12-01). 폼(components/FreeListingForm.tsx)과 같은 값.
+export const MIN_PHOTOS = 2;
 export const MAX_PHOTO_BYTES = 1_500_000;
 export const photoKey = (id: string, n: number) => `photo:${id}:${n}`;
 export const photoPath = (id: string, n: number) => `/api/listing-photo?id=${encodeURIComponent(id)}&n=${n}`;

@@ -18,6 +18,7 @@ import { PROVINCE_TH } from "@/lib/thaiNames";
 
 const ENDPOINT = "/api/inquiry";
 const MAX_PHOTOS = 6;
+export const MIN_PHOTOS = 2;
 const MAX_SIDE = 1600;
 
 type L = "en" | "th";
@@ -63,7 +64,7 @@ const T = {
   en: {
     title: "Request a free listing", sub: "ลงรายชื่อฟรี",
     intro: "For Thai manufacturers, exporters, warehouses and logistics providers. No charge, now or later. The more you fill in, the better your page looks to buyers — but only the starred fields are required.",
-    s1: "Company", s2: "What you make", s3: "Photos", s4: "Contact",
+    s1: "Company", s2: "What you make", s3: "Photos (required)", s4: "Contact",
     company: "Company name, as registered", dbd: "DBD registration number", dbdHint: "13 digits. Optional — needed for the Verified badge.",
     province: "Province", provincePh: "Select province…", address: "District, industrial estate or address", year: "Year established", employees: "Employees", select: "Select…",
     btype: "Business type", industry: "Industry", industryHint: "Pick all that apply.",
@@ -72,6 +73,7 @@ const T = {
     certs: "Certifications", certOther: "Other certifications", exports: "Export markets", exportOther: "Other markets",
     photosHint: "Factory, production line, products, packaging. Up to 6. The first photo is your cover. Large phone photos are fine — we shrink them before upload.",
     addPhotos: "Add photos", cover: "Cover", remove: "Remove", photoErr: "Could not read one file. Please use JPG or PNG.",
+    photosMin: "At least 2 photos required.", photosNeed: "Please add at least 2 photos: your factory or office, and your products. Buyers skip listings without photos.",
     phone: "Phone for buyers", line: "LINE ID", website: "Website", name: "Your name", email: "Your email",
     privacy: "Phone, LINE and website appear on your page. Your email stays private — we use it only to contact you about this listing.",
     done: "complete", submit: "Submit for free listing", sending: "Uploading…",
@@ -82,7 +84,7 @@ const T = {
   th: {
     title: "ขอลงรายชื่อฟรี", sub: "Request a free listing",
     intro: "สำหรับโรงงาน ผู้ส่งออก คลังสินค้า และโลจิสติกส์ในไทย ไม่มีค่าใช้จ่ายทั้งตอนนี้และในอนาคต ยิ่งกรอกครบ หน้าบริษัทของคุณยิ่งดูน่าเชื่อถือสำหรับผู้ซื้อ แต่ช่องที่ต้องกรอกมีเฉพาะที่มีเครื่องหมาย *",
-    s1: "ข้อมูลบริษัท", s2: "สินค้าและการผลิต", s3: "รูปภาพ", s4: "ช่องทางติดต่อ",
+    s1: "ข้อมูลบริษัท", s2: "สินค้าและการผลิต", s3: "รูปภาพ (จำเป็น)", s4: "ช่องทางติดต่อ",
     company: "ชื่อบริษัทตามที่จดทะเบียน", dbd: "เลขทะเบียนนิติบุคคล (DBD)", dbdHint: "13 หลัก ไม่บังคับ — ใช้สำหรับป้าย Verified",
     province: "จังหวัด", provincePh: "เลือกจังหวัด…", address: "อำเภอ นิคมอุตสาหกรรม หรือที่อยู่", year: "ปีที่ก่อตั้ง", employees: "จำนวนพนักงาน", select: "เลือก…",
     btype: "ประเภทธุรกิจ", industry: "อุตสาหกรรม", industryHint: "เลือกได้หลายข้อ",
@@ -91,6 +93,7 @@ const T = {
     certs: "มาตรฐาน / ใบรับรอง", certOther: "ใบรับรองอื่น ๆ", exports: "ตลาดส่งออก", exportOther: "ตลาดอื่น ๆ",
     photosHint: "โรงงาน ไลน์การผลิต สินค้า บรรจุภัณฑ์ ได้สูงสุด 6 รูป รูปแรกจะเป็นภาพหน้าปก รูปจากมือถือขนาดใหญ่ใช้ได้ ระบบจะย่อให้ก่อนอัปโหลด",
     addPhotos: "เพิ่มรูปภาพ", cover: "หน้าปก", remove: "ลบ", photoErr: "อ่านไฟล์ไม่ได้ 1 ไฟล์ กรุณาใช้ JPG หรือ PNG",
+    photosMin: "ต้องมีรูปอย่างน้อย 2 รูป", photosNeed: "กรุณาเพิ่มรูปอย่างน้อย 2 รูป: โรงงานหรือสำนักงาน และสินค้าของคุณ ผู้ซื้อมักข้ามบริษัทที่ไม่มีรูป",
     phone: "เบอร์โทรสำหรับผู้ซื้อ", line: "LINE ID", website: "เว็บไซต์", name: "ชื่อผู้ติดต่อ", email: "อีเมลของคุณ",
     privacy: "เบอร์โทร LINE และเว็บไซต์จะแสดงบนหน้าบริษัท อีเมลจะไม่ถูกเผยแพร่ ใช้ติดต่อคุณเรื่องการลงรายชื่อเท่านั้น",
     done: "ครบแล้ว", submit: "ส่งข้อมูลลงรายชื่อฟรี", sending: "กำลังอัปโหลด…",
@@ -133,6 +136,8 @@ export function FreeListingForm({ locale = "en" }: { locale?: L }) {
   const [trap, setTrap] = useState("");
   const [pics, setPics] = useState<Pic[]>([]);
   const [picErr, setPicErr] = useState(false);
+  const [photoShort, setPhotoShort] = useState(false);
+  const photoRef = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState(false);
   const [filled, setFilled] = useState<Record<string, boolean>>({});
   const fileRef = useRef<HTMLInputElement>(null);
@@ -141,8 +146,8 @@ export function FreeListingForm({ locale = "en" }: { locale?: L }) {
   // 완성도 막대 — 필수 말고도 페이지를 좋게 만드는 칸을 센다.
   const TRACK = ["company", "province", "business_type", "industry", "products", "oem_odm", "moq", "cert", "export", "phone", "line_id", "website", "name", "email"];
   const pct = useMemo(() => {
-    const n = TRACK.filter((k) => filled[k]).length + (pics.length ? 2 : 0);
-    return Math.round((n / (TRACK.length + 2)) * 100);
+    const n = TRACK.filter((k) => filled[k]).length + Math.min(pics.length, MIN_PHOTOS);
+    return Math.round((n / (TRACK.length + MIN_PHOTOS)) * 100);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filled, pics.length]);
 
@@ -181,6 +186,13 @@ export function FreeListingForm({ locale = "en" }: { locale?: L }) {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // 사진 최소 MIN_PHOTOS 장 필수 (2026-12-01 사용자 결정 — 사진 0장 신청이 계속 왔다).
+    // 서버(functions/api/inquiry.ts)도 같은 수로 막는다.
+    if (pics.length < MIN_PHOTOS) {
+      setPhotoShort(true);
+      photoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     const form = e.currentTarget;
     const fd = new FormData(form);
     fd.delete("photo_picker");
@@ -191,27 +203,31 @@ export function FreeListingForm({ locale = "en" }: { locale?: L }) {
     pics.forEach((p, i) => fd.append("photos", p.blob, `photo-${i + 1}.jpg`));
 
     // 텔레그램 알림용 요약. 서버는 name·email·message 를 필수로 본다.
+    // 빈 칸은 줄째로 뺀다 — "-" 가 줄줄이 찍혀 읽기 어렵다는 지적 (2026-12-01).
     const g = (k: string) => fd.getAll(k).map(String).filter((v) => v.trim()).join(", ");
+    const pair = (...kv: [string, string][]) => kv.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(" · ");
     fd.set("message", [
       `Free listing request`,
       `Company: ${g("company")}`,
-      `DBD no: ${g("dbd_reg_no") || "not provided"}`,
+      pair(["DBD no", g("dbd_reg_no")]),
       `Province: ${g("province")}${g("address") ? ` — ${g("address")}` : ""}`,
-      `Type: ${g("business_type") || "-"} · Industry: ${g("industry") || "-"}`,
+      pair(["Type", g("business_type")], ["Industry", g("industry")]),
       `Makes: ${g("products")}`,
-      `OEM/ODM: ${g("oem_odm") || "-"} · MOQ: ${g("moq") || "-"} · Capacity: ${g("capacity") || "-"}`,
-      `Certs: ${[g("cert"), g("cert_other")].filter(Boolean).join(", ") || "-"}`,
-      `Exports: ${[g("export"), g("export_other")].filter(Boolean).join(", ") || "-"}`,
-      `Est.: ${g("year_established") || "-"} · Staff: ${g("employees") || "-"}`,
-      `Phone: ${g("phone")} · LINE: ${g("line_id") || "-"} · Web: ${g("website") || "-"}`,
-      `Photos: ${pics.length}`,
-    ].join("\n"));
+      pair(["OEM/ODM", g("oem_odm")], ["MOQ", g("moq")], ["Capacity", g("capacity")]),
+      pair(["Certs", [g("cert"), g("cert_other")].filter(Boolean).join(", ")]),
+      pair(["Exports", [g("export"), g("export_other")].filter(Boolean).join(", ")]),
+      pair(["Est.", g("year_established")], ["Staff", g("employees")]),
+      pair(["Phone", g("phone")], ["LINE", g("line_id")], ["Web", g("website")]),
+    ].filter(Boolean).join("\n"));
 
     setStatus("submitting");
     setErrorMsg("");
     try {
       const res = await fetch(ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: fd });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        const body = await res.json().catch(() => null) as { error?: string } | null;
+        throw new Error(body?.error || `HTTP ${res.status}`);
+      }
       setStatus("success");
       pics.forEach((p) => URL.revokeObjectURL(p.url));
       setPics([]);
@@ -295,8 +311,11 @@ export function FreeListingForm({ locale = "en" }: { locale?: L }) {
 
         {/* 3. 사진 */}
         <Section n={3} title={t.s3} alt={T[other].s3}>
-          <p className="text-sm text-[var(--muted)] -mt-1 mb-3">{t.photosHint}</p>
+          <p className="text-sm text-[var(--muted)] -mt-1 mb-3">
+            <strong className="text-[var(--fg)]">{t.photosMin}</strong> {t.photosHint}
+          </p>
           <div
+            ref={photoRef}
             onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
             onDragLeave={() => setDrag(false)}
             onDrop={(e) => { e.preventDefault(); setDrag(false); addFiles(e.dataTransfer.files); }}
@@ -329,6 +348,9 @@ export function FreeListingForm({ locale = "en" }: { locale?: L }) {
           <input ref={fileRef} name="photo_picker" type="file" accept="image/*" multiple className="hidden"
                  onChange={(e) => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }} />
           {picErr && <p className="mt-2 text-sm text-amber-700">{t.photoErr}</p>}
+          {photoShort && pics.length < MIN_PHOTOS && (
+            <p role="alert" className="mt-2 rounded-lg bg-red-50 border border-red-200 p-3 text-sm font-semibold text-red-800">{t.photosNeed}</p>
+          )}
         </Section>
 
         {/* 4. 연락처 */}

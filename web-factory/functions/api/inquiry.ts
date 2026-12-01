@@ -7,7 +7,7 @@
 // 리터럴 폴백은 아래 "미설정이면 503" 가드까지 죽여서, 환경변수가 빠진 배포도
 // 조용히 성공한 것처럼 보이게 만든다. 값은 Cloudflare Pages 환경변수에만 둔다.
 import {
-  guessCategories, MAX_PHOTO_BYTES, MAX_PHOTOS, photoKey, photoPath, provinceSlug, safeUrl,
+  guessCategories, MAX_PHOTO_BYTES, MAX_PHOTOS, MIN_PHOTOS, photoKey, photoPath, provinceSlug, safeUrl,
   signAction, slugify, sniffImage,
   type ListingRecord,
 } from "../_lib/listings";
@@ -32,7 +32,7 @@ interface Env {
 // 텔레그램에 달 승인·거절 링크를 돌려준다. 폼이 아니거나 필수값이 비면 null.
 async function queueFreeListing(
   env: Env, fd: FormData, origin: string,
-): Promise<{ approve: string; reject: string; id: string; photos: number } | null> {
+): Promise<{ approve: string; reject: string; id: string; photos: number; files: Uint8Array[] } | null> {
   if (!env.LISTINGS || !env.APPROVE_SECRET) return null;
   if (String(fd.get("_subject") ?? "") !== "Free listing request — supplier") return null;
 
@@ -51,6 +51,7 @@ async function queueFreeListing(
   // 사진: 매직바이트가 jpeg/png/webp 이고 크기 제한 안인 것만, 순서대로 최대 6장.
   // 잘못된 파일은 조용히 건너뛴다 (신청 자체는 받는다).
   const photos: string[] = [];
+  const files: Uint8Array[] = [];
   const pending60d = { expirationTtl: 60 * 60 * 24 * 60 };
   for (const v of fd.getAll("photos").slice(0, MAX_PHOTOS)) {
     if (typeof v === "string" || v.size === 0 || v.size > MAX_PHOTO_BYTES) continue;
@@ -60,6 +61,7 @@ async function queueFreeListing(
     const n = photos.length;
     await env.LISTINGS.put(photoKey(id, n), buf, { ...pending60d, metadata: { type } });
     photos.push(photoPath(id, n));
+    files.push(buf);
   }
 
   const chosenCats = listOf(fd, "industry", 8).filter((c) => ALLOWED_CATS.has(c));
@@ -98,7 +100,7 @@ async function queueFreeListing(
 
   const link = async (a: "approve" | "reject") =>
     `${origin}/api/approve?id=${encodeURIComponent(id)}&a=${a}&sig=${await signAction(env.APPROVE_SECRET!, id, a)}`;
-  return { approve: await link("approve"), reject: await link("reject"), id, photos: photos.length };
+  return { approve: await link("approve"), reject: await link("reject"), id, photos: photos.length, files };
 }
 
 // 텔레그램은 메시지 4096자 제한. 필드별로 미리 자른다 (초과 시 sendMessage 가 400).
@@ -168,6 +170,19 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     return json({ ok: false, error: "Invalid email address" }, 400);
   }
 
+  // 무료 등재는 사진 MIN_PHOTOS 장 이상 필수 (2026-12-01). 폼이 먼저 막지만,
+  // 캐시된 옛 폼이나 깨진 파일만 올린 경우를 여기서 한 번 더 막는다.
+  if (String(fd.get("_subject") ?? "") === "Free listing request — supplier") {
+    let ok = 0;
+    for (const v of fd.getAll("photos").slice(0, MAX_PHOTOS)) {
+      if (typeof v !== "string" && v.size > 0 && v.size <= MAX_PHOTO_BYTES
+          && sniffImage(new Uint8Array(await v.slice(0, 16).arrayBuffer()))) ok++;
+    }
+    if (ok < MIN_PHOTOS) {
+      return json({ ok: false, error: `Please add at least ${MIN_PHOTOS} photos (JPG or PNG)` }, 400);
+    }
+  }
+
   let queued: Awaited<ReturnType<typeof queueFreeListing>> = null;
   try {
     queued = await queueFreeListing(context.env, fd, site);
@@ -220,6 +235,24 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   if (!res.ok) {
     const err = await res.text().catch(() => "Unknown");
     return json({ ok: false, error: err }, 500);
+  }
+
+  // 사진을 텔레그램에도 앨범으로 보낸다 — 승인 페이지를 열기 전에 채팅에서 바로 보이게.
+  // 실패해도 신청은 이미 저장됐으니 결과에 영향을 주지 않는다.
+  if (queued?.files.length) {
+    try {
+      const album = new FormData();
+      album.set("chat_id", chatId);
+      album.set("media", JSON.stringify(queued.files.map((_, i) => ({
+        type: "photo", media: `attach://p${i}`,
+        ...(i === 0 ? { caption: `📷 ${company || queued.id}` } : {}),
+      }))));
+      queued.files.forEach((b, i) => album.set(`p${i}`, new Blob([b]), `p${i}.jpg`));
+      const r = await fetch(`https://api.telegram.org/bot${botToken}/sendMediaGroup`, { method: "POST", body: album });
+      if (!r.ok) console.error("sendMediaGroup", r.status, await r.text().catch(() => ""));
+    } catch (err) {
+      console.error("sendMediaGroup failed", err);
+    }
   }
 
   return json({ ok: true });

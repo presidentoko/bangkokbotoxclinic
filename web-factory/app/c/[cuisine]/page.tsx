@@ -11,6 +11,7 @@ import { sortWithSponsored } from "@/lib/sponsored";
 import { DbdRegistryTable } from "@/components/DbdRegistryTable";
 import { LogisticsDepth } from "@/components/LogisticsDepth";
 import { FoodDepth } from "@/components/FoodDepth";
+import { DataFacts } from "@/components/DataFacts";
 import { computeTrustScore } from "@/lib/trustScore";
 import { SupplierListWithFilter, type FilterableSupplier } from "@/components/SupplierListWithFilter";
 import { SupplierAlertSignup } from "@/components/SupplierAlertSignup";
@@ -323,6 +324,7 @@ export default async function CategoryPage(
         />
       </section>
 
+      {(cuisine === "logistics" || cuisine === "warehouse" || cuisine === "food_mfg") && <DataFacts topic={cuisine} />}
       {cuisine === "logistics" && <LogisticsDepth db={db} suppliers={filtered} />}
       {cuisine === "food_mfg" && <FoodDepth db={db} suppliers={filtered} />}
 
