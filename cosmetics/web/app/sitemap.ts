@@ -101,6 +101,9 @@ function coreEntries(locale: Locale): MetadataRoute.Sitemap {
   // whichever one is currently active, so only that one is worth submitting.
   out.push(entry(`${L}/sale/${currentSaleEvent().slug}`, 0.8, "daily"));
 
+  // Face sunscreen ranking (2026-12-02)
+  out.push(entry(`${L}/sunscreen`, 0.8, "weekly"));
+
   // Budget ranges
   for (const range of ["under-300", "under-500", "under-1000"]) {
     out.push(entry(`${L}/budget/${range}`, 0.7, "weekly"));

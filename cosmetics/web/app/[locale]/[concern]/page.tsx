@@ -328,6 +328,11 @@ export default async function ConcernHub({
                 <p className="text-sm text-neutral-700 leading-relaxed">
                   {isTh ? g.howTh : g.howEn}
                 </p>
+                {["whitening", "antiaging", "acne", "oilcontrol"].includes(concern) && (
+                  <Link href={`/${locale}/sunscreen`} className="inline-block text-sm text-rose-600 font-semibold hover:underline">
+                    {isTh ? "ครีมกันแดดทาหน้า ยี่ห้อไหนดี — ดูอันดับ →" : "Which face sunscreen? See the ranking →"}
+                  </Link>
+                )}
               </div>
             </div>
           </section>

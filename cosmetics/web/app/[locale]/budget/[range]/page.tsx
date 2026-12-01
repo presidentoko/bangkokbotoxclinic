@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { LOCALES, STATIC_LOCALES, localeAlternates, localeOgImage, type Locale } from "@/lib/i18n";
-import { allProducts, productSlug } from "@/lib/data";
+import { allProducts, productSlug, generatedAt } from "@/lib/data";
 import { JsonLd } from "@/components/JsonLd";
 
 export const revalidate = false;
@@ -49,14 +49,15 @@ export async function generateMetadata({
   const r = getRange(range);
   if (!r) return {};
 
+  const n = getBudgetProducts(r.max).length;
   const title =
     loc === "th"
-      ? `สกินแคร์${r.th} — ตัวเลือกที่ดีที่สุด`
-      : `Best Skincare ${r.en}`;
+      ? `สกินแคร์ ${r.th} ยี่ห้อไหนดี 2026 — ${n} อันดับ`
+      : `Best Skincare ${r.en} in Thailand 2026 — ${n} Ranked`;
   const description =
     loc === "th"
-      ? `รวมสกินแคร์ ${r.th} จัดอันดับโดยคะแนนรีวิวจริงและประสิทธิภาพของส่วนผสม`
-      : `Top skincare products ${r.en}, ranked by real reviews and ingredient efficacy`;
+      ? `สกินแคร์ ${r.th} ยี่ห้อไหนดี? รวม ${n} ตัวราคาไม่เกิน ${r.max} บาท จัดอันดับด้วยคะแนนส่วนผสมและรีวิวผู้ซื้อจริง ไม่มีการจ่ายเงินเพื่อขึ้นอันดับ`
+      : `${n} skincare products priced ${r.en} in Thailand, ranked by ingredient score and real buyer reviews. No paid rankings.`;
 
   const pageUrl = `${BASE}/${locale}/budget/${range}`;
   return {
@@ -90,7 +91,8 @@ export default async function BudgetPage({
 
   const products = getBudgetProducts(r.max);
   const isTh = loc === "th";
-  const heading = isTh ? `สกินแคร์${r.th} ดีที่สุด` : `Best Skincare ${r.en}`;
+  const heading = isTh ? `สกินแคร์ ${r.th} ยี่ห้อไหนดี 2026` : `Best Skincare ${r.en} in Thailand 2026`;
+  const dataDate = generatedAt()?.slice(0, 10);
   const pageUrl = `${BASE}/${loc}/budget/${range}`;
 
   const itemList = {
@@ -136,8 +138,14 @@ export default async function BudgetPage({
 
       <p className="mt-12 text-sm text-gray-500 max-w-2xl">
         {isTh
-          ? `รายการนี้รวมสินค้าที่ราคาไม่เกิน ฿${r.max} จัดอันดับโดยข้อมูลจริง อัปเดตทุก 5 นาที`
-          : `Products priced under ฿${r.max}, ranked by real data, updated every 5 minutes.`}
+          ? `รายการนี้รวมสินค้าที่ราคาไม่เกิน ฿${r.max} จัดอันดับโดยข้อมูลจริง ราคา ณ วันที่ ${dataDate}`
+          : `Products priced under ฿${r.max}, ranked by real data. Prices as of ${dataDate}.`}
+      </p>
+
+      <p className="mt-4 text-sm">
+        <a href={`/${loc}/sunscreen`} className="text-rose-600 font-semibold hover:underline">
+          {isTh ? "ครีมกันแดดทาหน้า ยี่ห้อไหนดี — ดูอันดับ →" : "Face sunscreen ranking →"}
+        </a>
       </p>
 
       <JsonLd data={itemList} />
