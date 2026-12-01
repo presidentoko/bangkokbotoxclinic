@@ -16,6 +16,8 @@ const config: NextConfig = {
       // available:true hardcoded. The route is gone; the price comparison is
       // the page people wanted from it.
       { source: "/tee-times", destination: "/price-compare", permanent: true },
+      // Mirrored in cloudflare/worker.ts, which is what serves the site now.
+      { source: "/conditions", destination: "/guide/best-time-thailand-golf", permanent: true },
       // Non-www → www (permanent 301 — consolidates all authority to www)
       {
         source: "/:path*",

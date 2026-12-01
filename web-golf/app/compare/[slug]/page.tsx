@@ -86,7 +86,7 @@ export default async function ComparePage(
     },
     {
       q: `Which is a better choice during Thailand's rainy season (June–October)?`,
-      a: `Both ${a.name} and ${b.name} operate year-round. During the rainy season, morning tee times (07:00–11:00) are typically clear — rain concentrates in the afternoon. Courses with higher drainage scores handle heavy rain better. Check our real-time drainage conditions page at /conditions for current status before booking.`,
+      a: `Both ${a.name} and ${b.name} operate year-round. During the rainy season, morning tee times (07:00–11:00) are typically clear — rain concentrates in the afternoon. After heavy rain, call the course to confirm conditions before booking.`,
     },
   ];
 

@@ -1,0 +1,19 @@
+{
+  // thailandgolfguide.com on Cloudflare Workers, free plan. Pages are static
+  // assets from scripts/cf-export.mjs; cloudflare/worker.ts runs only for the
+  // contact form, redirects and 404s. Deploy:
+  //   npx next build && node scripts/cf-export.mjs && npx wrangler deploy
+  // (and once, cloudflare/apex: npx wrangler deploy -c cloudflare/apex/wrangler.jsonc)
+  "name": "golf-cf",
+  "account_id": "7380e2d02d0ec7e69aff829cc6fb6195",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": ".cf-dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "www.thailandgolfguide.com/*", "zone_id": "176e9cd831a9b692754b431c5fe4e21f" }],
+  // Off: a *.workers.dev copy of the site is a duplicate host Google can index.
+  "workers_dev": false
+}

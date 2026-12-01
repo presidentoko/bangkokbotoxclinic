@@ -348,8 +348,11 @@ export default async function CoursePage(
 
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
-          {/* Drainage card */}
-          {r.drainage_score !== undefined && (() => {
+          {/* Drainage card — only when reviews actually mention drainage. 2026-12-01:
+              521 of 603 courses carried 100 and 80 carried 50 with zero mentions
+              behind either, so the card was telling people "정상 — 라운딩 가능"
+              on no evidence. */}
+          {r.drainage_score !== undefined && (r.drainage_mentions ?? 0) > 0 && (() => {
             const status = drainageStatus(r.drainage_score, 0);
             const palette: Record<typeof status, string> = {
               safe:    "bg-emerald-50 border-emerald-200",
@@ -365,13 +368,10 @@ export default async function CoursePage(
                       <div className="font-bold text-sm">{STATUS_LABEL[status]}</div>
                       <div className="text-xs text-[var(--muted)] mt-0.5">
                         배수 점수 <span className="font-semibold text-[var(--fg)]">{r.drainage_score}</span>/100
-                        {r.drainage_mentions ? ` · 리뷰 ${r.drainage_mentions}건 분석` : " · 리뷰 분석 기반"}
+                        {` · 리뷰 ${r.drainage_mentions}건 분석`}
                       </div>
                     </div>
                   </div>
-                  <a href="/conditions" className="text-xs text-emerald-700 hover:underline shrink-0 mt-0.5">
-                    방콕 전체 현황 →
-                  </a>
                 </div>
                 {r.drainage_keywords && r.drainage_keywords.length > 0 && (
                   <div className="mt-3 flex flex-wrap gap-1.5">

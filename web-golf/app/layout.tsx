@@ -94,7 +94,6 @@ export default function RootLayout({
               <a href="/blog" className="hover:text-black hidden lg:inline">Blog</a>
               <a href="/price-compare" className="hover:text-black hidden lg:inline">Price Compare</a>
               <a href="/price-compare" className="hover:text-black hidden lg:inline">Compare Prices</a>
-              <a href="/conditions" className="hover:text-black hidden lg:inline">Conditions</a>
               <a
                 href="/for-courses"
                 className="px-3 py-1.5 rounded-full bg-black text-white hover:bg-gray-800 text-xs font-bold hidden sm:inline-flex"

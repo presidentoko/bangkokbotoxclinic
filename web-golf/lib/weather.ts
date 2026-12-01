@@ -1,34 +1,6 @@
 // web-golf/lib/weather.ts
-// OpenWeatherMap 5-day forecast API — 최근 강수량 합산
-
-const OWM_KEY = process.env.OPENWEATHERMAP_API_KEY ?? "";
-
-export type WeatherResult = {
-  rainfall7d_mm: number;
-  fetched_at: string;
-};
-
-export async function fetchRainfall(lat: number, lng: number): Promise<WeatherResult> {
-  if (!OWM_KEY) return { rainfall7d_mm: 0, fetched_at: new Date().toISOString() };
-
-  const url =
-    `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lng}` +
-    `&appid=${OWM_KEY}&units=metric&cnt=40`;
-
-  const res = await fetch(url, { next: { revalidate: 3600 } });
-  if (!res.ok) return { rainfall7d_mm: 0, fetched_at: new Date().toISOString() };
-
-  const data = await res.json();
-  const total = (data.list ?? []).slice(0, 56).reduce(
-    (sum: number, slot: { rain?: { "3h"?: number } }) => sum + (slot.rain?.["3h"] ?? 0),
-    0
-  );
-
-  return {
-    rainfall7d_mm: Math.round(total * 10) / 10,
-    fetched_at: new Date().toISOString(),
-  };
-}
+// 배수 신호등. 예전엔 OpenWeatherMap 예보 강수량도 섞었는데 /conditions 와 함께
+// 걷어냈다(2026-12-01) — 예보를 "7일 강수"로 표시했고 키가 없으면 0mm 를 찍었다.
 
 export type DrainageStatus = "safe" | "caution" | "danger";
 

@@ -10,7 +10,6 @@ const NAV = [
   { href: "/blog", label: "Blog" },
   { href: "/price-compare", label: "Price Compare" },
   { href: "/price-compare", label: "Compare Prices" },
-  { href: "/conditions", label: "Conditions" },
   { href: "/about", label: "About" },
   { href: "/for-courses", label: "For Golf Clubs →" },
 ];
