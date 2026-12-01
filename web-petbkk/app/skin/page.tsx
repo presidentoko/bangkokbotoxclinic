@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/skin' },
   keywords: ['สัตว์เลี้ยงคัน', 'สุนัขขนร่วง', 'แมวคัน', 'โรคผิวหนังสัตว์', 'สัตว์เลี้ยงผิวหนัง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'โรคผิวหนังสัตว์เลี้ยง — คัน ขนร่วง ผิวแดง',
     description: 'สาเหตุที่พบบ่อย และวิธีดูแลเบื้องต้นก่อนพาหมอ',
     url: 'https://www.thailandpethub.com/skin',

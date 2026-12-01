@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/weight' },
   keywords: ['น้ำหนักสุนัข', 'สุนัขอ้วน', 'แมวอ้วน', 'BCS สัตว์เลี้ยง', 'ประเมินน้ำหนักสัตว์เลี้ยง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ประเมินน้ำหนักสัตว์เลี้ยง BCS — อ้วน ผอม หรือสมบูรณ์?',
     description: 'ประเมิน Body Condition Score ของสุนัขและแมว',
     url: 'https://www.thailandpethub.com/weight',

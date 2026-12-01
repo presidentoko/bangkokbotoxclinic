@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/compare',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'เปรียบเทียบอาหารสัตว์เลี้ยง 3 ยี่ห้อ',
     description: 'เทียบโปรตีน ไขมัน ราคา/กก. และส่วนประกอบ',
     url: 'https://www.thailandpethub.com/compare',

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/breeds' },
   keywords: ['สายพันธุ์สุนัข', 'สายพันธุ์แมว', 'สุนัขนิยมในไทย', 'แมวนิยมในไทย', 'เลือกสัตว์เลี้ยง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'สายพันธุ์สุนัขและแมวยอดนิยมในไทย',
     description: 'ลักษณะ นิสัย ความต้องการดูแล และสุขภาพตามสายพันธุ์',
     url: 'https://www.thailandpethub.com/breeds',

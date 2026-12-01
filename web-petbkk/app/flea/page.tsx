@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/flea' },
   keywords: ['กำจัดหมัดสุนัข', 'หมัดแมว', 'ยากำจัดหมัด', 'ป้องกันเห็บ', 'หมัดสัตว์เลี้ยง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ป้องกันหมัดและเห็บในสัตว์เลี้ยง — วิธีกำจัดและยาที่ใช้',
     description: 'วิธีป้องกันและกำจัดหมัดและเห็บ รวมถึงยาและผลิตภัณฑ์ที่แนะนำ',
     url: 'https://www.thailandpethub.com/flea',

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/cost',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ค่าใช้จ่ายสัตว์เลี้ยง — คำนวณได้เลย',
     description: 'รายเดือน รายปี และ 5 ปี สำหรับสุนัขและแมว',
     url: 'https://www.thailandpethub.com/cost',

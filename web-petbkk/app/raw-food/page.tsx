@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/raw-food' },
   keywords: ['อาหาร raw สุนัข', 'อาหาร raw แมว', 'BARF', 'อาหารดิบสัตว์เลี้ยง', 'raw diet ไทย'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'อาหาร Raw สัตว์เลี้ยง — ข้อดี ข้อเสีย และวิธีทำอย่างปลอดภัย',
     description: 'คู่มือครบสำหรับอาหาร Raw ทั้งข้อดี ข้อเสีย และความเสี่ยงที่ควรรู้',
     url: 'https://www.thailandpethub.com/raw-food',

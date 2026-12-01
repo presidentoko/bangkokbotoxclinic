@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     'Measured from 19,022 reviews, with 24-hour status, licence and published prices.',
   alternates: { canonical: `${SITE}/english-speaking-vets` },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'English-speaking vets in Thailand — measured, not guessed',
     description: '73 clinics where foreign owners leave reviews, in Bangkok, Chiang Mai, Pattaya and Phuket.',
     url: `${SITE}/english-speaking-vets`,

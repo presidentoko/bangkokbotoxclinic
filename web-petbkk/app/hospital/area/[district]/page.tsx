@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ district:
     ],
     alternates: { canonical: url },
     openGraph: {
+      images: ['/opengraph-image'],
       title: `โรงพยาบาลสัตว์ เขต${th} — ${count} แห่ง`,
       description: `คลินิกสัตว์ในเขต${th} พร้อมคะแนน Google และเส้นทาง`,
       url,

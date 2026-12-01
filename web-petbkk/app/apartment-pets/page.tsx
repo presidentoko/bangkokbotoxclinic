@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/apartment-pets' },
   keywords: ['เลี้ยงสัตว์เลี้ยงคอนโด', 'สุนัขในอพาร์ทเมนต์', 'แมวในคอนโด', 'สัตว์เลี้ยงกรุงเทพ', 'คอนโด pet-friendly'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'เลี้ยงสัตว์เลี้ยงในคอนโด/อพาร์ทเมนต์ — คู่มือฉบับสมบูรณ์',
     description: 'สายพันธุ์ที่เหมาะ เคล็ดลับดูแล และข้อควรระวังสำหรับผู้เลี้ยงในพื้นที่จำกัด',
     url: 'https://www.thailandpethub.com/apartment-pets',

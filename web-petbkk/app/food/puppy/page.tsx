@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/food/puppy' },
   keywords: ['อาหารลูกสุนัข', 'อาหารลูกแมว', 'อาหาร puppy', 'อาหาร kitten', 'อาหารน้องวัยเยาว์'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'อาหารลูกสุนัขและลูกแมวที่ดีที่สุด — เกรด A-F',
     description: 'อาหาร Puppy/Kitten วิเคราะห์ส่วนประกอบจริง ฟรี 100%',
     url: 'https://www.thailandpethub.com/food/puppy',

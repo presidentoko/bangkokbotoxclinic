@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/dog-behavior' },
   keywords: ['พฤติกรรมสุนัข', 'สุนัขเห่า', 'สุนัขกัด', 'สุนัขขุดดิน', 'แก้นิสัยสุนัข', 'ภาษากาย สุนัข'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'พฤติกรรมสุนัข — ทำไมสุนัขถึงเห่า กัด ขุด และวิธีแก้',
     description: 'คู่มืออ่านภาษาสุนัขและแก้ไขพฤติกรรมที่ไม่พึงประสงค์',
     url: 'https://www.thailandpethub.com/dog-behavior',

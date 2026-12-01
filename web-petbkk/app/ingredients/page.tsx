@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/ingredients',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ส่วนผสมอันตรายในอาหารสัตว์เลี้ยง — รู้ก่อนเลือกซื้อ',
     description: 'BHA, BHT, Ethoxyquin และสารเคมีอื่นๆ ที่ควรหลีกเลี่ยงในอาหารสัตว์เลี้ยง',
     url: 'https://www.thailandpethub.com/ingredients',

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/cat-behavior' },
   keywords: ['พฤติกรรมแมว', 'ทำไมแมวถึงข่วน', 'แมวร้องตอนดึก', 'แมวกัดมือ', 'แมวไม่ยอมให้อุ้ม'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'พฤติกรรมแมว — ทำไมแมวถึง... คู่มือเข้าใจภาษาแมว',
     description: 'เข้าใจภาษาแมวและแก้พฤติกรรมที่ไม่พึงประสงค์',
     url: 'https://www.thailandpethub.com/cat-behavior',

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/not-eating' },
   keywords: ['สุนัขไม่กินอาหาร', 'แมวไม่กิน', 'สัตว์เลี้ยงเบื่ออาหาร', 'แมวไม่กินข้าว', 'สุนัขเบื่ออาหาร'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'สัตว์เลี้ยงไม่ยอมกิน — สาเหตุและวิธีแก้',
     description: 'ทำไมน้องถึงไม่กิน และจะแก้อย่างไรให้กลับมากินได้',
     url: 'https://www.thailandpethub.com/not-eating',

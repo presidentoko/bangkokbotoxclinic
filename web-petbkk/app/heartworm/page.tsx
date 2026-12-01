@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/heartworm' },
   keywords: ['พยาธิหัวใจสุนัข', 'พยาธิหัวใจแมว', 'ป้องกันพยาธิหัวใจ', 'ยาพยาธิหัวใจ', 'heartworm ไทย'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'พยาธิหัวใจในสัตว์เลี้ยง — ป้องกัน ตรวจ และรักษา',
     description: 'คู่มือพยาธิหัวใจสัตว์เลี้ยง วิธีป้องกัน ยาที่ใช้ และอาการที่ต้องระวัง',
     url: 'https://www.thailandpethub.com/heartworm',

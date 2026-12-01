@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/heatstroke' },
   keywords: ['โรคลมแดดสุนัข', 'heatstroke สัตว์เลี้ยง', 'สุนัขร้อนจัด', 'สัตว์เลี้ยงอยู่ในรถร้อน', 'ป้องกันความร้อน'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'โรคลมแดดในสัตว์เลี้ยง — สัญญาณและวิธีปฐมพยาบาลฉุกเฉิน',
     description: 'อาการลมแดด วิธีช่วยฉุกเฉิน และการป้องกันในอากาศร้อนของไทย',
     url: 'https://www.thailandpethub.com/heatstroke',

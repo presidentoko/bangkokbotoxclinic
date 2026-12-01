@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/why-dogs-eat-grass' },
   keywords: ['สุนัขกินหญ้า', 'ทำไมสุนัขกินหญ้า', 'หมากินหญ้า', 'dog eat grass', 'สุนัขกินหญ้าแล้วอาเจียน'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ทำไมสุนัขกินหญ้า? อันตรายไหม?',
     description: 'คำตอบที่สัตวแพทย์แนะนำ + เมื่อไหร่ที่น่ากังวล',
     url: 'https://www.thailandpethub.com/why-dogs-eat-grass',

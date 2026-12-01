@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/eye-care' },
   keywords: ['ตาแมวเป็นหนอง', 'ตาสุนัขอักเสบ', 'สัตว์เลี้ยงตาแดง', 'น้ำตาไหลแมว', 'ดูแลตาสัตว์เลี้ยง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ตาสัตว์เลี้ยงเป็นหนอง — สาเหตุและวิธีดูแล',
     description: 'ตาแดง น้ำตา หนองตา ดูแลได้ที่บ้านหรือต้องพาหมอ?',
     url: 'https://www.thailandpethub.com/eye-care',

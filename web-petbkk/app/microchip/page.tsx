@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/microchip' },
   keywords: ['ไมโครชิปสุนัข', 'ฝังไมโครชิปแมว', 'ไมโครชิปสัตว์เลี้ยง', 'ราคาไมโครชิป', 'ลงทะเบียนสัตว์เลี้ยง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ไมโครชิปสัตว์เลี้ยง — ขั้นตอน ราคา และประโยชน์',
     description: 'ทุกอย่างที่ควรรู้เกี่ยวกับไมโครชิปสำหรับสุนัขและแมว',
     url: 'https://www.thailandpethub.com/microchip',

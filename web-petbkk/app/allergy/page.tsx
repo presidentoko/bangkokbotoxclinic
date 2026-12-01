@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/allergy' },
   keywords: ['สุนัขแพ้อาหาร', 'แมวแพ้อาหาร', 'อาการแพ้สัตว์เลี้ยง', 'อาหาร hypoallergenic', 'elimination diet'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'สัตว์เลี้ยงแพ้อาหาร — อาการ การตรวจ และอาหาร Hypoallergenic',
     description: 'อาการแพ้อาหารในสุนัขและแมว การตรวจหาสาเหตุ และวิธีจัดการ',
     url: 'https://www.thailandpethub.com/allergy',

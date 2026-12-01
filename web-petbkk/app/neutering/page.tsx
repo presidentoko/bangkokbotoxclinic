@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/neutering' },
   keywords: ['ทำหมันสุนัข', 'ทำหมันแมว', 'ราคาทำหมัน', 'ทำหมันดีไหม', 'หมันสุนัขตัวเมีย'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ทำหมันสุนัขและแมว — ประโยชน์ ราคา และการฟื้นตัว',
     description: 'คู่มือทำหมันสัตว์เลี้ยงครบถ้วน ประโยชน์ อายุที่เหมาะสม ราคา และการดูแลหลัง',
     url: 'https://www.thailandpethub.com/neutering',

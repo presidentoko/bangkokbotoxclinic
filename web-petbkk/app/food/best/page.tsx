@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description: 'รายชื่ออาหารสัตว์เลี้ยงที่ได้เกรด A — ส่วนประกอบดีเยี่ยม คุ้มค่าที่สุด',
   alternates: { canonical: 'https://www.thailandpethub.com/food/best' },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'อาหารสัตว์เลี้ยงเกรดดีที่สุด — A ถึง B',
     description: 'รายชื่ออาหารสัตว์เลี้ยงที่ได้เกรด A และ B เรียงตามคุณภาพส่วนประกอบ',
     url: 'https://www.thailandpethub.com/food/best',

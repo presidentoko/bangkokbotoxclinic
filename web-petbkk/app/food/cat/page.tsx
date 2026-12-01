@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/food/cat' },
   keywords: ['อาหารแมว', 'อาหารแมวที่ดีที่สุด', 'Royal Canin แมว', 'Hills แมว', 'Whiskas', 'เกรดอาหารแมว', 'AAFCO แมว'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'อาหารแมวที่ดีที่สุด — เปรียบเทียบ A-F',
     description: 'เปรียบเทียบอาหารแมวพร้อมเกรดคุณภาพจากส่วนประกอบจริง ฟรี 100%',
     url: 'https://www.thailandpethub.com/food/cat',

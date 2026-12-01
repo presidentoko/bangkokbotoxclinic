@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/kidney-disease' },
   keywords: ['โรคไตแมว', 'โรคไตสุนัข', 'CKD แมว', 'ไตวายแมว', 'อาหารแมวโรคไต'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'โรคไตในแมวและสุนัข (CKD) — อาการ อาหาร และการดูแล',
     description: 'คู่มือโรคไตเรื้อรังในสัตว์เลี้ยง อาการ อาหาร และการดูแลที่บ้าน',
     url: 'https://www.thailandpethub.com/kidney-disease',

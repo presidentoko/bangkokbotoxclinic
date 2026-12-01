@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     'คลินิกตอบรีวิวแย่แค่ 19% · ที่ได้คะแนนสูงสุดไม่ได้ถูกชมว่าเก่งกว่า แต่ถูกชมว่าสะอาดกว่าเกือบ 2 เท่า',
   alternates: { canonical: `${SITE}/hospital/report` },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'เจ้าของสัตว์เลี้ยง 19,022 รีวิว บอกอะไรเกี่ยวกับโรงพยาบาลสัตว์ในไทย',
     description: 'คลินิกที่ได้คะแนนสูงสุดถูกชมเรื่องความสะอาดมากกว่าเกือบ 2 เท่า ไม่ใช่เรื่องฝีมือ',
     url: `${SITE}/hospital/report`,

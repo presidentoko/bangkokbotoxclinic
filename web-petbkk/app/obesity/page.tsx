@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/obesity' },
   keywords: ['สัตว์เลี้ยงอ้วน', 'สุนัขอ้วน', 'แมวอ้วน', 'ลดน้ำหนักสัตว์เลี้ยง', 'BCS สัตว์'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'สัตว์เลี้ยงอ้วน — ลดน้ำหนักถูกวิธี',
     description: 'ตรวจสอบว่าน้องอ้วนไหม และวิธีลดน้ำหนักที่ปลอดภัย',
     url: 'https://www.thailandpethub.com/obesity',

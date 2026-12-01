@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/leash-training' },
   keywords: ['ฝึกสุนัขเดินสายจูง', 'สุนัขดึงสายจูง', 'leash training', 'สอนเดินข้าง', 'ฝึกสุนัข'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'สอนสุนัขเดินสายจูง — ฝึกไม่ให้ดึง step-by-step',
     description: 'คู่มือฝึกสุนัขเดินสายจูงอย่างถูกต้อง ทั้งลูกสุนัขและสุนัขโต',
     url: 'https://www.thailandpethub.com/leash-training',

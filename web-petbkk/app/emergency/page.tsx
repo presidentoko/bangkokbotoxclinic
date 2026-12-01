@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/emergency',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: '🚨 คู่มือฉุกเฉินสัตว์เลี้ยง — ต้องไปหาหมอเมื่อไหร่?',
     description: 'อาการฉุกเฉิน 17 ข้อที่ต้องรีบพบสัตวแพทย์ทันที แบ่งตามระดับความรุนแรง',
     url: 'https://www.thailandpethub.com/emergency',

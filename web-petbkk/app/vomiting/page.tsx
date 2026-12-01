@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/vomiting' },
   keywords: ['สุนัขอาเจียน', 'แมวอาเจียน', 'สัตว์เลี้ยงอาเจียน', 'แมวอ้วก', 'สุนัขอ้วก'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'สัตว์เลี้ยงอาเจียน — ดูแลที่บ้านหรือต้องพาหมอ?',
     description: 'สาเหตุ อาการร่วม และเมื่อไหร่ที่ต้องรีบพาหมอ',
     url: 'https://www.thailandpethub.com/vomiting',

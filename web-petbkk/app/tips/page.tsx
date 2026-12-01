@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/tips',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'เคล็ดลับดูแลสัตว์เลี้ยง 15 ข้อ — อาหาร วัคซีน สุขภาพ',
     description: 'คำถามที่พบบ่อย 15 ข้อเกี่ยวกับการดูแลสัตว์เลี้ยง พร้อมคำตอบครบครัน',
     url: 'https://www.thailandpethub.com/tips',

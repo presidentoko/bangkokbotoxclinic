@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/dental' },
   keywords: ['แปรงฟันสุนัข', 'ดูแลฟันแมว', 'โรคเหงือกสัตว์เลี้ยง', 'สเกลฟันสุนัข', 'ฟันสุนัขเหลือง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ดูแลฟันสุนัขและแมว — คู่มือครบฉบับ',
     description: 'วิธีแปรงฟันและดูแลช่องปากสัตว์เลี้ยง ป้องกันโรคเหงือกและฟันผุ',
     url: 'https://www.thailandpethub.com/dental',

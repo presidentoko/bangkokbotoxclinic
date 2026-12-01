@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/senior-care' },
   keywords: ['ดูแลสุนัขสูงอายุ', 'ดูแลแมวสูงอายุ', 'สัตว์เลี้ยงแก่', 'สุนัขชรา', 'แมวชรา'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ดูแลสัตว์เลี้ยงสูงอายุ — คู่มือครบถ้วน',
     description: 'อาหาร สุขภาพ และการดูแลสุนัขและแมวสูงอายุ',
     url: 'https://www.thailandpethub.com/senior-care',

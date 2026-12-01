@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/first-aid' },
   keywords: ['ปฐมพยาบาลสัตว์เลี้ยง', 'สุนัขหมดสติ', 'แมวชัก', 'สัตว์เลี้ยงฉุกเฉิน', 'ก่อนพาหาหมอ'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ปฐมพยาบาลสัตว์เลี้ยงเบื้องต้น — ก่อนพาไปหาหมอ',
     description: 'วิธีปฐมพยาบาลสัตว์เลี้ยงก่อนพาไปโรงพยาบาลสัตว์',
     url: 'https://www.thailandpethub.com/first-aid',

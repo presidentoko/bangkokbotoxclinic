@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/diarrhea' },
   keywords: ['สุนัขท้องเสีย', 'แมวท้องเสีย', 'สัตว์เลี้ยงท้องเสีย', 'อาเจียนสุนัข', 'แมวถ่ายเหลว'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ท้องเสียสัตว์เลี้ยง — สาเหตุ ดูแลที่บ้าน และสัญญาณต้องพาหมอ',
     description: 'สุนัขแมวท้องเสีย ดูแลเองได้ไหม หรือต้องพาหมอ',
     url: 'https://www.thailandpethub.com/diarrhea',

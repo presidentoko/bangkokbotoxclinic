@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/dog-barking' },
   keywords: ['สุนัขเห่ามาก', 'ฝึกสุนัขไม่ให้เห่า', 'หมาเห่าทั้งคืน', 'วิธีหยุดเห่า', 'สุนัขเห่าไม่หยุด'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'สุนัขเห่ามาก — วิธีหยุดเห่าที่ได้ผลจริง',
     description: '5 เทคนิคที่สัตวแพทย์พฤติกรรมแนะนำ',
     url: 'https://www.thailandpethub.com/dog-barking',

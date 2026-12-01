@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/pregnancy' },
   keywords: ['แมวท้อง', 'สุนัขท้อง', 'ดูแลแมวตั้งท้อง', 'ลูกแมวแรกเกิด', 'สัตว์เลี้ยงตั้งครรภ์'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'แมวและสุนัขท้อง — ดูแลระหว่างตั้งท้องและหลังคลอด',
     description: 'คู่มือดูแลสัตว์เลี้ยงระหว่างตั้งท้อง ระยะเวลา อาการ และหลังคลอด',
     url: 'https://www.thailandpethub.com/pregnancy',

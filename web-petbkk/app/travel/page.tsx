@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/travel' },
   keywords: ['เดินทางกับสุนัข', 'นำแมวขึ้นเครื่อง', 'เดินทางสัตว์เลี้ยง', 'สายการบินรับสัตว์เลี้ยง', 'ส่งออกสัตว์เลี้ยง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'เดินทางกับสัตว์เลี้ยง — ขึ้นเครื่อง รถไฟ และข้ามประเทศ',
     description: 'วิธีเดินทางกับสุนัขและแมว เอกสาร และการเตรียมก่อนเดินทาง',
     url: 'https://www.thailandpethub.com/travel',

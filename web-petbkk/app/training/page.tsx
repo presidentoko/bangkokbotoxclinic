@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/training' },
   keywords: ['ฝึกสุนัข', 'สอนสุนัขนั่ง', 'ฝึกสุนัขห้องน้ำ', 'สอนสุนัข', 'ฝึกสุนัขด้วยตัวเอง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ฝึกสุนัขเบื้องต้น — คำสั่งพื้นฐานและการฝึกห้องน้ำ',
     description: 'วิธีฝึกสุนัขด้วยตัวเองที่บ้าน positive reinforcement',
     url: 'https://www.thailandpethub.com/training',

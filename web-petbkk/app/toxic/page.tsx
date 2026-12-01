@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/toxic',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: '⚠️ 12 อาหารที่เป็นพิษต่อสุนัขและแมว',
     description: 'ช็อกโกแลต กระเทียม องุ่น และอาหาร 9 ชนิดอื่นที่อันตรายต่อสัตว์เลี้ยง',
     url: 'https://www.thailandpethub.com/toxic',

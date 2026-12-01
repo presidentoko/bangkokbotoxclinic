@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/ear-care' },
   keywords: ['ดูแลหูสุนัข', 'หูแมวกลิ่น', 'หูสัตว์เลี้ยงอักเสบ', 'ทำความสะอาดหูสัตว์เลี้ยง', 'หูติดเชื้อ'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ดูแลหูสัตว์เลี้ยง — ทำความสะอาดและป้องกันหูอักเสบ',
     description: 'คู่มือทำความสะอาดหู อาการหูติดเชื้อ และวิธีดูแลที่ถูกต้อง',
     url: 'https://www.thailandpethub.com/ear-care',

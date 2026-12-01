@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
   keywords: ['โปรไฟล์สัตว์เลี้ยง', 'ติดตามวัคซีน', 'ปฏิทินสัตว์เลี้ยง', 'บันทึกสุขภาพน้อง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'โปรไฟล์น้อง — ติดตามวัคซีน ถ่ายพยาธิ ยาหมัด',
     description: 'บันทึกข้อมูลน้อง รู้เมื่อถึงเวลาต้องดูแล',
     url: 'https://www.thailandpethub.com/my-pet',

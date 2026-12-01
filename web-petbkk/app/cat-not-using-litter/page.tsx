@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/cat-not-using-litter' },
   keywords: ['แมวไม่ยอมใช้กระบะทราย', 'แมวฉี่นอกกระบะ', 'แมวถ่ายนอกกระบะ', 'แก้ปัญหากระบะทรายแมว'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'แมวไม่ยอมใช้กระบะทราย — แก้ได้!',
     description: 'สาเหตุ 7 อย่าง + วิธีแก้ทีละขั้นตอน',
     url: 'https://www.thailandpethub.com/cat-not-using-litter',

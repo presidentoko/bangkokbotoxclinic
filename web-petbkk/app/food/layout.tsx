@@ -11,6 +11,7 @@ export function generateMetadata(): Metadata {
       canonical: 'https://www.thailandpethub.com/food',
     },
     openGraph: {
+      images: ['/opengraph-image'],
       title: 'ตรวจสอบอาหารสัตว์เลี้ยง — เกรด A-F',
       description: `อาหารสุนัขและแมวกว่า ${count} รายการ จัดเกรดตามส่วนประกอบ เปรียบเทียบราคา/กก.`,
       url: 'https://www.thailandpethub.com/food',

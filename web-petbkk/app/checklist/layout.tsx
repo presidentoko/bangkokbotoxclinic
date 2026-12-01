@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/checklist',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'เช็คลิสต์ดูแลสัตว์เลี้ยงประจำวัน',
     description: 'งานประจำวัน รายสัปดาห์ และรายเดือนที่ต้องทำเพื่อสัตว์เลี้ยง ติ๊กถูกได้เลย',
     url: 'https://www.thailandpethub.com/checklist',

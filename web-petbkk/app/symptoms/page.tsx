@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/symptoms' },
   keywords: ['ตรวจสอบอาการสัตว์เลี้ยง', 'สุนัขแมวป่วย', 'อาการสัตว์เลี้ยง', 'ต้องพาหมอไหม'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ตรวจสอบอาการสัตว์เลี้ยง — บอกว่าต้องพาหมอหรือเปล่า',
     description: 'เลือกอาการ เราแนะนำขั้นตอนที่เหมาะสม',
     url: 'https://www.thailandpethub.com/symptoms',

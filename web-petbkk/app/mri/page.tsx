@@ -105,6 +105,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/mri',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'MRI สัตว์เลี้ยง กรุงเทพ — ราคาจริงจากโรงพยาบาล',
     description: 'ราคาที่โรงพยาบาลประกาศเอง 19,900–24,900 บาท รวมวางยาสลบและอ่านผล พร้อมแหล่งอ้างอิง',
     url: 'https://www.thailandpethub.com/mri',

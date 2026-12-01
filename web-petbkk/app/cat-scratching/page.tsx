@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/cat-scratching' },
   keywords: ['แมวข่วนโซฟา', 'หยุดแมวข่วน', 'เสาข่วน', 'แมวข่วนเฟอร์นิเจอร์', 'ฝึกแมว'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'แมวข่วนเฟอร์นิเจอร์ — วิธีแก้และเปลี่ยนพฤติกรรม',
     description: 'ทำไมแมวข่วน วิธีหยุด และวิธีให้น้องข่วนในที่ที่ถูกต้อง',
     url: 'https://www.thailandpethub.com/cat-scratching',

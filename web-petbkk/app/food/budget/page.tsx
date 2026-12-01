@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   // links on) but out of the index until the scraper actually collects prices.
   robots: { index: false, follow: true },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'อาหารสัตว์เลี้ยงราคาถูก คุณภาพดี — เกรด A-B',
     description: 'อาหารสุนัขและแมวคุณภาพดีราคาประหยัด วิเคราะห์ส่วนประกอบจริง ฟรี',
     url: 'https://www.thailandpethub.com/food/budget',

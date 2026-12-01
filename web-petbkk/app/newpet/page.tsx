@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/newpet',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'เช็คลิสต์ 20 ข้อ — คู่มือเลี้ยงน้องใหม่สำหรับมือใหม่',
     description: 'อุปกรณ์จำเป็น อาหาร วัคซีน และทุกสิ่งที่ต้องรู้ก่อนเลี้ยงสัตว์เลี้ยงครั้งแรก',
     url: 'https://www.thailandpethub.com/newpet',

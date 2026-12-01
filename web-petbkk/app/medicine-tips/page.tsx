@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/medicine-tips' },
   keywords: ['วิธีให้ยาแมว', 'วิธีให้ยาสุนัข', 'สัตว์เลี้ยงไม่กินยา', 'กล้ำยาสุนัข', 'ซ่อนยาในอาหาร'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'วิธีให้ยาสัตว์เลี้ยง — เทคนิคสำหรับน้องที่ไม่ยอมกิน',
     description: 'ให้ยาสุนัขและแมวที่บ้าน ยาเม็ด ยาน้ำ ยาหยอด ทำได้เอง',
     url: 'https://www.thailandpethub.com/medicine-tips',

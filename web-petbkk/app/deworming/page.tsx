@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/deworming' },
   keywords: ['ถ่ายพยาธิสุนัข', 'ถ่ายพยาธิแมว', 'พยาธิสัตว์เลี้ยง', 'ยาถ่ายพยาธิ', 'ป้องกันพยาธิ'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ถ่ายพยาธิสุนัขและแมว — ตารางและวิธีการ',
     description: 'ตารางถ่ายพยาธิสัตว์เลี้ยง วิธีสังเกตอาการ และคำแนะนำจากสัตวแพทย์',
     url: 'https://www.thailandpethub.com/deworming',

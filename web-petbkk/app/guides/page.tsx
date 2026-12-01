@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/guides' },
   keywords: ['คู่มือสัตว์เลี้ยง', 'ดูแลสุนัข', 'ดูแลแมว', 'เลี้ยงสัตว์เลี้ยง', 'ข้อมูลสัตว์เลี้ยงไทย'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'คู่มือดูแลสัตว์เลี้ยงครบทุกเรื่อง',
     description: 'คู่มือครบ สุขภาพ อาหาร พฤติกรรม ฉุกเฉิน และอื่นๆ',
     url: 'https://www.thailandpethub.com/guides',

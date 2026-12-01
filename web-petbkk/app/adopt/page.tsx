@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/adopt',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'รับเลี้ยงสัตว์จรจัด — อย่าซื้อ ให้รับเลี้ยงแทน',
     description: 'สัตว์จรจัดในไทยกว่า 5 ล้านตัวรอบ้านใหม่ ดูรายชื่อองค์กรรับเลี้ยงสัตว์ 6 แห่งในไทย',
     url: 'https://www.thailandpethub.com/adopt',

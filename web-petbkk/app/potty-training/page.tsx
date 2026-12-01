@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/potty-training' },
   keywords: ['ฝึกสุนัขฉี่ถูกที่', 'สอนลูกสุนัขฉี่', 'ฝึกแมวกระบะทราย', 'สุนัขฉี่ผิดที่', 'potty training'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ฝึกสุนัขและแมวฉี่ถูกที่ — Potty Training',
     description: 'วิธีฝึกลูกสุนัขฉี่ถูกที่ สอนแมวใช้กระบะทราย',
     url: 'https://www.thailandpethub.com/potty-training',

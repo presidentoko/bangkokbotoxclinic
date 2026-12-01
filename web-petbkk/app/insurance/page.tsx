@@ -60,6 +60,7 @@ export const metadata: Metadata = {
     'เบี้ยต่อปี วงเงินอุบัติเหตุ เจ็บป่วย ความรับผิดต่อบุคคลภายนอก อายุที่รับ และระยะรอคอย',
   alternates: { canonical: 'https://www.thailandpethub.com/insurance' },
   openGraph: {
+    images: ['/opengraph-image'],
     title: `ประกันสัตว์เลี้ยง เปรียบเทียบ ${ALL_PLANS.length} แผน`,
     description: `เบี้ย ${baht(MIN_PREMIUM)}–${baht(MAX_PREMIUM)} บาท/ปี จากเว็บไซต์บริษัทประกันโดยตรง`,
     url: 'https://www.thailandpethub.com/insurance',

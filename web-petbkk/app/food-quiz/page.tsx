@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/food-quiz' },
   keywords: ['แบบทดสอบอาหารสัตว์เลี้ยง', 'อาหารสุนัขที่ดีที่สุด', 'อาหารแมวที่ดีที่สุด', 'เลือกอาหารสัตว์เลี้ยง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'แบบทดสอบ — อาหารอะไรเหมาะกับน้อง?',
     description: 'ตอบ 4 คำถาม รู้ทันทีว่าอาหารยี่ห้อไหนเหมาะที่สุด',
     url: 'https://www.thailandpethub.com/food-quiz',

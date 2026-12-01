@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/cat-litter' },
   keywords: ['ทรายแมว', 'ทรายแมว bentonite', 'ทรายแมว tofu', 'ทรายแมวซิลิก้า', 'เลือกทรายแมว'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ทรายแมว — Bentonite Tofu Silica เปรียบเทียบและเลือกอย่างไร',
     description: 'เปรียบเทียบทรายแมวทุกประเภท ข้อดีข้อเสีย และวิธีเลือกที่เหมาะสม',
     url: 'https://www.thailandpethub.com/cat-litter',

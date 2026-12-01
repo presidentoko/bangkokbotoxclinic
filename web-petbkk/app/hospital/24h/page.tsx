@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/hospital/24h' },
   keywords: ['โรงพยาบาลสัตว์ 24 ชั่วโมง', 'โรงพยาบาลสัตว์ 24 ชม กรุงเทพ', 'หมอสัตว์ 24 ชั่วโมง', 'คลินิกสัตว์ 24 ชั่วโมง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'โรงพยาบาลสัตว์ 24 ชั่วโมง กรุงเทพ',
     description: 'รวมโรงพยาบาลสัตว์ที่เปิด 24 ชั่วโมงในกรุงเทพ พร้อมที่อยู่และเส้นทาง',
     url: 'https://www.thailandpethub.com/hospital/24h',

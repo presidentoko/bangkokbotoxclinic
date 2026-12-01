@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/kitten-care' },
   keywords: ['เลี้ยงลูกแมว', 'ดูแลลูกแมว', 'ลูกแมวแรกเกิด', 'อาหารลูกแมว', 'วัคซีนลูกแมว'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'เลี้ยงลูกแมว — คู่มือตั้งแต่แรกเกิดถึง 1 ปี',
     description: 'คู่มือครบสำหรับลูกแมวใหม่ อาหาร วัคซีน และช่วงอายุสำคัญ',
     url: 'https://www.thailandpethub.com/kitten-care',

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/grooming' },
   keywords: ['อาบน้ำสุนัข', 'ดูแลขนแมว', 'grooming สัตว์เลี้ยง', 'ตัดขนสุนัข', 'ดูแลเล็บสัตว์เลี้ยง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ดูแลขนและอาบน้ำสัตว์เลี้ยง — คู่มือ Grooming',
     description: 'วิธีอาบน้ำ แปรงขน ตัดเล็บ ดูแลหู สำหรับสุนัขและแมว',
     url: 'https://www.thailandpethub.com/grooming',

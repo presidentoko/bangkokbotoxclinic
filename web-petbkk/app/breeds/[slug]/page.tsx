@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     alternates: { canonical: `https://www.thailandpethub.com/breeds/${slug}` },
     keywords: [breed.name, `${breed.name} ราคา`, `${breed.name} นิสัย`, 'สายพันธุ์สัตว์เลี้ยง'],
     openGraph: {
+      images: ['/opengraph-image'],
       title: `${breed.name} — นิสัย ราคา และการดูแล`,
       description: breed.traits,
       url: `https://www.thailandpethub.com/breeds/${slug}`,

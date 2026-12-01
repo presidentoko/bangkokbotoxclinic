@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   keywords: ['โรงพยาบาลสัตว์', 'สัตวแพทย์ใกล้ฉัน', 'คลินิกสัตว์ใกล้ฉัน', 'คลินิกสัตว์เลี้ยง', 'สัตวแพทย์ 24 ชั่วโมง', 'vet Bangkok', 'โรงพยาบาลสัตว์กรุงเทพ'],
   alternates: { canonical: `${SITE}/hospital` },
   openGraph: {
+    images: ['/opengraph-image'],
     title: `โรงพยาบาลสัตว์ในกรุงเทพ — ${TOTAL} แห่ง ค้นหาใกล้คุณ`,
     description: 'คะแนน Google รีวิว เบอร์โทร และรายชื่อที่เปิด 24 ชั่วโมง แยกตามเขต',
     url: `${SITE}/hospital`,

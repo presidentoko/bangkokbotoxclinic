@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.thailandpethub.com/vaccine',
   },
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'ตารางวัคซีนสัตว์เลี้ยง — คำนวณได้เลย',
     description: 'วัคซีน DA2PP, Rabies, FeLV และอื่นๆ คำนวณจากวันเกิดน้อง',
     url: 'https://www.thailandpethub.com/vaccine',

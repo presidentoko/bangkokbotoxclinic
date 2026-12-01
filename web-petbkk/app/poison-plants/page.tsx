@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/poison-plants' },
   keywords: ['พืชพิษสุนัข', 'ไม้ประดับพิษแมว', 'พืชอันตรายสัตว์เลี้ยง', 'ต้นไม้ห้ามสัตว์เลี้ยงกิน'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'พืชพิษสำหรับสัตว์เลี้ยง — ไม้ประดับอันตรายที่พบบ่อยในบ้านไทย',
     description: 'รายชื่อพืชพิษและวิธีรับมือถ้าสัตว์เลี้ยงกิน',
     url: 'https://www.thailandpethub.com/poison-plants',

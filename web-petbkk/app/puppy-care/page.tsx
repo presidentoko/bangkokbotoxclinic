@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/puppy-care' },
   keywords: ['เลี้ยงลูกสุนัข', 'ดูแลลูกสุนัข', 'ลูกสุนัขแรกเกิด', 'อาหารลูกสุนัข', 'ฝึกลูกสุนัข'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'เลี้ยงลูกสุนัข — คู่มือตั้งแต่แรกเกิดถึง 1 ปี',
     description: 'คู่มือครบสำหรับลูกสุนัขใหม่ อาหาร วัคซีน ฝึกนิสัย และช่วงอายุสำคัญ',
     url: 'https://www.thailandpethub.com/puppy-care',

@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/anxiety' },
   keywords: ['สุนัข separation anxiety', 'สุนัขวิตกกังวล', 'สัตว์เลี้ยงอยู่คนเดียวไม่ได้', 'แก้นิสัยสุนัขเห่า', 'สุนัขทำลายข้าวของ'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'สัตว์เลี้ยงวิตกกังวลเมื่อแยกจากเจ้าของ — สัญญาณและวิธีแก้',
     description: 'วิธีช่วยสุนัขและแมวรับมือกับการอยู่คนเดียว',
     url: 'https://www.thailandpethub.com/anxiety',

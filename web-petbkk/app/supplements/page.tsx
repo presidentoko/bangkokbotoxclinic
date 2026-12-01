@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/supplements' },
   keywords: ['อาหารเสริมสัตว์เลี้ยง', 'โอเมก้า 3 สุนัข', 'กลูโคซามีนสุนัข', 'โพรไบโอติกแมว', 'วิตามินสัตว์เลี้ยง'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'อาหารเสริมสัตว์เลี้ยง — ตัวไหนจำเป็น ตัวไหนไม่ต้องซื้อ',
     description: 'คู่มืออาหารเสริม โอเมก้า 3 กลูโคซามีน โพรไบโอติก สำหรับสุนัขและแมว',
     url: 'https://www.thailandpethub.com/supplements',

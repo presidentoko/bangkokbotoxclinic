@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/diabetes' },
   keywords: ['โรคเบาหวานสุนัข', 'โรคเบาหวานแมว', 'เบาหวาน diabetes สัตว์เลี้ยง', 'อินซูลินสุนัข', 'แมวเบาหวาน'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'โรคเบาหวานในสุนัขและแมว — อาการ อาหาร และการรักษา',
     description: 'คู่มือโรคเบาหวานสัตว์เลี้ยง อาการ การรักษา และการดูแลที่บ้าน',
     url: 'https://www.thailandpethub.com/diabetes',

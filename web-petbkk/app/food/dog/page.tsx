@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/food/dog' },
   keywords: ['อาหารสุนัข', 'อาหารสุนัขที่ดีที่สุด', 'อาหารหมา', 'Royal Canin', 'Hills', 'Purina', 'เกรดอาหารสุนัข', 'AAFCO'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'อาหารสุนัขที่ดีที่สุด — เปรียบเทียบ A-F',
     description: 'เปรียบเทียบอาหารสุนัขพร้อมเกรดคุณภาพจากส่วนประกอบจริง ฟรี 100%',
     url: 'https://www.thailandpethub.com/food/dog',

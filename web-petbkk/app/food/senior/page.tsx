@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/food/senior' },
   keywords: ['อาหารสุนัขสูงอายุ', 'อาหารแมวสูงอายุ', 'อาหาร senior', 'อาหารน้องแก่', 'อาหารสัตว์เลี้ยงผู้สูงวัย'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'อาหารสัตว์เลี้ยงสูงอายุที่ดีที่สุด — เกรด A-F',
     description: 'อาหาร Senior สุนัขและแมว วิเคราะห์ส่วนประกอบจริง ฟรี 100%',
     url: 'https://www.thailandpethub.com/food/senior',

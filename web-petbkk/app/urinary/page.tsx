@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/urinary' },
   keywords: ['โรคทางเดินปัสสาวะแมว', 'FLUTD', 'แมวปัสสาวะลำบาก', 'แมวฉี่เลือด', 'FUS แมว'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'โรคทางเดินปัสสาวะแมว (FLUTD) — อาการและการดูแล',
     description: 'พบบ่อยในแมวตัวผู้ รู้จักอาการ ป้องกันได้',
     url: 'https://www.thailandpethub.com/urinary',

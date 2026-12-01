@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.thailandpethub.com/hospital/emergency' },
   keywords: ['โรงพยาบาลสัตว์ฉุกเฉิน', 'สัตวแพทย์ฉุกเฉิน', 'โรงพยาบาลสัตว์ 24 ชั่วโมง', 'สัตว์เลี้ยงเจ็บป่วยฉุกเฉิน', 'อาการฉุกเฉินสุนัขแมว'],
   openGraph: {
+    images: ['/opengraph-image'],
     title: 'โรงพยาบาลสัตว์ฉุกเฉิน 24 ชั่วโมง',
     description: 'อาการแบบไหนต้องไปทันที พร้อมรายชื่อโรงพยาบาลสัตว์เปิด 24 ชม. ในกรุงเทพ',
     url: 'https://www.thailandpethub.com/hospital/emergency',
