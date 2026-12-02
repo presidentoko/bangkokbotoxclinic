@@ -8,6 +8,7 @@ export function StatsBar({
   generatedAt, totalClinics, totalReviews, withScraped,
   entityLabel = "Items",
   label = "Verified",
+  lang = "en",
 }: {
   generatedAt: string;
   totalClinics: number;  // legacy prop name. 의미: total entity count (clinic/restaurant/course).
@@ -15,20 +16,23 @@ export function StatsBar({
   withScraped: number;
   entityLabel?: string;  // "Clinics" | "Restaurants" | "Courses" 등
   label?: string;
+  /** web-cf 전용(sync_shared 대상 아님): /th 페이지용 태국어 라벨. 2026-11-17 */
+  lang?: "en" | "th";
 }) {
-  const ago = relativeTimeFromIso(generatedAt);
+  const th = lang === "th";
+  const ago = th ? relativeTimeTh(generatedAt) : relativeTimeFromIso(generatedAt);
 
   return (
     <div className="border-t border-b border-[var(--border)] bg-white">
       <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4 flex-wrap text-sm">
         <div className="flex items-center gap-5 flex-wrap">
           <Stat label={entityLabel} value={totalClinics.toLocaleString()} />
-          <Stat label="Reviews analyzed" value={totalReviews.toLocaleString()} />
+          <Stat label={th ? "รีวิวที่วิเคราะห์" : "Reviews analyzed"} value={totalReviews.toLocaleString()} />
           <Stat label={label} value={withScraped.toLocaleString()} />
         </div>
         <span className="text-xs text-[var(--muted)] flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-          Updated {ago}
+          {th ? `อัปเดต ${ago}` : <>Updated {ago}</>}
         </span>
       </div>
     </div>
@@ -56,4 +60,15 @@ function relativeTimeFromIso(iso: string): string {
   if (hr < 24) return `${hr}h ago`;
   const day = Math.floor(hr / 24);
   return `${day}d ago`;
+}
+
+function relativeTimeTh(iso: string): string {
+  const then = new Date(iso).getTime();
+  if (isNaN(then)) return "เมื่อเร็วๆ นี้";
+  const min = Math.floor(Math.max(0, Date.now() - then) / 60_000);
+  if (min < 1) return "เมื่อสักครู่";
+  if (min < 60) return `${min} นาทีที่แล้ว`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return `${hr} ชั่วโมงที่แล้ว`;
+  return `${Math.floor(hr / 24)} วันที่แล้ว`;
 }

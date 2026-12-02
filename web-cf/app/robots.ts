@@ -1,25 +1,35 @@
 import type { MetadataRoute } from "next";
-import { getSiteUrl, getSiteConfig } from "@/lib/site";
-
-// 2026-10-04: 덴탈(bangkokbestclinic.com)에서만 AI **검색·인용** 봇을 연다.
-//
-// 아래 차단(08-24)의 이유는 Vercel Hobby 한도였다. 덴탈은 2026-08-08 에 Cloudflare
-// Workers 로 옮겨서 ISR Reads·Fast Origin Transfer 한도 자체가 없다 — 차단 이유가
-// 덴탈에는 더 이상 해당하지 않는데 robots.ts 를 보톡스(web/, Vercel)와 공유해서
-// 그대로 남아 있었다. 그 결과 ChatGPT 검색·Perplexity 답변에 인용될 수 없었다.
-//
-// 여는 것: 사용자가 질문할 때 페이지를 가져와 출처로 인용하는 봇만.
-// 계속 막는 것: 모델 **학습**용 수집 봇(GPTBot, ClaudeBot, Google-Extended, CCBot …)
-// — 학습 데이터로 가져가는 건 인용·유입이 없다.
-// 보톡스·thaifacial 은 Vercel 이라 그대로 막는다.
-const AI_SEARCH_BOTS = [
-  "OAI-SearchBot", "ChatGPT-User",
-  "PerplexityBot", "Perplexity-User",
-  "Claude-SearchBot", "Claude-User",
-];
-const OPEN_AI_SEARCH = getSiteConfig().focus === "dental";
+import { getSiteUrl } from "@/lib/site";
 
 const SITE = getSiteUrl();
+
+// 2026-11-17: AI 봇 정책을 "검색·인용은 전부 허용, 학습 전용 수집만 차단"으로 바꿨다.
+// 네 사이트(web·web-cf·thaifacial·chillanel) robots.ts 가 같은 목록을 쓴다 — 하나를
+// 고치면 나머지 셋도 같이 고칠 것.
+//
+// 허용: 답변에 출처로 인용될 수 있는 봇. GPTBot·ClaudeBot 은 학습 수집 봇이지만 ChatGPT·
+//   Claude 답변에 인용될 확률 때문에 연다(사용자 결정). 예전 차단 이유였던 Vercel Hobby
+//   한도는 Cloudflare 이전으로 사라졌다.
+// 차단: 인용·유입 없이 학습 데이터만 가져가는 봇. FacebookBot 은 Meta 의 음성인식 학습용
+//   이다 — 링크 미리보기는 facebookexternalhit 라서 막아도 공유 카드는 그대로다.
+//   Amazonbot 은 Alexa 학습 위주라 차단 유지.
+// Claude-Web·anthropic-ai·Gemini-Google 은 더 이상 쓰이지 않는 이름이라 뺐다.
+//
+// ⚠️ Cloudflare 대시보드의 "Block AI bots"(Security → Bots)가 켜져 있으면 이 파일과
+// 상관없이 GPTBot·ClaudeBot 등이 엣지에서 403 을 받는다. 그 설정은 끄고, 학습 봇
+// 차단은 이 파일(+ 필요하면 AI Crawl Control 의 봇별 Block)로만 한다. Cloudflare
+// "Manage robots.txt"(관리형 robots 블록)도 꺼서 이 파일이 유일한 기준이 되게 한다.
+const AI_ALLOW = [
+  "OAI-SearchBot", "ChatGPT-User", "GPTBot",
+  "PerplexityBot", "Perplexity-User",
+  "ClaudeBot", "Claude-SearchBot", "Claude-User",
+  "Google-Extended", "Applebot-Extended", "YouBot",
+];
+const AI_TRAINING_BLOCK = [
+  "CCBot", "Bytespider", "cohere-ai", "cohere-training-data-crawler",
+  "meta-externalagent", "FacebookBot", "Amazonbot", "Diffbot",
+  "Omgilibot", "Timpibot", "ImagesiftBot",
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -52,35 +62,15 @@ export default function robots(): MetadataRoute.Robots {
         // shared link. It is content; the rest of /api/ is not.
         disallow: ["/api/", "/dashboard/", "/onboarding/"],
       },
-      // 2026-08-24: AI 크롤러를 차단으로 전환한다.
-      //
-      // 원래는 "정중하게 허용 + crawl-delay 5" 였는데, 실측이 그 전제를 뒤집었다.
-      // ISR Reads 1.5M/월(한도 1M) 인데 사람 클릭은 3개월에 1,690건이다.
-      // 사이트맵 1,705 페이지 기준 페이지당 월 880회, 실제 색인된 199 페이지
-      // 기준이면 7,538회 읽힌 셈 — 사람 트래픽으로는 설명이 안 되는 규모다.
-      // 게다가 crawl-delay 는 대부분의 AI 크롤러가 무시하는 비표준 지시어라
-      // "정중한 허용"이 실제로는 무제한 허용이었다.
-      //
-      // 포기하는 것: ChatGPT·Perplexity 답변에 이 사이트가 인용될 가능성.
-      // 지키는 것: Hobby 한도(ISR Reads·Transfer·Fluid CPU 네 지표 전부 초과 중).
-      // 구글 검색 순위에는 영향이 없다 — Googlebot 은 위 `*` 그룹을 따르고,
-      // Google-Extended 는 Gemini 학습용이라 검색 색인과 무관하다.
-      //
-      // 되돌릴 조건: 유료 플랜으로 올라가거나 ISR Reads 가 한도 아래로 안정되면.
+      // AI 검색·인용 봇 — `*` 와 같은 규칙을 명시적으로 준다(위 목록 주석 참조).
       {
-        userAgent: [
-          "GPTBot", "ChatGPT-User", "OAI-SearchBot",
-          "PerplexityBot", "ClaudeBot", "Claude-Web",
-          "Google-Extended", "Applebot-Extended", "cohere-ai",
-          "anthropic-ai", "Gemini-Google", "CCBot", "Bytespider",
-          "Amazonbot", "meta-externalagent", "Diffbot", "Omgilibot",
-          // "FacebookBot" was here. It is the crawler that builds the link
-          // preview when someone shares a page on Facebook or Messenger —
-          // blocking it means a shared clinic link renders as a bare URL.
-          // Meta's AI training crawler is "meta-externalagent", listed above
-          // and still blocked.
-          "Timpibot", "YouBot", "ImagesiftBot",
-        ].filter((ua) => !(OPEN_AI_SEARCH && AI_SEARCH_BOTS.includes(ua))),
+        userAgent: AI_ALLOW,
+        allow: ["/", "/api/og"],
+        disallow: ["/api/", "/dashboard/", "/onboarding/"],
+      },
+      // 학습 전용 수집 봇 차단.
+      {
+        userAgent: AI_TRAINING_BLOCK,
         disallow: "/",
         allow: [],
       },

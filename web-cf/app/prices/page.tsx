@@ -6,7 +6,7 @@ import { GUIDES, guideData, sourceLabel, baht } from "@/lib/dentalPriceGuide";
 export const metadata: Metadata = {
   title: "Bangkok Dental Price Guides: Implants, Veneers, Whitening, Invisalign",
   description: "What Bangkok dental clinics list for implants, veneers, teeth whitening and Invisalign, compared from published prices.",
-  alternates: { canonical: "/prices" },
+  alternates: { canonical: "/prices", languages: { en: "/prices", th: "/th/prices", "x-default": "/prices" } },
 };
 
 export default function PricesIndex() {

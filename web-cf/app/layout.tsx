@@ -6,6 +6,7 @@ import { getSiteConfig, getSiteUrl } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ToastProvider } from "@/components/Toast";
 import SisterSites from "@/components/SisterSites";
+import { SiteFooter } from "@/components/SiteFooter";
 import { CurrencyProvider } from "@/components/CurrencyConverter";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -134,50 +135,8 @@ export default function RootLayout({
           <SiteHeader focus={cfg.focus} accent={cfg.themeAccent} />
           <main>{children}</main>
         <SisterSites focus={cfg.focus} />
-        <footer className="border-t border-[var(--border)] mt-16 bg-white">
-          <div className="max-w-5xl mx-auto px-4 py-8 text-sm text-[var(--muted)]">
-            <div className="mb-6">
-              <div className="flex flex-wrap gap-x-8 gap-y-3 mb-3">
-                <a href="/about" className="hover:text-black">About</a>
-                {/* /doctors 는 사이트맵에만 있고 사이트 안 어디에서도 링크되지
-                    않는 고아였다 — 홈·클리닉·지역·서비스 페이지 전부에서 이
-                    허브로 가는 링크가 0개였고, 그 아래 의사 페이지 900여 개도
-                    같이 고립돼 있었다. 내부 링크 0개 + 사이트맵에만 존재는
-                    구글이 "발견됨 – 색인되지 않음"으로 분류하는 전형적 형태다
-                    (2026-08-06 감사). */}
-                <a href="/doctors" className="hover:text-black">Doctors</a>
-                <a href="/insights" className="hover:text-black">Market Insights</a>
-                <a href="/contact" className="hover:text-black">Contact</a>
-                {/* 2026-08-25: "For Clinics" 가 bangkoktopclinic.com(자매 사이트,
-                    건강검진 가격 비교)으로 나가고 있었다. 이 사이트에는 /for-clinics
-                    가 있고 그게 광고 상품을 파는 유일한 페이지다 — 광고주가 광고를
-                    보려고 누르는 링크가 다른 도메인의 다른 주제로 새고 있었다.
-                    자매 사이트 소개는 SisterSites 컴포넌트가 따로 하므로 여기서
-                    중복으로 내보낼 이유도 없다. */}
-                <a href="/for-clinics" className="hover:text-black">For Clinics</a>
-                <a href="/sitemap.xml" className="hover:text-black">Sitemap</a>
-                <a href="/llms.txt" className="hover:text-black">llms.txt</a>
-              </div>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 mb-4 text-xs">
-                <span className="font-semibold text-[var(--fg)]">Legal:</span>
-                <a href="/terms" className="hover:text-black">Terms</a>
-                <a href="/privacy" className="hover:text-black">Privacy</a>
-                <a href="/disclaimer" className="hover:text-black">Disclaimer</a>
-                <a href="/methodology" className="hover:text-black">Methodology</a>
-                {cfg.focus === "dental" && <a href="/prices" className="hover:text-black">Dental price guides</a>}
-                <a href="/verify" className="hover:text-black">Is this clinic licensed?</a>
-                <a href="/corrections" className="hover:text-black">Corrections</a>
-              </div>
-              <p className="text-xs leading-relaxed max-w-2xl">
-                Independent review aggregation. Not affiliated with any clinic. Rankings, Trust Scores, and authenticity estimates are automated opinion based on public data — not statements of fact. Data sourced from public Google Maps listings, refreshed continuously. Sponsored slots are clearly labelled and never replace organic results.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[var(--muted)]">
-              <p>© {new Date().getFullYear()} {cfg.brand} · Independent directory, not affiliated with any clinic.</p>
-              <p className="opacity-70">Review data aggregated from publicly available sources including Google Maps. Rankings and scores are automated opinions, not statements of fact.</p>
-            </div>
-          </div>
-        </footer>
+        {/* 2026-11-17: 푸터는 components/SiteFooter 로 — /th 에서 태국어 푸터. */}
+        <SiteFooter brand={cfg.brand} focus={cfg.focus} year={new Date().getFullYear()} />
         {/* NavSpacer는 반드시 footer 뒤(진짜 문서 최하단)에 와야 한다 — footer보다
             앞에 있으면 최대 스크롤 시 footer의 마지막 줄이 항상 뷰포트 하단과
             정확히 맞물리게 되고, 그 자리는 position:fixed 바가 그대로 덮어버린다

@@ -221,7 +221,7 @@ export function BookingForm({
             ))}
           </div>
           <div className="mt-2 text-[11px] uppercase tracking-widest text-[var(--muted)] font-bold">
-            Step {step + 1} of {steps.length} · <span className="text-[var(--fg)]">{steps[step]}</span>
+            {lang === "th" ? `ขั้นตอนที่ ${step + 1} จาก ${steps.length}` : <>Step {step + 1} of {steps.length}</>} · <span className="text-[var(--fg)]">{steps[step]}</span>
           </div>
         </div>
       </div>

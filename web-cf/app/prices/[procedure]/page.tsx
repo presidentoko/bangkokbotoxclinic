@@ -46,7 +46,10 @@ export async function generateMetadata({ params }: { params: Promise<{ procedure
   return {
     title: t.title,
     description: `${lead}Compared from ${t.proc.n_packages} published prices at ${t.proc.n_clinics} Greater Bangkok clinics (${sourceLabel(t.proc)}), captured ${capturedSpan(t.proc.captured_from, t.proc.captured_to, monthYear)}.`,
-    alternates: { canonical: `/prices/${t.cfg.slug}` },
+    alternates: {
+      canonical: `/prices/${t.cfg.slug}`,
+      languages: { en: `/prices/${t.cfg.slug}`, th: `/th/prices/${t.cfg.slug}`, "x-default": `/prices/${t.cfg.slug}` },
+    },
   };
 }
 

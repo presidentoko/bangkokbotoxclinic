@@ -8,6 +8,7 @@ import { sponsoredTier } from "@/lib/sponsored";
 import { formatTrustScore } from "@/lib/utils";
 import { loadPhotos } from "@/lib/photos";
 import { ClinicPhoto } from "./ClinicPhoto";
+import { districtLabel, serviceLabel } from "@/lib/th-labels";
 
 type Lang = "en" | "ko" | "th";
 
@@ -246,7 +247,7 @@ export async function ClinicCard({ clinic, rank, lang = "en" }: { clinic: Clinic
               {clinic.district && (
                 <span className="flex items-center gap-1">
                   <span aria-hidden>📍</span>
-                  {clinic.district}
+                  {districtLabel(lang, clinic.district)}
                 </span>
               )}
               {clinic.business_status === "Open" && (
@@ -345,7 +346,7 @@ export async function ClinicCard({ clinic, rank, lang = "en" }: { clinic: Clinic
               {services.map((s, i) => (
                 <span key={s.service} className="inline-flex items-center gap-1">
                   <CategoryIcon category={s.service} size={11} />
-                  {CATEGORY_LABELS[s.service] ?? s.service}
+                  {serviceLabel(lang, s.service, CATEGORY_LABELS[s.service] ?? s.service)}
                   <span className="opacity-60 tabular-nums">({s.count})</span>
                   {i < services.length - 1 && <span className="opacity-40">·</span>}
                 </span>
@@ -405,7 +406,7 @@ export async function ClinicCard({ clinic, rank, lang = "en" }: { clinic: Clinic
               {recentReviews} {t.new_}
             </span>
           )}
-          <AIVerifiedBadge clinic={clinic} size="sm" />
+          <AIVerifiedBadge clinic={clinic} size="sm" lang={lang} />
           {clinic.local_guide_count > 0 && (
             <span className="bg-purple-50 text-purple-800 px-2 py-0.5 rounded-full text-xs font-medium">
               {clinic.local_guide_count} {t.localGuides}
@@ -448,7 +449,7 @@ export async function ClinicCard({ clinic, rank, lang = "en" }: { clinic: Clinic
           <a
             href={`tel:${clinic.phone.replace(/[^+\d]/g, "")}`}
             className="py-2 px-3 rounded-lg bg-white border border-[var(--border)] text-xs font-bold hover:border-black transition flex items-center"
-            title={`Call ${clinic.phone}`}
+            title={lang === "th" ? `โทร ${clinic.phone}` : `Call ${clinic.phone}`}
             aria-label={t.call}
           >
             📞

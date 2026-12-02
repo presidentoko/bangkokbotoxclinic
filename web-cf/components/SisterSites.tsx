@@ -1,6 +1,16 @@
+"use client";
 // Sister-site footer strip — focus-aware. botox sees dental+hair links, dental sees botox+hair, etc.
+// 2026-11-17: 레이아웃에 있어 언어를 몰랐다 — usePathname 으로 /th 면 설명만 태국어로
+// (사이트 이름은 브랜드라 그대로). 클라이언트 컴포넌트여도 프리렌더 HTML 에 들어간다.
 
+import { usePathname } from "next/navigation";
 import type { SiteFocus } from "@/lib/site";
+
+const SUB_TH: Partial<Record<SiteFocus, string>> = {
+  botox: "ไดเรกทอรีโบท็อกซ์ · ฟิลเลอร์ · HIFU",
+  dental: "ทันตกรรม · รากฟันเทียม",
+  hair: "ไดเรกทอรีปลูกผม",
+};
 
 const SISTERS: Record<SiteFocus, { url: string; emoji: string; label: string; sub: string }> = {
   botox:  { url: "https://www.bangkokbotoxclinic.com/", emoji: "💉", label: "Bangkok Botox Clinic",  sub: "Botox · filler · HIFU directory" },
@@ -14,6 +24,8 @@ const SISTERS: Record<SiteFocus, { url: string; emoji: string; label: string; su
 };
 
 export default function SisterSites({ focus }: { focus: SiteFocus }) {
+  const pathname = usePathname() || "/";
+  const th = pathname === "/th" || pathname.startsWith("/th/");
   const sisters = (Object.keys(SISTERS) as SiteFocus[]).filter((k) => k !== focus && k !== "all").map((k) => SISTERS[k]);
   // Top picks: in this 3-site reality, show botox + dental + hair (not the placeholder ones)
   // 2026-10-26: 덴탈 사이트에서는 모발이식 사이트를 빼고, 그룹명도 "Thai Facial
@@ -29,10 +41,10 @@ export default function SisterSites({ focus }: { focus: SiteFocus }) {
     <section className="border-t mt-12" style={{ borderColor: "var(--border)" }}>
       <div className="max-w-6xl mx-auto px-4 py-6">
         <div className="text-[10px] font-black uppercase tracking-widest text-[var(--muted)] text-center mb-3">
-          Our sister sites
+          {th ? "เว็บไซต์ในเครือ" : "Our sister sites"}
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {live.map((s) => (
+          {live.map((s) => ({ ...s, sub: th ? (SUB_TH[(Object.keys(SISTERS) as SiteFocus[]).find((k) => SISTERS[k] === s)!] ?? s.sub) : s.sub })).map((s) => (
             <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer me"
               className="flex items-center gap-3 rounded-xl border bg-white p-4 hover:border-black transition"
               style={{ borderColor: "var(--border)" }}>
@@ -50,7 +62,7 @@ export default function SisterSites({ focus }: { focus: SiteFocus }) {
             <span className="text-2xl shrink-0">🏥</span>
             <div className="min-w-0 flex-1">
               <div className="font-bold text-sm">BangkokTopClinic</div>
-              <div className="text-xs text-[var(--muted)]">Clinic owner? Free dashboard →</div>
+              <div className="text-xs text-[var(--muted)]">{th ? "เจ้าของคลินิก? แดชบอร์ดฟรี →" : "Clinic owner? Free dashboard →"}</div>
             </div>
           </a>
         </div>

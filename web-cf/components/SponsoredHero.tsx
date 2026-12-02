@@ -5,6 +5,8 @@ import { CATEGORY_LABELS } from "@/lib/types";
 import { CategoryIcon } from "./CategoryIcon";
 import { sponsoredTier, SPONSORED_BADGE } from "@/lib/sponsored";
 import { formatTrustScore } from "@/lib/utils";
+import { localePath } from "@/lib/localePath";
+import { districtLabel, primaryTypeLabel, serviceLabel } from "@/lib/th-labels";
 
 type Lang = "en" | "ko" | "th";
 const COPY: Record<Lang, { editorsPick: string; recommended: string; featured: string; trust: string; reviews: string; viewDetails: string; maps: string; site: string; bangkok: string }> = {
@@ -64,8 +66,8 @@ export async function SponsoredHero({ c, lang = "en" }: { c: Clinic; lang?: Lang
               {c.name}
             </h2>
             <p className="text-sm text-[var(--muted)] mb-4">
-              {c.district || t.bangkok}
-              {c.primary_type && <> · {c.primary_type}</>}
+              {(c.district && districtLabel(lang, c.district)) || t.bangkok}
+              {primaryTypeLabel(lang, c.primary_type) && <> · {primaryTypeLabel(lang, c.primary_type)}</>}
             </p>
 
             <div className="flex items-baseline gap-4 mb-5">
@@ -88,7 +90,7 @@ export async function SponsoredHero({ c, lang = "en" }: { c: Clinic; lang?: Lang
                 {c.categories.slice(0, 4).map((cat) => (
                   <span key={cat} className="bg-white/70 backdrop-blur-sm border border-[var(--border)] text-xs px-2.5 py-1 rounded-full inline-flex items-center gap-1 font-medium">
                     <CategoryIcon category={cat} size={14} />
-                    {CATEGORY_LABELS[cat] ?? cat}
+                    {serviceLabel(lang, cat, CATEGORY_LABELS[cat] ?? cat)}
                   </span>
                 ))}
               </div>
@@ -96,7 +98,7 @@ export async function SponsoredHero({ c, lang = "en" }: { c: Clinic; lang?: Lang
 
             <div className="flex gap-2 flex-wrap">
               <a
-                href={`/clinic/${c.url_slug}`}
+                href={localePath(lang === "th" ? "th" : "en", `/clinic/${c.url_slug}`)}
                 className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white text-sm font-bold ${styles.badgeBg} hover:opacity-90 transition shadow-md`}
               >
                 {t.viewDetails}

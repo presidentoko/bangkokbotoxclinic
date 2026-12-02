@@ -5,6 +5,10 @@ import type { Clinic } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/types";
 import { findGuide } from "@/lib/guides";
 import { getSiteConfig, FOCUS_VALID } from "@/lib/site";
+import { localePath } from "@/lib/localePath";
+import { TH_LABELS, thDistrict, thCity, thYan } from "@/lib/th-labels";
+import { GUIDES as PRICE_GUIDES } from "@/lib/dentalPriceGuide";
+import { guideTh } from "@/lib/dentalPriceGuideTh";
 
 // 클리닉 카테고리(clinic.categories 실제 값) → 관련 가이드 슬러그 목록. 가이드 당 최대 2개 노출.
 const CAT_TO_GUIDES: Record<string, string[]> = {
@@ -22,7 +26,11 @@ export function RelatedExplore({ clinic, lang = "en" }: {
   lang?: "en" | "th";
 }) {
   const isTH = lang === "th";
-  const prefix = isTH ? "/th" : "";
+  // 2026-11-17: 예전엔 prefix 를 /city 에도 붙여 /th/city/… (없는 라우트, 404) 로 갔다.
+  // 로케일 변형이 있는 경로만 /th 를 붙이는 localePath 로.
+  const lp = (p: string) => localePath(isTH ? "th" : "en", p);
+  const catTh = (cat: string) => TH_LABELS[cat] ?? CATEGORY_LABELS[cat] ?? cat;
+  const dTh = clinic.district ? thDistrict(clinic.district) : "";
 
   const districtSlug = clinic.district
     ? clinic.district.toLowerCase().replace(/\s+/g, "-")
@@ -41,16 +49,16 @@ export function RelatedExplore({ clinic, lang = "en" }: {
   // 카테고리 × 지역 콤보 long-tail links — 가장 SEO 가치 높음
   const comboLinks = focusCategories.slice(0, 4).flatMap((cat) => {
     const links = [{
-      href: `${prefix}/c/${cat}`,
+      href: lp(`/c/${cat}`),
       label: isTH
-        ? `${CATEGORY_LABELS[cat] ?? cat} ในกรุงเทพ`
+        ? `คลินิก${catTh(cat)}ในกรุงเทพฯ`
         : `${CATEGORY_LABELS[cat] ?? cat} clinics in Bangkok`,
     }];
     if (districtSlug) {
       links.push({
-        href: `${prefix}/c/${cat}/${districtSlug}`,
+        href: lp(`/c/${cat}/${districtSlug}`),
         label: isTH
-          ? `${CATEGORY_LABELS[cat] ?? cat} ใน ${clinic.district}`
+          ? `${catTh(cat)} ${thYan(dTh)}`
           : `${CATEGORY_LABELS[cat] ?? cat} in ${clinic.district}`,
       });
     }
@@ -59,15 +67,15 @@ export function RelatedExplore({ clinic, lang = "en" }: {
 
   // 지역 페이지
   const districtLink = districtSlug ? {
-    href: `${prefix}/d/${districtSlug}`,
-    label: isTH ? `คลินิกทั้งหมดใน ${clinic.district}` : `All clinics in ${clinic.district}`,
+    href: lp(`/d/${districtSlug}`),
+    label: isTH ? `คลินิกทั้งหมดใน${thYan(dTh)}` : `All clinics in ${clinic.district}`,
   } : null;
 
   // 도시 페이지
   const cityLabel = clinic.city_label || "Bangkok";
   const cityLink = {
-    href: `${prefix}/city/${citySlug}`,
-    label: isTH ? `คลินิกใน ${cityLabel}` : `Clinics in ${cityLabel}`,
+    href: lp(`/city/${citySlug}`),
+    label: isTH ? `คลินิกใน${thCity(cityLabel)}` : `Clinics in ${cityLabel}`,
   };
 
   // 관련 가이드 — 클리닉 카테고리 기반, 중복 제거, 최대 3개.
@@ -76,7 +84,14 @@ export function RelatedExplore({ clinic, lang = "en" }: {
   // 추천하면 404 남.
   const guideLinks: { href: string; title: string }[] = [];
   const seenSlugs = new Set<string>();
-  for (const cat of focusCategories) {
+  // /guide/* 는 영어 전용 — 태국어 페이지에선 치과 카테고리면 태국어 가격 가이드로.
+  if (isTH && focusCategories.includes("dental") && cfg.focus === "dental") {
+    for (const g of PRICE_GUIDES.slice(0, 3)) {
+      seenSlugs.add(g.slug);
+      guideLinks.push({ href: `/th/prices/${g.slug}`, title: guideTh(g).title });
+    }
+  }
+  for (const cat of isTH ? [] : focusCategories) {
     for (const slug of CAT_TO_GUIDES[cat] ?? []) {
       if (seenSlugs.has(slug)) continue;
       const g = findGuide(slug);

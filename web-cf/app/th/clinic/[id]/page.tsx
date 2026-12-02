@@ -10,6 +10,8 @@ import { getClinicLicense } from "@/lib/licenses";
 import ClinicPage, { generateStaticParams as parentGSP } from "../../../clinic/[id]/page";
 import { loadMasterDb, getClinicByRouteKey } from "@/lib/data";
 import { getSiteUrl, getSiteConfig, applySiteFilter, resolveOwnerUrl, safeEncodeURIComponent } from "@/lib/site";
+import { hasIndexableDepth, crossSiteOwnerUrl } from "@/lib/indexing";
+import { thDistrict, thCity } from "@/lib/th-labels";
 
 const SITE = getSiteUrl();
 
@@ -32,12 +34,14 @@ export async function generateMetadata(
   // 2026-09-02: title 에는 정제 이름을 쓴다 — 키워드 나열·잘림이 SERP 에서
   // 스팸처럼 보이는 것을 막는다. H1·JSON-LD 는 원본 c.name 그대로.
   const dispName = c.display_name || c.name;
-  const title = `${dispName} — รีวิว & ราคา | ${c.district || c.city_label}`;
+  // 2026-11-17: 구·도시명도 태국어로(표에 없으면 원문).
+  const place = c.district ? thDistrict(c.district) : c.city_label ? thCity(c.city_label) : c.city_label;
+  const title = `${dispName} — รีวิว & ราคา | ${place}`;
   const lic = getClinicLicense(c.id);
   const licBit = lic ? ` เลขที่ใบอนุญาตสถานพยาบาล ${lic.license_no}.` : "";
   // 2026-11-22 감사: 623/998 이 165자 초과, 주소가 단어 중간에서 잘렸다. 160자 안에서
   // 쉼표·공백 경계로만 자르고, 자리가 모자라면 주소를 뺀다. (web/ 와 동일)
-  const baseDesc = `${c.name} ใน ${c.district || c.city_label} — คะแนน ${c.rating.toFixed(1)} จาก ${c.total_reviews.toLocaleString()} รีวิว Google.${licBit}`;
+  const baseDesc = `${c.name} ใน ${place} — คะแนน ${c.rating.toFixed(1)} จาก ${c.total_reviews.toLocaleString()} รีวิว Google.${licBit}`;
   const addrLead = " ที่อยู่: ";
   const room = 160 - baseDesc.length - addrLead.length - 1;
   const addrClean = (c.address ?? "").replace(/\s+/g, " ").trim();
@@ -57,7 +61,7 @@ export async function generateMetadata(
   // 하므로(2026-07-17 감사) 실질적으론 도달 불가하지만, 방어적으로 유지.
   const cfg = getSiteConfig();
   const inSite = applySiteFilter([c], cfg).length > 0;
-  const ownerUrl = !inSite ? resolveOwnerUrl(c.categories) : null;
+  const ownerUrl = !inSite ? resolveOwnerUrl(c.categories) : crossSiteOwnerUrl(c);
   // 2026-09-15 에는 "영어판과 본문 99% 동일(태국어 글자 15%) — 번역이 아니라
   // 복제본" 이라서 영어판으로 canonical 을 모으고 색인에서 뺐다. 그 전제는
   // /th 현지화(커밋 3280f7d) 이후 더 이상 사실이 아니다. 2026-10-15 라이브
@@ -89,14 +93,14 @@ export async function generateMetadata(
     title: { absolute: title },
     description,
     // 소관 밖일 때만 noindex. 소관 내 태국어 페이지는 색인 대상이다.
-    ...(!inSite && { robots: { index: false, follow: true } }),
+    ...((!inSite || !!ownerUrl || !hasIndexableDepth(c)) && { robots: { index: false, follow: true } }),
     alternates: {
       canonical,
       // /ko 는 클러스터에서 뺀다 — 같은 내보내기에서 한국어 쿼리 1건·노출 2회
       // 뿐이고 /ko/clinic 은 noindex 다. 색인에서 빠진 페이지를 가리키는
       // 클러스터는 신호를 버리는 것이고, 상호참조가 안 되는 클러스터는 구글이
       // 통째로 버린다.
-      ...(inSite && {
+      ...(inSite && !ownerUrl && hasIndexableDepth(c) && {
         languages: {
           en: `${SITE}/clinic/${c.url_slug}`,
           th: `${SITE}/th/clinic/${c.url_slug}`,
@@ -116,7 +120,7 @@ export async function generateMetadata(
       // 2026-08-14 감사: og:image 누락 대부분이 이 라우트 — EN 과 동일한 /api/og
       // 카드. (web/ 원본과 동기)
       images: [{
-        url: `${SITE}/api/og?title=${safeEncodeURIComponent(c.name.slice(0, 50))}&sub=${safeEncodeURIComponent(`★${c.rating} · ${c.total_reviews.toLocaleString()} รีวิว · ${c.district ?? c.city_label ?? "Bangkok"}`)}&count=${c.total_reviews}`,
+        url: `${SITE}/api/og?title=${safeEncodeURIComponent(c.name.slice(0, 50))}&sub=${safeEncodeURIComponent(`★${c.rating} · ${c.total_reviews.toLocaleString()} รีวิว · ${c.district ? thDistrict(c.district) : c.city_label ? thCity(c.city_label) : "กรุงเทพฯ"}`)}&count=${c.total_reviews}`,
         width: 1200,
         height: 630,
         alt: c.name,

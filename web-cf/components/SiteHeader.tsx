@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
+import { localePath } from "@/lib/localePath";
 
 type SiteFocus = "all" | "botox" | "filler" | "hifu" | "facial" | "laser" | "dental" | "hair";
 
@@ -64,6 +65,8 @@ const LOCALIZED_ROUTE_PATTERNS: { pattern: RegExp; langs: Lang[] }[] = [
   { pattern: /^\/d\/[^/]+\/?$/, langs: ["th"] },
   // 2026-10-25: /th/c/[service]/[district] 신설. ko 판은 없으므로 th 만.
   { pattern: /^\/c\/[^/]+\/[^/]+\/?$/, langs: ["th"] },
+  // 2026-11-17: /th/prices, /th/prices/[procedure] 신설. ko 판은 없다.
+  { pattern: /^\/prices(\/[^/]+)?\/?$/, langs: ["th"] },
 ];
 
 /** 같은 페이지의 다른 언어 버전 URL. 실제로 존재하는 로케일 변형만 경로를
@@ -97,8 +100,9 @@ export function SiteHeader({ focus, accent }: { focus: SiteFocus; accent: string
 
   const focusedLinks = focus !== "all"
     ? [
-        { label: t.topClinics, href: "/" },
-        { label: t.byService, href: `/c/${focus}` },
+        // /th 에서는 태국어판으로(lib/localePath). /ko 는 기존 경로 그대로.
+        { label: t.topClinics, href: lang === "th" ? "/th" : "/" },
+        { label: t.byService, href: lang === "th" ? localePath("th", `/c/${focus}`) : `/c/${focus}` },
       ]
     : [];
 
@@ -136,7 +140,7 @@ export function SiteHeader({ focus, accent }: { focus: SiteFocus; accent: string
           </a>
           <button
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Menu"
+            aria-label={lang === "th" ? "เมนู" : "Menu"}
             className="p-1.5 rounded-lg hover:bg-gray-100 transition"
           >
             <Hamburger open={mobileOpen} />
@@ -157,7 +161,7 @@ export function SiteHeader({ focus, accent }: { focus: SiteFocus; accent: string
             <a href="/best/genuine-brand" className="block py-2 hover:text-[var(--accent)]" onClick={() => setMobileOpen(false)}>{t.bestOf}</a>
             <a href="/about" className="block py-2 hover:text-[var(--accent)]" onClick={() => setMobileOpen(false)}>{t.about}</a>
             <div className="border-t border-[var(--border)] pt-3 mt-3">
-              <div className="text-[10px] uppercase tracking-widest text-[var(--muted)] mb-2">Language</div>
+              <div className="text-[10px] uppercase tracking-widest text-[var(--muted)] mb-2">{lang === "th" ? "ภาษา" : "Language"}</div>
               <div className="flex gap-2">
                 {(["en", "th", "ko"] as Lang[]).map((target) => (
                   <a

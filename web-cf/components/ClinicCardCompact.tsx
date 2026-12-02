@@ -4,6 +4,7 @@
 import type { Clinic } from "@/lib/types";
 import { sponsoredTier } from "@/lib/sponsored";
 import { formatTrustScore } from "@/lib/utils";
+import { districtLabel } from "@/lib/th-labels";
 
 type Lang = "en" | "ko" | "th";
 
@@ -101,7 +102,7 @@ export async function ClinicCardCompact({ clinic, rank, lang = "en" }: { clinic:
           )}
         </div>
         <div className="flex items-center gap-2 text-xs text-[var(--muted)] mt-0.5 flex-wrap">
-          {clinic.district && <span>📍 {clinic.district}</span>}
+          {clinic.district && <span>📍 {districtLabel(lang, clinic.district)}</span>}
           {clinic.business_status === "Open" && (
             <span className="text-green-700 flex items-center gap-1">
               <span className="w-1 h-1 rounded-full bg-green-500" />

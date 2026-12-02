@@ -26,7 +26,6 @@ import CityRow from "@/components/CityRow";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import TestimonialMarquee from "@/components/TestimonialMarquee";
 import CuratedCollections from "@/components/CuratedCollections";
-import PatientCommunityCount from "@/components/PatientCommunityCount";
 // Below-fold + heavy interactive 위젯들 — client only lazy hydrate.
 // LazyWidgets.tsx 가 client component module 이라 ssr:false 사용 가능.
 import {
@@ -34,6 +33,8 @@ import {
 } from "@/components/LazyWidgets";
 import type { Metadata } from "next";
 import { GUIDES, guideData } from "@/lib/dentalPriceGuide";
+import { localePath } from "@/lib/localePath";
+import { TH_LABELS, thDistrict, thYan, districtLabel, cityLabel, serviceLabel } from "@/lib/th-labels";
 const PRICE_LISTINGS = GUIDES.reduce((n, g) => n + guideData(g).proc.n_packages, 0);
 
 export const revalidate = 86400; // ISR 24h — sponsored 변경은 admin API revalidatePath()로 즉시 반영. Hobby ISR Writes 한도 절약.
@@ -126,6 +127,9 @@ export default async function HomePage(
   // 그대로 EN 링크 유지 (2026-07-31 감사).
   const clinicPrefix = lang === "en" ? "" : `/${lang}`;
   const servicePrefix = lang === "ko" ? "/ko" : "";
+  // 2026-11-17: /th 내부 링크는 lib/localePath 로 (로케일 변형이 있는 경로만 /th).
+  // /ko 는 위 prefix 규칙 그대로 두기 위해 th 에만 적용한다.
+  const lp = (p: string) => (lang === "th" ? localePath("th", p) : p);
   const cfg = getSiteConfig();
   const db = await loadMasterDb();
   const focused = applySiteFilter(db.clinics, cfg);
@@ -201,12 +205,15 @@ export default async function HomePage(
   const popularSearches = [
     ...(cfg.focus !== "all"
       ? districts.slice(0, 3).map(([d]) => ({
-          label: `${cfg.focus} in ${d}`,
-          href: `/c/${cfg.focus}/${d.toLowerCase().replace(/\s+/g, "-")}`,
+          // 2026-11-17: /th 에서 "dental in Watthana" 로 나오던 것 → "ทันตกรรม ย่านวัฒนา".
+          label: lang === "th"
+            ? `${TH_LABELS[cfg.focus] ?? cfg.focus} ${thYan(thDistrict(d))}`
+            : `${cfg.focus} in ${d}`,
+          href: lp(`/c/${cfg.focus}/${d.toLowerCase().replace(/\s+/g, "-")}`),
         }))
       : categories.slice(0, 4).map(([cat]) => ({
-          label: CATEGORY_LABELS[cat] ?? cat,
-          href: `/c/${cat}`,
+          label: serviceLabel(lang, cat, CATEGORY_LABELS[cat] ?? cat),
+          href: lp(`/c/${cat}`),
         }))),
   ];
 
@@ -246,6 +253,8 @@ export default async function HomePage(
 
   const accent = cfg.themeAccent;
   const focusLabel = cfg.focus === "all" ? "Bangkok aesthetic" : cfg.focus;
+  // 태국어 본문용 — "คลินิกdental" 처럼 영어 키가 그대로 박히던 것 (2026-11-17).
+  const focusLabelTh = cfg.focus === "all" ? "ความงาม" : (TH_LABELS[cfg.focus] ?? TH_LABELS[cfg.focus === "hair" ? "hair_transplant" : cfg.focus] ?? cfg.focus);
 
   return (
     <>
@@ -300,7 +309,7 @@ export default async function HomePage(
               </>
             ) : lang === "th" ? (
               <>
-                จัดอันดับคลินิก{focusLabel} <span className="font-bold text-[var(--fg)]">{focused.length.toLocaleString()}</span> แห่ง จาก{" "}
+                จัดอันดับคลินิก{focusLabelTh} <span className="font-bold text-[var(--fg)]">{focused.length.toLocaleString()}</span> แห่ง จาก{" "}
                 <span className="font-bold text-[var(--fg)]">{totalReviews.toLocaleString()}</span> รีวิวบน Google Maps —{" "}
                 วิเคราะห์เชิงลึกแล้ว <span className="font-bold text-[var(--fg)]">{withScraped.toLocaleString()}</span> แห่ง
               </>
@@ -316,7 +325,7 @@ export default async function HomePage(
           <HeroSearch
             entities={searchIndex}
             entitiesUrl="/search-index.json"
-            hrefBase="/clinic"
+            hrefBase={lang === "th" ? "/th/clinic" : "/clinic"}
             popularSearches={popularSearches}
             popularLabel={lang === "ko" ? "인기 검색" : lang === "th" ? "ยอดนิยม" : "Popular"}
             searchPlaceholder={lang === "ko" ? "클리닉명 또는 지역 검색..." : lang === "th" ? "ค้นหาชื่อคลินิกหรือเขต..." : "Search clinic name or district..."}
@@ -341,22 +350,7 @@ export default async function HomePage(
           </div>
 
           {/* Visitors-from strip — medical-tourism signal */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs text-[var(--muted)]">
-            <span className="font-semibold uppercase tracking-wider text-[10px]">{t.visitorsFrom}</span>
-            <span className="text-base">🇰🇷</span>
-            <span className="text-base">🇸🇦</span>
-            <span className="text-base">🇦🇪</span>
-            <span className="text-base">🇸🇬</span>
-            <span className="text-base">🇲🇾</span>
-            <span className="text-base">🇭🇰</span>
-            <span className="text-base">🇺🇸</span>
-            <span className="text-base">🇬🇧</span>
-            <span className="text-base">🇦🇺</span>
-            <span className="text-base">🇨🇳</span>
-            <span className="text-base">🇯🇵</span>
-            <span className="text-base">🇩🇪</span>
-            <span className="font-bold text-[var(--fg)] ml-1">+18 countries</span>
-          </div>
+          {/* 2026-11-17: "Visitors from 🇰🇷… +18 countries" 국기 줄 삭제 — 실제 방문 데이터가 아니라 하드코딩이었다(가짜 사회적 증거). */}
         </div>
       </section>
 
@@ -422,7 +416,7 @@ export default async function HomePage(
               body={lang === "ko"
                 ? "임플란트 브랜드 언급(Straumann, Nobel, Osstem)과 전문성 시그널을 추적합니다 — 임플란트 전문의 vs 일반 치과의, 영어/한국어 가능 여부, 미국/영국/일본 연수 여부."
                 : lang === "th"
-                ? "เราติดตามการกล่าวถึงแบรนด์รากฟันเทียม (Straumann, Nobel, Osstem) และสัญญาณความเชี่ยวชาญ — implantologist vs ทันตแพทย์ทั่วไป พูดอังกฤษ/เกาหลีได้ ฝึกอบรมจากสหรัฐ/อังกฤษ/ญี่ปุ่น"
+                ? "เราติดตามการกล่าวถึงแบรนด์รากฟันเทียม (Straumann, Nobel, Osstem) และสัญญาณความเชี่ยวชาญ — ทันตแพทย์เฉพาะทางรากเทียมหรือทันตแพทย์ทั่วไป พูดอังกฤษ/เกาหลีได้ ฝึกอบรมจากสหรัฐ/อังกฤษ/ญี่ปุ่น"
                 : "We track implant brand mentions (Straumann, Nobel, Osstem) and specialist signals — implantologist vs general dentist, English/Korean-speaking, US/UK/JP-trained."}
               accent={accent}
             />
@@ -468,11 +462,11 @@ export default async function HomePage(
             <h2 className="text-xl font-bold mb-4">{lang === "ko" ? "시술별 보기" : lang === "th" ? "เลือกตามหัตถการ" : "Browse by procedure"}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
               {[
-                { label: "🦷 Implants",     href: "/city/bangkok/implants" },
-                { label: "💎 Veneers",      href: "/city/bangkok/veneers" },
-                { label: "✨ Whitening",    href: "/city/bangkok/whitening" },
-                { label: "📐 Orthodontics", href: "/city/bangkok/orthodontics" },
-                { label: "🩺 Root Canal",   href: "/city/bangkok/root-canal" },
+                { label: lang === "th" ? "🦷 รากฟันเทียม" : "🦷 Implants",     href: "/city/bangkok/implants" },
+                { label: lang === "th" ? "💎 วีเนียร์" : "💎 Veneers",      href: "/city/bangkok/veneers" },
+                { label: lang === "th" ? "✨ ฟอกสีฟัน" : "✨ Whitening",    href: "/city/bangkok/whitening" },
+                { label: lang === "th" ? "📐 จัดฟัน" : "📐 Orthodontics", href: "/city/bangkok/orthodontics" },
+                { label: lang === "th" ? "🩺 รักษารากฟัน" : "🩺 Root Canal",   href: "/city/bangkok/root-canal" },
               ].map((p) => (
                 <a
                   key={p.href}
@@ -544,7 +538,7 @@ export default async function HomePage(
                 <p className="text-sm text-[var(--muted)] mt-1">{lang === "ko" ? "태국 치과 클리닉" : lang === "th" ? "คลินิกทันตกรรมในไทย" : "dental clinics in Thailand"}</p>
               </div>
               {/* 2026-10-30: 근거 없던 "50–70% 저렴" 대신 실제로 비교한 가격 수 — /prices 로 연결. */}
-              <a href="/prices" className="block hover:opacity-80">
+              <a href={lp("/prices")} className="block hover:opacity-80">
                 <p className="text-3xl font-bold text-emerald-700">{PRICE_LISTINGS.toLocaleString()}</p>
                 <p className="text-sm text-[var(--muted)] mt-1 underline">{lang === "ko" ? "비교한 공개 가격" : lang === "th" ? "ราคาที่ประกาศซึ่งเราเปรียบเทียบ" : "published prices compared"}</p>
               </a>
@@ -647,7 +641,7 @@ export default async function HomePage(
                     )}
                     <div className="p-5">
                       <h3 className="font-bold text-base group-hover:opacity-90 transition leading-tight mb-1" style={{ color: "var(--fg)" }}>{c.name}</h3>
-                      <p className="text-sm text-[var(--muted)]">📍 {c.district}</p>
+                      <p className="text-sm text-[var(--muted)]">📍 {districtLabel(lang, c.district)}</p>
                       <div className="flex items-center gap-2 mt-3 text-xs text-[var(--muted)]">
                         <span className="text-yellow-700 font-bold">★ {c.rating.toFixed(1)}</span>
                         <span>·</span>
@@ -661,7 +655,7 @@ export default async function HomePage(
                             style={{ background: `${accent}15`, color: accent }}
                           >
                             <CategoryIcon category={cat} size={11} />
-                            {CATEGORY_LABELS[cat] ?? cat}
+                            {serviceLabel(lang, cat, CATEGORY_LABELS[cat] ?? cat)}
                           </span>
                         ))}
                       </div>
@@ -703,7 +697,7 @@ export default async function HomePage(
                       <div className="font-bold text-sm truncate group-hover:opacity-80 transition" style={{ color: "var(--fg)" }}>
                         {q.clinic}
                       </div>
-                      <div className="text-xs text-[var(--muted)] truncate">{q.district}</div>
+                      <div className="text-xs text-[var(--muted)] truncate">{districtLabel(lang, q.district)}</div>
                     </div>
                     <div className="text-yellow-700 font-bold text-sm shrink-0">★ {q.rating.toFixed(1)}</div>
                   </div>
@@ -724,7 +718,7 @@ export default async function HomePage(
                   href={`/city/${slug}`}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] text-sm bg-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition font-medium"
                 >
-                  🏙️ {label}
+                  🏙️ {cityLabel(lang, label)}
                   <span className="text-[var(--muted)] tabular-nums">{count}</span>
                 </a>
               ))}
@@ -740,11 +734,11 @@ export default async function HomePage(
               {categories.map(([cat, count]) => (
                 <a
                   key={cat}
-                  href={`${servicePrefix}/c/${cat}`}
+                  href={lang === "th" ? lp(`/c/${cat}`) : `${servicePrefix}/c/${cat}`}
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] text-sm bg-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition"
                 >
                   <CategoryIcon category={cat} size={14} />
-                  {CATEGORY_LABELS[cat] ?? cat}
+                  {serviceLabel(lang, cat, CATEGORY_LABELS[cat] ?? cat)}
                   <span className="text-[var(--muted)] tabular-nums">{count}</span>
                 </a>
               ))}
@@ -794,7 +788,7 @@ export default async function HomePage(
               {topCities.map(([city, clinics]) => (
                 <CityRow
                   key={city}
-                  city={city}
+                  city={cityLabel(lang, city)}
                   total={clinics.length}
                   seeAllHref={`/city/${(clinics[0]?.city_slug ?? city).toLowerCase().replace(/\s+/g, "-")}`}
                   lang={lang}
@@ -816,26 +810,28 @@ export default async function HomePage(
 
         <section className="mb-10">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)] mb-3">
-            {lang === "ko" ? "지역별" : lang === "th" ? "ตามเขต" : "By District"}{dominantCity ? ` · ${dominantCity}` : ""}
+            {lang === "ko" ? "지역별" : lang === "th" ? "ตามเขต" : "By District"}{dominantCity ? ` · ${cityLabel(lang, dominantCity)}` : ""}
           </h2>
           <div className="flex flex-wrap gap-2">
             {districts.map(([d, count]) => (
               <a
                 key={d}
-                href={`/d/${encodeURIComponent(d.toLowerCase().replace(/\s+/g, "-"))}`}
+                href={lp(`/d/${encodeURIComponent(d.toLowerCase().replace(/\s+/g, "-"))}`)}
                 // inline-flex items-center — 모바일 min-height:44px 규칙(globals.css)이
                 // 일반 inline <a>엔 안 먹어서 텍스트가 칩 위쪽에 붙어있었음
                 // ("By City" 칩은 이미 이 패턴이라 정상이었음, 2026-07-28 감사)
                 className="inline-flex items-center px-3 py-1.5 rounded-full border border-[var(--border)] text-sm bg-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition"
               >
-                📍 {d} <span className="text-[var(--muted)] tabular-nums">{count}</span>
+                📍 {districtLabel(lang, d)} <span className="text-[var(--muted)] tabular-nums">{count}</span>
               </a>
             ))}
           </div>
         </section>
 
         {/* Guides promo — focus 맞는 가이드만 (dental 사이트에 botox 가이드 X). */}
-        {(() => { const focusGuides = guidesForFocus(cfg.focus); return focusGuides.length > 0 && (
+        {/* 2026-11-17: 가이드 글은 영어로만 있다(제목·요약 모두 영문) — /th 에선 숨기고
+            아래 "คู่มือทันตกรรม" 가 태국어 가격 가이드(/th/prices)로 대신 연결한다. */}
+        {(() => { const focusGuides = lang === "th" ? [] : guidesForFocus(cfg.focus); return focusGuides.length > 0 && (
           <section className="mb-12 border border-[var(--border)] rounded-2xl bg-slate-50/40 p-6 md:p-8">
             <div className="flex items-baseline justify-between gap-4 mb-4 flex-wrap">
               <div>
@@ -917,11 +913,16 @@ export default async function HomePage(
           <section className="mt-10">
             <h2 className="text-xl font-bold mb-4">{lang === "ko" ? "치과 가이드" : lang === "th" ? "คู่มือทันตกรรม" : "Dental guides"}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
+              {(lang === "th" ? [
+                // /guide/* 는 영어 전용이라 태국어 가격 가이드로 연결한다.
+                { title: "ราคารากฟันเทียม",  href: "/th/prices/dental-implant-cost-bangkok", desc: "เทียบราคาที่คลินิกประกาศ แยกตามแบรนด์" },
+                { title: "ราคาวีเนียร์",      href: "/th/prices/veneers-cost-bangkok",        desc: "เซรามิก/พอร์ซเลน และคอมโพสิต" },
+                { title: "ราคาฟอกสีฟัน",     href: "/th/prices/teeth-whitening-cost-bangkok", desc: "ฟอกที่คลินิก และชุดฟอกสีฟันที่บ้าน" },
+              ] : [
                 { title: "Implants Cost Guide",  href: "/guide/dental-implants-bangkok-cost", desc: "Brands, timeline, what to pay" },
                 { title: "Veneers Price Guide",  href: "/guide/veneers-bangkok-price",        desc: "Porcelain, E.max, composite" },
                 { title: "Whitening Guide",      href: "/guide/teeth-whitening-bangkok",      desc: "Zoom vs take-home trays" },
-              ].map((g) => (
+              ]).map((g) => (
                 <a
                   key={g.href}
                   href={g.href}
@@ -983,7 +984,7 @@ export default async function HomePage(
 
         {/* Patient community count */}
         <div className="mb-8">
-          <PatientCommunityCount lang={lang} />
+          {/* 2026-11-17: PatientCommunityCount("4,200+ 환자·24개국·5년") 삭제 — 근거 없는 하드코딩 수치. */}
         </div>
 
         {/* Downloadable buyer's guide — lead magnet */}
@@ -1041,7 +1042,7 @@ export default async function HomePage(
           name={`Top ${cfg.brand} by Trust Score`}
           items={top.slice(0, 20).map((c) => ({
             name: c.name,
-            url: `/clinic/${c.url_slug}`,
+            url: lp(`/clinic/${c.url_slug}`),
           }))}
         />
       </div>

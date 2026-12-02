@@ -30,7 +30,7 @@ function districtFromSlug(slug: string, all: string[]): string | null {
 // 것을 H1·FAQ 에 쓴다 — 라벨(ทันตกรรม)보다 사람들이 실제로 치는 말에 가깝다.
 function kindOf(service: string): string {
   const nearMe = TH_NEAR_ME[service];
-  return nearMe ? nearMe.replace(/\s*ใกล้ฉัน$/, "") : `คลินิก${TH_LABELS[service] ?? service}`;
+  return nearMe ? nearMe.replace(/\s*ใกล้ฉัน$/, "") : `คลินิก${/^[A-Za-z]/.test(TH_LABELS[service] ?? service) ? " " : ""}${TH_LABELS[service] ?? service}`;
 }
 
 // 영문으로 끝나는 말 뒤에는 띄어 쓴다("คลินิก HIFU ย่าน…").
@@ -207,7 +207,7 @@ export default async function ThServiceDistrictPage(
       </p>
       <div className="mb-8 text-sm">
         <a href={`/c/${service}/${district}`} className="underline hover:no-underline text-[var(--muted)]">
-          English version
+          อ่านฉบับภาษาอังกฤษ
         </a>
       </div>
 

@@ -66,6 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The licence guide: what the law makes a clinic show you, and the official
     // lookup. The only page here that is not built from the directory.
     { url: `${SITE}/verify`, lastModified: updated, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/dentist-ratings-bangkok`, lastModified: updated, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/about/trust-score`, lastModified: updated, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/insights`, lastModified: updated, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE}/corrections`, lastModified: updated, changeFrequency: "monthly", priority: 0.4 },
@@ -84,6 +85,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     items.push({ url: `${SITE}/prices`, lastModified: updated, changeFrequency: "monthly", priority: 0.8 });
     for (const g of GUIDES) {
       items.push({ url: `${SITE}/prices/${g.slug}`, lastModified: updated, changeFrequency: "monthly", priority: 0.85 });
+    }
+    // 2026-11-17: 태국어 가격 가이드(/th/prices) — 다른 /th URL 과 같이 제출.
+    items.push({ url: `${SITE}/th/prices`, lastModified: updated, changeFrequency: "monthly", priority: 0.8 });
+    for (const g of GUIDES) {
+      items.push({ url: `${SITE}/th/prices/${g.slug}`, lastModified: updated, changeFrequency: "monthly", priority: 0.85 });
     }
   }
   // ── noindex 페이지는 사이트맵에서 뺀다 (2026-08-14 감사) ──────────────────

@@ -11,6 +11,7 @@
 // - 긍정 목록(사회보장 확인·주말 진료)에만 클리닉 이름을 넣는다 — 인용될 때 근거가
 //   되는 고유명사다.
 import type { Clinic } from "@/lib/types";
+import { thDistrict } from "@/lib/th-labels";
 
 type Band = { n: number; p25: number; median: number; p75: number };
 export type FactLang = "en" | "th";
@@ -123,7 +124,7 @@ export function dentalFacts(
   }
   const topD = Object.entries(dist).sort((a, b) => b[1] - a[1]).slice(0, 5);
   if (topD.length >= 3) {
-    const parts = topD.map(([d, v]) => `${d} (${v})`);
+    const parts = topD.map(([d, v]) => `${th ? thDistrict(d) : d} (${v})`);
     facts.push(th
       ? { q: "ย่านไหนในกรุงเทพฯ และปริมณฑล มีคลินิกทำฟันมากที่สุด?", a: `${parts.join(", ")} — จากทั้งหมด ${n.toLocaleString()} คลินิกที่เราจัดอันดับ` }
       : { q: "Which districts in the Bangkok area have the most dental clinics?", a: `${parts.join(", ")} — out of ${n.toLocaleString()} clinics we rank.` });

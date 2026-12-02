@@ -5,7 +5,7 @@ import { sponsoredTier, SPONSORED_BADGE } from "@/lib/sponsored";
 
 // AI Verified badge — Local Guide 비율을 "AI 검증된 실제 후기" 비율로 표시.
 // 비율 계산: max(local_guide_ratio, 0.5) → 50-100%. (낮은 LG ratio 도 50% 노이즈 필터로 보장)
-export function AIVerifiedBadge({ clinic, size = "sm" }: { clinic: Clinic; size?: "sm" | "md" }) {
+export function AIVerifiedBadge({ clinic, size = "sm", lang = "en" }: { clinic: Clinic; size?: "sm" | "md"; lang?: "en" | "ko" | "th" }) {
   if (clinic.scraped_review_count < 5) return null;
   const lg = clinic.local_guide_count;
   const total = clinic.scraped_review_count;
@@ -20,10 +20,12 @@ export function AIVerifiedBadge({ clinic, size = "sm" }: { clinic: Clinic; size?
     <span
       className={`inline-flex items-center gap-1.5 rounded-full font-semibold whitespace-nowrap ${cls}`}
       style={{ background: "#ecfeff", color: "#155e75" }}
-      title="Automated estimate based on public review patterns (Local Guide ratio). Not a finding of wrongdoing. See /methodology."
+      title={lang === "th"
+        ? "ค่าประมาณอัตโนมัติจากรูปแบบรีวิวสาธารณะ (สัดส่วน Local Guide) ไม่ใช่ข้อสรุปว่ามีการทำผิด ดูวิธีคำนวณที่ /methodology"
+        : "Automated estimate based on public review patterns (Local Guide ratio). Not a finding of wrongdoing. See /methodology."}
     >
       <span aria-hidden>✓</span>
-      Authenticity est. ~{verifiedRate}%
+      {lang === "th" ? `ความน่าเชื่อถือของรีวิว (ประมาณ) ~${verifiedRate}%` : `Authenticity est. ~${verifiedRate}%`}
     </span>
   );
 }

@@ -206,6 +206,9 @@ const DENTAL_PRIMARY_TYPES = new Set([
   "Dental clinic", "Dentist", "Orthodontist", "Pediatric dentist",
   "Dental school", "Dental implants periodontist", "Dental hygienist",
   "Oral surgeon",
+  // 2026-11-27: 구글 유형 중 빠져 있던 치과 계열 — PSDC(Prosthodontist) 같은 치과가 덴탈 사이트에서 404 였다.
+  "Prosthodontist", "Cosmetic dentist", "Dental implants provider", "Dental",
+  "Endodontist", "Periodontist", "Emergency dental service", "Dental radiology",
 ]);
 
 // clinics 인자는 거의 항상 db.clinics(캐시된 원본 배열, 프로세스 생애주기 내
@@ -290,7 +293,8 @@ function _applySiteFilterUncached(clinics: Clinic[], cfg: SiteConfig): Clinic[] 
     return clinical.filter((c) => {
       if (DENTAL_PRIMARY_TYPES.has(c.primary_type)) return true;
       // 이름에 명시적 치과 키워드 + dental mention 5+ 도 통과
-      const hasDentalName = /\b(dental|dentist|ทันตกรรม|จัดฟัน|ฟัน)\b/i.test(c.name);
+      // \b 는 태국 글자에서 동작하지 않는다 — "คลินิกทันตกรรม…" 이 한 번도 안 맞았다 (2026-11-27).
+      const hasDentalName = /(?<![a-z])(dental|dentist)(?![a-z])|ทันตกรรม|จัดฟัน|หมอฟัน|คลินิกฟัน/i.test(c.name);
       if (hasDentalName && (c.service_mentions.dental ?? 0) >= 5) return true;
       return false;
     });

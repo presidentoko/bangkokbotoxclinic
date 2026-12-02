@@ -19,14 +19,18 @@ import { licensedClinicCount, getClinicLicense, licenseStanding, LICENSE_SOURCE 
 const SITE = getSiteUrl();
 const LOOKUP = "https://hosp.hss.moph.go.th/";
 const CHECKED = "30 September 2026";
+// 같은 페이지가 보톡스 사이트에도 뜬다 (2026-11-10, 미용 클리닉 허가 매칭 추가). 업종 단어만 바꾼다.
+const IS_DENTAL = getSiteConfig().focus === "dental";
+const KIND = IS_DENTAL ? "dental clinic" : "clinic";
+const BRAND = getSiteConfig().brand;
 
 export const metadata: Metadata = {
-  title: { absolute: "Is this dental clinic licensed? How to check, in two minutes" },
+  title: { absolute: `Is this ${KIND} licensed? How to check, in two minutes` },
   description:
     "Every private clinic in Thailand must display its licence number, its practitioners and its price list by law " +
     "(Sanatorium Act B.E. 2541, s.32). Here is what to look for on the wall, and how to search the Ministry of Public Health register.",
   keywords: [
-    "dental clinic licence thailand",
+    IS_DENTAL ? "dental clinic licence thailand" : "aesthetic clinic licence thailand",
     "is this clinic licensed bangkok",
     "สถานพยาบาล ใบอนุญาต",
     "ตรวจสอบคลินิก",
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE}/verify` },
   openGraph: {
-    title: "Is this dental clinic licensed? How to check",
+    title: `Is this ${KIND} licensed? How to check`,
     description: "Licence number, practitioner list and price list are required by law to be on display. Plus the official lookup.",
     url: `${SITE}/verify`,
     type: "article",
@@ -55,7 +59,7 @@ const CHECKLIST = [
   {
     title: "Who the practitioners are",
     section: "s.32",
-    body: "Names and details of the people licensed to practise there. Dentistry in Thailand is a regulated profession; the person treating you should be identifiable before they start.",
+    body: `Names and details of the people licensed to practise there. ${IS_DENTAL ? "Dentistry" : "Medicine, including Botox and filler injections,"} in Thailand is a regulated profession; the person treating you should be identifiable before they start.`,
   },
   {
     title: "The price list — treatment, medicines, services",
@@ -98,10 +102,10 @@ export default async function VerifyPage() {
     "@graph": [
       {
         "@type": "Article",
-        headline: "Is this dental clinic licensed? How to check",
+        headline: `Is this ${KIND} licensed? How to check`,
         url: `${SITE}/verify`,
         inLanguage: "en",
-        author: { "@type": "Organization", name: "BangkokBestClinic" },
+        author: { "@type": "Organization", name: BRAND },
         citation: [LOOKUP],
       },
       {
@@ -160,6 +164,10 @@ export default async function VerifyPage() {
           A clinic without a licence box on its page here is <strong>not</strong> an unlicensed clinic. Registered names
           are frequently company names, and the matcher deliberately skips anything it cannot pin down. The official
           lookup is the authority, not us.
+        </p>
+        <p className="text-sm text-[var(--muted)] leading-relaxed mt-3">
+          Why the licence tells you more than the star rating:{" "}
+          <a href="/dentist-ratings-bangkok" className="underline">five stars don&apos;t pick a dentist in Bangkok</a>.
         </p>
         <a
           href={LOOKUP}

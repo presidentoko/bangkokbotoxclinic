@@ -19,7 +19,7 @@ import { BookingForm } from "@/components/BookingForm";
 import { StatsBar } from "@/components/StatsBar";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { applySiteFilter, getSiteConfig, getSiteUrl, FOCUS_VALID } from "@/lib/site";
-import { TH_LABELS, TH_NEAR_ME, thDistrict } from "@/lib/th-labels";
+import { TH_LABELS, TH_NEAR_ME, thDistrict, thCity } from "@/lib/th-labels";
 import type { Metadata } from "next";
 import { dentalPriceFacts, spanText, baht } from "@/lib/dentalPriceGuide";
 // 가격 숫자는 가격 가이드 데이터에서 (2026-10-30, 출처 없는 하드코딩 교체).
@@ -59,7 +59,7 @@ const TH_FAQ: Partial<Record<string, { q: string; a: string }[]>> = {
     },
     {
       q: "รากฟันเทียมในกรุงเทพราคาเท่าไหร่?",
-      a: `ราคาที่คลินิกประกาศไว้ (รากเทียมพร้อมครอบฟัน 1 ซี่): แบรนด์เกาหลี Osstem / Dentium / Neo Biotech ${S(PF.implantKoreanBrands)} · Straumann ${S(PF.implantStraumann)} ดูแหล่งที่มาและรายการทั้งหมดที่ /prices/dental-implant-cost-bangkok ราคาจริงขึ้นกับการตรวจและความซับซ้อนของเคส`,
+      a: `ราคาที่คลินิกประกาศไว้ (รากเทียมพร้อมครอบฟัน 1 ซี่): แบรนด์เกาหลี Osstem / Dentium / Neo Biotech ${S(PF.implantKoreanBrands)} · Straumann ${S(PF.implantStraumann)} ดูแหล่งที่มาและรายการทั้งหมดที่ /th/prices/dental-implant-cost-bangkok ราคาจริงขึ้นกับการตรวจและความซับซ้อนของเคส`,
     },
     {
       q: "รากฟันเทียมใช้เวลานานแค่ไหน?",
@@ -139,10 +139,10 @@ export async function generateMetadata(
   const robots = count < 5 ? { index: false, follow: true } : undefined;
   const priceHint = reviewPriceHint(db, service, "th");
   const SITE = getSiteUrl();
-  const title = `${nearMe ?? `คลินิก${label}`} ในกรุงเทพฯ ${count} แห่ง — รีวิวจริง เช็คราคา`;
+  const title = `${nearMe ?? `คลินิก${/^[A-Za-z]/.test(label) ? " " : ""}${label}`} ในกรุงเทพฯ ${count} แห่ง — รีวิวจริง เช็คราคา`;
   return {
     title: { absolute: title },
-    description: `คลินิก${label}ในกรุงเทพฯ ${count} แห่ง จัดอันดับด้วยคะแนนความน่าเชื่อถือจากรีวิว Google ${totalReviews.toLocaleString()} รายการ${priceHint ? ` ราคากลางจากรีวิวคนไข้: ${priceHint}` : ""}`,
+    description: `คลินิก${/^[A-Za-z]/.test(label) ? " " : ""}${label}ในกรุงเทพฯ ${count} แห่ง จัดอันดับด้วยคะแนนความน่าเชื่อถือจากรีวิว Google ${totalReviews.toLocaleString()} รายการ${priceHint ? ` ราคากลางจากรีวิวคนไข้: ${priceHint}` : ""}`,
     alternates: {
       canonical: `${SITE}/th/c/${service}`,
       languages: {
@@ -163,10 +163,10 @@ export async function generateMetadata(
       description: `จัดอันดับอิสระจากการวิเคราะห์รีวิว Google ${totalReviews.toLocaleString()} รายการ`,
       url: `${SITE}/th/c/${service}`,
       images: [{
-        url: `${SITE}/api/og?title=${encodeURIComponent(`คลินิก${label} ${count} แห่ง`)}&sub=${encodeURIComponent(`วิเคราะห์รีวิว ${totalReviews.toLocaleString()} รายการ`)}&count=${count}`,
+        url: `${SITE}/api/og?title=${encodeURIComponent(`คลินิก${/^[A-Za-z]/.test(label) ? " " : ""}${label} ${count} แห่ง`)}&sub=${encodeURIComponent(`วิเคราะห์รีวิว ${totalReviews.toLocaleString()} รายการ`)}&count=${count}`,
         width: 1200,
         height: 630,
-        alt: `คลินิก${label}ในกรุงเทพฯ`,
+        alt: `คลินิก${/^[A-Za-z]/.test(label) ? " " : ""}${label}ในกรุงเทพฯ`,
       }],
     },
     twitter: { card: "summary_large_image" },
@@ -234,6 +234,8 @@ export default async function ThServicePage(
         totalReviews={totalReviews}
         withScraped={withScraped}
         entityLabel="คลินิก"
+        label="ตรวจสอบแล้ว"
+        lang="th"
       />
       <div className="max-w-5xl mx-auto px-4 py-8">
         <nav className="text-sm text-[var(--muted)] mb-4">
@@ -279,7 +281,7 @@ export default async function ThServicePage(
           const isMain = city === "Bangkok";
           const visible = cityList.slice(0, isMain ? MAIN_CITY_CARDS : OTHER_CITY_CARDS);
           const more = cityList.length - visible.length;
-          const cityLabel = cityTh[city] ?? city;
+          const cityLabel = cityTh[city] ?? thCity(city);
           return (
             <section key={city} className={isMain ? "" : "mt-12 pt-8 border-t border-[var(--border)]"}>
               <div className="flex items-baseline justify-between gap-4 mb-4 flex-wrap">
@@ -300,7 +302,7 @@ export default async function ThServicePage(
               <div className="grid gap-3">
                 {visible.slice(0, 10).map((c) => {
                   const r = globalRank++;
-                  return <ClinicCard key={c.id} clinic={c} rank={r} />;
+                  return <ClinicCard key={c.id} clinic={c} rank={r} lang="th" />;
                 })}
               </div>
               {visible.length > 10 && (
@@ -308,7 +310,7 @@ export default async function ThServicePage(
                   <div className="grid gap-1.5">
                     {visible.slice(10).map((c) => {
                       const r = globalRank++;
-                      return <ClinicCardCompact key={c.id} clinic={c} rank={r} />;
+                      return <ClinicCardCompact key={c.id} clinic={c} rank={r} lang="th" />;
                     })}
                   </div>
                 </div>
@@ -348,8 +350,8 @@ export default async function ThServicePage(
         ]} />
         <FaqJsonLd faqs={[...facts, ...faqs]} />
         <CollectionPageJsonLd
-          name={`คลินิก${label}ในกรุงเทพฯ`}
-          description={`จัดอันดับคลินิก${label}ในกรุงเทพฯ ${filtered.length} แห่ง ด้วยคะแนนความน่าเชื่อถือจากการวิเคราะห์รีวิว Google`}
+          name={`คลินิก${/^[A-Za-z]/.test(label) ? " " : ""}${label}ในกรุงเทพฯ`}
+          description={`จัดอันดับคลินิก${/^[A-Za-z]/.test(label) ? " " : ""}${label}ในกรุงเทพฯ ${filtered.length} แห่ง ด้วยคะแนนความน่าเชื่อถือจากการวิเคราะห์รีวิว Google`}
           url={`/th/c/${service}`}
           items={filtered}
         />

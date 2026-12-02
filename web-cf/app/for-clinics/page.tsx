@@ -3,7 +3,7 @@
 import { loadMasterDb } from "@/lib/data";
 import { BookingForm } from "@/components/BookingForm";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
-import { applySiteFilter, getSiteConfig } from "@/lib/site";
+import { applySiteFilter, getSiteConfig, getSiteUrl } from "@/lib/site";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import type { Metadata } from "next";
 
@@ -43,6 +43,7 @@ const FAQS = [
 
 export default async function ForClinicsPage() {
   const cfg = getSiteConfig();
+  const site = getSiteUrl();
   const db = await loadMasterDb();
   // 이 사이트가 실제로 싣는 클리닉 기준 (예전엔 전 도메인 합산값을 그대로 보여줬다).
   const scoped = applySiteFilter(db.clinics, cfg);
@@ -284,6 +285,27 @@ export default async function ForClinicsPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Badge — 클리닉 홈페이지에 다는 정적 배지 (2026-11-10). 정적 파일이라 노출마다 서버 비용 없음. */}
+      <section className="mb-16" id="badge">
+        <h2 className="text-2xl font-bold mb-2">Add our badge to your website</h2>
+        <p className="text-sm text-[var(--muted)] mb-4">
+          Free, for any clinic listed here. It links to your own page on this site, where patients see your reviews and, if we
+          matched it, your licence record. The badge does not change your Trust Score.
+        </p>
+        <div className="flex items-center gap-4 flex-wrap mb-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/badges/listed.svg" alt={`Listed on ${cfg.brand}`} width={220} height={64} />
+        </div>
+        <p className="text-sm mb-2">
+          1. Find your clinic&apos;s page with the search on this site and copy its address. 2. Paste this into your website,
+          replacing the address:
+        </p>
+        <pre className="bg-gray-50 border border-[var(--border)] rounded-lg p-3 text-xs overflow-x-auto whitespace-pre-wrap break-all">{`<a href="${site}/clinic/your-clinic-page" target="_blank" rel="noopener"><img src="${site}/badges/listed.svg" alt="Listed on ${cfg.brand}" width="220" height="64"></a>`}</pre>
+        <p className="text-xs text-[var(--muted)] mt-2">
+          Can&apos;t find your page, or want the code filled in for you? Use the form below and we&apos;ll send it.
+        </p>
       </section>
 
       {/* FAQ */}

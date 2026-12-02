@@ -289,6 +289,17 @@ async function districtMoveRedirects() {
   return out;
 }
 
+// 2026-11-27: 검색 노출이 있는데 404 가 된 클리닉 주소 (data/gone_redirects.json, 수십 줄).
+// 라우팅 테이블에 들어가므로 전체 소관 밖 클리닉(수천 개)으로 넓히지 말 것 — 위 redirects() 주석 참고.
+function goneClinicRedirects() {
+  try {
+    const file = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "gone_redirects.json"), "utf-8")) as { redirects?: Record<string, string> };
+    return Object.entries(file.redirects ?? {}).map(([source, destination]) => ({ source, destination, permanent: true }));
+  } catch {
+    return [];
+  }
+}
+
 const config: NextConfig = {
   // 2026-08-21: /api/* 는 어떤 계층에서도 캐시되면 안 된다. 실측 결과 admin
   // 라우트(401)와 lead/partner-signup(405) 응답에 Cache-Control 이 아예 없어서,
@@ -350,6 +361,7 @@ const config: NextConfig = {
         permanent: true,
       },
       ...serviceRedirects,
+      ...goneClinicRedirects(),
       ...clinicRedirects,
       // legacyDoctorSlugRedirects() used to live here. The doctor route now
       // prerenders the old name-based slug for *every* doctor and redirects it,

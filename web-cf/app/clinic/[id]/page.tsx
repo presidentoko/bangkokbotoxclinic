@@ -4,11 +4,14 @@ import { getClinicLicense } from "@/lib/licenses";
 import { loadMasterDb, getClinicById, getClinicByRouteKey, isLegacyClinicKey, makeCompositeDoctorSlug } from "@/lib/data";
 import { loadPricing, summarisePackages, priceRangeTHB } from "@/lib/pricing";
 import { loadPhotos } from "@/lib/photos";
-import { reviewExcerpt } from "@/lib/reviewExcerpt";
+import { reviewExcerpt, fitSentences } from "@/lib/reviewExcerpt";
 import { ClinicInsights } from "@/components/ClinicInsights";
+import { ClinicStanding } from "@/components/ClinicStanding";
+import { ReviewMix } from "@/components/ReviewMix";
 import { getClinicInsights } from "@/lib/clinicInsights";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { CATEGORY_LABELS, CATEGORY_LABELS_TH } from "@/lib/types";
+import { thDistrict, thYan } from "@/lib/th-labels";
 import { BreadcrumbJsonLd, ClinicJsonLd, FaqJsonLd, SpeakableJsonLd } from "@/components/JsonLd";
 import { buildClinicFaqs } from "@/lib/clinic-faq";
 import { BookingForm } from "@/components/BookingForm";
@@ -35,6 +38,7 @@ import {
   priceDataGeneratedAt,
 } from "@/lib/publishedPrices";
 import { applySiteFilter, getSiteConfig, getSiteUrl, resolveOwnerUrl, safeEncodeURIComponent, FOCUS_VALID } from "@/lib/site";
+import { hasIndexableDepth, crossSiteOwnerUrl } from "@/lib/indexing";
 import { groupBrands, brandKeyOf } from "@/lib/brands";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
@@ -164,19 +168,19 @@ export async function generateMetadata(
     : "";
   const fullDescription = `${c.name} in ${c.district || "Bangkok"}: ★${c.rating} from ${c.total_reviews} Google reviews.${_insBit}${_hoursBit}${_licBit} ${cats || "Aesthetic clinic"}.`.replace(/\s+/g, " ").trim();
   // 2026-10-25: 155자 안으로 — 실측 210자라 검색 결과에서 잘렸다.
-  const description = reviewExcerpt(fullDescription, 155);
+  const description = fitSentences(fullDescription, 155);
 
   // 이 사이트 소관이 아닌 클리닉이면 (예: 덴탈 사이트에 뜬 보톡스 전용 클리닉)
   // 절대 URL로 진짜 소유 도메인을 캐노니컬로 지정 + noindex — 두 도메인 동시 색인 방지.
   const cfg = getSiteConfig();
   const inSite = applySiteFilter([c], cfg).length > 0;
-  const ownerUrl = !inSite ? resolveOwnerUrl(c.categories) : null;
+  const ownerUrl = !inSite ? resolveOwnerUrl(c.categories) : crossSiteOwnerUrl(c);
   const canonical = ownerUrl ? `${ownerUrl}/clinic/${c.url_slug}` : `/clinic/${c.url_slug}`;
 
   return {
     title: { absolute: title },
     description,
-    ...(!inSite && { robots: { index: false, follow: true } }),
+    ...((!inSite || !!ownerUrl || !hasIndexableDepth(c)) && { robots: { index: false, follow: true } }),
     alternates: {
       canonical,
       // hreflang. The three clinic routes emitted no <link rel="alternate">
@@ -196,7 +200,7 @@ export async function generateMetadata(
       // noindex: 1 Korean query and 2 impressions in the same export. A
       // cluster that points at a page excluded from the index spends the
       // signal on nothing, and Google drops clusters that do not reciprocate.
-      ...(inSite && {
+      ...(inSite && !ownerUrl && hasIndexableDepth(c) && {
         languages: {
           en: `/clinic/${c.url_slug}`,
           th: `/th/clinic/${c.url_slug}`,
@@ -270,7 +274,8 @@ const PT = {
     doctors: (n: string) => `หมอที่คนไข้พูดถึงในรีวิวของ ${n}`, dr: "หมอ",
     compareTag: "เปรียบเทียบแบบเคียงข้าง", compareSub: "คะแนนความน่าเชื่อถือ · รีวิว · หมอ · ภาษา",
     alsoFrom: "เว็บในเครือเดียวกัน",
-    moreCatIn: (cat: string, d: string) => `คลินิก${cat}อื่นใน ${d}`, moreIn: (d: string) => `คลินิกอื่นใน ${d}`,
+    // 2026-11-17: 구명은 태국어(thDistrict) + "ย่าน" 관행으로.
+    moreCatIn: (cat: string, d: string) => `คลินิก${cat}อื่นใน${thYan(thDistrict(d))}`, moreIn: (d: string) => `คลินิกอื่นใน${thYan(thDistrict(d))}`,
     similar: "คลินิกใกล้เคียง", seeAll: "ดูทั้งหมด →", trust: "คะแนน",
     address: "ที่อยู่", phone: "โทรศัพท์", website: "เว็บไซต์", email: "อีเมล", social: "โซเชียล",
     lineId: "LINE ID", hours: "เวลาทำการ", branchList: "สาขา", ownerConfirmed: (d: string) => `ข้อมูลยืนยันโดยคลินิก ${d}`,
@@ -295,6 +300,8 @@ export default async function ClinicPage(
   // /th/d·/th/c·/th/clinic 은 있고 /ko 는 클리닉만 있다 — 내부 링크는 th 만 따라간다.
   const tp = lang === "th" ? "/th" : "";
   const catLabels = L === "th" ? CATEGORY_LABELS_TH : CATEGORY_LABELS;
+  // 화면에 보이는 구명 — th 면 태국어(표에 없으면 원문), 그 외 원문 그대로.
+  const dl = (d: string) => (L === "th" ? thDistrict(d) : d);
   const { id } = await params;
   const db = await loadMasterDb();
   const c = getClinicByRouteKey(db.clinics, id);
@@ -523,7 +530,7 @@ export default async function ClinicPage(
               href={`${tp}/d/${c.district.toLowerCase().replace(/\s+/g, "-")}`}
               className="hover:text-[var(--fg)]"
             >
-              {c.district}
+              {dl(c.district)}
             </a>
           </>
         )}
@@ -547,7 +554,7 @@ export default async function ClinicPage(
               {c.district && (
                 <>
                   <span>·</span>
-                  <span className="flex items-center gap-1">📍 {c.district}</span>
+                  <span className="flex items-center gap-1">📍 {dl(c.district)}</span>
                 </>
               )}
               {brandOf && brandOf.clinics.length > 1 && (
@@ -577,7 +584,7 @@ export default async function ClinicPage(
 
         <div className="mt-4 flex flex-wrap gap-2 items-center">
           {tier && <VerifiedPartnerBadge clinicId={c.id} />}
-          <AIVerifiedBadge clinic={c} size="md" />
+          <AIVerifiedBadge clinic={c} size="md" lang={L} />
           {percentile <= 25 && (
             <RelativeRanking percentile={percentile} label={rankingLabel} lang={L} />
           )}
@@ -658,6 +665,9 @@ export default async function ClinicPage(
           <LicenseCheck clinicId={c.id} lang={lang} />
 
           <ClinicInsights clinicId={c.id} lang={L} />
+
+          <ClinicStanding clinic={c} peers={scopedClinics} lang={L} />
+          <ReviewMix clinic={c} peers={scopedClinics} lang={L} />
 
           <ReviewSignals clinic={c} lang={L} />
 
@@ -885,7 +895,7 @@ export default async function ClinicPage(
                       {s.name}
                     </div>
                     <div className="text-xs text-[var(--muted)] flex items-center gap-2 flex-wrap">
-                      {s.district && <span>{s.district}</span>}
+                      {s.district && <span>{dl(s.district)}</span>}
                       <span>★ {s.rating.toFixed(1)}</span>
                       <span
                         className="font-medium"
@@ -1079,7 +1089,7 @@ export default async function ClinicPage(
                         {s.name}
                       </div>
                       <div className="text-xs text-[var(--muted)] flex items-center gap-2 flex-wrap">
-                        <span>{s.district}</span>
+                        <span>{dl(s.district)}</span>
                         <span>·</span>
                         <span>★ {s.rating.toFixed(1)}</span>
                         <span>·</span>
@@ -1120,7 +1130,7 @@ export default async function ClinicPage(
       <ClinicJsonLd c={c} photos={photos?.photos} priceRange={priceRange ?? undefined} localePrefix={localePrefix} />
       <BreadcrumbJsonLd items={[
         { name: HOME_CRUMB[lang], url: `${localePrefix}/` },
-        ...(c.district ? [{ name: c.district, url: `${localePrefix}/d/${c.district.toLowerCase().replace(/\s+/g, "-")}` }] : []),
+        ...(c.district ? [{ name: dl(c.district), url: `${localePrefix}/d/${c.district.toLowerCase().replace(/\s+/g, "-")}` }] : []),
         { name: c.name, url: `${localePrefix}/clinic/${c.url_slug}` },
       ]} />
       {/* AEO: FAQ schema — Google PAA / LLM 인용 친화 */}

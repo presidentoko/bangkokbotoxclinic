@@ -6,6 +6,9 @@ import type { Clinic } from "@/lib/types";
 import { reviewExcerpt } from "@/lib/reviewExcerpt";
 import { formatTrustScore } from "@/lib/utils";
 import { ClinicPhoto } from "./ClinicPhoto";
+import { TOPIC_LABELS_TH } from "@/lib/types";
+import { localePath } from "@/lib/localePath";
+import { districtLabel } from "@/lib/th-labels";
 
 function dayOfYearSeed(): number {
   const now = new Date();
@@ -105,7 +108,7 @@ export function HiddenGem({
               {pick.name}
             </h2>
             <p className="text-sm text-[var(--muted)] mb-3 flex items-center gap-2 flex-wrap">
-              <span>📍 {pick.district}</span>
+              <span>📍 {districtLabel(lang, pick.district)}</span>
               <span>·</span>
               <span className="text-yellow-700 font-bold">★ {pick.rating.toFixed(1)}</span>
               <span>·</span>
@@ -128,7 +131,7 @@ export function HiddenGem({
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {topTopics.map((t) => (
                   <span key={t.topic} className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                    {t.topic.replace(/_/g, " ")} × {t.count}
+                    {(lang === "th" && TOPIC_LABELS_TH[t.topic]) || t.topic.replace(/_/g, " ")} × {t.count}
                   </span>
                 ))}
               </div>
@@ -139,7 +142,7 @@ export function HiddenGem({
             </p>
 
             <a
-              href={`/clinic/${pick.url_slug}`}
+              href={localePath(lang === "th" ? "th" : "en", `/clinic/${pick.url_slug}`)}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-sm font-bold hover:shadow-md hover:-translate-y-0.5 transition-all"
               style={{ background: accent }}
             >

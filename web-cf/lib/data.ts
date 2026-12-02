@@ -60,19 +60,25 @@ async function cfAssets(): Promise<AssetsBinding | null> {
 
 /** data/ 파일 하나를 읽는다. Worker 면 ASSETS, 아니면 fs.
  *  Worker 에서 자산을 못 찾으면 fs 로 폴백하지 않고 그대로 던진다 —
- *  폴백해봐야 파일시스템이 없어 실패하고, 진짜 원인(자산 미복사)만 가려진다. */
+ *  폴백해봐야 파일시스템이 없어 실패하고, 진짜 원인(자산 미복사)만 가려진다.
+ *
+ *  2026-11-26: master_db.json 이 Workers 자산 한도(25MiB)를 넘겨 배포가
+ *  막혔다(25.4MB, web/ 와 동기화하니 바로 넘음 — 데이터는 계속 자란다).
+ *  scripts/copy-db-assets.mjs 가 이제 .gz 로 압축해 담아서(4.5MB, gzip -9)
+ *  여기서 풀어 읽는다. 압축 전 원본은 fs 폴백(빌드타임/로컬)에서만 읽으므로
+ *  그쪽은 그대로 둔다 — 로컬 디스크엔 25MiB 한도가 없다. */
 async function readDataFile(fsPath: string, assetName: string): Promise<string> {
   const assets = await cfAssets();
   if (assets) {
-    const res = await assets.fetch(`http://assets.local/cdn-cgi/db/${assetName}`);
-    if (!res.ok) {
+    const res = await assets.fetch(`http://assets.local/cdn-cgi/db/${assetName}.gz`);
+    if (!res.ok || !res.body) {
       await res.body?.cancel();
       throw new Error(
-        `[readDataFile] ASSETS 에 cdn-cgi/db/${assetName} 없음 (HTTP ${res.status}). ` +
+        `[readDataFile] ASSETS 에 cdn-cgi/db/${assetName}.gz 없음 (HTTP ${res.status}). ` +
           `배포 전 scripts/copy-db-assets.mjs 를 돌렸는지 확인할 것.`
       );
     }
-    return res.text();
+    return new Response(res.body.pipeThrough(new DecompressionStream("gzip"))).text();
   }
   return fs.readFile(fsPath, "utf-8");
 }

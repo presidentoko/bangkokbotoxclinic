@@ -3,6 +3,7 @@ import { loadMasterDb, filterByDistrict } from "@/lib/data";
 import { ClinicCard } from "@/components/ClinicCard";
 import { ClinicCardCompact } from "@/components/ClinicCardCompact";
 import { DistrictCompareTable } from "@/components/DistrictCompareTable";
+import { AreaInsights } from "@/components/AreaInsights";
 import { PriceBands } from "@/components/PriceBands";
 import { BreadcrumbJsonLd, ItemListJsonLd, CollectionPageJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { AffiliateInline } from "@/components/AffiliateSlot";
@@ -209,6 +210,8 @@ export default async function DistrictPage(
       )}
 
       <DistrictCompareTable clinics={filtered} />
+
+      <AreaInsights clinics={filtered} baseline={scoped} areaName={districtName} />
 
       <div className="grid gap-3">
         {filtered.slice(0, 10).map((c, i) => (

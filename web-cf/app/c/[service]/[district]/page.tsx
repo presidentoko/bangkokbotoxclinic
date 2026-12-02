@@ -47,12 +47,16 @@ export async function generateMetadata(
   const db = await loadMasterDb();
   const scoped = applySiteFilter(db.clinics, cfg);
   const districtName = districtFromSlug(district, Object.keys(db.district_counts)) ?? district;
-  const count = filterByDistrict(filterByCategory(scoped, service), districtName).length;
+  const inDistrict = filterByDistrict(filterByCategory(scoped, service), districtName);
+  const count = inDistrict.length;
+  // 2026-11-27: "Filler in San Sai, Bangkok" — 산사이는 치앙마이다. 도시를 클리닉 데이터에서 읽는다
+  // (/d/[district] 와 /th/c 는 이미 이렇게 한다).
+  const cityLabel = inDistrict.find((c) => c.city_label)?.city_label ?? "Bangkok";
   const robots = count < 3 ? { index: false, follow: true } : undefined;
   // 브랜드 접미사 제거 + 60자/155자 한계 준수 (2026-07-31 감사, /c/[service]와 동일 이유).
   return {
-    title: { absolute: `${label} in ${districtName}, Bangkok — Verified Reviews` },
-    description: `${count} verified ${label.toLowerCase()} clinics in ${districtName}, Bangkok ranked by Trust Score. Compare reviews and pick with confidence.`,
+    title: { absolute: `${label} in ${districtName}, ${cityLabel} — Verified Reviews` },
+    description: `${count} verified ${label.toLowerCase()} clinics in ${districtName}, ${cityLabel} ranked by Trust Score. Compare reviews and pick with confidence.`,
     // 2026-08-24: 시술이 하나뿐인 사이트에서는 이 페이지가 /d/{district} 의
     // 근접중복이다. 덴탈 사이트는 소관이 이미 치과라 "치과 필터"가 아무것도
     // 거르지 못한다 — 실측에서 두 페이지의 클리닉이 100% 동일하고 본문 유사도가

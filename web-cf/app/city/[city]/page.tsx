@@ -7,6 +7,7 @@ import { AffiliateInline } from "@/components/AffiliateSlot";
 import { BookingForm } from "@/components/BookingForm";
 import { CATEGORY_LABELS } from "@/lib/types";
 import { applySiteFilter, getSiteConfig, FOCUS_VALID } from "@/lib/site";
+import { AreaInsights } from "@/components/AreaInsights";
 import type { Metadata } from "next";
 
 // 봇 쓰레기 param(/d/wp-login.php 등)의 온디맨드 렌더+캐시 write 차단
@@ -35,8 +36,11 @@ export async function generateMetadata(
   const cityLabel = clinic?.city_label ?? city;
   const count = list.length;
   const totalReviews = list.reduce((s, c) => s + c.total_reviews, 0);
-  const title = `${count} Clinics in ${cityLabel} — Verified by Reviews`;
-  const description = `${count} verified clinics in ${cityLabel}, Thailand analyzed across ${totalReviews.toLocaleString()} Google reviews. Trust Score, reviewer credibility, district options.`;
+  // 2026-11-27: 제목에 업종이 없었다("1537 Clinics in Bangkok") — 덴탈은 "dentist bangkok" 류
+  // 검색어가 노출 상위인데 제목에 dental/dentist 가 한 번도 안 나왔다.
+  const noun = cfg.focus === "dental" ? "Dental Clinics" : cfg.focus === "botox" ? "Botox & Aesthetic Clinics" : "Clinics";
+  const title = `${count} ${noun} in ${cityLabel} — Ranked by Reviews`;
+  const description = `${count} ${noun.toLowerCase()} in ${cityLabel}, Thailand, ranked from ${totalReviews.toLocaleString()} Google reviews. Compare Trust Scores, prices and districts.`;
   const robots = count < 5 ? { index: false, follow: true } : undefined;
   return {
     title,
@@ -140,6 +144,10 @@ export default async function CityPage(
             ))}
           </div>
         </section>
+      )}
+
+      {filtered.length < scoped.length * 0.9 && (
+        <AreaInsights clinics={filtered} baseline={scoped} areaName={cityLabel} />
       )}
 
       <div className="grid gap-3">

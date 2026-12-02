@@ -21,7 +21,6 @@ export const ReadingProgressBar = dynamic(() => import("./ReadingProgressBar"), 
 export const NavSpacer = dynamic(() => import("./NavSpacer").then((m) => m.NavSpacer), { ssr: false });
 
 // ── Home (below-fold + heavy interactive) ────────────────────
-export const LiveTicker = dynamic(() => import("./LiveTicker"), { ssr: false });
 export const ClinicSpinWheel = dynamic(() => import("./ClinicSpinWheel"), { ssr: false });
 export const TrustScoreGame = dynamic(() => import("./TrustScoreGame"), { ssr: false });
 export const CostCalculator = dynamic(() => import("./CostCalculator"), { ssr: false });

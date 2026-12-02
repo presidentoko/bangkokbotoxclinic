@@ -6,6 +6,8 @@
 import { useState, useEffect, useRef } from "react";
 import { formatTrustScore } from "@/lib/utils";
 import { ClinicPhoto } from "./ClinicPhoto";
+import { localePath } from "@/lib/localePath";
+import { districtLabel } from "@/lib/th-labels";
 
 type Mini = {
   id: string;
@@ -159,7 +161,7 @@ export function SpinDiscover({
 
           {phase === "revealed" && current && (
             <a
-              href={`/clinic/${current.url_slug}`}
+              href={localePath(lang === "th" ? "th" : "en", `/clinic/${current.url_slug}`)}
               className="block bg-white rounded-xl border-2 p-4 md:p-5 shadow-md hover:shadow-xl transition-shadow group"
               style={{ borderColor: accent }}
             >
@@ -186,7 +188,7 @@ export function SpinDiscover({
                     {current.name}
                   </h3>
                   <div className="flex flex-wrap items-center gap-1 md:gap-2 text-[11px] md:text-xs text-[var(--muted)]">
-                    <span>📍 {current.district || "—"}</span>
+                    <span>📍 {current.district ? districtLabel(lang, current.district) : "—"}</span>
                     <span>·</span>
                     <span className="text-yellow-700 font-bold whitespace-nowrap">★ {current.rating.toFixed(1)}</span>
                     <span>·</span>
@@ -218,7 +220,7 @@ export function SpinDiscover({
           </button>
           {current && (
             <a
-              href={`/clinic/${current.url_slug}`}
+              href={localePath(lang === "th" ? "th" : "en", `/clinic/${current.url_slug}`)}
               className="text-sm font-bold hover:underline"
               style={{ color: accent }}
             >

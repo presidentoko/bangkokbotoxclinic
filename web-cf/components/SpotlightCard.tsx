@@ -7,6 +7,8 @@ import { CategoryIcon } from "./CategoryIcon";
 import { loadPhotos } from "@/lib/photos";
 import { formatTrustScore } from "@/lib/utils";
 import { ClinicPhoto } from "./ClinicPhoto";
+import { localePath } from "@/lib/localePath";
+import { districtLabel, cityLabel, primaryTypeLabel, serviceLabel } from "@/lib/th-labels";
 
 type Lang = "en" | "ko" | "th";
 const COPY: Record<Lang, { pick: string; handPicked: string; trust: string; rating: string; reviews: string; viewDetails: string; site: string; bangkok: string }> = {
@@ -24,7 +26,7 @@ export async function SpotlightCard({ c, accent = "#0f766e", lang = "en" }: { c:
     <article className="my-8 group relative overflow-hidden rounded-3xl bg-white shadow-xl border border-[var(--border)]">
       <div className="grid lg:grid-cols-[1.4fr_1fr]">
         {/* Photo side */}
-        <a href={`/clinic/${c.url_slug}`} className="relative block aspect-[16/10] overflow-hidden bg-slate-100 lg:aspect-auto">
+        <a href={localePath(lang === "th" ? "th" : "en", `/clinic/${c.url_slug}`)} className="relative block aspect-[16/10] overflow-hidden bg-slate-100 lg:aspect-auto">
           {hero ? (
             <ClinicPhoto
               src={hero.thumb}
@@ -54,8 +56,8 @@ export async function SpotlightCard({ c, accent = "#0f766e", lang = "en" }: { c:
               {c.name}
             </h3>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              {c.district || c.city_label || t.bangkok}
-              {c.primary_type && <> · {c.primary_type}</>}
+              {(c.district && districtLabel(lang, c.district)) || (c.city_label && cityLabel(lang, c.city_label)) || t.bangkok}
+              {primaryTypeLabel(lang, c.primary_type) && <> · {primaryTypeLabel(lang, c.primary_type)}</>}
             </p>
           </div>
 
@@ -85,7 +87,7 @@ export async function SpotlightCard({ c, accent = "#0f766e", lang = "en" }: { c:
               {c.categories.slice(0, 5).map((cat) => (
                 <span key={cat} className="bg-white border border-[var(--border)] text-xs px-2.5 py-1 rounded-full inline-flex items-center gap-1 font-medium">
                   <CategoryIcon category={cat} size={14} />
-                  {CATEGORY_LABELS[cat] ?? cat}
+                  {serviceLabel(lang, cat, CATEGORY_LABELS[cat] ?? cat)}
                 </span>
               ))}
             </div>
@@ -93,7 +95,7 @@ export async function SpotlightCard({ c, accent = "#0f766e", lang = "en" }: { c:
 
           <div className="mt-6 flex flex-wrap gap-2">
             <a
-              href={`/clinic/${c.url_slug}`}
+              href={localePath(lang === "th" ? "th" : "en", `/clinic/${c.url_slug}`)}
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white text-sm font-bold transition shadow-md hover:opacity-90"
               style={{ background: accent }}
             >

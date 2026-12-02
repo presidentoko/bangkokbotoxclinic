@@ -39,6 +39,10 @@ export default function MobileBottomNav() {
   }, []);
 
   if (!mounted) return null;
+  // 2026-11-17: /th 에선 라벨 태국어 + 홈은 /th. 나머지 탭(/c, /saved, /compare)은
+  // 태국어판 라우트가 없어 경로는 그대로.
+  const isTh = pathname === "/th" || !!pathname?.startsWith("/th/");
+  const TH_TAB: Record<string, string> = { Home: "หน้าแรก", Browse: "ค้นหา", Saved: "ที่บันทึก", Compare: "เปรียบเทียบ" };
 
   // Hide on dashboard / admin / onboarding (less consumer-facing)
   // Hide on /clinic/[id] — FloatingContactBar owns the bottom there.
@@ -54,13 +58,13 @@ export default function MobileBottomNav() {
             ? t.match(pathname || "/")
             : pathname === t.href || pathname === t.href + "/";
           return (
-            <a key={t.href} href={t.href}
+            <a key={t.href} href={isTh && t.href === "/" ? "/th" : t.href}
               className={`relative flex flex-col items-center justify-center py-2.5 text-[10px] font-bold transition ${
                 isActive ? "text-emerald-700" : "text-slate-500 hover:text-slate-900"
               }`}
             >
               <span className="text-xl leading-none mb-0.5">{t.icon}</span>
-              <span>{t.label}</span>
+              <span>{isTh ? (TH_TAB[t.label] ?? t.label) : t.label}</span>
               {t.label === "Saved" && savedCount > 0 && (
                 <span className="absolute top-1 right-1/2 translate-x-3 grid place-items-center h-4 min-w-[16px] px-1 rounded-full bg-red-500 text-white text-[9px] font-black">
                   {savedCount}

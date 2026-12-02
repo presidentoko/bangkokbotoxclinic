@@ -6,6 +6,7 @@
 // site별 차이는 props 로 흡수: hrefBase ("/clinic" | "/restaurant" | "/course"),
 // lang (en/ko/th), placeholder.
 
+import { districtLabel, cityLabel } from "@/lib/th-labels";
 import { useState, useMemo, useEffect, useRef } from "react";
 
 export type SearchableEntity = {
@@ -120,7 +121,7 @@ export function SearchBar({
                   <div className="min-w-0 flex-1">
                     <div className="font-medium truncate">{r.name}</div>
                     <div className="text-xs text-[var(--muted)] truncate">
-                      {[r.district, r.city_label].filter(Boolean).join(" · ")}
+                      {[r.district && districtLabel(lang, r.district), r.city_label && cityLabel(lang, r.city_label)].filter(Boolean).join(" · ")}
                     </div>
                   </div>
                   <div className="text-xs text-[var(--muted)] tabular-nums whitespace-nowrap">

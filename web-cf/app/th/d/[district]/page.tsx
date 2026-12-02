@@ -160,7 +160,7 @@ export default async function ThaiDistrictPage(
       // 기존 표기 ฿4,000~12,000 과 정면으로 어긋났다 — 같은 페이지 위쪽 표와
       // 모순되면 둘 다 못 믿게 된다. 표본이 선 항목은 실측으로 교체하고,
       // 표본이 안 선 항목(임플란트·베니어)은 시세 추정임을 문장에 남긴다.
-      a: `รีวิวจริงในกรุงเทพฯ ระบุว่าจ่ายประมาณนี้ (ไม่ใช่เฉพาะ${dn}): ขูดหินปูน ฿900–1,200 · อุดฟัน ฿800–2,000 · ถอนฟัน ฿640–2,000 · จัดฟัน เริ่ม ฿1,000–4,890 · ฟอกสีฟัน ฿1,599–4,450 ส่วนรากฟันเทียมพร้อมครอบฟัน (${S(PF.implantWithCrown)} ต่อซี่) และวีเนียร์เซรามิก (${S(PF.veneerCeramic)} ต่อซี่) มาจากราคาที่คลินิกประกาศไว้ ไม่ใช่จากรีวิว (ดูที่ /prices) ราคาจริงขึ้นกับคลินิกและความซับซ้อนของเคส ควรสอบถามคลินิกโดยตรง`,
+      a: `รีวิวจริงในกรุงเทพฯ ระบุว่าจ่ายประมาณนี้ (ไม่ใช่เฉพาะ${dn}): ขูดหินปูน ฿900–1,200 · อุดฟัน ฿800–2,000 · ถอนฟัน ฿640–2,000 · จัดฟัน เริ่ม ฿1,000–4,890 · ฟอกสีฟัน ฿1,599–4,450 ส่วนรากฟันเทียมพร้อมครอบฟัน (${S(PF.implantWithCrown)} ต่อซี่) และวีเนียร์เซรามิก (${S(PF.veneerCeramic)} ต่อซี่) มาจากราคาที่คลินิกประกาศไว้ ไม่ใช่จากรีวิว (ดูที่ /th/prices) ราคาจริงขึ้นกับคลินิกและความซับซ้อนของเคส ควรสอบถามคลินิกโดยตรง`,
     },
     {
       q: `เลือกคลินิกทำฟันใน${dn}อย่างไร`,
@@ -220,7 +220,7 @@ export default async function ThaiDistrictPage(
 
       <div className="mb-6 text-sm">
         <a href={`/d/${district}`} className="underline hover:no-underline text-[var(--muted)]">
-          English version
+          อ่านฉบับภาษาอังกฤษ
         </a>
       </div>
 
@@ -228,7 +228,7 @@ export default async function ThaiDistrictPage(
           허브가 카드 나열뿐이었다. เวลาเปิด·영어 가능 여부 비교표를 얹는다. */}
       {/* 가격은 클리닉별이 아니라 도시 단위로만 통계가 선다 — 이유는 PriceBands 주석 참고. */}
       {cfg.focus === "dental" && (
-        <PriceBands bands={(db as unknown as { price_bands?: Record<string, Record<string, { n: number; p25: number; median: number; p75: number }>> }).price_bands?.[citySlug ?? ""]} cityLabel={cityLabel} lang="th" />
+        <PriceBands bands={(db as unknown as { price_bands?: Record<string, Record<string, { n: number; p25: number; median: number; p75: number }>> }).price_bands?.[citySlug ?? ""]} cityLabel={cn} lang="th" />
       )}
 
       <DistrictCompareTable clinics={filtered} lang="th" />
