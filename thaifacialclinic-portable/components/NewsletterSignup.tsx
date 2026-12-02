@@ -7,7 +7,7 @@ import { useToast } from "./Toast";
 const COPY: Record<Lang, { title: string; sub: string; ph: string; cta: string; ok: string }> = {
   en: {
     title: "Get the Thai hair-transplant guide",
-    sub: "Monthly: new verified clinics, cost trends, real patient stories. No spam, unsubscribe anytime.",
+    sub: "Monthly: newly listed clinics, cost trends, real patient stories. No spam, unsubscribe anytime.",
     ph: "Your email",
     cta: "Subscribe →",
     ok: "✓ Subscribed — check your inbox for the welcome email.",

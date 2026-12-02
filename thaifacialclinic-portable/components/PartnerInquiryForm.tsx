@@ -50,7 +50,7 @@ export default function PartnerInquiryForm() {
         <div className="inline-grid h-16 w-16 place-items-center rounded-full bg-mint-100 text-mint-700">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         </div>
-        <h3 className="mt-4 font-display text-xl font-bold text-mint-800 dark:text-mint-200">Got it. We'll be in touch within 24 hours.</h3>
+        <h3 className="mt-4 font-display text-xl font-bold text-mint-800 dark:text-mint-200">Got it. We'll be in touch.</h3>
         <p className="mt-2 text-sm muted max-w-md mx-auto">
           Watch your email for your private dashboard link with your clinic's free intelligence report.
         </p>
@@ -92,7 +92,7 @@ export default function PartnerInquiryForm() {
       </button>
       {error && <p className="sm:col-span-2 text-center text-xs text-red-600">Error: {error}. Try again or email us directly.</p>}
       <p className="sm:col-span-2 text-[10px] muted text-center">
-        No spam. We respond within 24h with your free intelligence report + onboarding details.
+        No spam. We'll reply with your free intelligence report + onboarding details.
       </p>
     </form>
   );

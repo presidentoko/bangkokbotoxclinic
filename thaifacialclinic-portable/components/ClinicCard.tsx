@@ -45,8 +45,8 @@ export default function ClinicCard({ c, lang }: { c: Clinic; lang: Lang }) {
             </span>
           )}
           {c.is_suspected_viral && (
-            <span className="rounded-full bg-red-500/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow">
-              ⚠ Viral-flagged
+            <span title="Rated 4.9 or higher on fewer than 8 Google reviews, so the rating says little yet" className="rounded-full bg-gray-700/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+              Few reviews yet
             </span>
           )}
         </div>

@@ -2,6 +2,7 @@
 // into a curated reading list for SEO long-tail coverage.
 
 import { hairPrices, perGraftRange, estimateFor, baht } from "@/lib/hairPrices";
+import { TRUST_FORMULA_EN } from "@/lib/trustFormula";
 
 // 2026-10-30: 가격 숫자는 클리닉이 공개한 가격(lib/hairPrices.ts)에서. 예전 "FUE ฿40,000–130,000,
 // DHI 30–50% 더 비쌈, 영국·터키 대비" 같은 문구는 출처가 없어 뺐다.
@@ -219,17 +220,17 @@ export const GUIDES: GuideTopic[] = [
   {
     slug: "best-hair-transplant-bangkok",
     metaTitle: "Best Hair Transplant Clinics Bangkok 2026 — Trust Score Ranked",
-    metaDescription: "The best Bangkok hair transplant clinics ranked by Trust Score from 134 verified clinics. Vetted by real Google, Bookimed, Reddit, and Naver reviews.",
+    metaDescription: "Bangkok hair transplant clinics ranked by Trust Score, a published formula built from each clinic's Google rating and review count. How the score works and how to read reviews yourself.",
     title: "Best Hair Transplant Clinics in Bangkok 2026 — Trust Score Ranking",
-    intro: "With 134 verified hair transplant clinics in our database, picking the right one matters. This guide explains how our Trust Score works, what separates top-ranked from mid-ranked clinics, and what to look for when reading reviews yourself.",
+    intro: "Bangkok has dozens of hair transplant clinics, so picking the right one matters. This guide explains how our Trust Score works, what separates top-ranked from mid-ranked clinics, and what to look for when reading reviews yourself.",
     sections: [
       {
         heading: "How we rank Bangkok hair transplant clinics",
-        body: "Our Trust Score (0–100) combines: Google rating weighted by reviewer credibility (Local Guides and long-term reviewers score higher than single-review accounts), review volume and consistency over time, Bookimed patient testimonials, Reddit and Pantip community mentions, photo count verification, and a viral-flag filter for clinics showing patterns of incentivised or fake reviews. A clinic with a 4.8 rating from 2,000+ reviews, half from Local Guides, scores significantly higher than a clinic with 4.9 from 150 reviews with no credibility signals. This matters because hair transplant results are posted months to years later — not the day of treatment.",
+        body: `${TRUST_FORMULA_EN} Clinics with fewer than 8 Google reviews and a 4.9★+ rating are hidden by default (toggle to show them). The score tells you how consistently patients rate a clinic on Google — it does not measure surgical results, which show months later.`,
       },
       {
         heading: "What separates top-ranked clinics",
-        body: "The highest Trust Score clinics in Bangkok share common patterns: 5+ years of operation with stable review trends (not a spike from a promotion), a mix of local Thai patients and international medical tourists in their review base, at least one board-certified surgeon who is named in reviews by patients (not just 'the doctor'), multiple source confirmation (Google AND Bookimed AND Reddit/Pantip), and transparent pricing on consultation — no bait-and-switch between quoted and final price. Red flags in review patterns: sudden influx of 5-star reviews in a 2-week window, reviews with identical phrasing, ratings that improved dramatically after a previously bad period without a change in ownership.",
+        body: "The Trust Score only reads the Google rating and review count, so check these yourself before booking: a long, stable review history (not a spike from a promotion), a mix of local and international patients, a surgeon named by patients in reviews (not just 'the doctor'), and a written quote that matches the final price. Red flags in review patterns: a sudden influx of 5-star reviews in a 2-week window, reviews with identical phrasing, and ratings that jumped after a bad period without a change in ownership.",
       },
       {
         heading: "Areas of Bangkok for hair transplants",
@@ -237,7 +238,7 @@ export const GUIDES: GuideTopic[] = [
       },
       {
         heading: "Red flags to avoid",
-        body: "No named surgeon: if the clinic can't tell you which surgeon will perform your procedure before you book, walk away. Technician-only procedures: extraction and implantation by technicians with no surgeon present is common at budget clinics — it's legal in Thailand but significantly impacts outcomes. Pressure to book same-day: legitimate clinics give you a quote and time to consider. Unusually low graft count estimates: some clinics quote fewer grafts than you need to appear cheaper — verify with a second opinion. Viral flag: our Trust Score flags clinics with suspected promotional review patterns. Filter these out when browsing the directory.",
+        body: "No named surgeon: if the clinic can't tell you which surgeon will perform your procedure before you book, walk away. Technician-only procedures: extraction and implantation by technicians with no surgeon present is common at budget clinics — it's legal in Thailand but significantly impacts outcomes. Pressure to book same-day: legitimate clinics give you a quote and time to consider. Unusually low graft count estimates: some clinics quote fewer grafts than you need to appear cheaper — verify with a second opinion. Very few reviews: a near-perfect rating from a handful of reviews tells you little. We hide those clinics by default; the toggle shows them.",
       },
       {
         heading: "How to book and what to ask",
@@ -246,7 +247,7 @@ export const GUIDES: GuideTopic[] = [
     ],
     faqs: [
       { q: "Which Bangkok clinic has the best hair transplant results?", a: "No single clinic is universally best — it depends on your hair loss pattern, graft count needed, and budget. Our Trust Score ranks 134 clinics by aggregated review quality across Google, Bookimed, Reddit, and Naver. The top 10 by Trust Score consistently show multi-year stable ratings, named surgeons, and multi-source review confirmation. Browse the directory filtered by Trust Score ≥ 70 for the vetted tier." },
-      { q: "How do I verify a Bangkok hair transplant clinic is legitimate?", a: "Check: (1) Google reviews — look for Local Guide reviewer ratio and review consistency over 12+ months. (2) Bookimed listing — international platform with verified testimonials. (3) Reddit r/HairTransplants — search the clinic name. (4) Our Trust Score — aggregates all of the above plus viral pattern detection. (5) Thailand Medical Council registration for the surgeon." },
+      { q: "How do I verify a Bangkok hair transplant clinic is legitimate?", a: "Check: (1) Google reviews — look for Local Guide reviewer ratio and review consistency over 12+ months. (2) Bookimed listing — international platform with verified testimonials. (3) Reddit r/HairTransplants — search the clinic name. (4) Our Trust Score — aggregates all of the above plus how many reviews the rating rests on. (5) Thailand Medical Council registration for the surgeon." },
       { q: "What questions should I ask during a Bangkok hair transplant consultation?", a: "Key questions: Will the named surgeon perform my full procedure (not technicians)? What is the quoted graft count and what is it based on? What is your personal success rate / graft survival? Is PRP, medication, and 12-month follow-up included in the price? Can I see before/after photos from patients at my Norwood scale? What happens if results are unsatisfactory?" },
       { q: "Is it safe to get a hair transplant in Bangkok?", a: "Yes — Bangkok has a mature hair transplant industry with many experienced surgeons, especially in the Sukhumvit area. Thailand's medical standards for hair transplant clinics are regulated by the Medical Council of Thailand. Risk factors are the same as anywhere: surgeon experience, sterile technique, graft handling. Use our Trust Score to filter for established clinics with multi-year review histories." },
     ],

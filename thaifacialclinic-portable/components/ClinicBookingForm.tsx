@@ -7,7 +7,7 @@ const COPY: Record<Lang, { headline: string; sub: string; ok: string; submit: st
   en: {
     headline: "Request consultation",
     sub: "We'll forward your request to the clinic. Free, no commitment.",
-    ok: "✓ Sent. The clinic will contact you within 24 hours.",
+    ok: "✓ Sent. We've received your request.",
     submit: "Send request",
     name: "Your name",
     email: "Email",
@@ -19,7 +19,7 @@ const COPY: Record<Lang, { headline: string; sub: string; ok: string; submit: st
   ko: {
     headline: "상담 신청",
     sub: "클리닉에 전달드립니다. 무료, 부담 없음.",
-    ok: "✓ 접수됨. 24시간 내 클리닉이 연락드립니다.",
+    ok: "✓ 접수됨. 요청을 받았어요.",
     submit: "신청 보내기",
     name: "성함",
     email: "이메일",
@@ -31,7 +31,7 @@ const COPY: Record<Lang, { headline: string; sub: string; ok: string; submit: st
   th: {
     headline: "ขอคำปรึกษา",
     sub: "เราจะส่งคำขอของคุณให้คลินิก ฟรี ไม่มีข้อผูกมัด",
-    ok: "✓ ส่งแล้ว คลินิกจะติดต่อกลับภายใน 24 ชม.",
+    ok: "✓ ส่งแล้ว เราได้รับคำขอของคุณแล้ว",
     submit: "ส่งคำขอ",
     name: "ชื่อ",
     email: "อีเมล",
@@ -43,7 +43,7 @@ const COPY: Record<Lang, { headline: string; sub: string; ok: string; submit: st
   zh: {
     headline: "预约咨询",
     sub: "我们会将您的请求转发给诊所。免费，无承诺。",
-    ok: "✓ 已发送。诊所将在 24 小时内联系您。",
+    ok: "✓ 已发送。我们已收到您的请求。",
     submit: "发送请求",
     name: "姓名",
     email: "邮箱",
@@ -55,7 +55,7 @@ const COPY: Record<Lang, { headline: string; sub: string; ok: string; submit: st
   ar: {
     headline: "طلب استشارة",
     sub: "سنحول طلبك إلى العيادة. مجاني، بدون التزام.",
-    ok: "✓ تم الإرسال. ستتصل بك العيادة خلال 24 ساعة.",
+    ok: "✓ تم الإرسال. لقد استلمنا طلبك.",
     submit: "إرسال الطلب",
     name: "الاسم",
     email: "البريد الإلكتروني",

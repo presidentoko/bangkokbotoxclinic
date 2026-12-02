@@ -1,0 +1,33 @@
+{
+  // 2026-11-13: thaifacialclinic.com (모발이식 가이드) Cloudflare Workers 이전.
+  // Vercel chillanel22 팀이 사용량 초과로 DEPLOYMENT_DISABLED(402) 가 됐다.
+  // 덴탈 web-cf/wrangler.jsonc 와 같은 방식 — 주석의 함정 설명은 그쪽 참고.
+  //
+  // 계정: thaifacialclinic.com 존이 있는 3d28cf6f (덴탈과 같은 계정).
+  //   CLOUDFLARE_API_TOKEN_DENTAL / CLOUDFLARE_ACCOUNT_ID_DENTAL 로 배포.
+  // 전환은 Route — DNS 는 이미 Cloudflare 프록시라 그대로 두고 요청만 Worker 로.
+  // 롤백 = routes 를 지우고 재배포 (트래픽이 다시 Vercel 오리진으로 간다).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thaifacialclinic-cf",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+
+  // routes 를 넣으면 workers_dev 기본값이 false 가 되므로 명시한다.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "www.thaifacialclinic.com/*", "zone_name": "thaifacialclinic.com" },
+    { "pattern": "thaifacialclinic.com/*", "zone_name": "thaifacialclinic.com" }
+  ],
+
+  // Worker 앞 캐시. Workers Free 는 요청당 CPU 10ms 라 캐시 없이 HTML 을 매번
+  // 내보내면 error 1102 가 난다(덴탈 2026-08-13 실측). /api/* 는 next.config 의
+  // headers() 가 no-store 를 붙인다 — 이 설정과 짝.
+  "cache": { "enabled": true },
+
+  // vercel.json 의 crons 2개(weekly-digest, keepalive)는 옮기지 않았다 — Workers cron 은
+  // scheduled() 이벤트라 OpenNext worker 가 /api/cron/* 로 넘기지 않는다. 필요하면 별도 처리.
+
+  "observability": { "enabled": true }
+}

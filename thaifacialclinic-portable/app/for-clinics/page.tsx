@@ -73,11 +73,11 @@ const FAQS = [
   },
   {
     q: "How fast can I start?",
-    a: "CPL setup: same day. We add your LINE / webhook and leads start flowing. Featured slot: we add your clinic ID to the sponsored list, Vercel auto-redeploys (~2 min), badge appears on the directory.",
+    a: "CPL setup: same day. We add your LINE / webhook and leads start flowing. Featured slot: we add your clinic ID to the sponsored list and the badge appears with the next site update.",
   },
   {
     q: "Can I see my data before signing?",
-    a: "Yes — every hair-transplant clinic in our database already has a free intelligence report. Send us a message through the contact form with your clinic name and we'll send the private dashboard link within 24h.",
+    a: "Yes — every hair-transplant clinic in our database already has a free intelligence report. Send us a message through the contact form with your clinic name and we'll send the private dashboard link.",
   },
   {
     q: "What if I want to cancel?",
@@ -112,7 +112,6 @@ export default function ForClinicsPage() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-gold-400/40 bg-gold-50 px-5 py-3 dark:bg-gold-950/30">
           <div className="text-sm">
             <span className="font-bold text-gold-800 dark:text-gold-300">Launch pricing · Q2</span>
-            <span className="muted"> · First 5 Editor's Pick slots at 50% off (฿7,500/mo for 3 months)</span>
           </div>
           <a href="#pilot" className="rounded-full bg-gold-600 px-4 py-1.5 text-xs font-bold text-white whitespace-nowrap hover:bg-gold-700">
             Claim a slot →
@@ -208,9 +207,9 @@ export default function ForClinicsPage() {
           </div>
           <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { n: 1, t: "Get your free report", d: "Email us with your clinic name. Within 24h you receive a private dashboard link with Trust Score breakdown, city rank, competitor leaderboard." },
-              { n: 2, t: "Pick a plan", d: "CPL only, Featured slot, or Intelligence subscription. Or combine — many partners start CPL then add Featured." },
-              { n: 3, t: "We add you", d: "CPL: we configure lead routing to your LINE/email. Featured: your ID goes into sponsored slot, badge appears in ~2 min." },
+              { n: 1, t: "Get your free report", d: "Email us with your clinic name. We send you a private dashboard link with Trust Score breakdown, city rank, competitor leaderboard." },
+              { n: 2, t: "Pick a plan", d: "CPL only, Featured slot, or Intelligence subscription. Or combine them." },
+              { n: 3, t: "We add you", d: "CPL: we configure lead routing to your LINE/email. Featured: your ID goes into the sponsored slot and the badge appears with the next site update." },
               { n: 4, t: "Track + iterate", d: "Live owner dashboard shows leads, status, profile views. AI drafts reply templates for any negative reviews you want to respond to." },
             ].map((s) => (
               <li key={s.n} className="card card-hover p-6">
@@ -247,7 +246,7 @@ export default function ForClinicsPage() {
             <div className="eyebrow justify-center">Ready?</div>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tighter-display sm:text-4xl">Get your free report + start partnership</h2>
             <p className="mt-3 text-sm muted">
-              Fill the form. We'll send your private intelligence report + onboarding details within 24 hours.
+              Fill the form. We'll send your private intelligence report + onboarding details.
             </p>
             <p className="mt-1 text-[11px] muted">
               Questions? Use our <a href="/en/contact/" className="font-bold text-gold-700 underline">contact form</a>

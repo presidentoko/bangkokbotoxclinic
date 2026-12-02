@@ -41,7 +41,7 @@ export async function generateMetadata({
   const url = `${SITE.origin}/${lang}/city/${citySlug}/`;
   // 도시 소개문은 영어 전용 — 비영어는 en 으로 canonical 수렴 (guide/c 패턴과 동일)
   const canonicalUrl = lang === "en" ? url : `${SITE.origin}/en/city/${citySlug}/`;
-  const title = `Hair Transplant ${cityName} — ${count} Verified Clinics, FUE & DHI 2026`;
+  const title = `Hair Transplant ${cityName} — ${count} Clinics, FUE & DHI 2026`;
   const description = `Compare ${count} hair transplant clinics in ${cityName}, Thailand, ranked by Trust Score from each clinic's own Google reviews.`;
   return {
     title,
@@ -136,7 +136,7 @@ export default async function CityPage({
             <div className="relative">
               <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-gold-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
-                {sorted.length} verified clinics
+                {sorted.length} hair transplant clinics
               </div>
               <h1 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tighter-display sm:text-5xl lg:text-6xl">
                 Hair Transplant<br />

@@ -40,7 +40,7 @@ export default function PartnerOnboardingForm() {
     return (
       <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-6 text-center">
         <div className="text-4xl mb-2">✓</div>
-        <h3 className="text-xl font-black mb-1">We&apos;ll be in touch within 24h</h3>
+        <h3 className="text-xl font-black mb-1">We&apos;ll be in touch</h3>
         <p className="text-sm text-[rgb(var(--muted))]">Our partner team reviews every application. If approved, we&apos;ll send you a 30-day free trial link.</p>
       </div>
     );

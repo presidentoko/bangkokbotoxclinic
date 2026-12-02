@@ -1,0 +1,124 @@
+{
+ "_about": "Hair-transplant scope decisions (2026-11-17). A business is listed only if it performs hair transplants. build-data.mjs drops every place_id under \"exclude\" and also auto-drops any business whose Google category is not a hair-transplant category AND whose name and reviews never mention a transplant. \"borderline_kept\" is documentation only. Edit by hand; give a reason.",
+ "exclude": {
+  "0x30e29f4133a4e72d:0x48ada832d4997325": {
+   "name": "Bee Choo Ratchada - บีชู รัชดา",
+   "reason": "Herbal hair & scalp treatment salon chain (Google: Hair replacement service). None of its reviews mention a transplant; reviewers describe salon treatments."
+  },
+  "0x30e29ed2695d5989:0xca1c6a6253ce0abf": {
+   "name": "Bee Choo Siam Square - บีชู สยามสแควร์",
+   "reason": "Herbal hair & scalp treatment salon chain (Google: Hair replacement service). None of its reviews mention a transplant; reviewers describe salon treatments."
+  },
+  "0x311d61f315b9d997:0xc3b0c37798a7aae3": {
+   "name": "Bee Choo Sai Mai - บีชู สายไหม",
+   "reason": "Herbal hair & scalp treatment salon chain (Google: Hair replacement service). None of its reviews mention a transplant; reviewers describe salon treatments."
+  },
+  "0x311d5ffe01f6af73:0x6dbf20682b98cb51": {
+   "name": "Bee Choo Udomsuk - บีชู อุดมสุข",
+   "reason": "Herbal hair & scalp treatment salon chain (Google: Hair replacement service). None of its reviews mention a transplant; reviewers describe salon treatments."
+  },
+  "0x30e29c0546cf62b5:0xad579f444fb5b93b": {
+   "name": "Hair Scalp Center",
+   "reason": "Scalp micropigmentation (SMP) studio, not a transplant clinic. All reviews are about SMP."
+  },
+  "0x311d5f65d402012b:0xccfd47d0708db13d": {
+   "name": "Hair Scalp Thailand - Scalp Micropigmentation",
+   "reason": "Scalp micropigmentation (SMP) studio, not a transplant clinic. Reviews describe hair tattooing."
+  },
+  "0x30e299452b8481e3:0xfd9a196b2bcc8e7c": {
+   "name": "Scalp Culture - Scalp Micropigmentation Bangkok",
+   "reason": "Scalp micropigmentation (SMP) studio, not a transplant clinic."
+  },
+  "0x3050305d2a0ae739:0xd2b709b0e738cc22": {
+   "name": "Phuket Hair Loss Clinic",
+   "reason": "Scalp micropigmentation (SMP) studio (Google: Hair replacement service); reviews are about SMP."
+  },
+  "0x30e29fe8637e695f:0xfd27fdbaeff4c355": {
+   "name": "MoRe Hair Retreat Center",
+   "reason": "Scalp pigmentation / scalp treatment centre (Google: Health consultant); no transplant evidence."
+  },
+  "0x30e29fba4a9214e3:0x38d1a0043981c26c": {
+   "name": "Anderson Hair Center",
+   "reason": "Non-surgical hair systems (hairpieces) salon; no transplant evidence."
+  },
+  "0x30e29b04f9829e7b:0xc11191d6ba2fbe06": {
+   "name": "SkinX Clinic (Wish Medical Hair Center)",
+   "reason": "Hair spa / salon treatments per reviews; no transplant evidence."
+  },
+  "0x30e28f1d26025609:0xe208a2ee71a7b450": {
+   "name": "Wellnis Clinic รักษาผมร่วง ผมบาง หนังศีรษะล้าน สาขาบางใหญ่",
+   "reason": "Non-surgical hair-loss treatment clinic (Google: Esthetics service); a review tags it #ThickerHairWithoutHairTransplant."
+  },
+  "0x30da2593432b3d2d:0x7436cd0e069e1ec0": {
+   "name": "Wellnis Clinic รักษาผมร่วง ผมบาง หนังศรีษะล้าน สาขาเชียงใหม่",
+   "reason": "Non-surgical hair-loss treatment clinic (Google: Esthetics service); a review tags it #ThickerHairWithoutHairTransplant."
+  },
+  "0x311d61f48999203f:0xc39c0ddb69471ce2": {
+   "name": "Diora Clinic ฉีดไขมัน PRP รักษาสิว เติมไขมันปรับรูปหน้า",
+   "reason": "Facial fat grafting, PRP and acne clinic (Google: Plastic surgery clinic); \"grafting\" in reviews is facial fat grafting."
+  },
+  "0x311d5ff70b814b2b:0x3fee0f5723eda971": {
+   "name": "คลินิกตาผิวหนังปลูกผมหมอสมบูรณ์พรปวีณ์ สี่แยกเทพารักษ์ สมุทรปราการ",
+   "reason": "Eye + skin clinic (Google: Ophthalmology clinic). Name lists hair transplant, but no review or other evidence of it."
+  },
+  "0x30e29f0068b31ebb:0x25640021acba1ca3": {
+   "name": "Linery Wellness Center ( Hair & Skin Transformation Bangkok)",
+   "reason": "Wellness / skin clinic; reviews describe skin and acne treatments, no transplant evidence."
+  },
+  "0x30e29857d1c732cf:0x5852a012ef69b4ae": {
+   "name": "ศูนย์การแพทย์ธนบุรี Thonburi Medical Center",
+   "reason": "General aesthetic clinic (acne, weight loss, hair-loss treatment); no transplant evidence in reviews."
+  },
+  "0x30da313a138cc0b3:0x9d606db35a7c40de": {
+   "name": "เลอริช คลินิกเวชกรรม เสริมความงามเชียงใหม่",
+   "reason": "General beauty clinic (laser, drips, injections); no transplant evidence."
+  },
+  "0x3050317e93a19745:0xbe6f49698816a87b": {
+   "name": "Morepure Clinic - หมอเพียวคลินิก ปรับรูปหน้า ปลูกผมภูเก็ต",
+   "reason": "Aesthetic clinic (Botox, Ultraformer, PRP per reviews). Name lists hair transplant, but no review evidence."
+  },
+  "0x30e29f0951bf9d1f:0x44fa0b9e193ac9e7": {
+   "name": "HAIRDOCTOR CLINIC คลินิกเฉพาะทางเวชกรรมผิวหนังและเส้นผม",
+   "reason": "Dermatology & hair clinic (Google: Medical clinic) with no reviews and no evidence it performs transplants."
+  },
+  "0x30da3bdd7a97e575:0xc7cb32fa00f12690": {
+   "name": "หมอนิ่มคลินิก - เสริมความงาม, ปลูกผมถาวร, รักษาโรคทั่วไป",
+   "reason": "General beauty/GP clinic (Google: Cosmetic surgeon). Name lists hair transplant among other services; reviews are about moles and general care."
+  }
+ },
+ "borderline_kept": {
+  "0x30e29fd6c5823033:0x5b59da984fac6a9e": {
+   "name": "ESSOUL CLINIC Scalp & Hair Solution เอสโซล คลินิก สาขาทองหล่อ",
+   "note": "Kept: Google category Hair transplantation clinic, but no reviews to confirm. Name says \"Scalp & Hair Solution\"."
+  },
+  "0x30e2983c511ffbdd:0x92f1537f8929a50d": {
+   "name": "Cosmoprime Clinic Phetkasem คอสโมไพรม์คลินิก เพชรเกษม ปลูกผม ฟิลเลอร์",
+   "note": "Kept: general aesthetic clinic (Google: Medical clinic) but most reviews describe hair transplants."
+  },
+  "0x311d5f00106435af:0xbcc5a40acc8544cd": {
+   "name": "Cosmoprime Clinic Bangna คอสโมไพรม์คลินิก บางนา ปลูกผม ฟิลเลอร์",
+   "note": "Kept: general aesthetic clinic (Google: Medical clinic) but most reviews describe hair transplants."
+  },
+  "0x311eb38209a1e135:0x43f4431c5a45967": {
+   "name": "Dr. PAUL Hair Clinic by AAC โคราช",
+   "note": "Kept: AAC/Dr. PAUL chain publishes FUE prices; this branch's own reviews do not mention transplants."
+  },
+  "0x30da2f0ea91af537:0x418b9aaee806751d": {
+   "name": "Meda Clinic Medical & Hair Center เมด้า ศัลยกรรมความงาม by American Board",
+   "note": "Kept: Google category Hair transplantation clinic; only review evidence is a patient refused surgery."
+  },
+  "0x311d5fb709147541:0x23e8f15e4101e563": {
+   "name": "All Hair Prestige ศูนย์ปลูกผมครบวงจร",
+   "note": "Kept: name = \"full-service hair transplant centre\" (Google: Plastic surgery clinic); 4 reviews, none mention it."
+  },
+  "0x3050304555555555:0xd6a06f82e36827c4": {
+   "name": "Hair Transplantation and Plastic surgery @ Jungceylon Clinic Phuket",
+   "note": "Kept: name says Hair Transplantation (Google: Doctor); 5 reviews, none mention it."
+  },
+  "0x30da25320e56c333:0xb1f43fb894097af6": {
+   "name": "MP Clinic Meechok - เอ็มพีคลินิก (สาขามีโชค) รักษาผมร่วงผมบาง ปลูกผมเชียงใหม่ แชมพูปลูกผม เซรั่มปลูกผม",
+   "note": "Kept: Google category Hair transplantation clinic and name says ปลูกผม; reviews do not mention transplants."
+  }
+ },
+ "_auto_excluded_note": "Full Hair BY DHT Clinic (Google: Surgical center, 0 reviews, no transplant mention) is dropped by the automatic rule, not by this list. Add its place_id under a new \"include\" key only if you confirm it performs transplants."
+}

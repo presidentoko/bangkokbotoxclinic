@@ -62,8 +62,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
       desc: `قارن ${total} عيادة لزراعة الشعر في بانكوك وتايلاند، مرتبة حسب درجة الثقة المحسوبة من تحليل تقييمات Google الحقيقية. تشمل FUE وDHI وSMP.`,
     },
   };
-  const EN_TITLE = "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Verified Reviews 2026";
-  const EN_DESC = `Compare Bangkok hair transplant clinics by Trust Score from ${total} verified clinics. FUE, DHI, SMP specialists ranked by real Google review analysis. Free consultation.`;
+  const EN_TITLE = "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Google Reviews 2026";
+  const EN_DESC = `Compare ${total} hair transplant clinics in Bangkok and Thailand by Trust Score — each ranked from its own Google rating and review count. FUE, DHI and FUT.`;
   const title = lang === "en" ? EN_TITLE : (LOCALIZED[lang]?.title ?? EN_TITLE);
   const description = lang === "en" ? EN_DESC : (LOCALIZED[lang]?.desc ?? EN_DESC);
 
@@ -84,10 +84,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
       // og:site_name 태그가 아예 없었다.
       siteName: SITE.name,
       title: lang === "en"
-        ? "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Verified Reviews 2026"
-        : `${SITE.name} — Verified Thai Hair Clinics`,
+        ? "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Google Reviews 2026"
+        : `${SITE.name} — Thai Hair Transplant Clinics`,
       description: lang === "en"
-        ? `Compare Bangkok hair transplant clinics by Trust Score from ${total} verified clinics. FUE, DHI, SMP specialists ranked by real Google review analysis.`
+        ? `Compare ${total} hair transplant clinics in Bangkok and Thailand by Trust Score — each ranked from its own Google rating and review count.`
         : SITE.tagline[lang],
       url,
       images: [{ url: `${SITE.origin}/opengraph-image`, width: 1200, height: 630 }],
@@ -136,7 +136,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
   let pickedReviews = 0;
   for (const c of clinics) {
     const usable = (c.reviews_sample || []).filter(
-      (r) => r.text && r.text.length >= 60 && r.text.length <= 240 && (r.rating === null || r.rating >= 4),
+      (r) => r.text && !r.not_firsthand && r.text.length >= 60 && r.text.length <= 240 && (r.rating === null || r.rating >= 4),
     );
     if (!usable.length) continue;
     const take = usable.slice(0, Math.max(0, 31 - pickedReviews));
@@ -210,7 +210,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
                 <h2 className="mt-1 font-display text-3xl font-bold tracking-tighter-display sm:text-4xl">
                   Browse every clinic by city
                 </h2>
-                <p className="mt-2 text-sm muted">Filter by city or procedure. Partners surface first. Suspected viral clinics auto-hidden.</p>
+                <p className="mt-2 text-sm muted">Filter by city or procedure. Partners surface first. Clinics with very few reviews are hidden by default.</p>
               </div>
               <span className="text-xs muted tabular-nums whitespace-nowrap">
                 Updated {new Date(generated_at).toISOString().slice(0, 10)}

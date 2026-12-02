@@ -4,6 +4,7 @@
 import { loadClinics } from "@/lib/data";
 import { SITE } from "@/lib/i18n";
 import { HOME_FAQS, PROCEDURE_FAQS } from "@/lib/faq";
+import { TRUST_FORMULA_EN } from "@/lib/trustFormula";
 
 export const dynamic = "force-static";
 
@@ -15,12 +16,12 @@ export function GET() {
   const lines: string[] = [
     `# Hair by Thai Facial Clinic`,
     "",
-    `> Independent directory of ${total} hair transplant and men's health clinics in Bangkok and Thailand. Source: each clinic's own Google Maps reviews. Each clinic is ranked by Trust Score from real review analysis: rating, volume, Local Guide credibility, and reviewer authority.`,
+    `> Independent directory of ${total} hair transplant clinics in Thailand. Only businesses that perform hair transplants are listed (scalp salons, SMP-only studios and general beauty clinics are excluded). Source: each clinic's own Google Maps listing and reviews. Each clinic is ranked by Trust Score: Google rating adjusted for review count, plus review volume.`,
     "",
     "## About",
     "",
     `- Site: ${SITE.origin}`,
-    `- Focus: Hair transplant (FUE, DHI, SMP, PRP), men's health, scalp care, beard & eyebrow transplant`,
+    `- Focus: Hair transplant clinics (FUE, DHI, FUT), including beard & eyebrow transplant`,
     `- Cities covered: Bangkok, Phuket, Chiang Mai, Pattaya`,
     `- Clinics with Trust Score: ${hairClinics.length}`,
     `- Last updated: ${generated_at}`,
@@ -37,7 +38,7 @@ export function GET() {
     "",
     "## Methodology",
     "",
-    "Trust Score (0-100) = source diversity across Google/photos/videos/website/Bookimed (25%) + Google rating (15%) + review volume, log-scaled (15%) + photo volume (10%) + video volume (5%) + procedure breadth (10%) + hair-relevance signal (20%). Heavily favors review source diversity over any single-source volume, to de-weight viral/promoted listings. Photo, video and Bookimed inputs are currently empty for every clinic, so those components score 0 across the board.",
+    TRUST_FORMULA_EN,
     "",
     "## Frequently asked",
     "",

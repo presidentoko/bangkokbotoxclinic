@@ -5,7 +5,7 @@ import { SITE } from "@/lib/i18n";
 import { loadClinics } from "@/lib/data";
 import Header from "@/components/Header";
 import {
-  hairPrices, hairPricesCollected, hairPricesCheckedSites, transplantClinicCount,
+  hairPrices, hairPricesCollected, pricedClinicCount,
   perGraftRange, estimateFor, baht, type HairPrice,
 } from "@/lib/hairPrices";
 
@@ -40,7 +40,8 @@ const TECH_TH: Record<string, string> = {
 const tech = (t: string, lang: PageLang) => (lang === "th" ? TECH_TH[t] ?? t : t);
 
 function copy(lang: PageLang) {
-  const n = transplantClinicCount();
+  const n = pricedClinicCount();
+  const promos = hairPrices.filter((p) => p.promo && p.kind === "per_graft" && p.technique === "FUE");
   const fue = perGraftRange("FUE");
   const est2k = estimateFor(2000, "FUE");
   const year = hairPricesCollected.slice(0, 4);
@@ -51,12 +52,12 @@ function copy(lang: PageLang) {
       title: `ปลูกผม ราคาเท่าไหร่ (${Number(year) + 543}): ราคาจริงที่ ${n} คลินิกในไทยประกาศไว้`,
       description: `ราคาปลูกผมที่คลินิกในไทยประกาศบนเว็บไซต์ของตัวเอง${fue ? ` FUE กราฟต์ละ ${baht(fue.lo)}–${baht(fue.hi)}` : ""} พร้อมแพ็กเกจเหมากราฟต์ เปรียบเทียบ ${n} คลินิก ทุกราคามีลิงก์ต้นทาง`,
       h1: `ปลูกผม ราคาเท่าไหร่? ราคาที่ ${n} คลินิกในไทยประกาศไว้`,
-      intro: `เราเปิดเว็บไซต์ของคลินิกปลูกผมในไทย ${hairPricesCheckedSites} แห่ง และเก็บเฉพาะราคาที่คลินิกเขียนไว้เองบนหน้าเว็บ ข้อมูลวันที่ ${dateLabel(hairPricesCollected, "th")} ทุกราคามีลิงก์ไปยังหน้าต้นทาง`,
+      intro: `เราเปิดเว็บไซต์ของคลินิกปลูกผมในไทย และเก็บเฉพาะราคาที่คลินิกเขียนไว้เองบนหน้าเว็บ มี ${n} คลินิกที่ประกาศราคา ข้อมูลวันที่ ${dateLabel(hairPricesCollected, "th")} ทุกราคามีลิงก์ไปยังหน้าต้นทาง`,
       perGraftTitle: "ราคาต่อกราฟต์",
       perGraftNote: "คลินิกส่วนใหญ่คิดราคาตามจำนวนกราฟต์ (กอรากผมที่ย้าย) ตารางนี้คือราคาต่อกราฟต์ที่คลินิกประกาศ",
       estimateTitle: "ถ้าปลูก 2,000 กราฟต์ จะประมาณเท่าไหร่?",
       estimateBody: est2k
-        ? `คิดจากราคา FUE ต่อกราฟต์ที่ประกาศไว้ (${baht(fue!.lo)}–${baht(fue!.hi)}) × 2,000 กราฟต์ = ${baht(est2k.lo)}–${baht(est2k.hi)} นี่คือการคูณเลขของเรา ไม่ใช่ใบเสนอราคา ยังไม่รวมราคาขั้นต่ำหรือโปรโมชั่นของแต่ละคลินิก`
+        ? `คิดจากราคา FUE ต่อกราฟต์ปกติที่ประกาศไว้ (${baht(fue!.lo)}–${baht(fue!.hi)}) × 2,000 กราฟต์ = ${baht(est2k.lo)}–${baht(est2k.hi)} นี่คือการคูณเลขของเรา ไม่ใช่ใบเสนอราคา${promos.length ? ` ไม่นับราคาโปรโมชั่น "เริ่มต้น" (${promos.map((p) => `${p.clinic} ${baht(p.per_graft!)}`).join(", ")})` : ""}`
         : "",
       packagesTitle: "แพ็กเกจและช่วงราคา",
       packagesNote: "บางคลินิกขายแบบเหมากราฟต์ (ราคาเดียวไม่จำกัดจำนวนกราฟต์) หรือแบ่งตามช่วงจำนวนกราฟต์",
@@ -65,7 +66,8 @@ function copy(lang: PageLang) {
       eyebrowTitle: "ปลูกคิ้ว",
       howTitle: "เราได้ตัวเลขเหล่านี้มาอย่างไร",
       how: [
-        `เปิดเว็บไซต์คลินิกปลูกผมในไทย ${hairPricesCheckedSites} แห่ง (หน้าแรก หน้าบริการ และหน้าราคา) เมื่อ ${dateLabel(hairPricesCollected, "th")}`,
+        `เปิดเว็บไซต์คลินิกปลูกผมในไทย (หน้าแรก หน้าบริการ และหน้าราคา) เมื่อ ${dateLabel(hairPricesCollected, "th")} มี ${n} คลินิกที่ประกาศราคา`,
+        "ราคาโปรโมชั่น \"เริ่มต้น\" แสดงในตารางพร้อมป้าย \"โปรโมชั่น\" แต่ไม่นำมาคิดช่วงราคาและตัวอย่าง 2,000 กราฟต์",
         "เก็บเฉพาะราคาที่คลินิกระบุว่าเป็นราคาของคลินิกเอง ข้อความทำนอง \"ราคาโดยทั่วไปในตลาด\" ไม่นับ",
         "เป็นราคาที่ประกาศ ไม่ใช่ใบเสนอราคา โปรโมชั่นเปลี่ยนได้ และราคาจริงขึ้นกับจำนวนกราฟต์ที่แพทย์ประเมิน",
         "ข้อมูลทั่วไปเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์ ปรึกษาแพทย์ที่มีใบอนุญาตก่อนตัดสินใจ",
@@ -84,12 +86,12 @@ function copy(lang: PageLang) {
     title: `Hair Transplant Cost in Thailand (${year}): Prices ${n} Clinics Publish`,
     description: `What Thai hair transplant clinics publish on their own websites${fue ? `: FUE at ${baht(fue.lo)}–${baht(fue.hi)} per graft` : ""}, plus unlimited-graft packages. ${n} clinics compared, every price linked to its source.`,
     h1: `Hair Transplant Cost in Thailand: What ${n} Clinics Publish`,
-    intro: `We opened the websites of ${hairPricesCheckedSites} hair transplant clinics in Thailand and kept only the prices each clinic states for itself. Collected ${dateLabel(hairPricesCollected, "en")}; every price links to the page it came from.`,
+    intro: `We opened hair transplant clinics' websites in Thailand and kept only the prices each clinic states for itself; ${n} clinics publish one. Collected ${dateLabel(hairPricesCollected, "en")}; every price links to the page it came from.`,
     perGraftTitle: "Price per graft",
     perGraftNote: "Most clinics charge by the number of grafts (follicle units moved). These are the per-graft prices clinics publish.",
     estimateTitle: "What would 2,000 grafts cost?",
     estimateBody: est2k
-      ? `Using the published FUE per-graft prices (${baht(fue!.lo)}–${baht(fue!.hi)}) × 2,000 grafts = ${baht(est2k.lo)}–${baht(est2k.hi)}. That is our arithmetic, not a quote: it ignores each clinic's minimum charge and promotions.`
+      ? `Using the published standard FUE per-graft prices (${baht(fue!.lo)}–${baht(fue!.hi)}) × 2,000 grafts = ${baht(est2k.lo)}–${baht(est2k.hi)}. That is our arithmetic, not a quote: it ignores each clinic's minimum charge${promos.length ? `, and leaves out promotional "from" prices (${promos.map((p) => `${p.clinic} ${baht(p.per_graft!)}`).join(", ")})` : " and promotions"}.`
       : "",
     packagesTitle: "Packages and price ranges",
     packagesNote: "Some clinics sell an unlimited-graft package at one price, or price by graft bands.",
@@ -98,7 +100,8 @@ function copy(lang: PageLang) {
     eyebrowTitle: "Eyebrow transplant",
     howTitle: "How we got these numbers",
     how: [
-      `We opened the websites (home, service and price pages) of ${hairPricesCheckedSites} hair transplant clinics in Thailand on ${dateLabel(hairPricesCollected, "en")}.`,
+      `We opened clinic websites (home, service and price pages) on ${dateLabel(hairPricesCollected, "en")}; ${n} clinics publish a price.`,
+      "Promotional \"from\" prices are shown in the tables marked \"promo\" but are left out of the price ranges and the 2,000-graft example.",
       "Only prices a clinic states as its own count. Lines such as \"the market rate is usually…\" are left out.",
       "These are published prices, not quotes. Promotions change, and the real price depends on the number of grafts your doctor recommends.",
       "General information, not medical advice. Talk to a licensed doctor before deciding.",
@@ -134,7 +137,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
 }
 
 function priceCell(p: HairPrice, lang: PageLang, perGraftWord: string) {
-  if (p.kind === "per_graft" && p.per_graft != null) return `${baht(p.per_graft)} ${perGraftWord}`;
+  const promo = p.promo ? (lang === "th" ? " (โปรโมชั่น)" : " (promo)") : "";
+  if (p.kind === "per_graft" && p.per_graft != null) return `${p.promo ? (lang === "th" ? "เริ่มต้น " : "from ") : ""}${baht(p.per_graft)} ${perGraftWord}${promo}`;
   if (p.min != null && p.max != null) return `${baht(p.min)}–${baht(p.max)}`;
   if (p.min != null) return lang === "th" ? `เริ่มต้น ${baht(p.min)}` : `from ${baht(p.min)}`;
   return "—";

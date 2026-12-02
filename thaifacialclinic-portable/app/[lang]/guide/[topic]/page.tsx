@@ -240,7 +240,7 @@ export default async function GuidePage({ params }: { params: Promise<{ lang: La
           <div className="rounded-2xl border-2 bg-gold-50 dark:bg-gold-950/30 p-6 text-center"
             style={{ borderColor: "rgb(var(--border))" }}>
             <h3 className="font-display text-xl font-bold">Ready to talk to a real clinic?</h3>
-            <p className="mt-2 text-sm muted">{totalClinics}+ verified clinics across Thailand · free quote · no spam</p>
+            <p className="mt-2 text-sm muted">{totalClinics} hair transplant clinics across Thailand · free quote · no spam</p>
             <Link href={`/${lang}/#directory`} className="mt-4 inline-block btn-gold">Browse directory →</Link>
           </div>
         </section>

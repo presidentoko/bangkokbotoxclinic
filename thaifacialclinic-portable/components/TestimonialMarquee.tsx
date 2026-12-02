@@ -9,11 +9,11 @@ const HEAD: Record<Lang, string> = {
 };
 
 const SUB: Record<Lang, string> = {
-  en: "Aggregated from Google · Reddit · Naver · Pantip. We do not edit or remove negative reviews.",
-  ko: "Google · Reddit · Naver · 판팁 통합. 부정 리뷰 편집/삭제 안 함.",
-  th: "รวบรวมจาก Google · Reddit · Naver · Pantip",
-  zh: "整合 Google · Reddit · Naver · Pantip",
-  ar: "مجمعة من Google و Reddit و Naver و Pantip",
+  en: "Quoted from each clinic's Google Maps reviews. We do not edit or remove negative reviews.",
+  ko: "각 클리닉의 구글 지도 리뷰에서 인용. 부정 리뷰 편집/삭제 안 함.",
+  th: "ยกมาจากรีวิว Google Maps ของแต่ละคลินิก",
+  zh: "引自各诊所的 Google 地图评价",
+  ar: "مقتبسة من مراجعات Google Maps لكل عيادة",
 };
 
 const SRC_COLOR: Record<string, string> = {
@@ -38,6 +38,7 @@ export default function TestimonialMarquee({ clinics, lang }: { clinics: Clinic[
     for (const r of c.reviews_sample || []) {
       if (!r.text || r.text.length < 60 || r.text.length > 240) continue;
       if (r.rating !== null && r.rating < 4) continue;
+      if (r.not_firsthand) continue;
       samples.push({ text: r.text, source: r.source, reviewer: r.reviewer || "Anon", clinic: c.name, rating: r.rating });
       if (samples.length >= 12) break;
     }
@@ -76,7 +77,7 @@ export default function TestimonialMarquee({ clinics, lang }: { clinics: Clinic[
                     "{r.text}"
                   </p>
                   <div className="mt-3 flex items-center justify-between border-t pt-3 text-[11px]" style={{ borderColor: "rgb(var(--border))" }}>
-                    <span className="font-semibold">— Verified reviewer</span>
+                    <span className="font-semibold">— Google review</span>
                     <span className="muted truncate max-w-[60%] text-right">{r.clinic}</span>
                   </div>
                 </article>

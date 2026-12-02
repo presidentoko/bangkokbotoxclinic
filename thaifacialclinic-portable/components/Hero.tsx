@@ -2,7 +2,6 @@ import type { Lang, Clinic } from "@/lib/types";
 import { SITE } from "@/lib/i18n";
 import Link from "next/link";
 import Image from "next/image";
-import LiveTicker from "./LiveTicker";
 
 const SUB: Record<Lang, string> = {
   en: "Every clinic ranked from what its own patients wrote on Google. No clinic can pay to change its score or hide a review.",
@@ -54,7 +53,6 @@ export default function Hero({
               <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-gold-400" />
               {total} clinics · Google reviews · avg trust {avgTrust}/100
             </div>
-            <LiveTicker />
           </div>
 
           <h1 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tighter-display sm:text-5xl lg:text-[3.6rem]">
@@ -86,22 +84,6 @@ export default function Hero({
               {["Google Maps reviews"].map((s) => (
                 <span key={s} className="font-bold text-white/90">{s}</span>
               ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-navy-200/80">
-              <span className="font-semibold uppercase tracking-wider text-[10px]">Visitors from</span>
-              <span className="text-base">🇰🇷</span>
-              <span className="text-base">🇸🇦</span>
-              <span className="text-base">🇦🇪</span>
-              <span className="text-base">🇸🇬</span>
-              <span className="text-base">🇲🇾</span>
-              <span className="text-base">🇭🇰</span>
-              <span className="text-base">🇺🇸</span>
-              <span className="text-base">🇬🇧</span>
-              <span className="text-base">🇦🇺</span>
-              <span className="text-base">🇨🇳</span>
-              <span className="text-base">🇯🇵</span>
-              <span className="text-base">🇩🇪</span>
-              <span className="font-bold text-white/90 ml-1">+18 countries</span>
             </div>
           </div>
         </div>
@@ -155,7 +137,7 @@ export default function Hero({
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                 </div>
                 <div className="leading-tight">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-mint-700">Verified</div>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-mint-700">Listed</div>
                   <div className="text-[11px] font-semibold text-navy-900">{total} clinics</div>
                 </div>
               </div>

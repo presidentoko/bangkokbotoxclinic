@@ -1,3 +1,5 @@
+import { TRUST_FORMULA_EN } from "@/lib/trustFormula";
+
 export type Faq = { q: string; a: string };
 
 export const HOME_FAQS: Faq[] = [
@@ -31,7 +33,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     q: "How is the Trust Score calculated?",
-    a: "Trust Score (0–100) is computed from each clinic's Google data: rating (up to 15 points), review volume on a logarithmic scale (15), the range of hair procedures it offers (10), whether it publishes real information on its own website, and whether it is genuinely a hair clinic (20). Clinics are never scored up for paying us, and a negative review is never removed.",
+    a: `${TRUST_FORMULA_EN} A negative review is never removed.`,
   },
 ];
 

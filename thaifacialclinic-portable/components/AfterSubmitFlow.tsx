@@ -9,7 +9,7 @@ const COPY: Record<Lang, { title: string; steps: { t: string; d: string; mins: s
       { t: "Clinic contacts you directly", d: "Their coordinator (English or Korean speaker if requested) reaches out via your preferred channel.", mins: "Within 24h" },
       { t: "You decide on your own time", d: "No pressure, no follow-up spam. We don't sell your contact info.", mins: "No deadline" },
     ],
-    promise: "If 24 hours pass with no contact, message us through the contact form — we'll personally chase the clinic.",
+    promise: "No reply yet? Message us through the contact form and we'll follow up.",
   },
   ko: {
     title: "신청 후 어떻게 진행되나",
@@ -19,7 +19,7 @@ const COPY: Record<Lang, { title: string; steps: { t: string; d: string; mins: s
       { t: "클리닉이 직접 연락", d: "코디네이터 (요청시 영어/한국어 가능) 가 원하는 채널로 연락.", mins: "24시간 이내" },
       { t: "여유롭게 결정", d: "재촉 ❌, 추후 스팸 ❌. 연락처 절대 판매 안 함.", mins: "기한 X" },
     ],
-    promise: "24시간 지나도 연락 없으면 문의 폼으로 알려 주세요 — 직접 챙김.",
+    promise: "아직 연락이 없으면 문의 폼으로 알려 주세요. 저희가 확인할게요.",
   },
   th: {
     title: "เมื่อคุณส่งคำขอแล้วเกิดอะไรขึ้น",
@@ -29,7 +29,7 @@ const COPY: Record<Lang, { title: string; steps: { t: string; d: string; mins: s
       { t: "คลินิกติดต่อคุณโดยตรง", d: "ผู้ประสานงาน (อังกฤษ/เกาหลี ตามที่ขอ) ติดต่อกลับทางช่องที่คุณเลือก", mins: "ภายใน 24 ชม." },
       { t: "ตัดสินใจในเวลาของคุณ", d: "ไม่มีกดดัน ไม่มี follow-up ที่น่ารำคาญ", mins: "ไม่มีกำหนด" },
     ],
-    promise: "หากผ่าน 24 ชม. แล้วยังไม่มีการติดต่อ แจ้งเราผ่านแบบฟอร์มติดต่อ",
+    promise: "ยังไม่มีการติดต่อกลับ? แจ้งเราผ่านแบบฟอร์มติดต่อ แล้วเราจะติดตามให้",
   },
   zh: {
     title: "提交后会发生什么",
@@ -39,7 +39,7 @@ const COPY: Record<Lang, { title: string; steps: { t: string; d: string; mins: s
       { t: "诊所直接联系您", d: "他们的协调员（如需可提供英语或韩语）通过您偏好的渠道联系。", mins: "24 小时内" },
       { t: "您按自己节奏决定", d: "无压力，无骚扰跟进。我们绝不出售您的联系信息。", mins: "无截止" },
     ],
-    promise: "24 小时未联系？请通过联系表单告诉我们 — 我们亲自跟进。",
+    promise: "还没有收到联系？请通过联系表单告诉我们，我们会跟进。",
   },
   ar: {
     title: "ماذا يحدث بعد الإرسال",
@@ -49,7 +49,7 @@ const COPY: Record<Lang, { title: string; steps: { t: string; d: string; mins: s
       { t: "العيادة تتواصل معك مباشرة", d: "منسقهم (يتحدث الإنجليزية أو الكورية حسب الطلب) يتواصل عبر القناة المفضلة لديك.", mins: "خلال 24 ساعة" },
       { t: "أنت تقرر في وقتك", d: "بدون ضغط، بدون متابعة مزعجة. لا نبيع معلومات الاتصال.", mins: "بدون موعد نهائي" },
     ],
-    promise: "إذا مرت 24 ساعة دون اتصال، راسلنا عبر نموذج الاتصال",
+    promise: "لم يتواصل معك أحد بعد؟ راسلنا عبر نموذج الاتصال وسنتابع.",
   },
 };
 
@@ -67,9 +67,6 @@ export default function AfterSubmitFlow({ lang }: { lang: Lang }) {
             <div className="flex items-start justify-between">
               <span className="grid h-9 w-9 place-items-center rounded-full bg-mint-100 text-mint-800 font-display text-base font-bold dark:bg-mint-900/50 dark:text-mint-200">
                 {i + 1}
-              </span>
-              <span className="rounded-full bg-mint-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-mint-800 dark:bg-mint-900/50 dark:text-mint-200">
-                {s.mins}
               </span>
             </div>
             <div className="mt-4 font-display text-base font-bold leading-tight">{s.t}</div>

@@ -49,7 +49,16 @@ async function staleSlugRedirects() {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    return staleSlugRedirects();
+    // 2026-11-16: Cloudflare Worker 는 apex·www 둘 다 같은 Worker 로 서빙한다.
+    // Vercel 시절엔 도메인 설정이 apex → www 를 해줬지만 이제는 아무도 안 해서
+    // thaifacialclinic.com 이 200 으로 중복 서빙됐다(canonical 은 www).
+    const apexToWww = {
+      source: "/:path*",
+      has: [{ type: "host", value: "thaifacialclinic.com" }],
+      destination: "https://www.thaifacialclinic.com/:path*",
+      permanent: true,
+    };
+    return [apexToWww, ...(await staleSlugRedirects())];
   },
   images: {
     remotePatterns: [
@@ -73,6 +82,11 @@ const nextConfig = {
   typedRoutes: false,
   async headers() {
     return [
+      {
+        // Cloudflare Worker 캐시(wrangler.jsonc "cache")가 인증·폼 응답을 물지 않게.
+        source: "/api/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
       {
         // Long-lived cache for all static assets in /public
         source: "/:path*\\.(ico|svg|png|jpg|jpeg|webp|avif|woff|woff2|ttf|otf|gif|mp4|webm)",

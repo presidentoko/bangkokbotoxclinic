@@ -35,10 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   metadataBase: new URL(SITE.origin),
   title: {
-    default: "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Verified Reviews 2026",
+    default: "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Google Reviews 2026",
     template: `%s — ${SITE.name}`,
   },
-  description: `Compare ${total} hair transplant clinics in Bangkok, Phuket and Chiang Mai — FUE, DHI, SMP and PRP — ranked by Trust Score from each clinic's own Google reviews.`,
+  description: `Compare ${total} hair transplant clinics in Bangkok, Phuket, Chiang Mai and Pattaya — FUE, DHI and FUT — ranked by Trust Score from each clinic's own Google reviews.`,
   openGraph: {
     type: "website",
     siteName: SITE.name,

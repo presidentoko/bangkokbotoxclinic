@@ -8,7 +8,7 @@ const COPY: Record<Lang, { eyebrow: string; title: string; sub: string; items: {
     items: [
       { good: "Every score is built from the clinic's own Google reviews — we quote patients, we never write for them", bad: "Most directories show only what clinics tell them" },
       { good: "We can NOT delete or hide bad reviews — even for paying partners", bad: "Other sites bury negative reviews for advertisers" },
-      { good: "Suspected viral-marketing clinics get flagged (visible only via opt-in toggle)", bad: "Other sites give viral clinics the same trust as legit ones" },
+      { good: "Clinics with very few reviews are hidden by default (one toggle shows them)", bad: "Other sites rank a 5.0 from three reviews next to a 4.8 from 2,000" },
       { good: "Trust Score is a transparent formula you can audit", bad: "Other 'top-rated' lists are opaque pay-to-play" },
       { good: "Partner clinics pay for placement priority — never for review manipulation", bad: "Many sites quietly sell 'reputation management'" },
     ],

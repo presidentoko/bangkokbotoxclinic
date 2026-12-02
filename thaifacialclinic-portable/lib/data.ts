@@ -1,6 +1,5 @@
 import "server-only";
-import fs from "node:fs";
-import path from "node:path";
+import clinicsJson from "../public/data/clinics.json";
 import type { ClinicsBundle, Clinic } from "./types";
 
 // Categories that indicate non-medical hair businesses (barbers, wig shops, retail)
@@ -44,15 +43,12 @@ function isInThailand(c: Clinic): boolean {
 
 let cache: ClinicsBundle | null = null;
 
+// 2026-11-13: Cloudflare Workers 이전. Worker 에는 프로젝트 파일시스템이 없어서
+// 런타임 라우트(/report, /dashboard/[id], /admin, /api/admin/*)의 fs 읽기가 실패한다.
+// JSON 을 번들에 넣으면 Vercel·Workers 양쪽에서 같은 데이터를 읽는다(~0.5MB).
 export function loadClinics(): ClinicsBundle {
   if (cache) return cache;
-  const p = path.join(process.cwd(), "public", "data", "clinics.json");
-  if (!fs.existsSync(p)) {
-    cache = { generated_at: new Date().toISOString(), total: 0, avg_trust: 0, clinics: [] };
-    return cache;
-  }
-  const raw = fs.readFileSync(p, "utf-8");
-  const raw_bundle = JSON.parse(raw) as ClinicsBundle;
+  const raw_bundle = clinicsJson as unknown as ClinicsBundle;
   // 2026-11-22 감사: 주소에 구글맵 아이콘 글리프(U+E0C8)+개행이 붙어 클리닉·목록 87페이지
   // (JSON-LD 포함)에 깨진 문자가 나갔다. 원본 번들을 건드리지 않고 사본에서 정리.
   const filtered = raw_bundle.clinics
@@ -76,5 +72,8 @@ export function getClinicBySlug(slug: string): Clinic | undefined {
 }
 
 export function getClinicById(id: string): Clinic | undefined {
-  return loadClinics().clinics.find((c) => c.id === id);
+  // id 에 ":" 가 들어 있어 라우트 파라미터가 "%3A" 로 올 수 있다(Workers 에서 실측).
+  let decoded = id;
+  try { decoded = decodeURIComponent(id); } catch {}
+  return loadClinics().clinics.find((c) => c.id === id || c.id === decoded);
 }

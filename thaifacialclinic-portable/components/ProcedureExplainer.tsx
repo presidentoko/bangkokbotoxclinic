@@ -81,11 +81,11 @@ const FAQS = [
   },
   {
     q: "When will I see final results?",
-    a: "Implanted hair sheds within 2-4 weeks (this is normal — the follicle survives). New growth starts at 3-4 months. Density reaches 60-70% at 6 months and final density at 12 months. This is why our Trust Score factors in clinics' before/after photo timing — premature 'success' photos are a red flag.",
+    a: "Implanted hair sheds within 2-4 weeks (this is normal — the follicle survives). New growth starts at 3-4 months. Density reaches 60-70% at 6 months and final density at 12 months. Treat 'success' photos taken before 6 months as a red flag.",
   },
   {
     q: "Are the patient reviews on this site real?",
-    a: "Yes. We aggregate reviews from six independent platforms (Google Maps, Bookimed, Reddit, Naver, YouTube, Pantip). We do not edit, remove, or accept payment to hide negative reviews. Clinics flagged for suspected viral marketing are filtered separately (visible only via the toggle). Verified Partners pay for placement priority but cannot suppress reviews.",
+    a: "Yes. Clinic reviews are quoted from each clinic's own Google Maps listing; our guides also link patient discussions on Reddit, Pantip and Naver. We do not edit, remove, or accept payment to hide negative reviews. Clinics with very few reviews are hidden by default and can be shown with the toggle. Any paid placement is labelled as such and cannot suppress reviews or change scores.",
   },
   {
     q: "Do I need to speak Thai to get a hair transplant here?",

@@ -1,4 +1,5 @@
 import type { Clinic } from "@/lib/types";
+import { TRUST_FORMULA as F, trustBreakdown } from "@/lib/trustFormula";
 
 type Action = {
   done: boolean;
@@ -8,84 +9,40 @@ type Action = {
   category: "photo" | "video" | "source" | "review" | "content" | "language";
 };
 
-// Mirrors scripts/build-data.mjs trustScore() — exposes "if you did X, score would be Y".
+// Mirrors scripts/build-data.mjs trustScore() via lib/trustFormula.ts — "if you did X, score would be Y".
+// 2026-11-17: 공식이 평점(리뷰 수로 보정)·리뷰 수 두 항목으로 바뀌었다. 예전 목록(사진·영상·웹사이트·
+// Bookimed·시술 4개 이상·언어)은 점수에 반영되지 않으므로 "+N점" 으로 약속하지 않는다.
 export function computeActions(c: Clinic): Action[] {
   const out: Action[] = [];
-
-  // Source-diversity (each missing source = 5 pts up to 25)
-  const sources = [
-    { has: c.reviews_scraped_count > 0, name: "Google reviews", detail: "Encourage 10+ verified patients to leave Google reviews. Required for trust signal.", gain: 5, key: "source" as const },
-    { has: c.photos_count > 0, name: "Clinic photos", detail: "Upload at least 1 photo on your Google Business Profile (interior, team, equipment).", gain: 5, key: "photo" as const },
-    { has: c.videos_count > 0, name: "YouTube videos", detail: "Post 1-2 patient-result videos (with consent) on a clinic YouTube channel.", gain: 5, key: "video" as const },
-    { has: Boolean(c.website), name: "Official website", detail: "Live website with clinic info, doctor bios, and procedure pages.", gain: 5, key: "source" as const },
-    { has: Boolean(c.bookimed_slug), name: "Bookimed listing", detail: "Get listed on Bookimed (medical-tourism platform). Brings global traffic + diversity bonus.", gain: 5, key: "source" as const },
-  ];
-  for (const s of sources) {
-    out.push({ done: s.has, text: s.name, detail: s.detail, gain: s.gain, category: s.key });
-  }
-
-  // Photo volume (10 pts max at 8 photos)
-  if (c.photos_count < 8) {
-    out.push({
-      done: false,
-      text: `Reach 8+ indexed photos (currently ${c.photos_count})`,
-      detail: `Each additional photo on Google Business contributes ~${(10 / 8).toFixed(1)} pts up to 10 pts.`,
-      gain: Math.round((10 / 8) * (8 - c.photos_count)),
-      category: "photo",
-    });
-  }
-
-  // Video volume (5 pts max at 5 videos)
-  if (c.videos_count < 5) {
-    out.push({
-      done: false,
-      text: `Reach 5+ patient-result videos (currently ${c.videos_count})`,
-      detail: `Each additional video contributes ~1 pt up to 5 pts. Best-converting content for hair-transplant decisions.`,
-      gain: 5 - c.videos_count,
-      category: "video",
-    });
-  }
-
-  // Review volume (15 pts logarithmic, max around 500 reviews)
+  const now = trustBreakdown(c.rating, c.review_count);
   const r = c.review_count ?? 0;
-  if (r < 50) {
+  const rating = c.rating ?? 0;
+
+  // Review volume — e.g. +50 reviews at the current rating.
+  const more = r < 50 ? 50 - r : Math.min(r, 500);
+  const withMore = trustBreakdown(rating, r + more);
+  if (withMore.total > now.total) {
     out.push({
       done: false,
-      text: `Get to 50+ Google reviews (currently ${r})`,
-      detail: "Below 50 reviews limits Trust Score volume bonus. Ask satisfied patients to review on Google directly.",
-      gain: Math.min(8, Math.max(2, 8 - Math.floor(r / 8))),
+      text: `Get ${more.toLocaleString()} more Google reviews (currently ${r.toLocaleString()})`,
+      detail: `Review volume is up to ${F.volumePoints} pts on a log scale (${F.volumeFullAt.toLocaleString()}+ reviews = full), and more reviews also pull your adjusted rating toward your real rating. Ask patients to review on Google directly — never pay for reviews.`,
+      gain: withMore.total - now.total,
       category: "review",
     });
+  } else {
+    out.push({ done: true, text: "Review volume", detail: "Already at the maximum for this part of the score.", gain: 0, category: "review" });
   }
 
-  // Rating
-  if ((c.rating ?? 0) < 4.5) {
+  // Rating — +0.1★
+  if (rating > 0 && rating < 5) {
+    const better = trustBreakdown(Math.min(5, rating + 0.1), r);
     out.push({
       done: false,
-      text: `Maintain 4.5+ Google rating (currently ${(c.rating ?? 0).toFixed(1)})`,
-      detail: "Respond professionally to negative reviews, follow up unhappy patients privately.",
-      gain: 4,
+      text: `Raise your Google rating to ${Math.min(5, rating + 0.1).toFixed(1)}★ (currently ${rating.toFixed(1)}★)`,
+      detail: "Respond professionally to negative reviews and follow up unhappy patients privately.",
+      gain: better.total - now.total,
       category: "review",
     });
-  }
-
-  // Procedure breadth
-  if (c.procedures.length < 4) {
-    out.push({
-      done: false,
-      text: `List 4+ procedures (currently ${c.procedures.length})`,
-      detail: "Update Google Business categories + website with all hair services (FUE, DHI, PRP, SMP, beard, eyebrow).",
-      gain: Math.round((10 / 4) * (4 - c.procedures.length)),
-      category: "content",
-    });
-  }
-
-  // Languages
-  if (!c.languages.en) {
-    out.push({ done: false, text: "Add English content to website", detail: "Page-level English at minimum. Most medical tourists search in English.", gain: 3, category: "language" });
-  }
-  if (!c.languages.ko && !c.languages.ar) {
-    out.push({ done: false, text: "Add Korean OR Arabic page", detail: "Korea + GCC = highest-value medical tourists. Even a 1-page landing in these languages boosts ranking.", gain: 2, category: "language" });
   }
 
   return out;

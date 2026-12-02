@@ -23,11 +23,11 @@ export const SITE = {
 export const T = {
   // Directory
   filter_out_viral: {
-    en: "Filter out suspected ad/viral clinics",
-    ko: "광고/바이럴 의심 클리닉 제외",
-    th: "กรองคลินิกที่มีพิรุธว่าเป็นโฆษณา/ไวรัล",
-    zh: "过滤可疑广告/水军诊所",
-    ar: "تصفية العيادات المشتبه بها كإعلانات/فيروسية",
+    en: "Hide clinics with very few reviews",
+    ko: "리뷰가 매우 적은 클리닉 숨기기",
+    th: "ซ่อนคลินิกที่มีรีวิวน้อยมาก",
+    zh: "隐藏评价极少的诊所",
+    ar: "إخفاء العيادات ذات المراجعات القليلة جداً",
   },
   trust_score: { en: "Trust Score", ko: "신뢰 점수", th: "คะแนนความน่าเชื่อถือ", zh: "信任分数", ar: "درجة الثقة" },
   verified_partners: {

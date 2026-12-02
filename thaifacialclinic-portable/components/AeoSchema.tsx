@@ -31,14 +31,14 @@ function buildFaq(c: Clinic): FaqItem[] {
   faqs.push({
     q: `Is ${c.name} a legitimate clinic?`,
     a: c.is_suspected_viral
-      ? `Our viral-filter flagged this listing as a suspected promoted/ad entry — verify independently before booking. Check the clinic's Thai medical facility licence number and ask to see the surgeon's registration.`
-      : `${c.name} has ${c.reviews_scraped_count} Google reviews analysed and was not flagged by our suspected-viral filter. Before booking, ask for the clinic's Thai medical facility licence number and the operating surgeon's registration — every licensed clinic in Thailand can provide both.`,
+      ? `${c.name} has few Google reviews so far (${c.review_count} in total, rated ${c.rating}), which is too little to judge by. Before booking, ask for the clinic's Thai medical facility licence number and the operating surgeon's registration.`
+      : `${c.name} has ${c.reviews_scraped_count} Google reviews analysed with a rating of ${c.rating}. Before booking, ask for the clinic's Thai medical facility licence number and the operating surgeon's registration — every licensed clinic in Thailand can provide both.`,
   });
 
   if (c.procedures.length) {
     faqs.push({
       q: `What hair transplant procedures does ${c.name} offer?`,
-      a: `${c.name} offers ${c.procedures.join(", ")}. Ask which technique the surgeon recommends for your specific hairline and donor density — FUE and DHI differ in graft handling and price per graft, not just in name.`,
+      a: `${c.procedures.join(", ")} — mentioned in ${c.name}'s name, its published prices or its patients' Google reviews. Ask which technique the surgeon recommends for your specific hairline and donor density — FUE and DHI differ in graft handling and price per graft, not just in name.`,
     });
   }
 
@@ -81,7 +81,7 @@ export default function AeoSchema({ c, lang }: { c: Clinic; lang: Lang }) {
     image: images.length ? images : undefined,
     description:
       c.top_review_text?.slice(0, 240) ||
-      `${c.name} — verified hair clinic in ${c.city}, Thailand. Trust Score ${c.trust_score}/100.`,
+      `${c.name} — hair transplant clinic in ${c.city}, Thailand. Trust Score ${c.trust_score}/100.`,
     address: fmtAddress(c),
     telephone: c.phone || undefined,
     sameAs: [c.website, c.website_facebook, c.website_instagram, c.bookimed_url].filter(Boolean),
@@ -90,8 +90,9 @@ export default function AeoSchema({ c, lang }: { c: Clinic; lang: Lang }) {
     // Google 리치결과 정책상 자사 사이트에서 직접 수집한 리뷰만 허용돼서 제거함.
     priceRange: c.bookimed_price_from || undefined,
     medicalSpecialty: ["Plastic Surgery", "Dermatology"],
-    knowsAbout: c.procedures.length ? c.procedures : ["Hair Transplant", "FUE", "DHI"],
-    availableService: (c.procedures.length ? c.procedures : ["Hair Transplant", "FUE", "DHI"]).map((p) => ({
+    // 2026-11-17: 근거 없는 "FUE·DHI" 기본값 제거 — 기법은 build-data 가 근거 있을 때만 붙인다.
+    knowsAbout: c.procedures.length ? c.procedures : ["Hair Transplant"],
+    availableService: (c.procedures.length ? c.procedures : ["Hair Transplant"]).map((p) => ({
       "@type": "MedicalProcedure",
       name: p,
       procedureType: "https://schema.org/SurgicalProcedure",

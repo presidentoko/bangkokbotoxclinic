@@ -84,7 +84,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
       // 페이지가 openGraph 를 정의하는 순간 통째로 사라진다. 실측: 라이브
       // og:site_name 태그가 아예 없었다.
       siteName: SITE.name,
-      title: isTh ? `${thName} กรุงเทพฯ — ${count} คลินิก` : `${proc.name} in Bangkok — ${count} Verified Clinics`,
+      title: isTh ? `${thName} กรุงเทพฯ — ${count} คลินิก` : `${proc.name} in Bangkok — ${count} Clinics`,
       description: `${count} clinics${hairPriceHint(procedure, lang) ? ` · ${hairPriceHint(procedure, lang)}` : ""} · Trust Score ranked from real patient reviews.`,
       url,
     },
@@ -165,7 +165,7 @@ export default async function ProcedurePage({
             <div className="relative">
               <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-gold-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
-                {sorted.length} verified clinics
+                {sorted.length} hair transplant clinics
               </div>
               <h1 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tighter-display sm:text-5xl lg:text-6xl">
                 {proc.name}<br />

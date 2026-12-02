@@ -2,28 +2,28 @@ import type { Lang } from "@/lib/types";
 
 const STEPS: Record<Lang, { t: string; d: string; icon: string }[]> = {
   en: [
-    { t: "We scrape, you trust", d: "Every clinic's Google reviews, read in full. Real reviews only — never clinic-paid testimonials.", icon: "shield" },
-    { t: "Trust Score 0-100", d: "Weighted by rating, review volume and the procedures a clinic actually offers. One fake review can't game it.", icon: "ring" },
-    { t: "Compare in one click", d: "Filter suspected viral clinics. Read what patients actually wrote, side by side.", icon: "compare" },
+    { t: "We scrape, you trust", d: "Each clinic's Google rating, review count and a sample of its reviews, quoted as written. Never clinic-paid testimonials.", icon: "shield" },
+    { t: "Trust Score 0-100", d: "Google rating adjusted for how many reviews back it (70 pts) plus review volume (30 pts). A 5.0 from a dozen reviews can't beat a 4.9 from hundreds.", icon: "ring" },
+    { t: "Compare in one click", d: "Hide clinics with very few reviews. Read what patients actually wrote, side by side.", icon: "compare" },
   ],
   ko: [
-    { t: "우린 수집, 당신은 검증", d: "모든 클리닉의 구글 후기 원문을 끝까지 읽음. 진짜 후기만, 클리닉이 돈 준 가짜 후기 ❌", icon: "shield" },
-    { t: "신뢰 점수 0-100", d: "평점 + 리뷰 수 + 실제 제공 시술로 가중. 가짜 후기 1개로는 점수 못 올림", icon: "ring" },
+    { t: "우린 수집, 당신은 검증", d: "클리닉마다 구글 평점·리뷰 수·리뷰 일부를 원문 그대로 인용. 클리닉이 돈 준 후기는 없음", icon: "shield" },
+    { t: "신뢰 점수 0-100", d: "리뷰 수로 보정한 구글 평점(70점) + 리뷰 수(30점). 리뷰 12개짜리 5.0이 수백 개짜리 4.9를 못 이김", icon: "ring" },
     { t: "한 클릭 비교", d: "광고/바이럴 의심 클리닉 필터링. 환자가 실제로 쓴 후기를 나란히 비교", icon: "compare" },
   ],
   th: [
-    { t: "เราเก็บ คุณเชื่อ", d: "อ่านรีวิว Google ของทุกคลินิกครบทุกรีวิว รีวิวจริงเท่านั้น", icon: "shield" },
-    { t: "Trust Score 0-100", d: "ถ่วงน้ำหนักจากคะแนน จำนวนรีวิว และหัตถการที่คลินิกมีจริง", icon: "ring" },
+    { t: "เราเก็บ คุณเชื่อ", d: "คะแนน Google จำนวนรีวิว และตัวอย่างรีวิวของแต่ละคลินิก ยกมาตามต้นฉบับ", icon: "shield" },
+    { t: "Trust Score 0-100", d: "คะแนน Google ที่ปรับตามจำนวนรีวิว (70 คะแนน) + จำนวนรีวิว (30 คะแนน)", icon: "ring" },
     { t: "เปรียบเทียบในคลิกเดียว", d: "กรองคลินิกที่มีพิรุธว่าเป็นไวรัล", icon: "compare" },
   ],
   zh: [
-    { t: "我们抓取，您信任", d: "完整阅读每家诊所的 Google 评价。真实评价，无诊所付费证言。", icon: "shield" },
-    { t: "信任分数 0-100", d: "按评分、评价数量与诊所实际提供的项目加权。1 条假评论无法操纵。", icon: "ring" },
+    { t: "我们抓取，您信任", d: "每家诊所的 Google 评分、评价数量及部分评价原文。无诊所付费证言。", icon: "shield" },
+    { t: "信任分数 0-100", d: "按评价数量校正后的 Google 评分（70 分）+ 评价数量（30 分）。", icon: "ring" },
     { t: "一键对比", d: "过滤可疑水军诊所。并排阅读患者的真实评价。", icon: "compare" },
   ],
   ar: [
-    { t: "نحن نجمع، أنت تثق", d: "نقرأ جميع مراجعات Google لكل عيادة. تقييمات حقيقية فقط.", icon: "shield" },
-    { t: "درجة الثقة 0-100", d: "مرجحة بالتقييم وعدد المراجعات والإجراءات المقدمة فعلاً. تقييم مزيف واحد لن يخدع النظام.", icon: "ring" },
+    { t: "نحن نجمع، أنت تثق", d: "تقييم Google وعدد المراجعات وعينة من المراجعات لكل عيادة، كما كُتبت.", icon: "shield" },
+    { t: "درجة الثقة 0-100", d: "تقييم Google معدّل حسب عدد المراجعات (70 نقطة) + عدد المراجعات (30 نقطة).", icon: "ring" },
     { t: "قارن بنقرة واحدة", d: "صفّ العيادات المشتبه بها.", icon: "compare" },
   ],
 };

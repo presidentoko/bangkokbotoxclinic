@@ -3,23 +3,31 @@
 
 import { useState } from "react";
 import type { Clinic } from "@/lib/types";
+import { TRUST_FORMULA as F, trustBreakdown } from "@/lib/trustFormula";
 
 export default function TrustScoreExplainer({ clinic }: { clinic: Clinic }) {
   const [open, setOpen] = useState(false);
 
   const rating = clinic.rating ?? 0;
   const reviews = clinic.review_count ?? 0;
-  const sources = Object.values(clinic.source_badges || {}).filter((n) => (n as number) >= 1).length;
+  const b = trustBreakdown(clinic.rating, clinic.review_count);
 
+  // 2026-11-17: 실제 공식(scripts/build-data.mjs)과 같은 두 항목만 보여준다. 이전 목록
+  // (평점 30·리뷰 20·스크랩 15·다중출처 15·사진 10·영상 10)은 실제 계산과 무관했다.
   const contributors = [
-    { label: "Rating quality (4.0+)",       weight: 30, met: rating >= 4.0,                                val: rating.toFixed(1) },
-    { label: "Review volume (100+)",         weight: 20, met: reviews >= 100,                              val: reviews.toLocaleString() },
-    { label: "Scraped depth (50+)",          weight: 15, met: (clinic.reviews_scraped_count ?? 0) >= 50,    val: `${clinic.reviews_scraped_count ?? 0} scraped` },
-    { label: "Multi-source presence",        weight: 15, met: sources >= 2,                                val: `${sources} sources` },
-    { label: "Photo evidence (5+)",          weight: 10, met: (clinic.photos_count ?? 0) >= 5,             val: `${clinic.photos_count ?? 0} photos` },
-    { label: "Video evidence",               weight: 10, met: (clinic.videos_count ?? 0) >= 1,             val: `${clinic.videos_count ?? 0} videos` },
+    {
+      label: "Adjusted rating",
+      weight: F.ratingPoints,
+      earned: b.ratingPart,
+      val: `${rating.toFixed(1)}★ on Google → ${b.adjusted.toFixed(2)}★ after adding ${F.priorReviews} reviews at ${F.priorRating.toFixed(1)}★ (${F.ratingFloor.toFixed(1)}★ = 0 pts, 5.0★ = ${F.ratingPoints} pts)`,
+    },
+    {
+      label: "Review volume (log scale)",
+      weight: F.volumePoints,
+      earned: b.volumePart,
+      val: `${reviews.toLocaleString()} Google reviews (${F.volumeFullAt.toLocaleString()}+ = full ${F.volumePoints} pts)`,
+    },
   ];
-  const earned = contributors.filter((c) => c.met).reduce((s, c) => s + c.weight, 0);
 
   return (
     <>
@@ -40,18 +48,17 @@ export default function TrustScoreExplainer({ clinic }: { clinic: Clinic }) {
             </div>
             <div className="p-5">
               <p className="text-xs text-[rgb(var(--muted))] mb-4 leading-relaxed">
-                Our formula reads <strong>public data only</strong>. We never charge clinics to boost this number.
-                Earned {earned}/100 from these signals:
+                Two numbers from the clinic&apos;s Google Maps listing, nothing else. We never charge clinics to boost this number.
               </p>
               <ul className="space-y-2">
                 {contributors.map((c, i) => (
-                  <li key={i} className={`flex items-center gap-3 rounded-lg border p-3 ${c.met ? "bg-emerald-50 border-emerald-200" : "bg-slate-50 border-slate-200"}`}>
-                    <span className={`grid h-7 w-7 place-items-center rounded-full text-xs font-black ${c.met ? "bg-emerald-500 text-white" : "bg-slate-300 text-slate-700"}`}>
-                      {c.met ? "✓" : "—"}
+                  <li key={i} className="flex items-center gap-3 rounded-lg border p-3 bg-slate-50 border-slate-200">
+                    <span className="grid h-9 min-w-9 px-1 place-items-center rounded-full text-xs font-black bg-emerald-500 text-white tabular-nums">
+                      {c.earned.toFixed(0)}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm font-bold">{c.label}</div>
-                      <div className="text-[11px] text-[rgb(var(--muted))]">Worth {c.weight} points · this clinic: {c.val}</div>
+                      <div className="text-sm font-bold">{c.label} · {c.earned.toFixed(1)} / {c.weight}</div>
+                      <div className="text-[11px] text-[rgb(var(--muted))]">{c.val}</div>
                     </div>
                   </li>
                 ))}

@@ -40,7 +40,7 @@ export default function StickyMobileCTA({
           <div className="text-[10px] text-[rgb(var(--muted))] flex items-center gap-1.5">
             {rating && <span className="font-bold text-yellow-700">★{rating.toFixed(1)}</span>}
             {priceFrom && <span>· from ฿{(priceFrom / 1000).toFixed(0)}K</span>}
-            {!rating && !priceFrom && <span>Free consult · reply &lt; 24h</span>}
+            {!rating && !priceFrom && <span>Free consult</span>}
           </div>
         </div>
         <a href={ctaHref}

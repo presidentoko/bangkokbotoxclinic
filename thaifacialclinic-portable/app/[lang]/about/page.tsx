@@ -3,10 +3,7 @@ import type { Lang } from "@/lib/types";
 import { SUPPORTED_LANGS, SITE } from "@/lib/i18n";
 import { CONTACT } from "@/lib/contact";
 import Header from "@/components/Header";
-import CertificationsBar from "@/components/CertificationsBar";
-import PartnerLogosWall from "@/components/PartnerLogosWall";
 import TransparencyBadge from "@/components/TransparencyBadge";
-import PatientCommunityCount from "@/components/PatientCommunityCount";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -18,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   return {
     // 레이아웃 템플릿("%s — SITE.name")이 브랜드를 붙이므로 여기서 또 붙이면 두 번 나온다.
     title: "About",
-    description: `${SITE.name} aggregates verified clinic data from 6+ public sources. We never delete reviews. Based in Bangkok, Thailand.`,
+    description: `${SITE.name} ranks Thai hair transplant clinics from their own Google ratings and reviews with a published formula. We never delete reviews. Based in Bangkok, Thailand.`,
     alternates: {
       canonical: `${SITE.origin}/${lang}/about/`,
       languages: {
@@ -84,18 +81,10 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: La
 
         {/* Patient count */}
         <section className="mb-12">
-          <PatientCommunityCount />
         </section>
 
-        {/* Certifications */}
-        <section className="mb-12">
-          <CertificationsBar />
-        </section>
-
-        {/* Press */}
-        <section className="mb-12 -mx-4">
-          <PartnerLogosWall />
-        </section>
+        {/* 2026-11-17: CertificationsBar("Accreditations across our partner clinics": JCI·ISO 9001 하드코딩)와
+            PartnerLogosWall("As featured in": Bangkok Post·Nikkei Asia·SCMP 등 — 보도된 적 없음) 제거. */}
 
         {/* Contact */}
         <section className="mb-12">

@@ -17,10 +17,10 @@ const QUICK_REPLIES = [
 ];
 
 const BOT_REPLIES: Record<string, string> = {
-  match:    "Tap 'Find your clinic' (right bottom) for our 30-second concern quiz — we'll match you to 3 verified clinics that fit your goals + budget.",
+  match:    "Tap 'Find your clinic' (right bottom) for our 30-second concern quiz — it suggests clinics that fit your goals + budget.",
   cost:     "Use the cost calculator on the homepage (or any clinic page) — real ranges from Bangkok market data. Final quotes come from clinics after a free consult.",
   visa:     "Most patients enter on a 30-day tourist visa. We can recommend hotels near your shortlisted clinics. Ask us via LINE for a custom plan.",
-  english:  "Click 'English-friendly' in the Curated section on the homepage — we list every clinic with verified English staff (from review analysis).",
+  english:  "Click 'English-friendly' in the Curated section on the homepage — it lists clinics whose reviews mention English-speaking staff.",
   korean:   "Korean-speaking clinics: same Curated section, 'Korean-friendly' card. Filtered from real review language signals — not just clinic claims.",
 };
 

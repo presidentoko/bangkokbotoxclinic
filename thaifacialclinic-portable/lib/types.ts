@@ -6,6 +6,8 @@ export interface ClinicReview {
   rating: number | null;
   date: string;
   text: string;
+  /** build-data: 리뷰어가 환자 본인이 아님("안 가봤다", "친구 따라갔다" 등) — 후기 모음·대표 리뷰에서 뺀다. */
+  not_firsthand?: boolean;
 }
 
 export interface ClinicVideo {

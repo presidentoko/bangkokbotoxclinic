@@ -17,16 +17,12 @@ import PhotoLightbox from "@/components/PhotoLightbox";
 import { showAffiliateLink, isPaidPartner } from "@/lib/partnerCheck";
 import WishlistButton from "@/components/WishlistButton";
 import PaymentPlansBadge from "@/components/PaymentPlansBadge";
-import VirtualConsultBadge from "@/components/VirtualConsultBadge";
 import FreshScoreBadge from "@/components/FreshScoreBadge";
 import TrustScoreExplainer from "@/components/TrustScoreExplainer";
 import FullCostBreakdown from "@/components/FullCostBreakdown";
-import IntlPatientServices from "@/components/IntlPatientServices";
 import TestimonialSubmitForm from "@/components/TestimonialSubmitForm";
-import QnaCommunity from "@/components/QnaCommunity";
 import VisaInfoBar from "@/components/VisaInfoBar";
 import ShareToFriend from "@/components/ShareToFriend";
-import GroupDiscount from "@/components/GroupDiscount";
 import PriceLockGuarantee from "@/components/PriceLockGuarantee";
 import MultiCityCompare from "@/components/MultiCityCompare";
 import WaitingRoomTour from "@/components/WaitingRoomTour";
@@ -35,7 +31,6 @@ import AgeGroupResults from "@/components/AgeGroupResults";
 import SeasonalBestTime from "@/components/SeasonalBestTime";
 import InstantQuoteButton from "@/components/InstantQuoteButton";
 import EmergencyContactsBar from "@/components/EmergencyContactsBar";
-import GuaranteeBadge from "@/components/GuaranteeBadge";
 import ClinicPhoneWidget from "@/components/ClinicPhoneWidget";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import CollapsibleSection from "@/components/CollapsibleSection";
@@ -69,17 +64,43 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   // 2026-08-14 감사: "Trust Score N/100"(자체 용어, 검색어 아님, ~22자) 대신
   // 실제 검색 신호(★평점·리뷰수)로. web/ 의 2026-07-31 동일 결론을 따른다.
   // 이 사이트 title 68%가 60자 초과였던 주범.
-  const title = c.rating
-    ? `${c.name} — ${c.city} · ★${c.rating} (${c.review_count ?? 0})`
-    : `${c.name} — ${c.city} Hair Clinic`;
+  // 2026-12-02 (GSC 28일): "병원명 + reviews" 검색어에서 4.8~10위인데 클릭 0
+  // (beq hair center reviews 60노출 4.8위 등). 제목에 'Reviews' 가 없었다 —
+  // 같은 계열인 botox·dental 사이트 병원 제목엔 이미 "Reviews & Prices" 가 있다.
+  // 시술 라벨은 데이터로만: FUE/DHI/FUT 가 있거나 이름이 이식 병원이면 Hair Transplant.
+  const nameSaysTransplant = /transplant|ปลูกผม/i.test(c.name);
+  const doesTransplant = nameSaysTransplant || (c.procedures ?? []).some((p) => /^(FUE|DHI|FUT)$/.test(p));
+  const kind = nameSaysTransplant ? "" : doesTransplant ? "Hair Transplant " : "Hair Clinic ";
+  // 평점·리뷰수가 둘 다 있을 때만 숫자를 낸다 — "★0 from 0" 금지(짝꿍 셰퍼드 의견).
+  const hasStars = !!c.rating && (c.review_count ?? 0) > 0;
+  const stars = hasStars ? ` · ★${c.rating} (${c.review_count})` : "";
+  // 긴 이름: 'Reviews' 가 60자 안에 보이도록 일반어("คลินิกปลูกผม", "by Dr.X")부터 뺀다.
+  // 지점명(ลาดพร้าว89 등)은 검색어에 들어 있어 남긴다.
+  const shortName = c.name
+    .replace(/คลินิกปลูกผม(และ\S*)?/g, " ")
+    .replace(/\s*by\s+Dr\.?\s*[^\s(]+/i, " ")
+    .replace(/\(\s*\)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    // 구글 업체명에 키워드를 이어 붙인 곳: " | " · " - " 앞 부분(상호+지점)만.
+    .split(/\s[|\-–]\s/)[0]
+    .trim() || c.name;
+  const clippedName = shortName.length <= 52
+    ? shortName
+    : `${shortName.slice(0, 52).replace(/\s+\S*$/, "")}…`;
+  const fullTitle = `${c.name} Reviews — ${kind}${c.city}${stars}`;
+  const title =
+    fullTitle.length <= 70 ? fullTitle
+    : `${c.name} Reviews${stars}`.length <= 70 ? `${c.name} Reviews${stars}`
+    : `${clippedName} Reviews${stars}`;
   const procList = (c.procedures ?? []).slice(0, 3).join(", ");
   const description = [
-    `${c.name} in ${c.city}, Thailand.`,
-    procList ? `Procedures: ${procList}.` : "",
-    `Trust Score ${c.trust_score}/100 from ${c.reviews_scraped_count} analysed reviews`,
-    c.rating ? `· ★${c.rating}` : "",
-    "— independent ranking, no paid placement.",
-  ].filter(Boolean).join(" ").slice(0, 155);
+    hasStars
+      ? `${c.name} reviews: ★${c.rating} from ${(c.review_count ?? 0).toLocaleString("en")} Google reviews.`
+      : `${c.name} reviews.`,
+    procList ? `${procList} in ${c.city}, Thailand.` : `${kind.trim() || "Hair transplant"} in ${c.city}, Thailand.`,
+    `Trust Score ${c.trust_score}/100 — independent ranking.`,
+  ].join(" ").slice(0, 155);
   const og = c.top_photo_url || `${SITE.origin}/opengraph-image`;
   return {
     title: { absolute: title },
@@ -194,8 +215,8 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
                   </span>
                 )}
                 {c.is_suspected_viral && (
-                  <span className="rounded-full bg-red-500/95 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
-                    ⚠ Viral-flagged
+                  <span title="Rated 4.9 or higher on fewer than 8 Google reviews, so the rating says little yet" className="rounded-full bg-gray-700/95 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
+                    Few reviews yet
                   </span>
                 )}
               </div>
@@ -320,7 +341,8 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
           {c.procedures.length > 0 && (
             <section className="mt-12">
               <div className="eyebrow">Treatments</div>
-              <h2 className="mt-1 font-display text-2xl font-bold tracking-tighter-display">Procedures offered</h2>
+              <h2 className="mt-1 font-display text-2xl font-bold tracking-tighter-display">Techniques mentioned</h2>
+              <p className="mt-1 text-xs muted">Named in the clinic&apos;s name, its published prices or its patients&apos; Google reviews. Ask the clinic for its full list.</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {c.procedures.map((p) => {
                   const slug = procedureSlug(p);
@@ -345,12 +367,13 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
               <div className="mb-4 flex items-baseline justify-between">
                 <div>
                   <div className="eyebrow">Patient voices</div>
-                  <h2 className="mt-1 font-display text-2xl font-bold tracking-tighter-display">What real patients say</h2>
+                  <h2 className="mt-1 font-display text-2xl font-bold tracking-tighter-display">What Google reviewers say</h2>
                 </div>
-                <span className="text-xs muted">From {c.reviews_scraped_count} aggregated</span>
+                <span className="text-xs muted">Sample of {(c.review_count ?? c.reviews_sample.length).toLocaleString()} Google reviews</span>
               </div>
               <ul className="grid gap-4 sm:grid-cols-2">
-                {c.reviews_sample.slice(0, 3).map((r, i) => (
+                {/* 2026-11-17: 환자 본인 리뷰 먼저 — "안 가봤다"·"친구 따라갔다" 리뷰는 뒤로(지우진 않는다). */}
+                {[...c.reviews_sample].sort((a, b) => Number(!!a.not_firsthand) - Number(!!b.not_firsthand)).slice(0, 3).map((r, i) => (
                   <li key={i} className="card p-5">
                     <div className="flex items-center justify-between">
                       <span className="rounded-md bg-[rgb(var(--bg))] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">{r.source}</span>
@@ -360,7 +383,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
                     </div>
                     <p className="mt-3 text-sm leading-relaxed">"{reviewExcerpt(r.text)}"</p>
                     <div className="mt-3 flex items-center justify-between border-t pt-3 text-[11px] muted" style={{ borderColor: "rgb(var(--border))" }}>
-                      <span className="font-semibold">Verified reviewer</span>
+                      <span className="font-semibold">Google review</span>
                       {r.date && <span>{r.date}</span>}
                     </div>
                   </li>
@@ -396,7 +419,6 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
 
           {/* Trust badges row */}
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <VirtualConsultBadge clinicName={c.name} />
             <FreshScoreBadge generatedAt={bundle.generated_at} />
             <PaymentPlansBadge totalTHB={Number((c.bookimed_price_from || "").replace(/[^\d]/g, "")) || undefined} />
             <TrustScoreExplainer clinic={c} />
@@ -437,7 +459,10 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
             </CollapsibleSection>
 
             <CollapsibleSection title="Pricing & cost transparency" emoji="💰" defaultOpen>
-              <FullCostBreakdown procedureTHB={Number((c.bookimed_price_from || "").replace(/[^\d]/g, "")) || 150_000} />
+              {/* 2026-11-17: 가격이 없는 병원에 ฿150,000 을 가정해 총비용을 보여주던 것 제거 — 그 병원 가격이 아니다. */}
+              {Number((c.bookimed_price_from || "").replace(/[^\d]/g, "")) > 0 && (
+                <FullCostBreakdown procedureTHB={Number((c.bookimed_price_from || "").replace(/[^\d]/g, ""))} />
+              )}
               <div className="mt-4 flex flex-wrap gap-2 text-xs">
                 <Link href={`/${lang}/guide/thailand-vs-turkey/`} className="rounded-lg border px-3 py-1.5 font-semibold hover:bg-[rgb(var(--bg-elev))]" style={{ borderColor: "rgb(var(--border))" }}>
                   Thailand vs Turkey cost →
@@ -449,7 +474,6 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
             </CollapsibleSection>
 
             <CollapsibleSection title="Trust, safety & certifications" emoji="🛡️">
-              <GuaranteeBadge focus="hair" />
               {/* AwardsShowcase 제거 (2026-09-26): 실존 기관(Newsweek Best Hospitals,
                   TripAdvisor Travelers' Choice, MTQUA)이 준 적 없는 상을 연도까지
                   박아 145개 병원 페이지 전부에 띄우고 있었다. 수상 데이터가 실제로
@@ -460,7 +484,9 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
                   띄우는데, 개별 병원 페이지의 "Trust, safety & certifications" 안에
                   있으면 그 병원 인증으로 읽힌다. JCI 는 검증 가능한 인증이라
                   없는 곳에 붙이면 그냥 거짓이다. (/about 에는 아직 남아 있다.) */}
-              <IntlPatientServices />
+              {/* 2026-11-17: GuaranteeBadge(">85% 생착 보증")·IntlPatientServices(공항 픽업·통역·호텔 할인)·
+                  QnaCommunity(가짜 질문자 "Tom · 2 days ago")·GroupDiscount("친구와 10% 할인", 랜덤 코드)·
+                  VirtualConsultBadge("무료 화상 상담") 제거 — 전부 존재하지 않는 서비스·사람이었다. */}
               <EmergencyContactsBar />
               <VisaInfoBar />
             </CollapsibleSection>
@@ -475,7 +501,6 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
 
             <CollapsibleSection title="Community & social proof" emoji="💬">
               <TestimonialSubmitForm clinicName={c.name} />
-              <QnaCommunity focus="hair" />
               <AlternativeProcedures focus="hair" lang={lang} />
             </CollapsibleSection>
 
@@ -483,7 +508,6 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
               <div className="flex justify-center">
                 <InstantQuoteButton clinicId={c.id} clinicName={c.name} />
               </div>
-              <GroupDiscount />
               <ShareToFriend clinicName={c.name} url={`${SITE.origin}/${lang}/clinic/${c.slug}/`} />
             </CollapsibleSection>
           </div>
@@ -572,7 +596,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tighter-display sm:text-4xl">
                 Book a consultation with {c.name.split(" ").slice(0, 3).join(" ")}
               </h2>
-              <p className="mt-2 text-sm muted">Free. No commitment. 24-hour response from the clinic.</p>
+              <p className="mt-2 text-sm muted">Free. No commitment.</p>
             </div>
             <ClinicBookingForm
               lang={lang}

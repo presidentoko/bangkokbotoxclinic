@@ -20,7 +20,7 @@ const COLLECTIONS: Collection[] = [
   {
     key: "international",
     title: "International-friendly",
-    sub: "English + Korean staff verified",
+    sub: "English or Korean mentioned in reviews",
     emoji: "🌏",
     filter: (c) => c.languages.en || c.languages.ko,
   },

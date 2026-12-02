@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Bangkok Hair Transplant Clinics — FUE, DHI & Verified Reviews";
+export const alt = "Bangkok Hair Transplant Clinics — FUE, DHI & Google Reviews";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,7 +37,7 @@ export default async function OGImage() {
         </div>
 
         <div style={{ fontSize: 26, color: "#b8c4d4", marginTop: 20, display: "flex" }}>
-          FUE · DHI · SMP — Verified Reviews, Trust Score Ranked
+          FUE · DHI · FUT — Google Reviews, Trust Score Ranked
         </div>
       </div>
     ),

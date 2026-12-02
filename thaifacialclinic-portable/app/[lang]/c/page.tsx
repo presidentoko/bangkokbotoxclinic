@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   const canonicalUrl = lang === "en" ? url : `${SITE.origin}/en/c/`;
   return {
     title: "Browse Hair Transplant Clinics by Procedure — Thailand",
-    description: "Browse Thailand hair transplant clinics by procedure: FUE, DHI, FUT, PRP, SMP and more. Verified reviews, Trust Score ranked.",
+    description: "Browse Thailand hair transplant clinics by procedure: FUE, DHI, FUT, PRP and more. Google reviews, Trust Score ranked.",
     alternates: { canonical: canonicalUrl },
     // 2026-09-02: siteName 은 페이지마다 다시 넣어야 한다 — Next 는 openGraph 를
     // 객체 단위로 교체해서, 루트 layout 에 있어도 페이지가 정의하면 사라진다.
@@ -50,6 +50,9 @@ export default async function ProcedureHubPage({ params }: { params: Promise<{ l
       c.procedures.some((p) => proc.match.test(p)) || proc.match.test(c.category) || proc.match.test(c.name)
     ).length,
   })).filter((p) => p.count > 0);
+  // 2026-11-17: 시술별 수를 그냥 더하면 한 클리닉이 여러 번 세어진다 — 고유 클리닉 수로.
+  const taggedClinics = clinics.filter((c) => Object.values(PROC_MAP).some((proc) =>
+    c.procedures.some((p) => proc.match.test(p)) || proc.match.test(c.category) || proc.match.test(c.name))).length;
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-20">
@@ -62,7 +65,7 @@ export default async function ProcedureHubPage({ params }: { params: Promise<{ l
               Browse by <span className="text-gold-300">procedure</span>
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-navy-100 sm:text-lg">
-              {entries.reduce((s, e) => s + e.count, 0)} clinics across {entries.length} procedures, Trust Score ranked.
+              {taggedClinics} of {clinics.length} clinics have a technique named in their name, published prices or reviews · {entries.length} procedures · Trust Score ranked.
             </p>
           </div>
         </header>

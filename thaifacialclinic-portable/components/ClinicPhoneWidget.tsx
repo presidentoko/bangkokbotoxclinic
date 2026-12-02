@@ -1,43 +1,21 @@
-// One-click contact widget — phone + WhatsApp + LINE + email + business hours indicator.
-// Shows "OPEN NOW" / "CLOSED · opens at X" based on Bangkok local time (UTC+7).
+// One-click contact widget — phone + WhatsApp + LINE + email.
 
 import type { Clinic } from "@/lib/types";
 
-function bangkokHourNow(): number {
-  // UTC+7 — Bangkok doesn't observe DST
-  const now = new Date();
-  const utcH = now.getUTCHours();
-  return (utcH + 7) % 24;
-}
-
-function isOpenNow(clinic: Clinic): { open: boolean; hint: string } {
-  // Assume typical clinic hours: 10am-8pm. We don't have per-clinic hours wired here.
-  const h = bangkokHourNow();
-  if (h >= 10 && h < 20) return { open: true, hint: `Open until 8pm (Bangkok time)` };
-  if (h < 10) return { open: false, hint: `Opens at 10am (Bangkok time)` };
-  return { open: false, hint: `Closed · opens 10am tomorrow` };
-}
-
 export default function ClinicPhoneWidget({ clinic }: { clinic: Clinic }) {
-  const status = isOpenNow(clinic);
+  // 2026-11-17: "Open now / Closed" 배지 제거 — 클리닉별 영업시간 데이터가 없고 전부 10am–8pm 으로 가정한 값이었다.
   const phone = clinic.phone || "";
   const phoneStripped = phone.replace(/[^+\d]/g, "");
 
   return (
-    <section className="rounded-2xl border-2 bg-white p-5" style={{ borderColor: status.open ? "#86efac" : "#fcd34d" }}>
+    <section className="rounded-2xl border-2 bg-white p-5" style={{ borderColor: "rgb(var(--border))" }}>
       <div className="flex items-baseline justify-between gap-3 mb-3 flex-wrap">
         <div>
           <div className="text-xs font-black uppercase tracking-widest text-[rgb(var(--muted))]">Contact this clinic</div>
           <h3 className="text-base font-black mt-0.5">{clinic.name}</h3>
         </div>
-        <span className={`inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${
-          status.open ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
-        }`}>
-          <span className={`h-1.5 w-1.5 rounded-full ${status.open ? "bg-emerald-500 animate-pulse" : "bg-amber-500"}`} />
-          {status.open ? "Open now" : "Closed"}
-        </span>
       </div>
-      <p className="text-xs text-[rgb(var(--muted))] mb-3">{status.hint}</p>
+      <p className="text-xs text-[rgb(var(--muted))] mb-3">Check opening hours with the clinic before you visit.</p>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {phone && (

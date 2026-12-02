@@ -10,20 +10,20 @@ const HEADLINE: Record<Lang, string> = {
   ar: "احصل على توصيات عيادات مخصصة",
 };
 const SUB: Record<Lang, string> = {
-  en: "Tell us your procedure + budget. We'll match 3 clinics within 24 hours. Free, no spam.",
-  ko: "시술 종류와 예산만 알려주세요. 24시간 내 3개 클리닉 추천. 무료, 스팸 없음.",
-  th: "บอกขั้นตอนและงบประมาณของคุณ เราจะแนะนำ 3 คลินิกภายใน 24 ชั่วโมง",
-  zh: "告诉我们项目和预算。我们将在 24 小时内匹配 3 家诊所。免费，无垃圾邮件。",
-  ar: "أخبرنا بالإجراء والميزانية. سنقترح 3 عيادات خلال 24 ساعة. مجاني، بدون بريد عشوائي.",
+  en: "Tell us your procedure + budget and we'll suggest clinics that fit. Free, no spam.",
+  ko: "시술 종류와 예산을 알려주시면 맞는 클리닉을 추천해 드려요. 무료, 스팸 없음.",
+  th: "บอกหัตถการและงบประมาณ แล้วเราจะแนะนำคลินิกที่เหมาะกับคุณ ฟรี ไม่มีสแปม",
+  zh: "告诉我们项目和预算，我们会推荐合适的诊所。免费，无垃圾邮件。",
+  ar: "أخبرنا بالإجراء والميزانية وسنقترح عيادات مناسبة. مجاني، بدون بريد عشوائي.",
 };
 const PH_EMAIL: Record<Lang, string> = { en: "Your email", ko: "이메일 주소", th: "อีเมล", zh: "您的邮箱", ar: "بريدك" };
 const CTA: Record<Lang, string> = { en: "Get matched →", ko: "매칭 받기 →", th: "ดูคลินิกที่ตรง →", zh: "立即匹配 →", ar: "ابدأ المطابقة →" };
 const OK: Record<Lang, string> = {
-  en: "✓ Got it. Check your inbox within 24h.",
-  ko: "✓ 접수됨. 24시간 내 메일 확인하세요.",
-  th: "✓ รับเรื่องแล้ว ตรวจอีเมลภายใน 24 ชม.",
-  zh: "✓ 已收到。24小时内查收邮件。",
-  ar: "✓ تم الاستلام. تحقق من بريدك خلال 24 ساعة.",
+  en: "✓ Got it. We'll reply by email.",
+  ko: "✓ 접수됨. 이메일로 답장드릴게요.",
+  th: "✓ รับเรื่องแล้ว เราจะตอบกลับทางอีเมล",
+  zh: "✓ 已收到。我们会通过邮件回复。",
+  ar: "✓ تم الاستلام. سنرد عبر البريد الإلكتروني.",
 };
 
 const PROCS = ["Hair Transplant (FUE)", "Hair Transplant (DHI)", "SMP (Scalp Tattoo)", "Scar Coverage", "Scalp Treatment"];
@@ -69,7 +69,7 @@ export default function LeadCaptureForm({ lang }: { lang: Lang }) {
           <h2 className="mt-2 font-display text-3xl font-bold leading-tight tracking-tighter-display sm:text-4xl">{HEADLINE[lang]}</h2>
           <p className="mt-3 text-base leading-relaxed muted">{SUB[lang]}</p>
           <ul className="mt-5 space-y-2 text-sm">
-            {["3 clinic matches within 24 hours", "Includes Trust Score breakdown for each", "Free, no commitment"].map((t) => (
+            {["Clinic suggestions that fit your budget", "Includes Trust Score breakdown for each", "Free, no commitment"].map((t) => (
               <li key={t} className="flex items-start gap-2">
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-mint-100 text-mint-700">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>

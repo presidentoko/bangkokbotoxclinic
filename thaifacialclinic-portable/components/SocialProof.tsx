@@ -4,40 +4,40 @@ const COPY: Record<Lang, { title: string; sub: string; stat1: string; stat2: str
   en: {
     title: "Built on real data, not paid placements",
     sub: "Every clinic is graded the same way. No clinic can pay to hide a bad review.",
-    stat1: "Independent sources",
-    stat2: "Reviews aggregated",
-    stat3: "Photos verified",
+    stat1: "Clinics listed",
+    stat2: "Google reviews behind the scores",
+    stat3: "",
     stat4: "Cities covered",
   },
   ko: {
     title: "광고 아닌, 진짜 데이터 기반",
     sub: "모든 클리닉이 동일한 기준으로 평가됨. 돈 주고 부정 리뷰 못 가림.",
-    stat1: "독립 출처",
-    stat2: "수집된 리뷰",
+    stat1: "등록 클리닉",
+    stat2: "점수에 쓰인 구글 리뷰",
     stat3: "검증된 사진",
     stat4: "커버 도시",
   },
   th: {
     title: "ข้อมูลจริง ไม่มีการจ่ายเงิน",
     sub: "ทุกคลินิกถูกประเมินด้วยมาตรฐานเดียวกัน",
-    stat1: "แหล่งข้อมูลอิสระ",
-    stat2: "รีวิวที่รวบรวม",
+    stat1: "คลินิกในรายชื่อ",
+    stat2: "รีวิว Google ที่ใช้คิดคะแนน",
     stat3: "รูปที่ตรวจสอบ",
     stat4: "เมืองที่ครอบคลุม",
   },
   zh: {
     title: "基于真实数据，非付费投放",
     sub: "每家诊所采用相同评分标准。无诊所可付费隐藏差评。",
-    stat1: "独立来源",
-    stat2: "汇总评论",
+    stat1: "收录诊所",
+    stat2: "用于评分的 Google 评价",
     stat3: "验证照片",
     stat4: "覆盖城市",
   },
   ar: {
     title: "مبني على بيانات حقيقية، ليس إعلانات مدفوعة",
     sub: "كل عيادة يتم تقييمها بنفس الطريقة.",
-    stat1: "مصادر مستقلة",
-    stat2: "تقييمات مجمعة",
+    stat1: "عيادات مدرجة",
+    stat2: "مراجعات Google المحتسبة",
     stat3: "صور موثقة",
     stat4: "مدن مغطاة",
   },
@@ -45,14 +45,13 @@ const COPY: Record<Lang, { title: string; sub: string; stat1: string; stat2: str
 
 export default function SocialProof({ clinics, lang }: { clinics: Clinic[]; lang: Lang }) {
   const c = COPY[lang];
-  const reviewSum = clinics.reduce((s, x) => s + (x.reviews_scraped_count || 0) + (x.review_count || 0), 0);
-  const photoSum = clinics.reduce((s, x) => s + (x.photos_count || 0), 0);
+  // 2026-11-17: "독립 출처 6"(실제 1개: 구글)·리뷰 이중합산(scraped + review_count)·"검증된 사진"(전부 0) 을 걷어냈다.
+  const reviewSum = clinics.reduce((s, x) => s + (x.review_count || 0), 0);
   const cities = new Set(clinics.map((x) => x.city).filter((x) => x && x !== "nan"));
 
   const stats = [
-    { value: "6", label: c.stat1 },
+    { value: String(clinics.length), label: c.stat1 },
     { value: reviewSum.toLocaleString(), label: c.stat2 },
-    { value: photoSum.toLocaleString(), label: c.stat3 },
     { value: String(cities.size), label: c.stat4 },
   ];
 

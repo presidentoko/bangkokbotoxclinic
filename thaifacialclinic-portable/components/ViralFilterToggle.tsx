@@ -27,7 +27,7 @@ export default function ViralFilterToggle({
       <span className="font-semibold">
         {t("filter_out_viral", lang)}
       </span>
-      <span className="muted">· {hiddenCount} flagged</span>
+      <span className="muted">· {hiddenCount} hidden</span>
     </button>
   );
 }

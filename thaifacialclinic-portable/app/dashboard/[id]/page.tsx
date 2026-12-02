@@ -216,7 +216,7 @@ export default async function ClinicDashboardPage({
               <div className="flex-1">
                 <h3 className="text-lg font-bold">Lead inbox locked</h3>
                 <p className="mt-1 text-sm muted">
-                  Real-time leads, profile views, and AI-drafted review replies are unlocked when you become a Verified Partner. Email us with your clinic ID and we'll send you a private dashboard link within 24h.
+                  Real-time leads, profile views, and AI-drafted review replies are unlocked when you become a Verified Partner. Email us with your clinic ID and we'll send you a private dashboard link.
                 </p>
                 <a href={claimMailto} className="mt-3 inline-flex items-center gap-2 rounded-lg bg-ink-900 dark:bg-white px-5 py-2.5 text-sm font-bold text-white dark:text-ink-900">
                   Request access →

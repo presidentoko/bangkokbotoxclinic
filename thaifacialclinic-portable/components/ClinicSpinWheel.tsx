@@ -50,7 +50,7 @@ export default function ClinicSpinWheel({ clinics, lang = "en" }: { clinics: Cli
       <div className="mb-5">
         <div className="text-xs font-black uppercase tracking-widest text-amber-700 dark:text-amber-400">🎰 Spin & discover</div>
         <h2 className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-tighter-display">Can't decide? Spin the wheel.</h2>
-        <p className="mt-2 text-sm muted">Lands on one of our top-8 verified clinics. Spin until you're curious.</p>
+        <p className="mt-2 text-sm muted">Lands on one of our top-8 clinics by Trust Score. Spin until you're curious.</p>
       </div>
 
       {/* Wheel + pointer */}

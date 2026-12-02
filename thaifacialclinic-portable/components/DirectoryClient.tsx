@@ -215,7 +215,7 @@ export default function DirectoryClient({ clinics, lang }: { clinics: Clinic[]; 
               <div className="space-y-6">
                 <div className="flex items-center gap-2">
                   <span className="font-display text-xs font-bold uppercase tracking-[0.2em] muted">
-                    {rest.length} more verified
+                    {rest.length} more
                   </span>
                   <span className="h-px flex-1 bg-[rgb(var(--border))]" />
                 </div>
@@ -259,7 +259,7 @@ function Interstitial({ idx, totalShown, totalAll, lang }: { idx: number; totalS
     return (
       <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/40 border-2 border-emerald-200 dark:border-emerald-800 p-6 sm:p-8 text-center">
         <div className="text-xs font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-400">💬 Found a clinic that interests you?</div>
-        <h3 className="mt-2 font-display text-2xl font-bold tracking-tighter-display">Get a personal quote in 24h</h3>
+        <h3 className="mt-2 font-display text-2xl font-bold tracking-tighter-display">Get a personal quote</h3>
         <p className="mt-1 text-sm muted">No call, no pressure. Just an honest comparison.</p>
         <a href="/en/contact/"
           className="mt-4 inline-block rounded-full bg-emerald-600 text-white px-6 py-2.5 text-sm font-black hover:bg-emerald-700">
@@ -289,7 +289,7 @@ function Interstitial({ idx, totalShown, totalAll, lang }: { idx: number; totalS
     <div className="flex items-center gap-3 py-2 text-xs">
       <span className="h-px flex-1 bg-[rgb(var(--border))]" />
       <span className="font-display font-bold uppercase tracking-[0.2em] muted">
-        {variant === 0 ? "More verified clinics ↓" : "Keep exploring"}
+        {variant === 0 ? "More clinics ↓" : "Keep exploring"}
       </span>
       <span className="h-px flex-1 bg-[rgb(var(--border))]" />
     </div>
