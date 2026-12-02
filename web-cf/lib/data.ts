@@ -5,6 +5,34 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { Clinic, MasterDb } from "./types";
 import { romanizeThai, trimSlug } from "./thai";
+// 업체 확인 정보 — 작은 파일이라 번들에 넣는다(Worker 자산 복사 불필요).
+import ownerConfirmed from "../data/owner_confirmed.json";
+
+type OwnerConfirmedEntry = {
+  confirmed_at: string;
+  phone?: string;
+  email?: string;
+  line_id?: string;
+  hours?: { en: string; th: string };
+  branches?: { en: string; th: string }[];
+};
+
+/** 업체가 확인해 준 값을 덧씌운다. name/district 는 건드리지 않는다 — 슬러그가 바뀐다. */
+function applyOwnerConfirmed(clinics: Clinic[]): void {
+  const map = (ownerConfirmed as { clinics: Record<string, OwnerConfirmedEntry> }).clinics;
+  for (const c of clinics) {
+    const o = map[c.id];
+    if (!o) continue;
+    if (o.phone) c.phone = o.phone;
+    if (o.email) c.website_email = o.email;
+    c.owner_confirmed = {
+      confirmed_at: o.confirmed_at,
+      ...(o.line_id && { line_id: o.line_id }),
+      ...(o.hours && { hours: o.hours }),
+      ...(o.branches && { branches: o.branches }),
+    };
+  }
+}
 
 const DATA_PATH = path.join(process.cwd(), "data", "master_db.json");
 const EXTRA_PATH = path.join(process.cwd(), "data", "extra_clinics.json");
@@ -100,6 +128,8 @@ export async function loadMasterDb(): Promise<MasterDb> {
   // Every clinic carries its URL segment from here on. Computing it once, over
   // the whole list, is what makes the slugs unique and stable; doing it at each
   // link site would give a client component no way to know about collisions.
+  applyOwnerConfirmed(parsed.clinics);
+
   const slugs = clinicSlugMap(parsed.clinics);
   for (const c of parsed.clinics) c.url_slug = slugs.get(c.id) ?? c.id;
 

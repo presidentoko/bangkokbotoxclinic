@@ -254,6 +254,7 @@ const PT = {
     moreCatIn: (cat: string, d: string) => `More ${cat} clinics in ${d}`, moreIn: (d: string) => `More clinics in ${d}`,
     similar: "Similar clinics", seeAll: "See all →", trust: "Trust",
     address: "Address", phone: "Phone", website: "Website", email: "Email", social: "Social",
+    lineId: "LINE ID", hours: "Opening hours", branchList: "Branches", ownerConfirmed: (d: string) => `Confirmed by the clinic, ${d}`,
     bookTag: "Book consultation", bookSub: "Free · We confirm your slot within 24h",
     maps: "View photos & info on Google Maps", callClinic: "📞 Call clinic", visitSite: "Visit website", compare: "Compare",
   },
@@ -272,6 +273,7 @@ const PT = {
     moreCatIn: (cat: string, d: string) => `คลินิก${cat}อื่นใน ${d}`, moreIn: (d: string) => `คลินิกอื่นใน ${d}`,
     similar: "คลินิกใกล้เคียง", seeAll: "ดูทั้งหมด →", trust: "คะแนน",
     address: "ที่อยู่", phone: "โทรศัพท์", website: "เว็บไซต์", email: "อีเมล", social: "โซเชียล",
+    lineId: "LINE ID", hours: "เวลาทำการ", branchList: "สาขา", ownerConfirmed: (d: string) => `ข้อมูลยืนยันโดยคลินิก ${d}`,
     bookTag: "จองคำปรึกษา", bookSub: "ฟรี · ยืนยันเวลาภายใน 24 ชม.",
     maps: "ดูรูปและข้อมูลบน Google Maps", callClinic: "📞 โทรหาคลินิก", visitSite: "เข้าเว็บไซต์คลินิก", compare: "เทียบ",
   },
@@ -956,6 +958,31 @@ export default async function ClinicPage(
                     {c.website_email}
                   </a>
                 </>
+              )}
+              {c.owner_confirmed?.line_id && (
+                <>
+                  <div className="text-xs uppercase tracking-wide text-[var(--muted)] mb-1 mt-3">{t.lineId}</div>
+                  <div className="text-sm">{c.owner_confirmed.line_id}</div>
+                </>
+              )}
+              {c.owner_confirmed?.hours && (
+                <>
+                  <div className="text-xs uppercase tracking-wide text-[var(--muted)] mb-1 mt-3">{t.hours}</div>
+                  <div className="text-sm">{c.owner_confirmed.hours[L]}</div>
+                </>
+              )}
+              {c.owner_confirmed?.branches && c.owner_confirmed.branches.length > 0 && (
+                <>
+                  <div className="text-xs uppercase tracking-wide text-[var(--muted)] mb-1 mt-3">{t.branchList}</div>
+                  <ul className="text-sm leading-relaxed list-disc pl-4">
+                    {c.owner_confirmed.branches.map((b) => (
+                      <li key={b.en}>{b[L]}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {c.owner_confirmed && (
+                <div className="text-xs text-[var(--muted)] mt-3">{t.ownerConfirmed(c.owner_confirmed.confirmed_at)}</div>
               )}
               {c.website_instagram && (
                 <>

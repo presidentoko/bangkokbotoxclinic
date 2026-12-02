@@ -75,6 +75,13 @@ export type Clinic = {
   website_email?: string;     // clinic-enrichment/data/_raw/email_cache.json 매칭 시
   website_instagram?: string; // website 가 instagram.com 링크인 클리닉만
   website_line?: string;      // website 가 line.me/lin.ee 링크인 클리닉만
+  // 업체가 직접 확인해 준 정보 (data/owner_confirmed.json, lib/data.ts 에서 머지).
+  owner_confirmed?: {
+    confirmed_at: string;
+    line_id?: string;
+    hours?: { en: string; th: string };
+    branches?: { en: string; th: string }[];
+  };
   lat: number | null;
   lng: number | null;
   rating: number;

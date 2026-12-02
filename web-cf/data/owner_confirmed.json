@@ -1,0 +1,27 @@
+{
+  "_comment": "업체가 직접 확인해 준 연락처·영업시간·지점. 키 = master_db id. 스크래퍼 재빌드(master_db.json)와 무관하게 lib/data.ts 가 읽을 때 덧씌운다. 업체가 말한 것만 적고 추측으로 채우지 않는다. name/district 는 여기서 바꾸지 않는다 — URL 슬러그가 그 둘로 만들어진다.",
+  "clinics": {
+    "0x30e29fcfe54058c1_0xe95515f1d6237c17": {
+      "_note": "Deezy dental home รามคำแหง — 2026-12-01 업체 페이스북 메시지로 LINE ID 추가 요청",
+      "confirmed_at": "2026-12-01",
+      "line_id": "Dvadmin"
+    },
+    "0x30e29f0049550e89_0x5eb67b5592daee90": {
+      "_note": "CHA Dental Clinic — 2026-12-01 업체 페이스북 메시지로 확인. 업체 요청: 링크(슬러그) 유지",
+      "confirmed_at": "2026-12-01",
+      "phone": "092-408-1718",
+      "email": "cha.dentalclinic.th@gmail.com",
+      "hours": { "en": "Daily, 11:00 AM – 8:00 PM", "th": "ทุกวัน 11:00–20:00 น." },
+      "branches": [
+        {
+          "en": "Gateway Ekamai, 1st floor (next to Mezzo) — near BTS Ekamai",
+          "th": "เกทเวย์ เอกมัย ชั้น 1 (ข้าง Mezzo) — ใกล้ BTS เอกมัย"
+        },
+        {
+          "en": "Park Silom, 3rd floor, room L314 — BTS Sala Daeng exit 2",
+          "th": "พาร์ค สีลม ชั้น 3 ห้อง L314 — BTS ศาลาแดง ทางออก 2"
+        }
+      ]
+    }
+  }
+}
