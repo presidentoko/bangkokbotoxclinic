@@ -33,8 +33,17 @@ const FILTER_LABELS: Record<Filter, string> = {
 // on every card.
 const num = (n: number) => n.toLocaleString("en-US");
 
+// First paint shows 30 cards; the rest come in batches behind "Show more".
+// Rendering all 60 cards made the list pages 500-580KB of HTML.
+const PAGE_SIZE = 30;
+
 export function NicheGrid({ places, klookData, nicheSlug, nicheIcon, PRICE_BAND_LABELS }: Props) {
   const [active, setActive] = useState<Filter>("all");
+  const [visible, setVisible] = useState(PAGE_SIZE);
+  const selectFilter = (f: Filter) => {
+    setActive(f);
+    setVisible(PAGE_SIZE);
+  };
 
   const klookMap = new Map(klookData);
 
@@ -69,7 +78,7 @@ export function NicheGrid({ places, klookData, nicheSlug, nicheIcon, PRICE_BAND_
           counts[f] > 0 && (
             <button
               key={f}
-              onClick={() => setActive(f)}
+              onClick={() => selectFilter(f)}
               aria-pressed={active === f}
               className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded-full text-sm font-medium transition ${
                 active === f
@@ -95,7 +104,7 @@ export function NicheGrid({ places, klookData, nicheSlug, nicheIcon, PRICE_BAND_
 
       {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filtered.map((p, i) => {
+        {filtered.slice(0, visible).map((p, i) => {
           const klook = klookMap.get(p.id);
           const href = `/activities/${nicheSlug}/${p.slug}`;
 
@@ -221,10 +230,22 @@ export function NicheGrid({ places, klookData, nicheSlug, nicheIcon, PRICE_BAND_
         })}
       </div>
 
+      {filtered.length > visible && (
+        <div className="text-center mt-6">
+          <button
+            type="button"
+            onClick={() => setVisible((v) => v + PAGE_SIZE)}
+            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2 rounded-full border border-orange-400 bg-white text-orange-700 text-sm font-bold hover:bg-orange-50 transition"
+          >
+            Show more ({num(filtered.length - visible)} more)
+          </button>
+        </div>
+      )}
+
       {filtered.length === 0 && (
         <div className="text-center py-12 text-[var(--muted)]">
           <div className="text-4xl mb-3">{nicheIcon}</div>
-          <p className="text-sm">No venues match this filter. <button onClick={() => setActive("all")} className="underline">Show all</button></p>
+          <p className="text-sm">No venues match this filter. <button onClick={() => selectFilter("all")} className="underline">Show all</button></p>
         </div>
       )}
     </section>
