@@ -4236,7 +4236,7 @@ const GUIDES: Record<string, Guide> = {
       { href: "/en/guide/jci-hospitals-bangkok", label: "JCI hospitals Bangkok" },
       { href: "/en/guide/bumrungrad-vs-samitivej-health-checkup", label: "Bumrungrad vs Samitivej" },
       { href: "/en/guide/health-checkup-nigeria-vs-thailand", label: "Nigeria vs Thailand comparison" },
-      { href: "/en/guide/health-checkup-australia-vs-thailand", label: "Australia vs Thailand comparison" },
+      { href: "/en/guide/health-checkup-cost-australia-vs-thailand", label: "Australia vs Thailand comparison" },
       { href: "/en/guide/health-checkup-uk-vs-thailand", label: "UK vs Thailand comparison" },
     ],
   },
@@ -4484,7 +4484,7 @@ const GUIDES: Record<string, Guide> = {
     relatedLinks: [
       { href: "/en/guide/health-checkup-indonesia-vs-thailand", label: "Indonesia vs Thailand comparison" },
       { href: "/en/guide/health-checkup-malaysia-vs-thailand", label: "Malaysia vs Thailand comparison" },
-      { href: "/en/guide/health-checkup-singapore-vs-thailand", label: "Singapore vs Thailand comparison" },
+      { href: "/en/guide/thailand-vs-singapore-health-checkup", label: "Singapore vs Thailand comparison" },
       { href: "/en/guide/jci-hospitals-bangkok", label: "JCI hospitals Bangkok" },
       { href: "/en/guide/bumrungrad-vs-samitivej-health-checkup", label: "Bumrungrad vs Samitivej" },
     ],

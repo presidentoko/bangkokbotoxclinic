@@ -344,7 +344,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             { slug: "health-checkup-uk-vs-thailand", title: "UK vs Thailand Health Check-Up", emoji: "🇬🇧", desc: "Skip NHS waits. Executive packages 65–75% cheaper in Bangkok." },
             { slug: "health-checkup-germany-vs-thailand", title: "Germany vs Thailand (Gesundheitscheck)", emoji: "🇩🇪", desc: "GKV deckt keine Vorsorge-Check-ups. Bangkok 70–80% günstiger." },
             { slug: "health-checkup-canada-vs-thailand", title: "Canada vs Thailand — Beat the Wait", emoji: "🍁", desc: "Canada's wait times: 4.5 months. Bangkok: same day. 70–85% cheaper." },
-            { slug: "health-checkup-australia-vs-thailand", title: "Australia vs Thailand", emoji: "🇦🇺", desc: "Medicare gaps add up. Bangkok executive check-ups 65–75% cheaper." },
+            { slug: "health-checkup-cost-australia-vs-thailand", title: "Australia vs Thailand", emoji: "🇦🇺", desc: "Medicare gaps add up. Bangkok executive check-ups 65–75% cheaper." },
             { slug: "health-checkup-netherlands-vs-thailand", title: "Netherlands vs Thailand", emoji: "🇳🇱", desc: "Basisverzekering dekt geen preventieve check-ups. 70–80% besparing." },
             { slug: "health-checkup-japan-vs-thailand", title: "Japan vs Thailand (Ningen Dock)", emoji: "🇯🇵", desc: "人間ドック equivalent packages at 50–70% below Japanese prices." },
             { slug: "health-checkup-malaysia-vs-thailand", title: "Malaysia vs Thailand (Hat Yai)", emoji: "🇲🇾", desc: "Hat Yai serves 100k+ Malaysian visitors/year. 40–60% cheaper." },
