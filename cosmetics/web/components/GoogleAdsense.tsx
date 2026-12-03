@@ -4,8 +4,10 @@ import { ADS_ENABLED, ADSENSE_CLIENT } from "@/lib/adsense";
 /**
  * The AdSense loader.
  *
- * `afterInteractive`, not `beforeInteractive`: the ad script is third-party
- * and blocking first paint on it would trade Core Web Vitals for nothing.
+ * `lazyOnload`: the ad script is third-party. Lighthouse (2026-12-04, mobile)
+ * put adsbygoogle.js + show_ads_impl at ~470ms of main-thread work inside the
+ * load window on /th and the product page (TBT 1.45s / 0.76s). Loading it
+ * after the page's load event keeps Auto ads but takes it out of TBT.
  * This site's entire plan depends on the pages ranking, so the ad script
  * never gets to sit in front of the content.
  *
@@ -20,7 +22,7 @@ export function GoogleAdsense() {
     <Script
       id="adsbygoogle-init"
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-      strategy="afterInteractive"
+      strategy="lazyOnload"
       crossOrigin="anonymous"
     />
   );
