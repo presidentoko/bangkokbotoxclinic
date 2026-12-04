@@ -46,6 +46,62 @@ async function staleSlugRedirects() {
   return redirects;
 }
 
+// 2026-12-04: GSC 404 표본 1,000개 중 637개가 /{lang}/clinic/ 이었고, 라이브 확인한
+// 표본 대부분은 슬러그 끝 6자리 꼬리만 바뀐 옛 주소였다(slug_history 이전 세대라 기록에 없음).
+//   /ar/clinic/hairscension-c8hmhq  → 지금 hairscension-7f3cca
+//   /en/clinic/dr-danai-bangkok-hair-transplant-gm1jbc → …-1b875b
+//   /en/clinic/noble-hair-clinic-yca-aq → noble-hair-clinic-8e9d06
+// 이름 부분(base)이 전체 데이터에서 하나뿐인 살아있는 클리닉만 base-{다른 꼬리} → 현재 주소로 301.
+// 같은 base 가 둘 이상이면(체인 지점 등) 어느 쪽인지 모르므로 만들지 않는다.
+// "살아있음" 판정은 lib/data.ts loadClinics() 의 필터와 같아야 한다(거기 바꾸면 여기도).
+const BLOCKED_CATEGORIES = new Set(["wig shop", "health and beauty shop", "barber shop", "hair salon", "beauty supply store"]);
+const BLOCKED_NAME_PATTERNS = [/barber/i, /wig\s/i, /hair\s+system/i];
+function isLiveClinic(c) {
+  if (BLOCKED_CATEGORIES.has((c.category ?? "").toLowerCase())) return false;
+  if (BLOCKED_NAME_PATTERNS.some((p) => p.test(c.name ?? ""))) return false;
+  const m = /!3d(-?[\d.]+)!4d(-?[\d.]+)/.exec(c.google_maps_url ?? "");
+  if (m) {
+    const lat = Number(m[1]), lng = Number(m[2]);
+    return lat > 5.5 && lat < 20.6 && lng > 97.3 && lng < 105.7;
+  }
+  return (c.phone ?? "").replace(/\s/g, "").startsWith("+66");
+}
+
+function changedTailRedirects() {
+  const clinicsPath = path.join(process.cwd(), "public", "data", "clinics.json");
+  if (!fs.existsSync(clinicsPath)) return [];
+  let all;
+  try {
+    all = JSON.parse(fs.readFileSync(clinicsPath, "utf-8")).clinics || [];
+  } catch {
+    return [];
+  }
+  const TAIL = /^(.+)-([a-z0-9]{6})$/;
+  const baseCount = new Map();
+  for (const c of all) {
+    const m = TAIL.exec(c.slug || "");
+    if (m) baseCount.set(m[1], (baseCount.get(m[1]) || 0) + 1);
+  }
+  const live = all.filter(isLiveClinic);
+  const liveSlugs = live.map((c) => c.slug);
+  const out = [];
+  for (const c of live) {
+    const m = TAIL.exec(c.slug || "");
+    // 비ASCII base(태국어 이름)는 인코딩된 경로와 패턴 비교가 불확실해서 뺀다.
+    if (!m || baseCount.get(m[1]) !== 1 || !/^[a-z0-9-]+$/.test(m[1])) continue;
+    const [, base, tail] = m;
+    // 이 규칙이 다른 살아있는 클리닉 주소를 가로채면 버린다.
+    const re = new RegExp(`^${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-(?!${tail})[a-z0-9-]{6,7}$`);
+    if (liveSlugs.some((s) => s !== c.slug && re.test(s))) continue;
+    out.push({
+      source: `/:lang(en|ko|th|zh|ar)/clinic/${base}-:tail((?!${tail})[a-z0-9-]{6,7})`,
+      destination: `/:lang/clinic/${c.slug}/`,
+      permanent: true,
+    });
+  }
+  return out;
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
@@ -58,7 +114,7 @@ const nextConfig = {
       destination: "https://www.thaifacialclinic.com/:path*",
       permanent: true,
     };
-    return [apexToWww, ...(await staleSlugRedirects())];
+    return [apexToWww, ...(await staleSlugRedirects()), ...changedTailRedirects()];
   },
   images: {
     remotePatterns: [
