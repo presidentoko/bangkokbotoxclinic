@@ -14,6 +14,7 @@ import {
 import type { Locale } from "@/lib/i18n";
 import { getNoindexLocales } from "@/lib/indexing";
 import { isOffCatalogue } from "@/lib/off-catalogue";
+import { canonicalVariant } from "@/lib/variants";
 import { hasEvidence } from "@/lib/compare-evidence";
 import { buildComparablePairs } from "@/lib/search-index";
 import compareKeep from "@/data/compare-keep.json";
@@ -120,7 +121,8 @@ function coreEntries(locale: Locale): MetadataRoute.Sitemap {
 // Sitemap 1: all products with reviews, sorted by review count
 function productEntries(locale: Locale): MetadataRoute.Sitemap {
   return allProducts()
-    .filter((p) => p.konvy_review_count > 0)
+    // Other sizes canonicalise to the representative; only that one is submitted.
+    .filter((p) => p.konvy_review_count > 0 && canonicalVariant(p) === p)
     .sort((a, b) => b.konvy_review_count - a.konvy_review_count)
     .map((p) => entry(`${BASE}/${locale}/product/${productSlug(p)}`, 0.8, "weekly"));
 }

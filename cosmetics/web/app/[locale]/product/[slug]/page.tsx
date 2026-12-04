@@ -33,6 +33,7 @@ import { YoutubeModule } from "@/components/YoutubeModule";
 import { WatsonsModule } from "@/components/WatsonsModule";
 import { scoreColor } from "@/lib/format";
 import { isLinkAlive } from "@/lib/affiliate";
+import { canonicalVariant, otherSizes } from "@/lib/variants";
 import { ViewTracker } from "@/components/ViewTracker";
 import { FavoriteButton } from "@/components/FavoriteButton";
 
@@ -140,13 +141,19 @@ export async function generateMetadata({
   // verdict, ingredient explanations, flags, FDA block, title and description
   // are all English, and these pages held positions 7-10 on English queries
   // until they were noindexed (2026-08-01) and then redirected (2026-08-17).
+  // Other sizes of one product point at the representative size. A page that
+  // canonicalises elsewhere carries no hreflang: the two signals contradict.
+  const rep = canonicalVariant(p);
+  const isRep = rep.product_id === p.product_id;
   return {
     title,
     description,
-    alternates: {
-      canonical: `${BASE}/${locale}/product/${slug}`,
-      languages: localeAlternates((l) => `${BASE}/${l}/product/${slug}`),
-    },
+    alternates: isRep
+      ? {
+          canonical: `${BASE}/${locale}/product/${slug}`,
+          languages: localeAlternates((l) => `${BASE}/${l}/product/${slug}`),
+        }
+      : { canonical: `${BASE}/${locale}/product/${productSlug(rep)}` },
     openGraph: {
       title,
       description,
@@ -1007,6 +1014,7 @@ export default async function ProductPage({
   const fda = fdaRecord(p.product_id);
   const verdict = productVerdict(verdictInput);
   const faqs = productFaqs(verdictInput, verdict, concernNames, fda);
+  const sizes = otherSizes(p);
 
   return (
     <>
@@ -1134,6 +1142,32 @@ export default async function ProductPage({
         {/* ══════════════════════════════════════
             MODULE 0b — SHOULD YOU BUY IT?
         ══════════════════════════════════════ */}
+        {sizes.length > 0 && (
+          <section className="space-y-3">
+            <h2 className="font-serif-display text-lg font-semibold text-neutral-800">
+              {baseLoc === "th" ? "ขนาดอื่น" : "Other sizes"}
+            </h2>
+            <ul className="rounded-2xl border border-[#efe1db] bg-white divide-y divide-[#efe1db] shadow-sm shadow-rose-100">
+              {sizes.map((s) => (
+                <li key={s.product_id}>
+                  <Link
+                    href={`/${locale}/product/${productSlug(s)}`}
+                    prefetch={false}
+                    className="flex items-center justify-between gap-3 px-5 py-3 text-sm text-neutral-700 hover:bg-rose-50"
+                  >
+                    <span>{cleanName(s.name)}</span>
+                    {s.price_thb > 0 && (
+                      <span className="shrink-0 font-semibold">
+                        ฿{Math.round(s.price_thb).toLocaleString("en-US")}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <ShouldYouBuyModule name={cleanName(p.name)} verdict={verdict} locale={locale} />
 
         {/* ══════════════════════════════════════
