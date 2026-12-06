@@ -1,0 +1,7 @@
+{
+  "name": "bangkokfillers-www",
+  "main": "worker.js",
+  "compatibility_date": "2026-08-01",
+  "routes": [{ "pattern": "www.bangkokfillers.com/*", "zone_name": "bangkokfillers.com" }],
+  "workers_dev": false
+}

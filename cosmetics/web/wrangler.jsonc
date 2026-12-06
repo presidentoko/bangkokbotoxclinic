@@ -1,0 +1,13 @@
+{
+  // bangkokfillers.com on Cloudflare Workers. See cloudflare/README.md.
+  // The zone is in the account that holds the "xiaomi" token. The existing
+  // proxied DNS records stay as they are; the route takes the traffic.
+  "name": "bangkokfillers",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-08-01",
+  "assets": { "directory": ".cf-dist", "binding": "ASSETS", "html_handling": "auto-trailing-slash" },
+  "alias": { "next/server": "./cloudflare/next-server-shim.ts" },
+  "routes": [{ "pattern": "bangkokfillers.com/*", "zone_name": "bangkokfillers.com" }],
+  // A *.workers.dev copy would be a duplicate host Google can index.
+  "workers_dev": false
+}
