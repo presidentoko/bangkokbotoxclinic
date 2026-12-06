@@ -71,7 +71,7 @@ const CHECKLIST = [
 const FAQS = [
   {
     q: "What happens to a clinic operating without a licence?",
-    a: "Operating an unlicensed facility carries up to three years' imprisonment, a fine of up to 60,000 baht, or both, under the Sanatorium Act B.E. 2541. The Department of Health Service Support runs inspections and publishes the register of the clinics that are licensed.",
+    a: "Operating an unlicensed facility carries up to five years' imprisonment, a fine of up to 100,000 baht, or both, under section 57 of the Sanatorium Act B.E. 2541 as amended in B.E. 2559. The Department of Health Service Support runs inspections and publishes the register of the clinics that are licensed.",
   },
   {
     q: "How do I check a clinic myself?",
