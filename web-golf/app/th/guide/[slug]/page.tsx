@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { GUIDES_TH, findGuideTh } from "@/lib/guides_th";
+import { findGuide } from "@/lib/guides";
+import { GUIDES_KO } from "@/lib/guides_ko";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { loadMasterDb, topByTrust } from "@/lib/data";
@@ -27,8 +29,8 @@ export async function generateMetadata(
     alternates: {
       canonical: `/th/guide/${slug}`,
       languages: {
-        "en-US": `/guide/${slug}`,
-        "ko-KR": `/ko/guide/${slug}`,
+        ...(findGuide(slug) ? { "en-US": `/guide/${slug}` } : {}),
+        ...(GUIDES_KO.some((k) => k.slug === slug) ? { "ko-KR": `/ko/guide/${slug}` } : {}),
         "th-TH": `/th/guide/${slug}`,
       },
     },
@@ -79,7 +81,10 @@ export default async function ThGuidePage(
 
       <header className="mb-8">
         <div className="text-xs text-[var(--muted)] mb-2">
-          ภาษาไทย · <a href={`/guide/${slug}`} className="underline hover:text-[var(--fg)]">English</a>
+          ภาษาไทย
+          {findGuide(slug) && (
+            <> · <a href={`/guide/${slug}`} className="underline hover:text-[var(--fg)]">English</a></>
+          )}
         </div>
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-3 text-balance">
           {g.title}
@@ -100,6 +105,19 @@ export default async function ThGuidePage(
           </section>
         ))}
       </div>
+
+      {g.sources && (
+        <section className="mt-8 text-sm text-[var(--muted)]">
+          <h2 className="font-semibold mb-2">แหล่งข้อมูล</h2>
+          <ul className="list-disc pl-5 space-y-1">
+            {g.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} rel="nofollow noopener" target="_blank" className="underline">{s.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <AffiliateInline />
 

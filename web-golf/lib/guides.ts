@@ -15,6 +15,7 @@ export type Guide = {
   city_slugs?: string[]; // matching city slugs to cross-link
   category_slugs?: string[]; // matching course categories
   updated: string; // ISO date
+  sources?: { label: string; url: string }[];
 };
 
 export const GUIDES: Guide[] = [

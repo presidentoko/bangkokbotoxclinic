@@ -157,8 +157,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
       alternates: {
         languages: {
-          "x-default": `${SITE}/guide/${g.slug}`,
-          "en-US": `${SITE}/guide/${g.slug}`,
+          ...(GUIDES.some((e) => e.slug === g.slug)
+            ? { "x-default": `${SITE}/guide/${g.slug}`, "en-US": `${SITE}/guide/${g.slug}` }
+            : {}),
           ...(SLUGS_KO.has(g.slug) ? { "ko-KR": `${SITE}/ko/guide/${g.slug}` } : {}),
           "th-TH": `${SITE}/th/guide/${g.slug}`,
         },
