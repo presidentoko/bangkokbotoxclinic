@@ -124,6 +124,26 @@ function hospitalRescue(url: URL): Response | null {
   return redirect(new URL(`/${locale}/hospital`, url.origin).toString(), 308);
 }
 
+// ── dropped checkup combos → hospital page ──────────────────────────────
+// Older builds pre-rendered /:locale/checkup/:type/:hospital for every
+// category × hospital pair, including ones with no package. The current build
+// only makes real combos, so Search Console holds ~1,300 of those as 404s.
+// When the hospital itself still has a page, send the visitor (and Google)
+// there with a 301; otherwise fall through to the 404. Approved 2026-12-08.
+async function checkupRescue(url: URL, env: Env): Promise<Response | null> {
+  const parts = url.pathname.replace(/\/+$/, "").split("/");
+  if (parts.length !== 5 || parts[2] !== "checkup") return null;
+  const locale = parts[1];
+  if (!(LOCALES as readonly string[]).includes(locale)) return null;
+  let slug = parts[4];
+  if (!slug) return null;
+  slug = RENAMED_HOSPITALS[slug] ?? slug;
+  const target = new URL(`/${locale}/hospital/${slug}`, url.origin);
+  const head = await env.ASSETS.fetch(new Request(target.toString(), { method: "HEAD" }));
+  if (head.status !== 200) return null;
+  return redirect(target.toString(), 301);
+}
+
 // ── /api/contact ────────────────────────────────────────────────────────
 const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -294,6 +314,9 @@ export default {
     // never runs — every API route and redirect silently became a 404.
     const asset = await env.ASSETS.fetch(req);
     if (asset.status !== 404) return asset;
+
+    const checkup = await checkupRescue(url, env);
+    if (checkup) return checkup;
     const page = await env.ASSETS.fetch(new URL("/404.html", url.origin).toString());
     return new Response(req.method === "HEAD" ? null : page.body, {
       status: 404,
