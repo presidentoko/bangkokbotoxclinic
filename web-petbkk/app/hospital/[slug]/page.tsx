@@ -44,6 +44,23 @@ export function generateStaticParams() {
   return loadHospitals().map(h => ({ slug: hospitalSlug(h) }))
 }
 
+// 2026-12-07 주간 클릭률: 이름 검색 8~10위·클릭 0 인 병원만 제목·설명을 검색어에 맞춘다.
+// 내용은 hospitals.json 평점·리뷰 수와 hospital-hours.json 영업시간 기준.
+const META_OVERRIDE: Record<string, { title: string; description: string }> = {
+  'คลนกนางเลงรกษาสตว': {
+    title: 'นางเลิ้งรักษาสัตว์ (คลินิก) รีวิว · เวลาเปิด-ปิด · เบอร์โทร',
+    description: 'รีวิวนางเลิ้งรักษาสัตว์ จาก Google ⭐4.2 (42 รีวิว) · เปิดทุกวัน จ.–ศ. 10:00–18:30 ส.–อา. 10:00–18:00 · โทร 02 281 8382 · ถ.กรุงเกษม เขตป้อมปราบศัตรูพ่าย',
+  },
+  'เพทโฮมคลนก-หอการคา': {
+    title: 'เพ็ทโฮมคลินิก หอการค้า ดินแดง · รีวิว · เวลาเปิด · เบอร์โทร',
+    description: 'เพ็ทโฮมคลินิก หอการค้า ⭐4.7 จาก Google (70 รีวิว) · เปิด จ.–ส. 10:00–21:00 ปิดวันอาทิตย์ · โทร 089 699 6379 · ถ.วิภาวดีรังสิต ซ.2 เขตดินแดง',
+  },
+  'หมออารตรกษสตว': {
+    title: 'หมออาร์ตรักษ์สัตว์ ธนบุรี · รีวิว · เวลาเปิด · เบอร์โทร',
+    description: 'หมออาร์ตรักษ์สัตว์ ⭐4.7 จาก Google (67 รีวิว) · เปิด 10:00–21:00 (อา. ถึง 20:00) ปิดวันพฤหัสบดี · โทร 064 294 4796 · ถ.อรุณอมรินทร์ เขตธนบุรี',
+  },
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const h = getHospitalBySlug(slug)
@@ -109,7 +126,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (next.length > TITLE_BUDGET) break
     titleParts.push(part)
   }
-  const title = titleParts.join(' · ')
+  const override = META_OVERRIDE[h.id]
+  const title = override?.title ?? titleParts.join(' · ')
 
   const priceInfo = h.price_consult ? ` · ค่าตรวจ ${h.price_consult.toLocaleString()} บาท` : ''
   // Put the actual opening hours in the snippet rather than the phrase
@@ -134,7 +152,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if ([...descParts, part].join(' · ').length + descTail.length > DESC_BUDGET) continue
     descParts.push(part)
   }
-  const description = descParts.join(' · ') + descTail
+  const description = override?.description ?? descParts.join(' · ') + descTail
 
   const hasEnName = h.name_en && h.name_en !== h.name_th
   const keywords = [h.name_th, ...(hasEnName ? [h.name_en!] : []), 'โรงพยาบาลสัตว์', 'สัตวแพทย์', ...services]

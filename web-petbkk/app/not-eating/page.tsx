@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import RelatedGuides from '@/components/RelatedGuides'
 
 export const metadata: Metadata = {
-  title: 'สัตว์เลี้ยงไม่ยอมกินอาหาร — สาเหตุและวิธีแก้',
-  description: 'สุนัขหรือแมวไม่กินอาหาร ไม่กินข้าว สาเหตุที่พบบ่อย วิธีแก้ที่บ้าน และสัญญาณที่ต้องพาสัตวแพทย์',
+  title: 'แมวไม่กินข้าว อยู่ได้กี่วัน? หมาไม่กิน สาเหตุและวิธีแก้',
+  description: 'แมวไม่กินข้าวอย่ารอนับวัน ถ้าเกิน 24 ชั่วโมงควรพาหมอ ดูสัญญาณอันตราย สาเหตุที่พบบ่อยในแมวและสุนัข และวิธีแก้ที่บ้าน',
   alternates: { canonical: 'https://www.thailandpethub.com/not-eating' },
   keywords: ['สุนัขไม่กินอาหาร', 'แมวไม่กิน', 'สัตว์เลี้ยงเบื่ออาหาร', 'แมวไม่กินข้าว', 'สุนัขเบื่ออาหาร'],
   openGraph: {
@@ -76,6 +76,23 @@ export default function NotEatingPage() {
       <div className="bg-red-50 border border-red-200 rounded-2xl p-3 mb-6">
         <p className="text-xs font-bold text-red-600">⚠️ แมวที่ไม่กินอาหาร &gt; 24-48 ชั่วโมง เสี่ยงโรคตับร้ายแรง (Hepatic Lipidosis) — พาหมอทันที</p>
       </div>
+
+      <section className="bg-white rounded-2xl border shadow-sm p-5 mb-6">
+        <h2 className="font-black text-gray-900 text-sm mb-3">แมวไม่กินข้าว อยู่ได้กี่วัน?</h2>
+        <p className="text-xs text-gray-700 leading-relaxed mb-2">
+          ไม่มีจำนวนวันที่ปลอดภัยให้รอ ถ้าแมวไม่กินเกิน 24 ชั่วโมงควรพาสัตวแพทย์
+          เพราะการเบื่ออาหารมักเกิดก่อนหรือเกิดร่วมกับโรคไขมันพอกตับ ซึ่งอาจถึงตายได้ถ้ารักษาช้า
+        </p>
+        <p className="text-xs text-red-600 leading-relaxed mb-2">
+          รีบไปทันทีถ้าเหงือกหรือใบหูมีสีเหลือง น้ำลายไหล หรือเอาแต่หลบซ่อนและไม่เข้าใกล้ชามอาหาร
+        </p>
+        <p className="text-xs text-gray-400">
+          ข้อมูลโรคตับอ้างอิง:{' '}
+          <a href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hepatic-lipidosis" className="underline" rel="noopener" target="_blank">
+            Cornell Feline Health Center — Hepatic Lipidosis
+          </a>
+        </p>
+      </section>
 
       <div className="grid sm:grid-cols-2 gap-4 mb-6">
         <section className="bg-white rounded-2xl border shadow-sm p-5">
