@@ -7,7 +7,7 @@
 import raw from "@/data/hair_published_prices.json";
 import type { Lang } from "@/lib/types";
 
-export type HairPriceKind = "per_graft" | "unlimited" | "tiers" | "range" | "from";
+export type HairPriceKind = "per_graft" | "unlimited" | "tiers" | "range" | "from" | "flat";
 
 export type HairPrice = {
   clinic: string;
@@ -20,6 +20,8 @@ export type HairPrice = {
   note_en: string;
   note_th: string;
   url: string;
+  /** 전체 수집일(collected) 이후 따로 확인한 항목의 확인일. */
+  checked?: string;
   /** "from ฿X" 프로모션 하한(예: June Clinic ฿29/graft). 표에는 "promo" 로 표시하고 범위·견적 산수에서는 뺀다. */
   promo?: boolean;
 };
