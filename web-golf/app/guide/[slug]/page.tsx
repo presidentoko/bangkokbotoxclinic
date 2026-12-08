@@ -115,6 +115,19 @@ export default async function GuidePage(
         ))}
       </div>
 
+      {g.sources && g.sources.length > 0 && (
+        <section className="mt-8 text-xs text-[var(--muted)]">
+          <h2 className="font-semibold mb-1">Sources</h2>
+          <ul className="list-disc pl-5 space-y-1">
+            {g.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} rel="nofollow noopener" target="_blank" className="underline">{s.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <AffiliateInline />
       <TravelStackAffiliate city={g.city_slugs?.[0] || "bangkok"} context="guide" />
 

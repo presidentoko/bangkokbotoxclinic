@@ -99,10 +99,24 @@ export const GUIDES: Guide[] = [
     metaTitle: "Thailand Golf Green Fees 2026 — Bangkok, Pattaya, Hua Hin Pricing",
     metaDescription:
       "Current green fee ranges across Thailand: Bangkok, Pattaya, Hua Hin, Chiang Mai, Phuket. Includes weekday vs weekend, visitor surcharges, and what's included.",
-    updated: "2026-05-06",
+    updated: "2026-12-09",
+    sources: [
+      { label: "ThaiGolfBooking course pages (green, caddy, cart and club rental fees, read 2026-11-08)", url: "https://www.thaigolfbooking.com" },
+    ],
     intro:
       "Thailand green fees vary widely by region, course tier, and weekday vs weekend. Below is a current snapshot of typical visitor green fees in 2026, by region and tier.",
     sections: [
+      {
+        heading: "How much does one round of golf cost in Thailand?",
+        body:
+          "A worked example for one visitor, 18 holes, using the middle (median) price of each item across 66-67 courses listed on ThaiGolfBooking, read on 8 November 2026:\n\n" +
+          "Weekday green fee: ฿2,600 (weekend: ฿3,200)\n" +
+          "Caddy fee: ฿400\n" +
+          "Golf cart: ฿700\n" +
+          "Total before tip: about ฿3,700 on a weekday, ฿4,300 at the weekend\n\n" +
+          "Add a caddy tip (our estimate: ฿400-500) and the weekday round comes to roughly ฿4,100-4,200. If you need to rent clubs, add about ฿1,300 (median of 47 courses). " +
+          "Transport, food and drinks are not included. This is a sum of separate medians, not the price of any one course, and rates change by season.",
+      },
       {
         heading: "Bangkok area — premium",
         body:
@@ -146,8 +160,12 @@ export const GUIDES: Guide[] = [
     ],
     faqs: [
       {
+        q: "How much does golf cost in Thailand?",
+        a: "As an example, green fee, caddy fee and cart add up to about ฿3,700 on a weekday and ฿4,300 at the weekend, before the caddy tip. These are median prices from ThaiGolfBooking course pages read on 8 November 2026; individual courses can be well below or above.",
+      },
+      {
         q: "Why are Thailand green fees so much cheaper than the US/Korea/Japan?",
-        a: "Lower land cost, lower labor cost (caddy fee is included in most rounds), and a high-volume tourist business model. Premium Thailand courses are world-class but operate on tourist economics.",
+        a: "Lower land cost, lower labor cost, and a high-volume tourist business model. Premium Thailand courses are world-class but operate on tourist economics.",
       },
       {
         q: "Are weekend surcharges normal?",
