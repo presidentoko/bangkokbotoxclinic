@@ -335,7 +335,7 @@ export async function generateMetadata({
   // page and currently sits at position 87 behind its own parent.
   const scope = cityScopeLabel(qualifying);
   return {
-    title: `Best ${info.label} in ${scope} 2026 — ${rankedCount} Ranked by Real Reviews`,
+    title: `Best ${info.label} in ${scope} (2026): ${rankedCount.toLocaleString("en")} Rated`,
     description: `Find the best ${info.label.toLowerCase()} in ${scope} in 2026. ${rankedCount} venues ranked by Trust Score from real Google reviews — prices, tips, and Klook booking. No paid picks.`,
     alternates: { canonical: `/activities/${niche}` },
     openGraph: {

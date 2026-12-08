@@ -42,7 +42,7 @@ export async function generateMetadata({
   // The pool, not the winners — see the note in the component below.
   const scope = cityScopeLabel(qualifying);
   return {
-    title: `Top 10 ${info.label} in ${scope} (2026) — Ranked by Real Reviews`,
+    title: `Top 10 ${info.label} in ${scope} (2026)`,
     description: `The 10 best ${info.label.toLowerCase()} in ${scope}, ranked by Trust Score from real Google reviews. No paid placements. Prices, tips, and Klook booking.`,
     alternates: {
       canonical: `/activities/${niche}/top-10`,
