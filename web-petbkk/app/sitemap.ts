@@ -72,6 +72,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/neutering`,                priority: 0.9,  changeFrequency: 'monthly' },
     { url: `${BASE}/heartworm`,                priority: 0.8,  changeFrequency: 'monthly' },
     { url: `${BASE}/allergy`,                  priority: 0.8,  changeFrequency: 'monthly' },
+    { url: `${BASE}/cat-boarding`,             priority: 0.8,  changeFrequency: 'monthly' },
+    { url: `${BASE}/en/bring-dog-to-thailand`, priority: 0.8,  changeFrequency: 'monthly' },
     { url: `${BASE}/travel`,                   priority: 0.8,  changeFrequency: 'monthly' },
     { url: `${BASE}/anxiety`,                  priority: 0.7,  changeFrequency: 'monthly' },
     { url: `${BASE}/kidney-disease`,           priority: 0.8,  changeFrequency: 'monthly' },
