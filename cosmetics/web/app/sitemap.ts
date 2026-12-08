@@ -105,6 +105,9 @@ function coreEntries(locale: Locale): MetadataRoute.Sitemap {
   // Face sunscreen ranking (2026-12-02)
   out.push(entry(`${L}/sunscreen`, 0.8, "weekly"));
 
+  // English-only shopping guide (2026-12-08)
+  if (locale === "en") out.push(entry(`${L}/guide/thai-skincare-must-buy`, 0.8));
+
   // Budget ranges
   for (const range of ["under-300", "under-500", "under-1000"]) {
     out.push(entry(`${L}/budget/${range}`, 0.7, "weekly"));
