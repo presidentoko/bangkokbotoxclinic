@@ -107,6 +107,7 @@ function coreEntries(locale: Locale): MetadataRoute.Sitemap {
 
   // English-only shopping guide (2026-12-08)
   if (locale === "en") out.push(entry(`${L}/guide/thai-skincare-must-buy`, 0.8));
+  if (locale === "th") out.push(entry(`${L}/guide/acne-dark-spots`, 0.8));
 
   // Budget ranges
   for (const range of ["under-300", "under-500", "under-1000"]) {

@@ -244,6 +244,7 @@ export default async function SunscreenPage({ params }: { params: Promise<{ loca
         <Link href={`/${locale}/whitening`} className="underline hover:text-rose-500">{isTh ? "สกินแคร์ลดฝ้า/หน้าใส" : "Brightening skincare"}</Link>
         <Link href={`/${locale}/acne`} className="underline hover:text-rose-500">{isTh ? "สกินแคร์ลดสิว" : "Acne skincare"}</Link>
         <Link href={`/${locale}/oilcontrol`} className="underline hover:text-rose-500">{isTh ? "สกินแคร์คุมมัน" : "Oil control"}</Link>
+        {isTh && <Link href="/th/guide/acne-dark-spots" className="underline hover:text-rose-500">รอยดำจากสิว กี่วันหาย</Link>}
         {!isTh && <Link href="/en/guide/thai-skincare-must-buy" className="underline hover:text-rose-500">Thai skincare must-buys</Link>}
         <Link href={`/${locale}/methodology`} className="underline hover:text-rose-500">{isTh ? "วิธีให้คะแนน" : "How we score"}</Link>
       </section>
