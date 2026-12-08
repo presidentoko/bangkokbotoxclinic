@@ -158,6 +158,7 @@ export default function TravelPage() {
 
       <div className="flex flex-wrap gap-3 mb-6">
         <a href="/en/bring-dog-to-thailand" className="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl text-sm hover:bg-gray-50 transition-colors">🐕 Bringing a dog to Thailand (EN)</a>
+        <a href="/en/is-thailand-pet-friendly" className="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl text-sm hover:bg-gray-50 transition-colors">🐾 Is Thailand pet friendly? (EN)</a>
         <a href="/cat-boarding" className="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl text-sm hover:bg-gray-50 transition-colors">🐱 ฝากเลี้ยงแมว</a>
         <a href="/microchip" className="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl text-sm hover:bg-gray-50 transition-colors">📡 ไมโครชิป</a>
         <a href="/vaccine" className="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl text-sm hover:bg-gray-50 transition-colors">💉 ตารางวัคซีน</a>
