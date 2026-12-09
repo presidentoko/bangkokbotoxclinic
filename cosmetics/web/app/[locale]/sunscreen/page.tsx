@@ -33,7 +33,7 @@ export async function generateMetadata({
   const isTh = loc === "th";
   const n = faceSunscreens().length;
   const title = isTh
-    ? `ครีมกันแดดทาหน้า ยี่ห้อไหนดี 2026 — จัดอันดับ ${n} รายการ`
+    ? `ครีมกันแดดทาหน้า ยี่ห้อไหนดี 2026 — กันแดดหน้า ${n} ตัว เทียบ SPF PA ราคา`
     : `Best Face Sunscreen in Thailand 2026 — ${n} Ranked`;
   const description = isTh
     ? `ครีมกันแดดทาหน้า ${n} ตัวที่ขายในไทย เทียบ SPF, PA, ราคา และคะแนนส่วนผสม แยกสำหรับผิวมัน/เป็นสิว แบบซองไม่เกิน 100 บาท และงบไม่เกิน 300 บาท ไม่มีการจ่ายเงินเพื่อขึ้นอันดับ`

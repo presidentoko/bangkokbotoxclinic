@@ -47,10 +47,10 @@ export async function generateMetadata({
   const brandTh = isTh ? brandThai(brand) : undefined;
   const title = isTh
     ? `${brand}${brandTh ? ` (${brandTh})` : ""} ดีไหม? รีวิว ${stats.count} ผลิตภัณฑ์ จัดอันดับโดยข้อมูล`
-    : `${brand} Skincare in Thailand — ${stats.count} products ranked by data`;
+    : `${brand} Skin Care in Thailand: Prices from ${baht(stats.minPrice)}, ${stats.count} Ranked`;
   const description = isTh
     ? `${brand}${brandTh ? ` หรือ ${brandTh}` : ""} ดีไหม? เราจัดอันดับ ${stats.count} รายการด้วยคะแนนส่วนผสม รีวิวจาก Konvy และ Watsons ราคาตั้งแต่ ${baht(stats.minPrice)}`
-    : `${stats.count} ${brand} products ranked by ingredient science, Konvy & Watsons reviews. Prices from ${baht(stats.minPrice)}.`;
+    : `${brand} skin care sold in Thailand: ${stats.count} products compared by price (${baht(stats.minPrice)}–${baht(stats.maxPrice)}), ingredient score and Konvy & Watsons reviews.`;
   const url = `${BASE}/${locale}/brand/${brandSlugParam}`;
   return {
     title,
