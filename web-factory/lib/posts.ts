@@ -185,7 +185,7 @@ Tier 2/3 specialty: more accessible to international buyers, smaller MOQs, faste
     published: "2026-05-10",
     body: `The Verified Supplier badge on a Thai Supply Hub listing isn't decorative — each tier carries specific verification work. Here's exactly what we check.
 
-## Tier 1: Verified (₿5,000)
+## Tier 1: Verified (฿5,000)
 
 - Business registration certificate (Thai Department of Business Development) — confirmed against the public DBD database
 - Factory address verification — site photo or street-view confirmation
@@ -193,7 +193,7 @@ Tier 2/3 specialty: more accessible to international buyers, smaller MOQs, faste
 
 This is the baseline tier. It says: "This is a real, registered Thai business, operating from a real address."
 
-## Tier 2: Verified Premium (₿15,000)
+## Tier 2: Verified Premium (฿15,000)
 
 Everything from Tier 1, plus:
 - Quality certification verified against issuing authority's database:
@@ -205,7 +205,7 @@ Everything from Tier 1, plus:
 
 Premium tier signals: certified quality system actively maintained.
 
-## Tier 3: Verified Enterprise (₿40,000)
+## Tier 3: Verified Enterprise (฿40,000)
 
 Everything from Tier 2, plus:
 - On-site visit to headquarters (we travel)
@@ -310,7 +310,7 @@ Each listing shows the supplier's public phone and website — same data Google 
 ## How we monetize
 
 - Sponsored slots (Editor's Pick / Recommended / Featured) — clearly badged, never replace organic
-- Verified Supplier tiers (₿5K / ₿15K / ₿40K) — supplier pays for verification badge
+- Verified Supplier tiers (฿5K / ฿15K / ฿40K) — supplier pays for verification badge
 - Eventually: lead generation for participating suppliers
 
 ## Who we built this for
