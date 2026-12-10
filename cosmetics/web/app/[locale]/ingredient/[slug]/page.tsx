@@ -25,6 +25,21 @@ const BASE = "https://bangkokfillers.com";
 // generateStaticParams가 전부 열거하므로 온디맨드 렌더 허용할 이유 없음.
 export const dynamicParams = false;
 
+const VITAMIN_C_TIMING = {
+  th: {
+    q: "วิตามินซีทาตอนไหน",
+    a: "Cleveland Clinic ระบุว่าใช้ตอนกลางคืนได้ แต่แพทย์ผิวหนังที่ให้ข้อมูลแนะนำให้ทาตอนเช้า โดยทาหลังล้างหน้า (และหลังโทนเนอร์ ถ้าใช้) วิตามินซีไม่ใช่สารกันแดด จึงยังต้องทาครีมกันแดด ถ้าผิวแพ้ง่ายควรเริ่มจากความเข้มข้นต่ำ ความเข้มข้นเกิน 20% เสี่ยงระคายเคืองมาก และควรเลือกขวดแก้วสีเข้ม เพราะวิตามินซีเสื่อมได้เมื่อโดนอากาศ ความร้อน และแสง",
+  },
+  en: {
+    q: "When should I apply vitamin C?",
+    a: "Cleveland Clinic says it is safe to use overnight, but the dermatologist it quotes recommends the morning, after cleansing (and after toner, if you use one). Vitamin C is not a sunscreen, so you still need sunscreen. With sensitive skin, start at a low concentration; anything above 20% risks seriously irritating skin. Choose dark or tinted glass, because vitamin C degrades with air, heat and light.",
+  },
+  sources: [
+    "https://health.clevelandclinic.org/vitamin-c-serum",
+    "https://dermnetnz.org/topics/topical-vitamin-c",
+  ],
+};
+
 export function generateStaticParams() {
   return STATIC_LOCALES.flatMap((locale) =>
     allIngredients().map(([inci]) => ({ locale, slug: ingredientSlug(inci) }))
@@ -104,6 +119,11 @@ export default async function IngredientPage({
   const restProds = prods.slice(12, 40);
   const lastVerified = generatedAt().slice(0, 10);
 
+  // Search question "วิตามินซีทาตอนไหน" — only claims found on the cited pages
+  // (Cleveland Clinic, DermNet; checked 2026-12-10).
+  const timing = slug === "ascorbic-acid" ? VITAMIN_C_TIMING : null;
+  const sources = [...new Set([...(ing.sources ?? []), ...(timing?.sources ?? [])])];
+
   // Built once, used twice — rendered by <FaqSection> and serialised as
   // FAQPage JSON-LD. These answers previously existed only in the schema:
   // structured data describing content the page never showed.
@@ -135,6 +155,7 @@ export default async function IngredientPage({
               ? `ความเข้มข้นที่แนะนำสำหรับ ${name} คือ ${ing.typical_pct} — ดูฉลากผลิตภัณฑ์และค่อยๆ เพิ่มความเข้มข้นเพื่อลดโอกาสระคายเคือง`
               : `The typical effective concentration for ${name} is ${ing.typical_pct}. Check the product label and increase gradually to minimise irritation.`,
           }] : []),
+          ...(timing ? [timing[isTh ? "th" : "en"]] : []),
           ...(concernNames.length > 0 ? [{
             q: isTh
               ? `${name} เหมาะกับปัญหาผิวอะไร`
@@ -336,13 +357,13 @@ export default async function IngredientPage({
       <SameConcernActives inci={ing.inci} locale={locale} />
 
       {/* ── Sources ── */}
-      {ing.sources?.length > 0 && (
+      {sources.length > 0 && (
         <section className="not-prose space-y-2">
           <h2 className="font-serif-display text-lg sm:text-xl font-semibold text-neutral-800">
             {isTh ? "แหล่งอ้างอิง" : "Sources"}
           </h2>
           <ul className="space-y-1 text-sm">
-            {ing.sources.map((src) => (
+            {sources.map((src) => (
               <li key={src}>
                 <a href={src} target="_blank" rel="noopener noreferrer nofollow" className="text-rose-600 hover:underline break-all">
                   {src}
