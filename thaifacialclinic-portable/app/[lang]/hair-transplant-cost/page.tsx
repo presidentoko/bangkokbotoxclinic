@@ -265,6 +265,7 @@ export default async function HairTransplantCostPage({ params }: { params: Promi
         <p>
           <Link href={`/${l}/c/fue/`} className="underline font-semibold">{c.back} →</Link>
         </p>
+        {l === "th" && <p><Link href="/th/guide/hair-shedding/" className="underline">ผมร่วงกี่เส้นต่อวันถึงปกติ? →</Link></p>}
       </main>
     </>
   );

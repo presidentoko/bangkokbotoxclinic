@@ -46,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 2026-10-30: 클리닉 공개 가격 페이지 (영어·태국어만 있다).
   items.push({ url: u("/en/hair-transplant-cost"), lastModified: updated, changeFrequency: "monthly", priority: 0.85 });
   items.push({ url: u("/th/hair-transplant-cost"), lastModified: updated, changeFrequency: "monthly", priority: 0.85 });
+  items.push({ url: u("/th/guide/hair-shedding"), lastModified: updated, changeFrequency: "monthly", priority: 0.7 });
   const citySlugs = [...new Set(clinics.map((c) => c.city).filter(Boolean))]
     .map((c) => c.toLowerCase().replace(/\s+/g, "-"));
   for (const slug of citySlugs) {
