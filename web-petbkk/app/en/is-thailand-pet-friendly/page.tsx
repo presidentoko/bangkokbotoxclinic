@@ -20,7 +20,7 @@ const SOURCES = [
 
 const SECTIONS = [
   { h: 'Bangkok rail lines', items: [
-    'BTS Skytrain: no pets, even in a carrier. Service dogs are the exception (2022 report).',
+    'BTS Skytrain: a 2022 announcement said no pets, even in a carrier, with service dogs the only exception. We found no newer BTS statement, so check with BTS before you travel.',
     'Airport Rail Link: small pets in a cage or bag, at most 10 kg, in the designated carriages. Weekdays 10:00-15:00 and 20:00-24:00, weekends all day (2024 report).',
     'SRT Red Line: dogs and cats ride free after registering at the ticket counter. Weekdays 05:30-06:30, 10:00-17:00 and 21:00-24:00; weekends and public holidays 05:30-24:00 (2025 report).',
   ] },
