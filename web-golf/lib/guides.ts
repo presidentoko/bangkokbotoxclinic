@@ -589,6 +589,63 @@ export const GUIDES: Guide[] = [
       { label: "Suvarnabhumi Airport coordinates (Wikipedia)", url: "https://en.wikipedia.org/wiki/Suvarnabhumi_Airport" },
     ],
   },
+  {
+    slug: "golf-club-fitting-bangkok",
+    title: "Golf Club Fitting in Bangkok — Where to Get Fitted",
+    metaTitle: "Golf Fitting Bangkok: Titleist, GOLFTEC and GolfLab Locations",
+    metaDescription:
+      "Three places in Bangkok that publicly state they offer golf club fitting: Titleist Bangkok (Sukhumvit 26), GOLFTEC (Phra Khanong) and GolfLab (Unico Grande).",
+    updated: "2026-12-10",
+    intro:
+      "Three places in Bangkok have published information saying they offer golf club fitting. The details below come from the announcements linked at the bottom of this page, checked on 10 December 2026. We have not visited them for this guide, and none of the announcements gives a fitting price.",
+    sections: [
+      {
+        heading: "Titleist Bangkok — K Village, Sukhumvit Soi 26",
+        body:
+          "Titleist announced its first brand store in Thailand in September 2026, on the first floor of Zone B at K Village. " +
+          "The announcement lists golf ball and club fitting by Titleist fitting specialists, an indoor fitting studio and a putting green, with opening hours of 9:00am to 9:00pm daily. Appointments are made for the Fitting Studio online.",
+      },
+      {
+        heading: "GOLFTEC Bangkok — W District, Phra Khanong",
+        body:
+          "A July 2026 report says GOLFTEC opened its first centre in Thailand at W District, next to BTS Phra Khanong station. " +
+          "It lists club fitting through GOLFTEC's TECFIT system in partnership with Titleist, Callaway, Ping and Mizuno, along with lessons in indoor bays. No booking method or fitting price is given.",
+      },
+      {
+        heading: "GolfLab — Unico Grande Golf Course",
+        body:
+          "A June 2024 article describes GolfLab Academy and Fitting Studio opening a branch at Unico Grande together with The Players Club, with lessons, club fitting and simulator rounds in one place. " +
+          "This information is from 2024, so confirm that the fitting service is still running before you travel there.",
+      },
+      {
+        heading: "What to ask before you book",
+        body:
+          "Which brands and shafts can be tried. Whether the fitting fee is charged separately or deducted from a purchase. How long a session takes and whether it is for a driver, irons, wedges or a full set. " +
+          "How long an order takes to arrive, especially if you are visiting Thailand and have a fixed departure date. Whether you can bring your current clubs for comparison.",
+      },
+    ],
+    faqs: [
+      {
+        q: "How much does golf club fitting cost in Bangkok?",
+        a: "The announcements we used do not state a fitting price for any of the three places. Ask the venue when you book.",
+      },
+      {
+        q: "Can I get fitted for several brands in one visit?",
+        a: "The GOLFTEC Bangkok report names Titleist, Callaway, Ping and Mizuno as fitting partners. Titleist Bangkok is a Titleist brand store.",
+      },
+      {
+        q: "Is this a complete list of golf fitting places in Bangkok?",
+        a: "No. It only includes places for which we found a published announcement. Other pro shops may also offer fitting.",
+      },
+    ],
+    related: ["golf-near-bangkok-airport", "booking-thai-golf", "green-fees-thailand"],
+    city_slugs: ["bangkok"],
+    sources: [
+      { label: "Titleist: Titleist Bangkok announcement (September 2026)", url: "https://mediacenter.titleist.com/en-CAS/270062-titleist-opens-first-brand-store-in-thailand-with-launch-of-titleist-bangkok/" },
+      { label: "Golf Industry Asia: GOLFTEC Bangkok launch (July 2026)", url: "https://www.golfindustry.asia/?p=8483" },
+      { label: "Nation Thailand: GolfLab and Players Club (June 2024)", url: "https://www.nationthailand.com/news/sport/40038868" },
+    ],
+  },
 ];
 
 export function findGuide(slug: string): Guide | null {
