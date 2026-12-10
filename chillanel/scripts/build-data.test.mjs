@@ -45,6 +45,11 @@ test("build-data pipeline: fixture CSV -> JSON with therapist mention", () => {
   assert.equal(place.address, "123 Test Rd, Bangkok");
   assert.equal(place.address.codePointAt(0), "1".codePointAt(0));
 
+  // 2026-11-17: complaint counts are computed at build time over every scraped
+  // review (lib/complaints.ts) so pages show "N of M reviews", never quotes.
+  assert.equal(typeof place.complaints?.analysed, "number");
+  assert.equal(typeof place.complaints?.counts, "object");
+
   fs.unlinkSync(OUT_FILE);
 });
 

@@ -1,0 +1,12 @@
+{
+  // chillanel.com/* → www 308. Account vamosjaha (e09ce041) — same as the main Worker.
+  // Deploy: env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_ACCOUNT_ID XDG_CONFIG_HOME=/c/Users/yn/.wrangler-chillanel npx wrangler deploy
+  "name": "chillanel-apex-redirect",
+  "main": "worker.js",
+  "account_id": "e09ce041dc8782980bb8c4f52cc98dd2",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "chillanel.com/*", "zone_name": "chillanel.com" }
+  ]
+}

@@ -1,6 +1,34 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
+// 2026-11-17: AI 봇 정책을 "검색·인용은 전부 허용, 학습 전용 수집만 차단"으로 바꿨다.
+// 네 사이트(web·web-cf·thaifacial·chillanel) robots.ts 가 같은 목록을 쓴다 — 하나를
+// 고치면 나머지 셋도 같이 고칠 것.
+//
+// 허용: 답변에 출처로 인용될 수 있는 봇. GPTBot·ClaudeBot 은 학습 수집 봇이지만 ChatGPT·
+//   Claude 답변에 인용될 확률 때문에 연다(사용자 결정). 예전 차단 이유였던 Vercel Hobby
+//   한도는 Cloudflare 이전으로 사라졌다.
+// 차단: 인용·유입 없이 학습 데이터만 가져가는 봇. FacebookBot 은 Meta 의 음성인식 학습용
+//   이다 — 링크 미리보기는 facebookexternalhit 라서 막아도 공유 카드는 그대로다.
+//   Amazonbot 은 Alexa 학습 위주라 차단 유지.
+// Claude-Web·anthropic-ai·Gemini-Google 은 더 이상 쓰이지 않는 이름이라 뺐다.
+//
+// ⚠️ Cloudflare 대시보드의 "Block AI bots"(Security → Bots)가 켜져 있으면 이 파일과
+// 상관없이 GPTBot·ClaudeBot 등이 엣지에서 403 을 받는다. 그 설정은 끄고, 학습 봇
+// 차단은 이 파일(+ 필요하면 AI Crawl Control 의 봇별 Block)로만 한다. Cloudflare
+// "Manage robots.txt"(관리형 robots 블록)도 꺼서 이 파일이 유일한 기준이 되게 한다.
+const AI_ALLOW = [
+  "OAI-SearchBot", "ChatGPT-User", "GPTBot",
+  "PerplexityBot", "Perplexity-User",
+  "ClaudeBot", "Claude-SearchBot", "Claude-User",
+  "Google-Extended", "Applebot-Extended", "YouBot",
+];
+const AI_TRAINING_BLOCK = [
+  "CCBot", "Bytespider", "cohere-ai", "cohere-training-data-crawler",
+  "meta-externalagent", "FacebookBot", "Amazonbot", "Diffbot",
+  "Omgilibot", "Timpibot", "ImagesiftBot",
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -10,28 +38,17 @@ export default function robots(): MetadataRoute.Robots {
         // 개인화·비공개 경로만 막는다. 나머지 크롤은 검색 노출에 필요하다.
         disallow: ["/api/"],
       },
-      // 2026-08-27: AI 크롤러 차단. 나머지 세 사이트는 08-24 에 넣었는데
-      // 여기만 robots 구조가 달라 빠져 있었다 — 이 사이트의 rules 는
-      // `[{ userAgent: "*", allow: "/" }]` 한 줄이 전부였다.
-      //
-      // 근거: 페이지 5,799개에 ISR Reads 1.5M(한도 1M) = 페이지당 258회.
-      // 사람 트래픽은 GSC 기준 3개월 클릭 0 · 노출 17 이다. 읽는 주체가
-      // 사람이 아니다. Fast Origin Transfer 12.4GB(한도 10GB)도 같은 원인.
-      //
-      // 포기하는 것: ChatGPT·Perplexity 답변에 인용될 가능성.
-      // 지키는 것: Hobby 한도. 애초에 색인이 0에 가까워 인용될 일도 없었다.
-      // 구글 검색에는 영향 없다 — Googlebot 은 위 `*` 그룹을 따르고,
-      // Google-Extended 는 Gemini 학습용이라 검색 색인과 무관하다.
+      // AI 검색·인용 봇 — `*` 와 같은 규칙을 명시적으로 준다(위 목록 주석 참조).
       {
-        userAgent: [
-          "GPTBot", "ChatGPT-User", "OAI-SearchBot",
-          "PerplexityBot", "ClaudeBot", "Claude-Web",
-          "Google-Extended", "Applebot-Extended", "cohere-ai",
-          "anthropic-ai", "Gemini-Google", "CCBot", "Bytespider",
-          "Amazonbot", "meta-externalagent", "Diffbot", "Omgilibot",
-          "FacebookBot", "Timpibot", "YouBot", "ImagesiftBot",
-        ],
+        userAgent: AI_ALLOW,
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      // 학습 전용 수집 봇 차단.
+      {
+        userAgent: AI_TRAINING_BLOCK,
         disallow: "/",
+        allow: [],
       },
       // 2026-08-29: 상업용 SEO/백링크 크롤러 차단.
       //

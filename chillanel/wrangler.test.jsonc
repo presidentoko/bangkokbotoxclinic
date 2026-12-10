@@ -1,0 +1,26 @@
+{
+  // 2026-11-13: chillanel.com Vercel(402 DEPLOYMENT_DISABLED) → Cloudflare Workers.
+  // 덴탈 web-cf/wrangler.jsonc 와 같은 방식 (함정 설명은 그쪽 주석).
+  //
+  // 계정: vamosjaha@gmail.com (e09ce041…) — 덴탈·thaifacial(3d28cf6f)과 **다른 계정**.
+  //   사용자 지시로 칠라넬은 따로 둔다. 배포는 wrangler login(OAuth) 세션으로,
+  //   CLOUDFLARE_API_TOKEN 환경변수가 걸려 있으면 그쪽 계정으로 가니 unset 하고 배포.
+  // DNS: 2026-11-13 Hostinger(dns-parking) → Cloudflare 네임서버로 이전 중.
+  //   존이 active 가 되기 전엔 routes 를 넣은 배포가 실패한다 → wrangler.test.jsonc 로 workers.dev 만.
+  //
+  // Free 플랜 한도: 버전당 정적 파일 20,000개. 장소 페이지 전부 프리렌더라
+  // lib/indexing.ts DISPLAY_MIN_REVIEWS(20) 가 이 한도에 맞춰져 있다.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chillanel",
+  "account_id": "e09ce041dc8782980bb8c4f52cc98dd2",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+
+  "workers_dev": true,
+  
+  // Worker 앞 캐시 (Free 의 요청당 CPU 10ms → error 1102 방지).
+  "cache": { "enabled": true },
+  "observability": { "enabled": true }
+}

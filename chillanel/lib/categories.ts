@@ -10,10 +10,12 @@ import type { Lang } from "./site";
 // a visitor would book render as a real listing. Filtered at display time
 // only -- the underlying data/JSON is untouched.
 //
-// Erotic/adult massage categories (Erotic massage, Soapy massage, Gay
-// sauna, ...) are included deliberately, not an oversight -- they're real
-// grid-scraped Google listings and the site's decision is to surface them
-// as-is (category badge shows the raw label) rather than curate them out.
+// Erotic/adult massage categories used to be surfaced as-is. Reversed
+// 2026-11-17 (owner decision): adult/sexual-service places are dropped at
+// the data step (scripts/build-data.mjs + lib/data.ts via
+// lib/content-policy.ts isAdultPlace), so they never reach this filter. The
+// adult entries below are left only so an old JSON can't make them vanish
+// silently from a count -- they're removed before that anyway.
 const RELEVANT_TYPES = new Set([
   // core massage & spa
   "Massage spa",

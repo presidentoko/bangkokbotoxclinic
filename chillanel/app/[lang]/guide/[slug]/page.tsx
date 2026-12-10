@@ -35,8 +35,8 @@ export async function generateMetadata({
   const guide = getGuide(slug);
   if (!guide) return {};
   return {
-    title: `${guide.title[lang]} — ${SITE.name}`,
-    description: metaDescriptionFrom(guide.body[lang]),
+    title: guide.seoTitle?.[lang] ? { absolute: guide.seoTitle[lang]! } : `${guide.title[lang]} — ${SITE.name}`,
+    description: guide.seoDescription?.[lang] ?? metaDescriptionFrom(guide.body[lang]),
     alternates: {
       canonical: `/${lang}/guide/${slug}`,
       languages: hreflangAlternates((l) => `/${l}/guide/${slug}`),

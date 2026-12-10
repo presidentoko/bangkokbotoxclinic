@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { CityData, Place } from "./types";
+import { DISPLAY_MIN_REVIEWS } from "./indexing";
+import { isAdultPlace } from "./content-policy.ts";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
@@ -46,6 +48,10 @@ export function loadCity(city: string): CityData {
     return empty;
   }
   const parsed = JSON.parse(fs.readFileSync(file, "utf-8")) as CityData;
+  // 리뷰 20 미만은 사이트에서 뺀다 (lib/indexing.ts DISPLAY_MIN_REVIEWS 주석).
+  // build-data.mjs 도 거르지만, CSV 가 없어 옛 JSON 을 그대로 두는 도시가 있어 여기서도 거른다.
+  // 성서비스 업소도 같은 이유로 여기서 한 번 더 거른다 (lib/content-policy.ts, 2026-11-17).
+  parsed.places = parsed.places.filter((p) => (p.reviewCount ?? 0) >= DISPLAY_MIN_REVIEWS && !isAdultPlace(p));
   cache.set(city, parsed);
   return parsed;
 }

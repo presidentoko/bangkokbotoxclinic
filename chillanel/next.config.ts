@@ -43,6 +43,11 @@ const config: NextConfig = {
   async headers() {
     return [
       {
+        // Cloudflare Worker 캐시(wrangler.jsonc "cache")가 폼 응답을 물지 않게.
+        source: "/api/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
         source: "/:file(places-index|search-index)\\.json",
         headers: [{ key: "Cache-Control", value: "public, max-age=300, must-revalidate" }],
       },

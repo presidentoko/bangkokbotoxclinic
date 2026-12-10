@@ -5,6 +5,7 @@ import { isLang, SITE, hreflangAlternates, cityLabel, localeFor, ogLocale } from
 import { getAllPlaces, listCities, loadCity } from "@/lib/data";
 import Link from "next/link";
 import { isRelevantCategory } from "@/lib/categories";
+import { compareForRanking } from "@/lib/content-policy";
 import { NOT_INDEXED_TYPES } from "@/lib/index-types";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PriceFilterableGrid } from "@/components/PriceFilterableGrid";
@@ -53,7 +54,8 @@ export async function generateMetadata({
     compared < 20
       ? `${t.city.listTitle.replace("{city}", label)} — ${SITE.name}`
       : lang === "ko" ? `${label} 마사지·스파 베스트: ${n}곳 비교`
-      : lang === "th" ? `ร้านนวดและสปา${label} ที่ดีที่สุด: เปรียบเทียบ ${n} ร้าน`
+      // 2026-11-27: 태국어 검색은 "ร้านนวด…ใกล้ฉัน"(가까운 마사지집)이 클릭 1위 검색어였다(GSC). /th/city/chiang_mai 는 평균 64위.
+      : lang === "th" ? `ร้านนวด${label} ใกล้ฉัน ที่ดีที่สุด — รีวิวจริง ${n} ร้าน`
       : `Best Massage & Spa in ${label}: ${n} Places Compared`;
   const note =
     compared < 20 ? ""
@@ -88,7 +90,7 @@ export default async function CityPage({
   // class of bug already hit once in this repo's sibling `facial` project.
   const allRelevant = data.places
     .filter((p) => isRelevantCategory(p.primaryType))
-    .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.reviewCount - a.reviewCount);
+    .sort(compareForRanking); // 마사지·스파 먼저 — 첫 칸이 "Top rated" 배지를 받는다
   const places = allRelevant.slice(0, MAX_SHOWN);
   const districts = allDistricts(allRelevant);
   // PriceFilterableGrid is a client component ("use client"), so every

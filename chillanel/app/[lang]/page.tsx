@@ -13,6 +13,7 @@ import { RecommendedForYou } from "@/components/RecommendedForYou";
 import { RecentlyViewed } from "@/components/RecentlyViewed";
 import { SurpriseMeButton } from "@/components/SurpriseMeButton";
 import { isRelevantCategory } from "@/lib/categories";
+import { isSpaMassagePlace } from "@/lib/content-policy";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -52,8 +53,10 @@ export default async function HomePage({
   const allPlaces = getAllPlaces()
     .map(({ place }) => place)
     .filter((p) => isRelevantCategory(p.primaryType));
+  // 2026-11-17: "Top rated" 첫 칸에 피부과(APEX)·물리치료(ReHappy)가 올라왔다.
+  // 추천은 마사지·스파 업소만 (목록 노출 isRelevantCategory 보다 좁다).
   const featured = allPlaces
-    .filter((p) => p.rating != null && p.reviewCount >= 10)
+    .filter((p) => isSpaMassagePlace(p) && p.rating != null && p.reviewCount >= 10)
     .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.reviewCount - a.reviewCount)
     .slice(0, 9);
   const totalPlaces = allPlaces.length;
@@ -61,13 +64,14 @@ export default async function HomePage({
   const totalMentions = allPlaces.reduce((sum, p) => sum + p.therapistMentions.length, 0);
   const themeAggregate = aggregateThemeCounts(allPlaces);
 
+  // 인용은 리뷰어가 쓴 문장이다 — 테라피스트 이름은 "언급"으로만 붙인다(ReviewQuotes).
   const quotes: QuoteItem[] = allPlaces
-    .filter((p) => p.therapistMentions.length > 0)
+    .filter((p) => isSpaMassagePlace(p) && p.therapistMentions.length > 0)
     .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
     .slice(0, 8)
     .map((p) => ({
       quote: p.therapistMentions[0].quotes[0],
-      therapistName: p.therapistMentions[0].name,
+      mentionLabel: t.home.quoteMentions.replace("{name}", p.therapistMentions[0].name),
       placeName: p.name,
       placeId: p.id,
     }))
@@ -120,7 +124,7 @@ export default async function HomePage({
                 href={`/${lang}/watchlist`}
                 className="text-sm font-semibold text-on-ink-muted hover:text-on-ink transition-colors underline decoration-white/20 underline-offset-4"
               >
-                ⚠️ {t.place.wlTitle}
+                {t.place.wlTitle}
               </Link>
               <Link
                 href={`/${lang}/guide`}

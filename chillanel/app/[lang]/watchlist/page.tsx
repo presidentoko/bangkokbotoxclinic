@@ -8,16 +8,22 @@ import { isRelevantCategory } from "@/lib/categories";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PlaceCard } from "@/components/PlaceCard";
 import { districtLabel } from "@/lib/district-labels";
-import { buildWatchlist, FLAG_EMOJI, type FlagKey } from "@/lib/verdict";
+import { buildWatchlist, type FlagKey } from "@/lib/verdict";
 
 // Chillanel Watchlist — 리뷰 마이닝 경보를 도시별로 모은 공유용 페이지.
 // 2026-09-05: place 페이지의 Chillanel Check 신호(≥2건 리뷰에서 같은 불만)를
 // 한 곳에 모았다. SNS에 뿌릴 수 있는 "우리만 만들 수 있는" 콘텐츠이자,
 // 666곳의 경고 신호를 잠자게 두지 않는 내부 링크 허브다.
 //
-// 공정성 원칙: 실명 비난이 아니라 "공개된 구글 리뷰 중 ★4 이하 {n}건이 X를
-// 언급"이라는 사실 보도 + 원문 인용 + 전체 맥락(장소 페이지) 링크. 같은
-// 기준으로 신호 0인 클린 리스트를 나란히 실어 경보가 아니라 검증임을 보인다.
+// 공정성 원칙: 실명 비난이 아니라 "읽은 리뷰 M건 중 N건이 X를 언급"이라는 숫자만.
+// 같은 기준으로 신호 0인 클린 리스트를 나란히 실어 경보가 아니라 검증임을 보인다.
+//
+// 2026-11-17 (사장님 점검 5번): 태국 명예훼손은 형사다. 업소 이름 옆에 🚩·"scam"
+// 원문 인용을 싣는 페이지는 사이트를 소송 대상으로 만든다. 그래서
+//  - 리뷰 원문 인용을 없앴다 — 유형 + 건수 + 분모만.
+//  - 🚩/⚠️ 표식과 "경고" 어휘를 뺐다.
+//  - 마사지·스파 업소만, 비율 기준(lib/complaints.ts isFlagged), 호텔·리조트 제외.
+// 여기에 인용을 다시 넣지 말 것.
 
 export async function generateMetadata({
   params,
@@ -47,12 +53,14 @@ export default async function WatchlistPage({
   if (!isLang(lang)) notFound();
   const t = tFor(lang);
   const p = t.place;
+  // "3 of 60 reviews" + "mention rude staff"
   const flagLabels: Record<FlagKey, string> = {
     overcharge: p.flagOvercharge, tipPressure: p.flagTipPressure,
     upsell: p.flagUpsell, hygiene: p.flagHygiene, rude: p.flagRude,
   };
 
   const cities = listCities().map((city) => {
+    // buildWatchlist 가 마사지·스파 업소(isSpaMassagePlace)만 남긴다.
     const places = loadCity(city).places.filter((pl) => isRelevantCategory(pl.primaryType));
     const wl = buildWatchlist(places);
     return { city, flagged: wl.flagged.slice(0, 15), clean: wl.clean.slice(0, 6) };
@@ -73,7 +81,7 @@ export default async function WatchlistPage({
             ]}
           />
           <h1 className="font-display italic font-semibold text-3xl sm:text-5xl mb-4 tracking-tight leading-[1.12]">
-            ⚠️ {p.wlTitle}
+            {p.wlTitle}
           </h1>
           <p className="text-on-ink-muted max-w-xl leading-relaxed">{p.wlHeroSubtitle}</p>
         </div>
@@ -85,8 +93,8 @@ export default async function WatchlistPage({
 
           {flagged.length > 0 && (
             <>
-              <h3 className="text-sm font-bold mt-5 mb-1 text-amber-600 dark:text-amber-400">
-                🚩 {p.wlRedTitle}
+              <h3 className="text-sm font-bold mt-5 mb-1">
+                {p.wlRedTitle}
               </h3>
               <p className="text-xs text-muted mb-4 max-w-xl">{p.wlMethodNote}</p>
               <div className="space-y-3">
@@ -105,22 +113,14 @@ export default async function WatchlistPage({
                         {e.place.district && <> · {districtLabel(e.place.district, lang)}</>}
                       </span>
                     </div>
-                    <div className="flex flex-wrap gap-1.5 mt-2.5">
+                    <ul className="mt-2 space-y-0.5 text-sm text-muted">
                       {e.flags.map((f) => (
-                        <span
-                          key={f.key}
-                          className="rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold px-2.5 py-0.5 text-xs"
-                        >
-                          {FLAG_EMOJI[f.key]} {flagLabels[f.key]} ×{f.count}
-                        </span>
+                        <li key={f.key}>
+                          {p.flagMentions.replace("{n}", String(f.count)).replace("{total}", String(f.analysed))}{" "}
+                          {flagLabels[f.key]}
+                        </li>
                       ))}
-                    </div>
-                    <blockquote className="mt-2.5 text-xs italic text-muted border-l-2 border-amber-500/40 pl-2">
-                      “{e.flags[0].quote}”
-                      {e.flags[0].quoteRating != null && e.flags[0].quoteRating >= 1 && (
-                        <span className="not-italic"> (★{e.flags[0].quoteRating})</span>
-                      )}
-                    </blockquote>
+                    </ul>
                   </div>
                 ))}
               </div>
@@ -129,7 +129,7 @@ export default async function WatchlistPage({
 
           {clean.length > 0 && (
             <>
-              <h3 className="text-sm font-bold mt-8 mb-1 text-accent">✅ {p.wlCleanTitle}</h3>
+              <h3 className="text-sm font-bold mt-8 mb-1 text-accent">{p.wlCleanTitle}</h3>
               <p className="text-xs text-muted mb-4 max-w-xl">{p.wlCleanSubtitle}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {clean.map((pl) => (

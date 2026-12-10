@@ -5,6 +5,7 @@ import { tFor } from "@/lib/i18n";
 import { isLang, SITE, hreflangAlternates, cityLabel, ogLocale } from "@/lib/site";
 import { getAllPlaces } from "@/lib/data";
 import { isRelevantCategory } from "@/lib/categories";
+import { compareForRanking } from "@/lib/content-policy";
 import { districtLabel, slugifyDistrict, allDistricts } from "@/lib/district-labels";
 import { averageRating } from "@/lib/theme-stats";
 import { PlaceCard } from "@/components/PlaceCard";
@@ -76,7 +77,7 @@ export default async function DistrictPage({
   const allMatching = getAllPlaces()
     .map(({ place }) => place)
     .filter((p) => p.district === rawDistrict && isRelevantCategory(p.primaryType))
-    .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.reviewCount - a.reviewCount);
+    .sort(compareForRanking); // 마사지·스파 먼저 — 첫 칸이 "Top rated" 배지를 받는다
   if (allMatching.length === 0) notFound();
   const cityCode = allMatching[0].city;
   const cityDisplayLabel = cityLabel(cityCode, lang);

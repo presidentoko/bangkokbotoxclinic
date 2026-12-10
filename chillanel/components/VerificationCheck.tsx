@@ -5,26 +5,27 @@ import { localeFor, type Lang } from "@/lib/site";
 import type { Place } from "@/lib/types";
 import { districtLabel } from "@/lib/district-labels";
 import {
-  scanRedFlags, recentTrend, districtStanding, priceVsDistrict, type FlagKey,
+  complaintFlags, recentTrend, districtStanding, priceVsDistrict, type FlagKey,
 } from "@/lib/verdict";
 import { priceMedian } from "@/lib/summary";
 
-const FLAG_EMOJI: Record<FlagKey, string> = {
-  overcharge: "💸", tipPressure: "🤲", upsell: "🛍️", hygiene: "🧼", rude: "🗣️",
-};
+// 2026-11-17: 불만은 "읽은 리뷰 M건 중 N건이 X 언급" 숫자만 낸다. 리뷰 원문 인용·⚠️ 표식은
+// 뺐다(태국 명예훼손은 형사 — watchlist/page.tsx 주석). 1건짜리는 노이즈라 안 낸다.
+const MIN_SHOWN = 2;
 
 export default function VerificationCheck({
   place, cityPlaces, lang,
 }: { place: Place; cityPlaces: Place[]; lang: Lang }) {
   const t = tFor(lang).place;
-  const flags = scanRedFlags(place.reviews);
+  const allFlags = complaintFlags(place);
+  const flags = allFlags.filter((f) => f.count >= MIN_SHOWN);
   const trend = recentTrend(place.reviews, place.rating);
   const standing = districtStanding(place, cityPlaces);
   const priceCtx = priceVsDistrict(place, cityPlaces);
-  const nReviews = place.reviews.length;
+  const nReviews = place.complaints?.analysed ?? place.reviews.length;
 
   // 보여줄 게 하나도 없으면(리뷰가 너무 적은 신규 장소) 카드 자체를 내지 않는다.
-  const hasAllClear = flags.length === 0 && nReviews >= 8;
+  const hasAllClear = allFlags.length === 0 && nReviews >= 8;
   if (!hasAllClear && flags.length === 0 && !trend && !standing && !priceCtx) return null;
 
   const flagLabels: Record<FlagKey, string> = {
@@ -51,18 +52,11 @@ export default function VerificationCheck({
         )}
         {flags.map((f) => (
           <li key={f.key} className="flex gap-2.5">
-            <span aria-hidden="true">⚠️</span>
-            <div>
-              <span className="font-semibold text-amber-600 dark:text-amber-400">
-                {FLAG_EMOJI[f.key]} {flagLabels[f.key]}
-              </span>{" "}
-              <span className="text-muted">
-                — {t.flagMentions.replace("{n}", String(f.count))}
-              </span>
-              <blockquote className="mt-1 text-xs text-muted italic border-l-2 border-amber-500/40 pl-2">
-                “{f.quote}”{f.quoteRating != null && f.quoteRating >= 1 && <span className="not-italic"> (★{f.quoteRating})</span>}
-              </blockquote>
-            </div>
+            <span aria-hidden="true">·</span>
+            <span>
+              {t.flagMentions.replace("{n}", String(f.count)).replace("{total}", String(f.analysed))}{" "}
+              {flagLabels[f.key]}
+            </span>
           </li>
         ))}
         {trend && (

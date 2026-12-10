@@ -6,6 +6,9 @@ export type GuideSection = { heading: string; body: string };
 export type GuideFaqItem = { q: string; a: string };
 
 export type Guide = {
+  // 2026-11-27: 검색 결과용 제목·설명 (없으면 title / body 앞부분). H1 은 title 그대로.
+  seoTitle?: Partial<Record<Lang, string>>;
+  seoDescription?: Partial<Record<Lang, string>>;
   slug: string;
   title: Record<Lang, string>;
   // Lede paragraph -- always present for every language, used for

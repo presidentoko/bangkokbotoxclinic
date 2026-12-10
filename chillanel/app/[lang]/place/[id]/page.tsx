@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { reviewExcerpt } from "@/lib/reviewExcerpt";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isIndexablePlace, INDEX_MIN_REVIEWS, INDEX_MIN_ANALYSED } from "@/lib/indexing";
+import { isIndexablePlace, INDEX_MIN_REVIEWS, INDEX_MIN_ANALYSED, DISPLAY_MIN_REVIEWS } from "@/lib/indexing";
 import { tFor } from "@/lib/i18n";
 import { isLang, SITE, hreflangAlternates, cityLabel, localeFor, ogLocale } from "@/lib/site";
 import { getAllPlaces, loadCity, findPlaceByIdFast } from "@/lib/data";
@@ -72,7 +72,11 @@ function ReviewItem({ review, anonymousLabel }: { review: Review; anonymousLabel
 // 넣으면 이 사이트의 내부 링크 77%(파타야 기준)가 또 깨진다.
 // ISR 쓰기 부담도 낮다 — 이 페이지엔 revalidate 가 없어서 한 번 생성되면 다음
 // 배포까지 캐시되므로, 페이지당 쓰기가 1회다 (Hobby ISR Writes 한도에 안전).
-const PRERENDER_MIN_REVIEWS = INDEX_MIN_REVIEWS;
+// 2026-11-13 Cloudflare 이전: 위 설명은 Vercel 시절 것. 이제 사이트에 보이는 장소
+// 전부(리뷰 20+, DISPLAY_MIN_REVIEWS)를 프리렌더하고 dynamicParams=false 다.
+// Worker 는 data/*.json 을 런타임에 못 읽어 요청 시 렌더가 500 이 되기 때문.
+// 20 미만은 데이터 로드 단계에서 빠져 목록·지도·검색에 링크가 없다.
+const PRERENDER_MIN_REVIEWS = DISPLAY_MIN_REVIEWS;
 
 export function generateStaticParams() {
   return getAllPlaces()
@@ -91,7 +95,7 @@ export function generateStaticParams() {
 // 이 라우트 위에 loading.tsx / Suspense 를 추가하지 말 것.
 // generateMetadata 에서 notFound() 를 던지는 것으론 해결되지 않는다(검증함) —
 // 메타데이터도 같은 경계 안에서 해소되기 때문이다.
-export const dynamicParams = true;
+export const dynamicParams = false;
 
 // Must agree with app/sitemap.ts's relevantPlaces filter: an off-topic
 // place (pediatric clinic, cosmetics store, etc. -- present in the raw
@@ -102,6 +106,52 @@ function findPlace(id: string) {
   const found = findPlaceByIdFast(id);
   return found && isRelevantCategory(found.place.primaryType) ? found : null;
 }
+
+// 2026-11-27: GSC 3개월 — 업체 페이지 820개 제목이 전부 "이름 — Reviews ★4.8 (690)", 설명은
+// "Reviewers praise its friendly staff (100% of 18 mentions)…" 한 틀이라 10위 안 67개 페이지의
+// 클릭률이 2% 미만이었다. 검색 결과 옆 구글 지도에 없는 것(업종·지역, 리뷰에 적힌 가격, 많이
+// 언급된 시술·분위기)을 앞에 둔다. 색인 대상인 en 만 바꾼다.
+function placeTitleEn(place: { name: string; rating?: number | null; reviewCount?: number | null; primaryType: string; district?: string | null }, city: string): string {
+  const star = place.rating != null ? ` ★${place.rating.toFixed(1)} (${(place.reviewCount ?? 0).toLocaleString("en")})` : "";
+  const where = place.district ? districtLabel(place.district, "en") : cityLabel(city, "en");
+  const kind = categoryBadgeLabel(place.primaryType, "en") ?? "Massage";
+  const long = `${place.name} — ${kind}, ${where}${star}`;
+  if (long.length <= 70) return long;
+  const mid = `${place.name} — ${where}${star}`;
+  if (mid.length <= 70) return mid;
+  return `${place.name} —${star || " Reviews"}`;
+}
+
+function placeDescriptionEn(
+  place: { name: string; primaryType: string; district?: string | null; priceMentions?: number[]; serviceThemes?: { label: string; count: number }[]; moodKeywords?: { label: string; count: number }[] },
+  city: string,
+  summary: string | null,
+): string {
+  const where = [place.district ? districtLabel(place.district, "en") : null, cityLabel(city, "en")].filter(Boolean).join(", ");
+  const kind = (categoryBadgeLabel(place.primaryType, "en") ?? "Massage place").toLowerCase();
+  const parts: string[] = [`${kind.charAt(0).toUpperCase()}${kind.slice(1)} in ${where}.`];
+  const range = priceRange((place.priceMentions ?? []).filter((n) => n >= 100 && n <= 20000));
+  if (range) parts.push(range.min === range.max ? `Reviewers mention ฿${range.min.toLocaleString("en")}.` : `Reviewers mention ฿${range.min.toLocaleString("en")}–${range.max.toLocaleString("en")}.`);
+  const theme = place.serviceThemes?.[0]?.label;
+  const mood = place.moodKeywords?.[0]?.label;
+  if (theme || mood) parts.push(`Known for ${[theme, mood].filter(Boolean).map((x) => x!.toLowerCase()).join(", ")}.`);
+  if (summary) parts.push(summary);
+  let out = "";
+  for (const p of parts.join(" ").match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) ?? []) {
+    const next = (out ? out + " " : "") + p.trim();
+    if (next.length > 158) break;
+    out = next;
+  }
+  return out || reviewExcerpt(parts.join(" "), 155);
+}
+
+// 2026-12-09 GSC 28일: 노출은 있는데 클릭 0 인 업체 3곳. 검색어에 붙는 위치 표현(주소에 있는 것만)을 앞에 둔다.
+const PLACE_META_EN: Record<string, { head: string; where: string }> = {
+  "0x30da31b588677ba1_0x43c6780ac72d69ea": { head: "Dasy Massage & Spa at Stay with Nimman, Chiang Mai", where: "2nd floor, Stay with Nimman Hotel, Siri Mangkalajarn Rd, Chiang Mai" },
+  "0x3051c13db8afb745_0x3d7defcd87717b53": { head: "Baanthai Luxury Massage Reviews, Ao Nang Krabi", where: "Ao Nang, Mueang Krabi District, Krabi" },
+  "0x3051c00a32e8da43_0x92e2b38871f8aa9e": { head: "Ally Massage 3 Reviews, Ao Nang Krabi", where: "Ao Nang, Mueang Krabi District, Krabi" },
+  "0x30fdabd01a735543_0xef66803a4d389f65": { head: "Kinn Retreat & Massage Reviews, Hua Hin", where: "64 Phet Kasem Rd, Hua Hin, Prachuap Khiri Khan" },
+};
 
 export async function generateMetadata({
   params,
@@ -145,20 +195,29 @@ export async function generateMetadata({
   // 2026-10-26: 판정은 lib/indexing.ts 하나로 모았다 — 리뷰 수 50(프리렌더와 같은
   // 선), 화면에 리뷰 1건 이상, 마사지·스파 주제 업종. 사이트맵·내부 링크도 같은
   // 함수를 쓴다. 셋이 갈리면 "사이트맵엔 있는데 noindex" 모순이 생긴다.
+  const own = lang === "en" ? PLACE_META_EN[id] : undefined;
+  const { rating, reviewCount } = found.place;
+  const count = (reviewCount ?? 0).toLocaleString("en");
   const thin = !isIndexablePlace(found.place);
   const indexable = lang === "en" && !thin;
   return {
     // 2026-09-02: 평점·리뷰수를 title 에. 넷 중 이 사이트만 브랜드명만 달고
     // 있었는데 데이터에는 rating·reviewCount 가 이미 있었다. 검증 검색에서
     // 클릭을 만드는 건 사이트 이름이 아니라 "★4.8 (312)" 다.
-    title: found.place.rating != null
+    title: own && rating != null
+      ? { absolute: `${own.head} ★${rating.toFixed(1)} (${count})` }
+      : lang === "en"
+      ? { absolute: placeTitleEn(found.place, found.city) }
+      : found.place.rating != null
       ? `${found.place.name} — Reviews ★${found.place.rating.toFixed(1)} (${(found.place.reviewCount ?? 0).toLocaleString()})`
       : `${found.place.name} — ${SITE.name}`,
     // 2026-10-25: 155자 안으로 — 실측 225자라 검색 결과에서 잘려 끝이 "…" 였다.
     // 2026-11-22 감사: 인사이트 문장이 없는 곳은 summary 가 "Rated 4.8 from 57 reviews." 한 줄
     // 뿐이라 설명 195건이 70자 미만, 23종이 여러 페이지에서 똑같았다. 짧으면 업소명·주소를 붙인다.
     // 주소는 reviewExcerpt 의 문장 경계 절단에 맡기면 "No." 같은 약어에서 잘리므로 쉼표 경계로 직접 자른다.
-    description: summary && summary.length < 80
+    description: own && rating != null
+      ? `${own.where}. Google rating ${rating.toFixed(1)} from ${count} reviews, with what reviewers mention.`
+      : lang === "en" ? placeDescriptionEn(found.place, found.city, summary) : summary && summary.length < 80
       ? (() => {
           const full = `${found.place.name}: ${summary} ${found.place.address ?? ""}`.replace(/\s+/g, " ").trim();
           if (full.length <= 155) return full;

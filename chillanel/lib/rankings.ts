@@ -2,7 +2,7 @@
 // 구글 별점 정렬이 아니라 "리뷰가 실제로 무엇을 말하는가"로 줄 세운다 —
 // 다른 사이트가 베낄 수 없는, 이 사이트에만 있는 데이터다.
 import type { AspectKey, Place } from "./types";
-import { isRelevantCategory } from "./categories";
+import { isSpaMassagePlace } from "./content-policy.ts";
 import { loadCity } from "./data";
 
 export const RANKING_TOPICS = [
@@ -48,7 +48,8 @@ function wilson(pos: number, n: number): number {
 }
 
 export function rankPlaces(places: Place[], topic: RankingTopic): RankEntry[] {
-  const pool = places.filter((p) => p.insights && isRelevantCategory(p.primaryType));
+  // 2026-11-17: 순위는 마사지·스파 업소만 (피부과·물리치료·호텔 제외).
+  const pool = places.filter((p) => p.insights && isSpaMassagePlace(p));
   const aspect = ASPECT_OF[topic];
   if (aspect) {
     return pool

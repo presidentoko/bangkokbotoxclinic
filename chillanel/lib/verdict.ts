@@ -3,82 +3,32 @@
 // 재배열에 그치고 있었다. 여기 있는 건 전부 이미 수집된 데이터(리뷰 원문
 // 최대 20건 + 도시 전체 데이터셋)에서 빌드타임에 계산된다 — 새 스크래핑 없음.
 import type { Place, Review } from "./types";
-import { priceMedian } from "./summary";
+import { priceMedian } from "./summary.ts";
+import { countComplaints, isFlagged, FLAG_KEYS, type FlagKey } from "./complaints.ts";
+import { isLodgingPlace, isSpaMassagePlace } from "./content-policy.ts";
 
-// ---------- 경고 신호 마이닝 ----------
-// 리뷰는 사실상 전부 영어로 수집돼 있다(EN 로케일 스크랩, 태국어 리뷰 0.2%).
-// 패턴은 일부러 구체적인 구문으로 좁게 잡는다: "tip" 단독은 "great, left a big
-// tip"까지 잡으므로 금지. 좁게 잡아 놓치는 쪽이 오탐으로 신뢰를 잃는 쪽보다 낫다.
-export type FlagKey = "overcharge" | "tipPressure" | "upsell" | "hygiene" | "rude";
-
-const FLAG_PATTERNS: Record<FlagKey, RegExp[]> = {
-  overcharge: [
-    /overcharg\w*/i, /over-?priced/i, /rip-?\s?off/i, /ripped\s+(me|us)\s+off/i,
-    /\bscam\w*/i, /tourist\s+price/i, /double\s+the\s+price/i, /hidden\s+(charge|fee|cost)/i,
-    /charged\s+(me|us)\s+(more|extra|double)/i, /price\s+(was\s+)?different\s+from/i,
-    /โกง/, /แพงเกินไป/, /คิดเงินเกิน/,
-  ],
-  tipPressure: [
-    /forc\w+\s+(a\s+|me\s+to\s+|us\s+to\s+)?tip/i, /demand\w*\s+(a\s+)?tip/i,
-    /ask\w*\s+for\s+(a\s+|more\s+)?tip/i, /pressur\w+\s+\w*\s?tip/i,
-    /mandatory\s+tip/i, /tip\s+(was|is)\s+(required|expected|demanded)/i,
-    /insist\w*\s+on\s+(a\s+)?tip/i, /beg\w*\s+for\s+(a\s+)?tip/i, /บังคับทิป/,
-  ],
-  upsell: [
-    /upsell\w*/i, /hard\s+sell/i, /\bpushy\b/i, /pressur\w+\s+(me|us)\s+to\s+buy/i,
-    /kept\s+trying\s+to\s+sell/i, /forc\w+\s+(me|us)\s+to\s+buy/i, /aggressive\w*\s+sell/i,
-    /ยัดเยียดขาย/,
-  ],
-  hygiene: [
-    /\bdirty\b/i, /not\s+clean\b/i, /unhygienic/i, /unsanitary/i, /\bfilthy\b/i,
-    /cockroach/i, /bed\s?bug/i, /smell\w*\s+(bad|terrible|awful|musty)/i, /\bmoldy?\b/i,
-    /สกปรก/, /ไม่สะอาด/,
-  ],
-  rude: [
-    /\brude\w*/i, /unfriendly/i, /disrespect\w*/i, /yell\w*\s+at/i, /bad\s+attitude/i,
-    /treated\s+(me|us)\s+(badly|poorly)/i, /หยาบคาย/,
-  ],
-};
-
-// "no scam", "never asked for tip", "not dirty" 류의 부정 맥락은 신호가 아니다.
-const NEGATION = /(?:\bno\b|\bnot\b|\bnever\b|\bwithout\b|didn'?t|don'?t|wasn'?t|weren'?t|isn'?t|aren'?t|zero|far from)[\s\w]{0,20}$/i;
+// ---------- 불만 신호 ----------
+// 문장 매칭은 lib/complaints.ts(빌드 때 읽은 리뷰 전부에 돌린다). 여기선 그 숫자로만
+// 판정한다. 화면에 내보내는 건 유형 + 건수 + 분모뿐 — 리뷰 원문 인용은 없다
+// (2026-11-17: 태국 명예훼손은 형사라 업소 이름 옆에 "scam" 원문을 싣지 않는다).
+export type { FlagKey };
 
 export type Flag = {
   key: FlagKey;
-  count: number;            // 신호가 잡힌 리뷰 수 (매치 수 아님)
-  quote: string;            // 가장 낮은 평점 리뷰에서 뽑은 증거 스니펫
-  quoteRating: number | null;
+  count: number;     // 이 불만을 말한 리뷰 수 (매치 수 아님)
+  analysed: number;  // 읽은 리뷰 수 — "N of M reviews"
+  flagged: boolean;  // 비율·최소건수 기준(isFlagged)을 넘었나
 };
 
-export function scanRedFlags(reviews: Review[]): Flag[] {
+/** place.complaints(빌드 때 전체 리뷰)가 있으면 그걸, 없으면(옛 JSON) 보이는 리뷰로 센다. */
+export function complaintFlags(place: Place): Flag[] {
+  const c = place.complaints ?? countComplaints(place.reviews ?? [], { lodging: isLodgingPlace(place) });
   const out: Flag[] = [];
-  for (const key of Object.keys(FLAG_PATTERNS) as FlagKey[]) {
-    const hits: { r: Review; idx: number; len: number }[] = [];
-    for (const r of reviews) {
-      const text = r.text;
-      if (!text) continue;
-      // 5★ 리뷰의 "다른 데는 바가지인데 여긴..." 대조 표현이 오탐의 주범이다
-      // (실측: 약 50개 오탐 제거). 불만 신호는 ★4 이하 리뷰에서만 인정한다.
-      if (r.rating == null || r.rating > 4) continue;
-      for (const pat of FLAG_PATTERNS[key]) {
-        const m = pat.exec(text);
-        if (!m) continue;
-        if (NEGATION.test(text.slice(Math.max(0, m.index - 40), m.index))) continue;
-        hits.push({ r, idx: m.index, len: m[0].length });
-        break; // 리뷰당 1회만 집계
-      }
-    }
-    if (hits.length === 0) continue;
-    hits.sort((a, b) => (a.r.rating ?? 9) - (b.r.rating ?? 9));
-    const best = hits[0];
-    const start = Math.max(0, best.idx - 60);
-    const end = Math.min(best.r.text.length, best.idx + best.len + 60);
-    let quote = best.r.text.slice(start, end).trim();
-    if (start > 0) quote = "…" + quote;
-    if (end < best.r.text.length) quote = quote + "…";
-    out.push({ key, count: hits.length, quote, quoteRating: best.r.rating ?? null });
+  for (const key of FLAG_KEYS) {
+    const count = c.counts[key] ?? 0;
+    if (count === 0) continue;
+    out.push({ key, count, analysed: c.analysed, flagged: isFlagged(count, c.analysed) });
   }
-  // 심한 것(많이 언급된 것)부터
   return out.sort((a, b) => b.count - a.count);
 }
 
@@ -154,32 +104,33 @@ export function priceVsDistrict(place: Place, cityPlaces: Place[]): PriceContext
 }
 
 // ---------- 워치리스트 ----------
-// 같은 카테고리 불만이 ≥2건 리뷰에서 반복될 때만 "경보"로 실어 공개
-// 페이지에 올린다(1건은 place 페이지 Check에만). 클린 리스트는 신호 0 +
-// 분석 표본 ≥8건 + ★4.7 + 리뷰수 100+ — 경보와 같은 기준의 반대쪽 증명.
-export const FLAG_EMOJI: Record<FlagKey, string> = {
-  overcharge: "💸", tipPressure: "🤲", upsell: "🛍️",
-  hygiene: "🧼", rude: "🗣️",
-};
-
-export type WatchEntry = { place: Place; flags: Flag[]; flaggedReviews: number };
+// 2026-11-17 개편:
+//  - 마사지·스파 업소만(isSpaMassagePlace). 호텔·리조트는 경고 목록·클린 목록 둘 다에서 뺀다
+//    — 리뷰 대부분이 객실·프런트 얘기라 "스파 경고"로 셀 수 없다(OYO·Days Inn·Mandarin Oriental 건).
+//  - 건수가 아니라 비율: isFlagged(읽은 리뷰의 5% 이상 + 3건 이상).
+//  - 클린 목록: 어떤 불만도 0건 + 읽은 리뷰 20+ + ★4.7 + 리뷰 100+.
+export type WatchEntry = { place: Place; flags: Flag[]; analysed: number };
 
 export function buildWatchlist(places: Place[]): { flagged: WatchEntry[]; clean: Place[] } {
   const flagged: WatchEntry[] = [];
   const clean: Place[] = [];
   for (const p of places) {
-    const all = scanRedFlags(p.reviews);
-    const strong = all.filter((f) => f.count >= 2);
+    if (!isSpaMassagePlace(p)) continue;
+    const all = complaintFlags(p);
+    const strong = all.filter((f) => f.flagged);
+    const analysed = p.complaints?.analysed ?? (p.reviews ?? []).filter((r) => r.text).length;
     if (strong.length > 0) {
-      flagged.push({ place: p, flags: strong, flaggedReviews: strong.reduce((s, f) => s + f.count, 0) });
+      flagged.push({ place: p, flags: strong, analysed });
     } else if (
-      all.length === 0 && p.reviews.length >= 8 &&
+      all.length === 0 && analysed >= 20 &&
       (p.rating ?? 0) >= 4.7 && (p.reviewCount ?? 0) >= 100
     ) {
       clean.push(p);
     }
   }
-  flagged.sort((a, b) => b.flaggedReviews - a.flaggedReviews);
+  // 가장 높은 비율부터 — 리뷰가 많다고 위로 오지 않게.
+  const topRate = (e: WatchEntry) => Math.max(...e.flags.map((f) => f.count / Math.max(1, f.analysed)));
+  flagged.sort((a, b) => topRate(b) - topRate(a));
   clean.sort((a, b) => (b.reviewCount ?? 0) - (a.reviewCount ?? 0));
   return { flagged, clean };
 }

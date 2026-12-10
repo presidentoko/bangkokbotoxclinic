@@ -1,9 +1,12 @@
 import Link from "next/link";
 import type { Lang } from "@/lib/site";
 
+// 2026-11-17: 저자 자리에 테라피스트 이름("Mimi")을 넣어 Mimi 가 쓴 말처럼 보였다.
+// 인용은 익명 리뷰어의 문장이고, 이름은 "리뷰어가 Mimi 언급"으로만 붙인다.
 export type QuoteItem = {
   quote: string;
-  therapistName: string;
+  /** e.g. "A reviewer, mentioning Mimi" — never render a therapist name as the author. */
+  mentionLabel: string;
   placeName: string;
   placeId: string;
 };
@@ -25,7 +28,7 @@ export function ReviewQuotes({ title, items, lang }: { title: string; items: Quo
             </div>
             <p className="text-sm text-fg leading-relaxed mb-4 line-clamp-4">{item.quote}</p>
             <div className="text-xs">
-              <span className="font-semibold text-accent-warm">{item.therapistName}</span>
+              <span className="text-muted">{item.mentionLabel}</span>
               <span className="text-muted"> · </span>
               <span className="text-muted group-hover:text-accent transition-colors">{item.placeName}</span>
             </div>

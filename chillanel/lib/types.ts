@@ -1,3 +1,5 @@
+import type { ComplaintCounts } from "./complaints.ts";
+
 export type TherapistMention = {
   name: string;
   count: number;
@@ -38,6 +40,8 @@ export type Place = {
   district: string | null;
   /** Mined from every scraped review (scripts/extract-insights.mjs). Optional: absent in older data files. */
   insights?: PlaceInsights;
+  /** 불만 유형별 리뷰 수, 읽은 리뷰 전부 기준 (lib/complaints.ts, 2026-11-17). 옛 데이터엔 없다. */
+  complaints?: ComplaintCounts;
 };
 
 export type AspectKey = "cleanliness" | "value" | "staff" | "skill" | "pressure" | "english";
