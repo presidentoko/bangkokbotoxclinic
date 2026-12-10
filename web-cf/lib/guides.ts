@@ -279,8 +279,8 @@ export const GUIDES: Guide[] = [
       {
         heading: "Step 5 — Check equipment certification for HIFU/laser",
         body:
-          "HIFU machines vary wildly — Ulthera (FDA approved), Doublo, Ultraformer, plus dozens of Chinese/Korean clones at much lower price-per-shot. " +
-          "The clinic should be able to tell you the model and show you the FDA-cleared sticker on the device. If they evade the question, the machine is probably a knock-off — which doesn't always mean ineffective, but means the price should reflect that.",
+          "HIFU machines vary wildly — Ulthera (FDA-cleared, not 'FDA-approved'), Doublo, Ultraformer, plus dozens of Chinese/Korean clones at much lower price-per-shot. " +
+          "The clinic should be able to tell you the model and its Thai FDA (อย.) medical device registration; Thai FDA advises checking the device registration before treatment. If they evade the question, the machine is probably a knock-off — which doesn't always mean ineffective, but means the price should reflect that.",
       },
       {
         heading: "Step 6 — Get pricing in writing before deposit",
@@ -352,9 +352,9 @@ export const GUIDES: Guide[] = [
       {
         heading: "How to verify a dental clinic in Bangkok",
         body:
-          "Check the Thai Dental Council (ทันตแพทยสภา) registration — ask the clinic for their license number. " +
+          "Check the dentist's name on the Thai Dental Council (ทันตแพทยสภา) search at checkdent.dentalcouncil.or.th; the clinic itself needs a medical facility licence. " +
           "International accreditations to look for: JCI (Joint Commission International), ISO 9001, BDMS group membership. " +
-          "Implant brand verification: ask to see the sealed implant packaging before surgery. Genuine Straumann packaging has a QR code and batch number. " +
+          "Implant brand verification: ask to see the sealed implant packaging before surgery. Note the lot number on the box; Straumann offers an online tool to check it. " +
           "Trust Score 75+ on this site indicates strong reviewer credibility across Google Maps and medical tourism platforms. " +
           "English-speaking staff: most clinics in Sukhumvit, Silom, and Asok are accustomed to international patients. Video consultation available at top clinics before you fly.",
       },
@@ -370,7 +370,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "Which implant brand should I insist on?",
-        a: "Straumann (Switzerland) and Nobel Biocare (Sweden) are the gold standard — most peer-reviewed data, best osseointegration rates, recognized globally if you need future work done. Osstem (Korea) and Astra Tech are strong mid-tier alternatives. Always ask to see the sealed implant box before surgery.",
+        a: "Straumann (Switzerland) and Nobel Biocare (Sweden) are widely recognised and have long-term published data, which helps if you need future work done elsewhere. Osstem (Korea) and Astra Tech are also widely used. We found no study showing one brand clearly outperforms the others. Always ask to see the sealed implant box before surgery.",
       },
       {
         q: "Is it safe to get dental implants in Thailand?",
@@ -424,7 +424,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "How long do Bangkok veneers last?",
-        a: "Porcelain and E.max: 10–20 years with good care. Composite resin: 5–7 years. Longevity depends on biting habits, teeth grinding (bruxism — mention this at consultation), and maintenance. Most Bangkok clinics offer a 1–5 year structural warranty.",
+        a: "Porcelain veneers last about 10–15 years on average with good care (Cleveland Clinic). Composite resin veneers usually last fewer years. Longevity depends on biting habits, teeth grinding (bruxism — mention this at consultation), and maintenance. Most Bangkok clinics offer a 1–5 year structural warranty.",
       },
       {
         q: "Is a consultation free?",
@@ -439,51 +439,52 @@ export const GUIDES: Guide[] = [
     title: "Teeth Whitening in Bangkok — In-Clinic vs Take-Home, Price & Safety (2026)",
     metaTitle: "Teeth Whitening Bangkok 2026 — Cost, Types & Best Clinics",
     metaDescription:
-      "Teeth whitening in Bangkok costs ฿4,000–12,000 for in-clinic. Zoom, laser, LED options compared. Take-home trays from ฿2,000. Which is safest and most effective for tourists?",
-    updated: "2026-06-03",
+      `Teeth whitening in Bangkok: listed in-clinic sessions run ${S(PF.whiteningInClinic)}, take-home kits ${S(PF.whiteningHomeKit)}. Zoom, Cool Light and take-home options compared, and what to check for safety.`,
+    // 2026-12-11 사실검수(퍼그): 가격은 출처 없던 숫자 → 가격 가이드 데이터. Zoom 25% HP·지속 기간·시판 스트립은 출처대로 고침.
+    updated: "2026-12-11",
     intro:
-      "Professional teeth whitening in Bangkok costs a fraction of what clinics charge in the US, Australia, or UK — typically ฿4,000–12,000 for a full in-clinic session. With over 1,600 dental clinics in the city, the challenge is knowing which whitening method is right for your teeth and how to avoid over-bleaching. This guide explains your options.",
+      `Greater Bangkok dental clinics list a single in-clinic whitening session at ${S(PF.whiteningInClinic)} and take-home kits at ${S(PF.whiteningHomeKit)} (our teeth whitening price guide links every listing to its source). With so many dental clinics in the city, the challenge is knowing which whitening method is right for your teeth and how to avoid over-bleaching. This guide explains your options.`,
     sections: [
       {
         heading: "In-clinic whitening options and prices",
         body:
-          "Zoom Whitening (Philips): the most widely available system in Bangkok. 45-minute chair session with 25–35% hydrogen peroxide gel and blue LED activation. ฿6,000–12,000. Results: 3–8 shades lighter. " +
-          "Laser whitening (Diode/CO2 activated): ฿5,000–10,000. Similar results to Zoom; the 'laser' activates the bleaching agent. Marketing term only — results are equivalent to LED-activated systems. " +
-          "Opalesence Boost: chairside 40% hydrogen peroxide, no light activation needed. ฿5,000–9,000. Good for patients with light sensitivity to LED lamps. " +
+          "Zoom Whitening (Philips): a well-known system, though in our Bangkok listings Cool Light sessions are far more common. 45-minute chair session with a 25% hydrogen peroxide gel and blue LED activation; Philips says up to 8 shades lighter in one visit. Zoom sessions are among the highest listed prices (see /prices/teeth-whitening-cost-bangkok). " +
+          "Laser whitening (Diode/CO2 activated): similar results to Zoom; the 'laser' activates the bleaching agent. Marketing term only — results are equivalent to LED-activated systems. " +
+          "Opalescence Boost: chairside 40% hydrogen peroxide, no light activation needed. Good for patients with light sensitivity to LED lamps. " +
           "One-visit composite bonding + whitening combos: popular for patients who want both shape correction and whitening in a single session.",
       },
       {
         heading: "Take-home whitening trays",
         body:
-          "Custom tray + 2-week supply of 10–16% carbamide peroxide gel: ฿2,000–4,500. Custom trays ensure even bleaching without gum irritation from ill-fitting generic trays. " +
+          `Custom tray + carbamide peroxide gel (dentist-supervised home gels range from about 10% to 38%, per the ADA): listed at ${S(PF.whiteningHomeKit)}. Custom trays ensure even bleaching without gum irritation from ill-fitting generic trays. ` +
           "Most Bangkok dentists recommend take-home trays as the gold standard for long-term maintenance — in-clinic session for initial shade lift, take-home for top-ups. " +
-          "Over-the-counter strips (Crest, Colgate) are available in Thai pharmacies for ฿200–800 but have lower peroxide concentrations and less even coverage.",
+          "Products sold to the public in Thailand are limited to 0.1% hydrogen peroxide; stronger whitening products are for dentists (Thai FDA cosmetic rules), so over-the-counter options are much weaker.",
       },
       {
         heading: "What affects the result (and what to avoid)",
         body:
           "Whitening only works on natural enamel — crowns, veneers, and composite fillings will not change colour. If you have restorations, discuss shade matching with your dentist before whitening. " +
-          "Sensitivity is common for 24–72 hours post-session. Clinics use desensitising gel (fluoride or potassium nitrate) immediately after to reduce this. Avoid very hot/cold food for 48 hours. " +
+          "Sensitivity is common after a session and usually settles within a few days (ADA). Clinics use desensitising gel (fluoride or potassium nitrate) immediately after to reduce this. Avoid very hot/cold food for 48 hours. " +
           "Contraindications: active cavities or gum disease, pregnancy, severe enamel erosion. Your dentist should screen for these before proceeding. " +
-          "Result duration: 1–3 years with maintenance. Coffee, tea, red wine, and cigarettes accelerate staining. Monthly take-home touch-ups extend the result significantly.",
+          "Result duration: from about 6 months to 3 years (Cleveland Clinic), depending on habits and maintenance. Coffee, tea, red wine, and cigarettes accelerate staining. Monthly take-home touch-ups extend the result significantly.",
       },
     ],
     faqs: [
       {
         q: "How much does teeth whitening cost in Bangkok?",
-        a: "In-clinic (Zoom, laser, LED): ฿4,000–12,000 for a full session. Take-home custom trays + gel: ฿2,000–4,500. Package deals combining both: ฿6,000–14,000 at most clinics.",
+        a: `Listed prices at Greater Bangkok clinics: a single in-clinic session ${S(PF.whiteningInClinic)}, a take-home kit ${S(PF.whiteningHomeKit)}. Zoom sessions sit at the top of that range. Every listing, with its source, is at /prices/teeth-whitening-cost-bangkok.`,
       },
       {
         q: "Is Zoom whitening available in Bangkok?",
-        a: "Yes — Zoom (Philips) is the most widely available professional whitening system in Bangkok. Available at most mid-to-upper-tier dental clinics. A 45-minute in-clinic session typically lightens by 3–8 shades.",
+        a: "Yes — several Bangkok clinics list Zoom (Philips) sessions, though Cool Light sessions are more common in the listings we track. Philips says a session can whiten up to 8 shades; results vary by person.",
       },
       {
         q: "Is teeth whitening safe in Bangkok?",
-        a: "Yes, at licensed dental clinics. A qualified dentist screens for cavities and gum issues before whitening — this is standard protocol at reputable clinics. Risks are minor (temporary sensitivity) and well-managed with desensitising gel. Avoid unlicensed whitening bars or beauty salons offering 'whitening' — they cannot legally apply clinical-strength hydrogen peroxide.",
+        a: "Yes, at licensed dental clinics. A qualified dentist screens for cavities and gum issues before whitening — this is standard protocol at reputable clinics. Risks are minor (temporary sensitivity) and well-managed with desensitising gel. Avoid unlicensed whitening bars or beauty salons offering 'whitening' — products sold outside dental practice in Thailand are limited to 0.1% hydrogen peroxide (Thai FDA).",
       },
       {
         q: "How long does whitening last?",
-        a: "In-clinic result lasts 1–3 years with maintenance. Take-home touch-up trays every 6–12 months extend the result. Coffee, tea, red wine, and cigarettes are the main causes of restaining. Most Bangkok dentists include a take-home kit with in-clinic sessions for this reason.",
+        a: "Results last from about 6 months to 3 years (Cleveland Clinic). Take-home touch-up trays every 6–12 months extend the result. Coffee, tea, red wine, and cigarettes are the main causes of restaining. Most Bangkok dentists include a take-home kit with in-clinic sessions for this reason.",
       },
     ],
     related: ["veneers-bangkok-price", "dental-implants-bangkok-cost"],
@@ -820,39 +821,37 @@ export const GUIDES: Guide[] = [
     title: "Dental Implant Cost in Thailand (2026)",
     metaTitle: "Dental Implant Cost in Thailand 2026 — Prices, Clinics & Guide",
     metaDescription:
-      "Dental implant costs in Thailand: single implant ฿30,000–฿80,000, all-on-4 from ฿200,000. Compare Bangkok vs Pattaya vs Phuket. Verified clinic data updated 2026.",
-    updated: "2026-06-01",
+      `Dental implant costs in Thailand: listed Bangkok prices for one implant with a crown run ${S(PF.implantWithCrown)} by brand. What a quote should include and what to check before booking.`,
+    // 2026-12-11 사실검수(퍼그): 도시별·국가별 가격, "50–70% 저렴", All-on-4, 보증 기간은 출처가 없었고
+    // 같은 사이트의 가격 가이드(Straumann ฿71,442–฿83,300)와도 어긋나서 가격 가이드 데이터로 바꿨다.
+    updated: "2026-12-11",
     intro:
-      "Thailand is one of Asia's leading dental tourism destinations, offering implant treatments at 50–70% below UK and US prices with internationally-accredited clinics.",
+      "Thailand, and Bangkok in particular, draws many patients for dental implants. The prices below are the ones Greater Bangkok clinics list publicly; our implant price guide links every listing to its source.",
     sections: [
       {
-        heading: "Dental Implant Prices in Thailand by City",
-        body: "Bangkok clinics: single implant ฿35,000–฿80,000 (Nobel Biocare, Straumann) or ฿30,000–฿50,000 (Korean/Chinese brands). Pattaya: ฿30,000–฿60,000. Phuket: ฿35,000–฿75,000. All-on-4 in Bangkok averages ฿200,000–฿450,000 per arch. Prices include implant, abutment, and crown unless stated.",
-      },
-      {
-        heading: "Thailand vs US, UK, and Korea",
-        body: "Single implant in the US: $3,000–$6,000 (฿110,000–฿220,000). UK: £2,500–£4,500. South Korea: ₩1,500,000–฿3,000,000 (฿40,000–฿85,000). Thailand is comparable to Korea in price while offering English-speaking staff and direct flights from major hubs.",
+        heading: "Dental implant prices in Thailand",
+        body: `Listed prices for one implant with a crown (post, abutment and crown) at Greater Bangkok clinics run ${S(PF.implantWithCrown)}, depending mostly on the brand. Korean brands (Osstem, Dentium, Neo Biotech): ${S(PF.implantKoreanBrands)}. Straumann (Switzerland): ${S(PF.implantStraumann)}. Some packages cover the implant only, with the crown billed separately, and bone grafts or extractions are extra. We have no published price data for Pattaya, Phuket or All-on-4 full-arch work, so we do not quote those. Every listing, with its source, is at /prices/dental-implant-cost-bangkok.`,
       },
       {
         heading: "What to Check Before Booking",
-        body: "Verify the clinic's accreditation (JCI or ISO 9001). Ask which implant brand they use (Nobel Biocare and Straumann are internationally recognized). Confirm the quote includes all components: implant body, abutment, crown, and follow-up. Most reputable Bangkok clinics offer a 5–10 year warranty on the implant and 1 year on the crown.",
+        body: "Ask which implant brand they use and to see the sealed implant packaging before surgery. Confirm the quote includes all components: implant body, abutment, crown, and follow-up visits. Ask for any warranty on the implant and the crown in writing, since terms differ from clinic to clinic.",
       },
     ],
     faqs: [
       {
         q: "How much does a dental implant cost in Thailand?",
-        a: "A single dental implant in Thailand costs ฿30,000–฿80,000 including the implant, abutment, and crown. Premium brands (Nobel Biocare, Straumann) cost more. All-on-4 starts from ฿200,000 per arch. This is 50–70% cheaper than equivalent treatment in the US or UK.",
+        a: `Listed prices for one implant with a crown at Greater Bangkok clinics run ${S(PF.implantWithCrown)}. Korean brands ${S(PF.implantKoreanBrands)}; Straumann ${S(PF.implantStraumann)}. Sources: /prices/dental-implant-cost-bangkok.`,
       },
       {
         q: "Is it safe to get dental implants in Thailand?",
-        a: "Thailand has internationally accredited dental hospitals and specialist implantology clinics, particularly in Bangkok. Key safety indicators: JCI or ISO accreditation, doctor trained abroad (US, Germany, Australia), and a verifiable patient review history. Our Trust Score factors in review credibility and volume.",
+        a: "Check that the dentist is registered with the Thai Dental Council and that the clinic holds a medical facility licence, ask which implant brand is used, and read recent patient reviews. Our Trust Score factors in review credibility and volume.",
       },
       {
         q: "How long does the dental implant process take in Thailand?",
         a: "A standard single implant takes 3–6 months total: implant placement (day 1), osseointegration healing (3–5 months), then crown fitting. For medical tourists, some clinics offer 'immediate loading' or 'teeth in a day' protocols that compress the timeline, though these suit only specific cases.",
       },
     ],
-    related: ["botox-price-bangkok-2026"],
+    related: ["dental-implants-bangkok-cost", "verifying-clinic-before-booking"],
   },
   {
     slug: "botox-price-bangkok-2026",

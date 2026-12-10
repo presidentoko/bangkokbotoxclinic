@@ -123,7 +123,7 @@ export const GUIDES: Guide[] = [
         heading: "Red flags",
         body:
           "A price that names no brand: ask for the brand and product line, and to see the sealed syringe. " +
-          "Doctor not present during procedure = cannot do it in Thailand legally. " +
+          "In Thailand, filler and botox injections count as medical practice: a licensed doctor must do the injection, inside a licensed clinic (Department of Health Service Support). " +
           "Overpromising natural look on extreme volume requests. " +
           "Trust Score on this site flags clinics with frequent reviewer mentions of overfilled or asymmetric results.",
       },
@@ -131,11 +131,11 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: "Do filler results last in Bangkok heat?",
-        a: "HA filler degradation is metabolic, not heat-related. Lasts 6-18 months depending on area and product. Bangkok heat doesn't shorten longevity.",
+        a: "HA filler degradation is metabolic, not heat-related. The US FDA says most cross-linked HA fillers last about 6–12 months; it varies by product and area. Bangkok heat doesn't shorten longevity.",
       },
       {
         q: "Can I dissolve filler if I don't like it?",
-        a: "Yes — hyaluronidase enzyme dissolves HA filler within about 24-48 hours. Ask the price in advance and confirm the clinic stocks hyaluronidase before booking.",
+        a: "Yes — hyaluronidase enzyme breaks down HA filler. It starts working quickly, but Cleveland Clinic notes full breakdown can take up to about two weeks, and some cases need more than one session. Ask the price in advance and confirm the clinic stocks hyaluronidase before booking.",
       },
     ],
     related: ["bangkok-botox-guide", "korean-medical-tourism"],
@@ -285,8 +285,8 @@ export const GUIDES: Guide[] = [
       {
         heading: "Step 5 — Check equipment certification for HIFU/laser",
         body:
-          "HIFU machines vary wildly — Ulthera (FDA approved), Doublo, Ultraformer, plus dozens of Chinese/Korean clones at much lower price-per-shot. " +
-          "The clinic should be able to tell you the model and show you the FDA-cleared sticker on the device. If they evade the question, the machine is probably a knock-off — which doesn't always mean ineffective, but means the price should reflect that.",
+          "HIFU machines vary wildly — Ulthera (FDA-cleared, not 'FDA-approved'), Doublo, Ultraformer, plus dozens of Chinese/Korean clones at much lower price-per-shot. " +
+          "The clinic should be able to tell you the model and its Thai FDA (อย.) medical device registration; Thai FDA advises checking the device registration before treatment. If they evade the question, the machine is probably a knock-off — which doesn't always mean ineffective, but means the price should reflect that.",
       },
       {
         heading: "Step 6 — Get pricing in writing before deposit",
@@ -548,7 +548,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "Is masseter botox safe?",
-        a: "Yes, at qualified clinics. The masseter is a non-critical muscle — reducing it doesn't affect chewing for most patients (some notice minor change with very chewy foods in the first month). Serious complications are rare and reversible since botox wears off.",
+        a: "Yes, at qualified clinics. The masseter is a non-critical muscle — reducing it doesn't affect chewing for most patients (some notice minor change with very chewy foods in the first month). Jaw slimming is an off-label use of botox. Most side effects wear off with the toxin, but repeated injections can thin the muscle for longer, so ask the doctor about dose and spacing.",
       },
       {
         q: "Can I combine masseter botox with filler on the same day?",
@@ -581,7 +581,7 @@ export const GUIDES: Guide[] = [
         body:
           "HIFU delivers focused ultrasound energy to the SMAS layer (the deep connective tissue layer that surgeons tighten in facelifts). It stimulates collagen remodeling over 3–6 months. " +
           "Realistic expectations: mild-to-moderate skin tightening and lifting of jowls, brow, and neck. NOT a facelift substitute. Best results on patients 35–55 with mild-to-moderate laxity. Older or very lax skin shows less improvement. " +
-          "Pain level: Ultherapy is uncomfortable (2–7/10 pain scale). Korean machines are generally less intense, less painful, and less effective. Bangkok clinics use topical numbing cream; some offer oral sedation for high-shot-count Ultherapy.",
+          "Pain level: Ultherapy is uncomfortable (2–7/10 pain scale). Korean machines are generally described as less intense; we found no head-to-head study comparing their results with Ultherapy. Bangkok clinics use topical numbing cream; some offer oral sedation for high-shot-count Ultherapy.",
       },
       {
         heading: "Red flags when booking HIFU in Bangkok",
@@ -599,11 +599,11 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "Is Ultherapy better than Korean HIFU machines?",
-        a: "Ultherapy has the most published clinical evidence and is the only machine with real-time imaging to target the SMAS layer precisely. Korean machines (Ultraformer, Doublo) are more affordable and effective but have less long-term data. For first-time HIFU, Ultraformer III is a solid value choice.",
+        a: "Ultherapy has the most published clinical evidence, and its maker Merz describes it as the only FDA-cleared skin-lifting device with real-time imaging. Korean machines (Ultraformer, Doublo) are listed for less; we found no head-to-head study comparing results, so ask each clinic what the price buys.",
       },
       {
         q: "How long does HIFU last in Bangkok's heat/humidity?",
-        a: "Heat and humidity don't affect HIFU longevity. Results last 12–18 months (Ultherapy) or 9–12 months (Korean machines). Collagen remodeling takes 3–6 months to peak — don't judge the result too early.",
+        a: "Heat and humidity don't affect HIFU longevity. The maker of Ultherapy says results can last up to a year or more; we found no comparable published figure for other machines. Collagen remodeling takes 3–6 months to peak — don't judge the result too early.",
       },
     ],
     related: ["bangkok-botox-guide", "masseter-botox-bangkok-jaw-slimming"],
@@ -632,7 +632,7 @@ export const GUIDES: Guide[] = [
         heading: "First-timer guide: what to expect",
         body:
           "Consultation (free at most clinics): injector assesses muscle strength, discusses desired outcome (frozen vs natural movement). First-timers often start conservatively — you can always add more, you can't take it away. " +
-          "The procedure: 5–20 minutes depending on areas. Tiny needles, mild discomfort. No downtime. Avoid lying flat or intense exercise for 4 hours post-treatment. " +
+          "The procedure: 5–20 minutes depending on areas. Tiny needles, mild discomfort. No downtime. Stay upright for about 4 hours and avoid strenuous exercise for 24 hours (Cleveland Clinic). " +
           "Onset: 3–7 days for first effect; peak at 10–14 days. Don't judge at day 3. " +
           "Top-up window: if effect is uneven or too weak at day 14, most Bangkok clinics offer a free top-up within 2–4 weeks.",
       },
@@ -886,11 +886,11 @@ export const GUIDES: Guide[] = [
       },
       {
         heading: "Which Brand: Allergan vs Korean Botox",
-        body: "Allergan (Botox) and Dysport are FDA/EMA-approved and have the longest safety records. Korean brands (Botulax, Hutox, Nabota, Innotox) are approved in Korea and popular in Asia — they are generally safe but have shorter track records. The choice affects price and expected duration (3–4 months for premium brands, 2–3 months for some Korean brands).",
+        body: "Allergan (Botox, US FDA 2002) and Dysport (US FDA 2009) have the longest records; in the EU they are authorised country by country. Two Korean toxins are also FDA-approved under other names: Nabota as Jeuveau (2019) and Botulax as Letybo (2024). Hutox and Innotox are approved in Korea. Brand mainly changes the price; ask which one is in the vial.",
       },
       {
         heading: "What to Look for in a Bangkok Botox Clinic",
-        body: "Always confirm the injector is a licensed doctor or nurse practitioner — not a technician. Ask to see the product box and lot number before injection (confirms the brand). Reputable clinics display their doctor licenses and product certifications. Trust Score on this site tracks review credibility, staff quality mentions, and negative signals.",
+        body: "Always confirm the injector is a licensed doctor: in Thailand, botox and filler injections may only be given by a licensed physician in a licensed clinic (Department of Health Service Support). Ask to see the product box and lot number before injection (confirms the brand). Reputable clinics display their doctor licenses and product certifications. Trust Score on this site tracks review credibility, staff quality mentions, and negative signals.",
       },
     ],
     faqs: [
