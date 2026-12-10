@@ -525,6 +525,70 @@ export const GUIDES: Guide[] = [
     ],
     related: ["booking-thai-golf", "green-fees-thailand"],
   },
+  {
+    slug: "golf-near-bangkok-airport",
+    title: "Golf Near Bangkok Airport (Suvarnabhumi) — Courses by Distance",
+    metaTitle: "Golf Near Bangkok Airport: Suvarnabhumi (BKK) Courses by Distance",
+    metaDescription:
+      "Golf courses near Suvarnabhumi Airport (BKK), listed by straight-line distance from about 6 km to 15 km, with what to check before booking around a flight.",
+    updated: "2026-12-10",
+    intro:
+      "Several golf courses sit within about 15 km of Suvarnabhumi Airport (BKK) in a straight line. The distances below are calculated from map coordinates in our course database (collected August 2026). Driving distance is longer than straight-line distance, so check the route in a map app before you commit to a tee time.",
+    sections: [
+      {
+        heading: "About 6–7 km",
+        body:
+          "Thana City Country Club — about 6 km. " +
+          "Summit Windmill Golf Club — about 6 km. " +
+          "The Royal Golf & Country Club — about 7 km.",
+      },
+      {
+        heading: "About 8–11 km",
+        body:
+          "Lakewood Country Club — about 8 km. " +
+          "Green Valley Country Club — about 10 km. " +
+          "Unico Grande Golf Course — about 11 km. " +
+          "Krungthep Kreetha Golf Course — about 11 km. " +
+          "Muang Kaew Golf Course — about 11 km.",
+      },
+      {
+        heading: "About 12–15 km",
+        body:
+          "Subhapruek Golf Club — about 12 km. " +
+          "Navatanee Golf Course — about 15 km.",
+      },
+      {
+        heading: "Don Mueang (DMK) is a different airport",
+        body:
+          "Bangkok has two international airports. This list is measured from Suvarnabhumi (BKK) only. If your flight uses Don Mueang (DMK), check your ticket and do not rely on these distances.",
+      },
+      {
+        heading: "Playing on a layover or arrival day",
+        body:
+          "Before booking, ask the course: which tee times are open, how many holes you can play, what the total price is including caddy and cart, and whether club and shoe rental is available. " +
+          "Then count backwards from your flight: immigration, luggage storage, the road both ways, the round itself and airport check-in. Rain and Bangkok traffic can both add time, so keep a wide margin.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which golf course is closest to Suvarnabhumi Airport?",
+        a: "Of the full courses listed here, Thana City Country Club and Summit Windmill Golf Club are the nearest, each about 6 km from the airport in a straight line. Driving distance is longer.",
+      },
+      {
+        q: "Are these distances driving distances?",
+        a: "No. They are straight-line distances between map coordinates. Use a map app for the actual route and travel time.",
+      },
+      {
+        q: "Does this list include every golf venue near the airport?",
+        a: "No. It is a selection of golf courses and clubs. Driving ranges, indoor simulators and golf shops are left out.",
+      },
+    ],
+    related: ["booking-thai-golf", "green-fees-thailand", "thailand-golf-dress-code"],
+    city_slugs: ["bangkok"],
+    sources: [
+      { label: "Suvarnabhumi Airport coordinates (Wikipedia)", url: "https://en.wikipedia.org/wiki/Suvarnabhumi_Airport" },
+    ],
+  },
 ];
 
 export function findGuide(slug: string): Guide | null {
