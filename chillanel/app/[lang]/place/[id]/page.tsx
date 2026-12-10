@@ -151,6 +151,8 @@ const PLACE_META_EN: Record<string, { head: string; where: string }> = {
   "0x3051c13db8afb745_0x3d7defcd87717b53": { head: "Baanthai Luxury Massage Reviews, Ao Nang Krabi", where: "Ao Nang, Mueang Krabi District, Krabi" },
   "0x3051c00a32e8da43_0x92e2b38871f8aa9e": { head: "Ally Massage 3 Reviews, Ao Nang Krabi", where: "Ao Nang, Mueang Krabi District, Krabi" },
   "0x30fdabd01a735543_0xef66803a4d389f65": { head: "Kinn Retreat & Massage Reviews, Hua Hin", where: "64 Phet Kasem Rd, Hua Hin, Prachuap Khiri Khan" },
+  // 2026-12-10 GSC 7일: "suthathip massage reviews" 노출23·클릭0·6.0위.
+  "0x30e29f4a5c8f53bf_0xf9b6ba1e408a4c88": { head: "Suthathip Massage Reviews, Ratchadamri Bangkok", where: "13 Ratchadamri Rd, Lumphini, Pathum Wan, Bangkok" },
 };
 
 export async function generateMetadata({
