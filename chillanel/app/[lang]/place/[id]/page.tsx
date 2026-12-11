@@ -153,6 +153,9 @@ const PLACE_META_EN: Record<string, { head: string; where: string }> = {
   "0x30fdabd01a735543_0xef66803a4d389f65": { head: "Kinn Retreat & Massage Reviews, Hua Hin", where: "64 Phet Kasem Rd, Hua Hin, Prachuap Khiri Khan" },
   // 2026-12-10 GSC 7일: "suthathip massage reviews" 노출23·클릭0·6.0위.
   "0x30e29f4a5c8f53bf_0xf9b6ba1e408a4c88": { head: "Suthathip Massage Reviews, Ratchadamri Bangkok", where: "13 Ratchadamri Rd, Lumphini, Pathum Wan, Bangkok" },
+  // 2026-12-11 GSC 28일: "miyabi massage reviews" 노출52·클릭0, "amala massage krabi" 노출52·클릭0.
+  "0x30da31eee938a021_0xed8b1b080f23537c": { head: "MIYABI Massage Reviews, Chang Khlan Chiang Mai", where: "Changklan Rd, Chang Khlan, Mueang Chiang Mai District, Chiang Mai" },
+  "0x3051bf00603d0a09_0x6ce86051aede06c8": { head: "AMALA Massage Reviews, Ao Nang Krabi", where: "Ao Nang, Mueang Krabi District, Krabi" },
 };
 
 export async function generateMetadata({
