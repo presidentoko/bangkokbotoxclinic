@@ -305,6 +305,19 @@ export default async function PlacePage({
             .replace("{price}", priceMedianValue.toLocaleString(localeFor(lang))),
         }
       : null,
+    // 2026-12-12 GSC "…massage reviews" 계열 검색어(노출 있고 클릭 0)로 제목을 맞춘 장소만:
+    // 본문에도 검색어 그대로의 질문과 수집한 리뷰 숫자만으로 만든 답을 둔다(추정·가격·효과 없음).
+    lang === "en" && PLACE_META_EN[id] && place.rating != null && place.reviews.length >= 5
+      ? (() => {
+          const rated = place.reviews.filter((r) => r.rating != null);
+          const high = rated.filter((r) => (r.rating ?? 0) >= 4).length;
+          const low = rated.filter((r) => (r.rating ?? 9) <= 3).length;
+          return {
+            q: `What do reviews say about ${place.name}?`,
+            a: `${place.name} is at ${PLACE_META_EN[id].where} and has a Google rating of ${place.rating.toFixed(1)} from ${place.reviewCount} reviews. Of the ${rated.length} reviews we collected with a star rating, ${high} give 4 or 5 stars and ${low} give 3 stars or fewer.${criticalReview ? " The lower-rated reviews are quoted on this page too, so you can read both sides before you book." : ""}`,
+          };
+        })()
+      : null,
   ].filter((item) => item != null);
 
   return (
