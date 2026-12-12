@@ -41,10 +41,10 @@ function KidneySchemaLd() {
 }
 
 const STAGES = [
-  { stage: 'ระยะ 1', creatinine: '< 1.6 mg/dL', sdma: '< 18 µg/dL', note: 'ไตทำงานได้ > 33% ยังไม่มีอาการชัดเจน', color: 'bg-green-100 text-green-700' },
-  { stage: 'ระยะ 2', creatinine: '1.6–2.8 mg/dL', sdma: '18–35 µg/dL', note: 'ไตทำงาน 25-33% อาจเริ่มกินน้ำมากขึ้น', color: 'bg-yellow-100 text-yellow-700' },
-  { stage: 'ระยะ 3', creatinine: '2.9–5.0 mg/dL', sdma: '36–54 µg/dL', note: 'ไตทำงาน 10-25% น้ำหนักลด อาเจียน', color: 'bg-orange-100 text-orange-700' },
-  { stage: 'ระยะ 4', creatinine: '> 5.0 mg/dL', sdma: '> 54 µg/dL', note: 'ไตทำงาน < 10% อาการรุนแรง', color: 'bg-red-100 text-red-700' },
+  { stage: 'ระยะ 1', creatinine: '< 1.6 mg/dL', sdma: '< 18 µg/dL', note: 'ครีเอตินินปกติ อาจมีความผิดปกติของไตด้านอื่น (เช่น ความสามารถในการทำปัสสาวะเข้มข้นลดลง) ซึ่งสัตวแพทย์เป็นผู้ประเมิน', color: 'bg-green-100 text-green-700' },
+  { stage: 'ระยะ 2', creatinine: '1.6–2.8 mg/dL', sdma: '18–25 µg/dL', note: 'ภาวะของเสียคั่งในเลือดเล็กน้อย อาการมักน้อยหรือยังไม่มี', color: 'bg-yellow-100 text-yellow-700' },
+  { stage: 'ระยะ 3', creatinine: '2.9–5.0 mg/dL', sdma: '26–38 µg/dL', note: 'ภาวะของเสียคั่งปานกลาง อาจพบอาการนอกไตหลายอย่าง ความรุนแรงต่างกันในแต่ละตัว', color: 'bg-orange-100 text-orange-700' },
+  { stage: 'ระยะ 4', creatinine: '> 5.0 mg/dL', sdma: '> 38 µg/dL', note: 'เสี่ยงอาการทั่วร่างกายและวิกฤตยูรีเมียเพิ่มขึ้น ต้องพบสัตวแพทย์ทันที', color: 'bg-red-100 text-red-700' },
 ]
 
 const SYMPTOMS = [
@@ -87,7 +87,7 @@ export default function KidneyDiseasePage() {
 
       <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-6">
         <p className="font-bold text-blue-700 text-sm mb-1">📊 ระดับ CKD (IRIS Staging)</p>
-        <p className="text-xs text-blue-500">แพทย์จะใช้ค่า Creatinine และ SDMA ในเลือดเพื่อจัดระยะ</p>
+        <p className="text-xs text-blue-500">แพทย์จะใช้ค่า Creatinine และ SDMA ในเลือด (ตรวจซ้ำอย่างน้อย 2 ครั้งในสัตว์ที่ได้รับน้ำเพียงพอและอาการคงที่) เพื่อจัดระยะ — ค่าด้านบนอ้างอิง IRIS Staging of CKD (Modified 2026) ของแมว ค่า SDMA อ้างอิงวิธีตรวจของ IDEXX ห้องแล็บอื่นอาจต่างกัน</p>
       </div>
 
       <section className="bg-white rounded-2xl border shadow-sm p-5 mb-6 overflow-x-auto">
@@ -96,6 +96,7 @@ export default function KidneyDiseasePage() {
             <tr className="border-b text-xs text-gray-500">
               <th className="text-left py-2 pr-3 font-medium">ระยะ</th>
               <th className="text-left py-2 pr-3 font-medium">Creatinine (แมว)</th>
+              <th className="text-left py-2 pr-3 font-medium">SDMA (แมว)</th>
               <th className="text-left py-2 px-2 font-medium">อาการ</th>
             </tr>
           </thead>
@@ -106,6 +107,7 @@ export default function KidneyDiseasePage() {
                   <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${s.color}`}>{s.stage}</span>
                 </td>
                 <td className="py-2.5 pr-3 text-xs font-mono text-gray-600">{s.creatinine}</td>
+                <td className="py-2.5 pr-3 text-xs font-mono text-gray-600">{s.sdma}</td>
                 <td className="py-2.5 text-xs text-gray-500">{s.note}</td>
               </tr>
             ))}
