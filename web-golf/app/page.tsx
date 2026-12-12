@@ -73,6 +73,10 @@ export default async function HomePage() {
   // lib/searchIndex.ts for why.
   const searchSeed = (await buildSearchIndex()).slice(0, 40);
 
+  // Home shows 20 cards, not 50: every card is HTML + RSC payload on the
+  // heaviest page of the site. The full ranking lives on /best/highly-recommended.
+  const homeList = top.slice(0, 20);
+
   // Featured 6 with photos prioritized (hero_image OR top_photo_url)
   const featured6 = top
     .slice(0, 30)
@@ -366,7 +370,12 @@ export default async function HomePage() {
         <AdSlot slot="home-mid" />
 
         <section>
-          <h2 className="text-2xl md:text-3xl font-black tracking-tight mb-5">Top {Math.min(top.length, 50)} by Trust Score</h2>
+          <div className="flex items-baseline justify-between gap-4 mb-5">
+            <h2 className="text-2xl md:text-3xl font-black tracking-tight">Top {homeList.length} by Trust Score</h2>
+            <a href="/best/highly-recommended" className="text-sm text-emerald-700 font-medium hover:underline">
+              See full ranking →
+            </a>
+          </div>
           <div className="grid gap-3">
             {top.slice(0, 10).map((r, i) => (
               <RestaurantCard key={r.id} r={r} rank={i + 1} />
@@ -376,7 +385,7 @@ export default async function HomePage() {
           <AffiliateInline />
 
           <div className="grid gap-3 mt-3">
-            {top.slice(10).map((r, i) => (
+            {homeList.slice(10).map((r, i) => (
               <RestaurantCard key={r.id} r={r} rank={i + 11} />
             ))}
           </div>
