@@ -2,13 +2,13 @@ import type { Metadata } from 'next'
 import RelatedGuides from '@/components/RelatedGuides'
 
 export const metadata: Metadata = {
-  title: 'ทำหมันสุนัขและแมว — ประโยชน์ ราคา และการฟื้นตัว',
-  description: 'คู่มือทำหมันสัตว์เลี้ยงครบถ้วน ประโยชน์ของการทำหมัน อายุที่เหมาะสม ราคาโดยประมาณ และการดูแลหลังผ่าตัด ทั้งสุนัขและแมวตัวผู้-ตัวเมีย',
+  title: 'ทำหมันสุนัขและแมว — ประโยชน์ ราคาแต่ละที่ต่างกัน และการฟื้นตัว | ThailandPetHub',
+  description: 'คู่มือทำหมันสัตว์เลี้ยงครบถ้วน ประโยชน์ของการทำหมัน อายุที่เหมาะสม แนวทางเปรียบเทียบราคา และการดูแลหลังผ่าตัด ทั้งสุนัขและแมวตัวผู้-ตัวเมีย',
   alternates: { canonical: 'https://www.thailandpethub.com/neutering' },
   keywords: ['ทำหมันสุนัข', 'ทำหมันแมว', 'ราคาทำหมัน', 'ทำหมันดีไหม', 'หมันสุนัขตัวเมีย'],
   openGraph: {
     images: ['/opengraph-image'],
-    title: 'ทำหมันสุนัขและแมว — ประโยชน์ ราคา และการฟื้นตัว',
+    title: 'ทำหมันสุนัขและแมว — ประโยชน์ ราคาแต่ละที่ต่างกัน และการฟื้นตัว',
     description: 'คู่มือทำหมันสัตว์เลี้ยงครบถ้วน ประโยชน์ อายุที่เหมาะสม ราคา และการดูแลหลัง',
     url: 'https://www.thailandpethub.com/neutering',
   },
@@ -24,7 +24,7 @@ function NeuteringSchemaLd() {
         name: 'ทำหมันสุนัขและแมวราคาเท่าไหร่?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'ราคาทำหมันสุนัขตัวผู้ประมาณ 1,500-4,000 บาท ตัวเมีย 3,000-8,000 บาท แมวตัวผู้ 800-2,000 บาท แมวตัวเมีย 1,500-4,000 บาท ขึ้นอยู่กับขนาด อายุ สถานที่ และรวมค่ายาสลบ',
+          text: 'ราคาทำหมันแต่ละคลินิกไม่เท่ากัน ขึ้นกับเพศ ขนาด อายุ ค่ายาสลบ และการตรวจเลือดก่อนผ่าตัด ควรโทรสอบถามราคารวมจากคลินิกโดยตรง กรมปศุสัตว์ (กองสวัสดิภาพสัตว์และสัตวแพทย์บริการ) เปิดให้ลงทะเบียนจองคิวทำหมันออนไลน์ (ประกาศ 26 ธ.ค. 2568) ดูเงื่อนไขและค่าใช้จ่ายจากประกาศของกรมปศุสัตว์',
         },
       },
       {
@@ -49,19 +49,11 @@ function NeuteringSchemaLd() {
 }
 
 const BENEFITS = [
-  { icon: '🩺', title: 'ลดความเสี่ยงโรค', items: ['ป้องกันมะเร็งเต้านม (ทำก่อนเป็นสัดครั้งแรก ลดเสี่ยงได้ 99%)', 'ป้องกันมดลูกอักเสบ (pyometra) ซึ่งอันตรายถึงชีวิต', 'ป้องกันมะเร็งอัณฑะในตัวผู้', 'ลดความเสี่ยงต่อมลูกหมากอักเสบ'] },
+  { icon: '🩺', title: 'ลดความเสี่ยงโรค', items: ['ป้องกันมะเร็งเต้านม (การทำหมันก่อนเป็นสัดช่วยลดความเสี่ยง ปรึกษาสัตวแพทย์เรื่องช่วงอายุที่เหมาะสม)', 'ป้องกันมดลูกอักเสบ (pyometra) ซึ่งอันตรายถึงชีวิต', 'ป้องกันมะเร็งอัณฑะในตัวผู้', 'ลดความเสี่ยงต่อมลูกหมากอักเสบ'] },
   { icon: '😌', title: 'พฤติกรรมดีขึ้น', items: ['ลดความก้าวร้าวที่มาจากฮอร์โมน', 'ลดการทำเครื่องหมายอาณาเขตด้วยปัสสาวะ', 'แมวตัวผู้ร้องน้อยลง เดินออกหาคู่น้อยลง', 'ลดความเสี่ยงอุบัติเหตุจากการออกไปหาคู่'] },
   { icon: '🌍', title: 'ลดปัญหาสัตว์จรจัด', items: ['ลดจำนวนลูกที่ไม่ต้องการ', 'ลดสัตว์จรจัดในระยะยาว', 'ช่วยให้สัตว์พักพิงมีทรัพยากรดูแลสัตว์มากขึ้น'] },
 ]
 
-const PRICE_TABLE = [
-  { type: 'แมวตัวผู้', low: 800, high: 2000 },
-  { type: 'แมวตัวเมีย', low: 1500, high: 4000 },
-  { type: 'สุนัขตัวผู้ (เล็ก <10 กก.)', low: 1500, high: 3000 },
-  { type: 'สุนัขตัวผู้ (ใหญ่ >10 กก.)', low: 2500, high: 5000 },
-  { type: 'สุนัขตัวเมีย (เล็ก <10 กก.)', low: 3000, high: 6000 },
-  { type: 'สุนัขตัวเมีย (ใหญ่ >10 กก.)', low: 5000, high: 10000 },
-]
 
 const AGE_GUIDE = [
   { animal: 'แมวตัวผู้', age: '4-6 เดือน', note: 'ก่อนเริ่มทำเครื่องหมายกลิ่น' },
@@ -125,16 +117,15 @@ export default function NeuteringPage() {
 
       {/* Price */}
       <section className="bg-white rounded-2xl border shadow-sm p-6 mb-6">
-        <h2 className="font-black text-gray-900 text-lg mb-4">💰 ราคาโดยประมาณ</h2>
-        <p className="text-xs text-gray-400 mb-4">*ราคาไม่รวม pre-op bloodwork (~500-1,500 ฿) แนะนำตรวจก่อนผ่าตัดเสมอ</p>
-        <div className="space-y-0">
-          {PRICE_TABLE.map(p => (
-            <div key={p.type} className="flex justify-between items-center py-2.5 border-b border-gray-50 last:border-0">
-              <span className="text-sm text-gray-700">{p.type}</span>
-              <span className="text-sm font-bold text-orange-500">{p.low.toLocaleString()}-{p.high.toLocaleString()} ฿</span>
-            </div>
-          ))}
-        </div>
+        <h2 className="font-black text-gray-900 text-lg mb-4">💰 ราคาทำหมัน — ต่างกันที่ไหนบ้าง</h2>
+        <p className="text-sm text-gray-700 mb-3">ราคาทำหมันสุนัขและแมวไม่มีอัตราตายตัว แต่ละคลินิกคิดไม่เท่ากัน ควรโทรถามราคารวมก่อนนัด โดยถามให้ชัดว่ารวมรายการเหล่านี้หรือไม่:</p>
+        <ul className="list-disc pl-5 text-sm text-gray-700 space-y-1 mb-3">
+          <li>ค่าผ่าตัดและยาสลบ (ขึ้นกับเพศและน้ำหนักตัว)</li>
+          <li>ตรวจเลือดก่อนผ่าตัด</li>
+          <li>ยาแก้ปวด ยาปฏิชีวนะ และปลอกคอกันเลีย</li>
+          <li>ค่านัดตัดไหม/ตรวจแผลหลังผ่าตัด</li>
+        </ul>
+        <p className="text-xs text-gray-500">กรมปศุสัตว์ (กองสวัสดิภาพสัตว์และสัตวแพทย์บริการ) เคยเปิดจองคิวทำหมันออนไลน์ ประกาศเมื่อ 26 ธ.ค. 2568 — เงื่อนไขและค่าใช้จ่ายดูที่ <a className="underline" href="https://vetservice.dld.go.th/index.php/th/news-head/prachasamphanth/peid-rab-lng-thabeiyn-cxng-khiw-thahman-xxnlin-laew-wan-ni" target="_blank" rel="noopener noreferrer">ประกาศต้นทาง</a></p>
       </section>
 
       {/* Recovery */}
@@ -160,12 +151,12 @@ export default function NeuteringPage() {
       </section>
 
       <div className="flex flex-wrap gap-3 mb-6">
-        <a href="/hospital" className="px-4 py-2.5 bg-blue-600 text-white font-semibold rounded-xl text-sm hover:bg-blue-700 transition-colors">🏥 หาโรงพยาบาลสัตว์</a>
+        <a href="/hospital/surgery" className="px-4 py-2.5 bg-blue-600 text-white font-semibold rounded-xl text-sm hover:bg-blue-700 transition-colors">🏥 หาโรงพยาบาลที่มีผ่าตัด</a>
         <a href="/cost" className="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl text-sm hover:bg-gray-50 transition-colors">💰 คำนวณค่าใช้จ่าย</a>
         <a href="/vaccine" className="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl text-sm hover:bg-gray-50 transition-colors">💉 ตารางวัคซีน</a>
       </div>
 
-      <RelatedGuides current="neutering" count={4} />
+      <RelatedGuides current="hospital" count={4} />
     </main>
   )
 }
