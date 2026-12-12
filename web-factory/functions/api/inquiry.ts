@@ -161,6 +161,20 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const sourcePath   = get("_source_path");
   const inboundRef   = get("_referrer");
 
+  // 시험·스팸 문의는 텔레그램으로 보내지 않고 조용히 200 으로 버린다 (2026-12-12:
+  // example.com 이메일로 "validation test" 가 반복 전송돼 알림이 72통 쌓임).
+  // 에러를 주면 자동 전송기가 우회를 학습하니 성공처럼 응답한다.
+  {
+    const mail = email.toLowerCase();
+    const domain = mail.split("@")[1] ?? "";
+    const blockedDomain = /(^|\.)(example\.(com|org|net)|test\.com|mailinator\.com|yopmail\.com)$/.test(domain);
+    const blockedMsg = /^\s*(test|testing|asdf+|qwer+|validation test|test message|tes+t)\W*$/i.test(message)
+      || /validation test/i.test(message);
+    if (name.length < 2 || blockedDomain || blockedMsg) {
+      return json({ ok: true });
+    }
+  }
+
   // 이메일 또는 전화 중 하나면 된다. 태국 SME 바이어는 업무 이메일보다 전화·LINE 을
   // 쓰는데, 예전에는 이메일이 필수라 태국어 폼에서 그 사람들이 그냥 떠났다.
   if (!name || (!email && !phone) || !message) {
