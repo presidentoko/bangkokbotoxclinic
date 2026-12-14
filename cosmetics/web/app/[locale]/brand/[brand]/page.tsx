@@ -46,7 +46,7 @@ export async function generateMetadata({
   // brand field in master_db is Latin-only. Same gap the product pages had.
   const brandTh = isTh ? brandThai(brand) : undefined;
   const title = isTh
-    ? `${brand}${brandTh ? ` (${brandTh})` : ""} ดีไหม? รีวิว ${stats.count} ผลิตภัณฑ์ จัดอันดับโดยข้อมูล`
+    ? `${brand}${brandTh ? ` (${brandTh})` : ""} ดีไหม? รีวิว ${stats.count} ผลิตภัณฑ์ ราคาเริ่ม ${baht(stats.minPrice)} เทียบส่วนผสม`
     : `${brand} Skin Care in Thailand: Prices from ${baht(stats.minPrice)}, ${stats.count} Ranked`;
   const description = isTh
     ? `${brand}${brandTh ? ` หรือ ${brandTh}` : ""} ดีไหม? เราจัดอันดับ ${stats.count} รายการด้วยคะแนนส่วนผสม รีวิวจาก Konvy และ Watsons ราคาตั้งแต่ ${baht(stats.minPrice)}`

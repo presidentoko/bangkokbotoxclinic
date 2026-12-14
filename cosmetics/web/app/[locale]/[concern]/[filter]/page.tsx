@@ -50,7 +50,7 @@ export async function generateMetadata({
 
   const title = isTh
     ? `${filterLbl}${concernLbl} อันดับที่ดีที่สุด 2026`
-    : `Best ${filterLblSentence} for ${concernLbl} in Thailand — Data Ranked`;
+    : `Best ${filterLblSentence} for ${concernLbl} in Thailand: Ranked by Ingredients & Reviews`;
   const description = isTh
     ? `อันดับ${concernLbl}${filterLbl}ที่ดีที่สุด คำนวณจากส่วนผสม + รีวิวจริงจาก Konvy, Watsons, Boots`
     : `Top ${filterLblSentence} products for ${concernLbl} in Thailand — ranked by ingredient science (45%) + verified reviews (45%) + value (10%).`;

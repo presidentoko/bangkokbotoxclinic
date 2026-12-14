@@ -113,7 +113,7 @@ export async function generateMetadata({
   const title =
     locale === "th"
       ? `${shortLabel} อันดับสกินแคร์ไทย ${year} (${count} รายการ)`
-      : `Best Thai ${shortLabel} Skincare ${year} — ${count} Ranked`;
+      : `Best Thai ${concern === "whitening" ? "Whitening & Brightening" : shortLabel} Skincare ${year} — ${count} Ranked`;
   const description =
     locale === "th"
       ? `เปรียบเทียบ ${count} ผลิตภัณฑ์แก้ปัญหา${label} วิเคราะห์จากส่วนผสมจริง รีวิวจาก Konvy + Watsons + iHerb กว่า 10,000 รีวิว อัปเดต ${year}`
