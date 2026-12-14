@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { productExtras, offerExtras } from "@/lib/offerSchema";
 import Link from "next/link";
 import { type Locale, catLabel, CATEGORIES, localeAlternates } from "@/lib/i18n";
 import { permanentRedirect } from "next/navigation";
@@ -266,11 +267,14 @@ export default async function CheckupTypePage({
               item: {
                 "@type": "Product",
                 name: r.package_name,
+                description: `${catLabel("en", type)} health check-up package at ${r.hospital_name}, Thailand. Price: ฿${parseFloat(r.price as string).toLocaleString()}`,
+                ...productExtras(locale, r.hospital_name),
                 offers: {
                   "@type": "Offer",
                   price: r.price,
                   priceCurrency: "THB",
                   availability: "https://schema.org/InStock",
+                  ...offerExtras(),
                   seller: { "@type": "MedicalOrganization", name: r.hospital_name },
                 },
               },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { productExtras, offerExtras } from "@/lib/offerSchema";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { RENAMED_HOSPITALS } from "@/lib/hospital-redirects";
@@ -297,6 +298,7 @@ export default async function PackageDetailPage({
             "@context": "https://schema.org",
             "@type": "Product",
             name: pkg.package_name,
+            ...productExtras(locale, pkg.hospital_name),
             description: `${label} health check-up at ${pkg.hospital_name}, Thailand. Price: ${pkg.price ? `฿${parseFloat(pkg.price).toLocaleString()}` : "on request"}`,
             // Only claim an Offer when there is a real price. The old `?? "0"`
             // published "this package is free" as structured data for every
@@ -309,6 +311,7 @@ export default async function PackageDetailPage({
                     price: pkg.price,
                     priceCurrency: pkg.currency || "THB",
                     availability: "https://schema.org/InStock",
+                    ...offerExtras(),
                     url: `${BASE}/${locale}/checkup/${type}/${hospital}`,
                     seller: {
                       "@type": "MedicalOrganization",
