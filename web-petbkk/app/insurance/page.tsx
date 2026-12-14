@@ -54,7 +54,7 @@ function thaiDate(iso: string): string {
 const baht = (n: number) => n.toLocaleString('th-TH')
 
 export const metadata: Metadata = {
-  title: `ประกันสัตว์เลี้ยง เปรียบเทียบ ${ALL_PLANS.length} แผน — เบี้ย ${baht(MIN_PREMIUM)}–${baht(MAX_PREMIUM)} บาท/ปี`,
+  title: `ประกันสุนัข ประกันแมว เปรียบเทียบ ${ALL_PLANS.length} แผน — เบี้ย ${baht(MIN_PREMIUM)}–${baht(MAX_PREMIUM)} บาท/ปี`,
   description:
     `เทียบประกันสุนัขและแมวจาก ${INSURERS.join(' ')} ทุกแผนที่ยืนยันได้จากเว็บไซต์บริษัทประกัน ` +
     'เบี้ยต่อปี วงเงินอุบัติเหตุ เจ็บป่วย ความรับผิดต่อบุคคลภายนอก อายุที่รับ และระยะรอคอย',
