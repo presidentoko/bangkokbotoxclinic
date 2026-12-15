@@ -72,6 +72,15 @@ CONFIRMED = [
                     "people who have never tried pole dancing before. This class allows everyone to learn the basics "
                     "step by step and progress at their own pace, with no previous experience required. "
                     "For more info about classes and price please contact us via Line Official account: @flarepolestudio")},
+    # 2026-12-15 replies (처리목록_2026-12-15)
+    {"place_id": "ChIJIak-X7if4jARDB8Lep1eplU", "niche": "yoga-pilates", "instagram": "hillspilates.th",
+     "confirmed_on": "2026-12-15", "status": "published", "owner_said": None, "city": "Bangkok"},
+    {"place_id": "ChIJufaGPyr0VDARabS4A-vHiNA", "niche": "wellness", "instagram": "samayawellness",
+     "confirmed_on": "2026-12-15", "status": "published", "owner_said": None, "city": "Koh Samui",
+     "name": "Samaya Wellness Resort"},
+    # Prana asked to see the page before it is published: no badge, not promoted.
+    {"place_id": "ChIJ24mLk58vUDARF7SOviQmUmQ", "niche": "yoga-pilates", "instagram": "prana_yoga_phuket",
+     "confirmed_on": "2026-12-15", "status": "awaiting_approval", "owner_said": None, "city": "Phuket"},
 ]
 
 FIELDS = ",".join([
@@ -170,7 +179,7 @@ def build(c: dict, g: dict, key: str, niches: dict[str, dict]) -> dict:
     longest = max(reviews, key=lambda r: len(r["text"]), default=None)
     rec = {
         "id": g["id"],
-        "slug": f"{niche}-{slugify(name)}-{g['id'][-6:].lower()}",
+        "slug": f"{niche}-{slugify(name)}-{g['id'][-6:].lower().replace('-', '')}",
         "niche": niche,
         "name": name,
         "address": g.get("formattedAddress", ""),
