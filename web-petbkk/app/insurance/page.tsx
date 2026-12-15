@@ -23,6 +23,7 @@ interface Plan {
   accident: string
   illness: string
   tpl: string
+  extras?: { burial: number | null; death_comp: number | null; vaccine: number | null; lost_ad: number | null; boarding_abroad: number | null }
 }
 interface Product {
   insurer: string
@@ -34,6 +35,7 @@ interface Product {
   waiting: string | null
   exclusions: string | null
   notes: string | null
+  extras_source?: string
   plans: Plan[]
 }
 
@@ -153,6 +155,40 @@ export default function InsurancePage() {
               </tbody>
             </table>
           </div>
+          {p.plans.some(pl => pl.extras) && (
+            <div className="mt-4">
+              <h3 className="text-sm font-bold text-gray-800 mb-1">สิทธิประโยชน์เพิ่มเติม (บาท)</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs min-w-[520px]">
+                  <thead>
+                    <tr className="text-left text-gray-500">
+                      <th className="pb-2 pr-3 font-medium">แผน</th>
+                      <th className="pb-2 pr-3 font-medium">เผา/ฝังศพ</th>
+                      <th className="pb-2 pr-3 font-medium">ชดเชยกรณีเสียชีวิต</th>
+                      <th className="pb-2 pr-3 font-medium">วัคซีน</th>
+                      <th className="pb-2 pr-3 font-medium">ประกาศตามหาสัตว์หาย</th>
+                      <th className="pb-2 font-medium">ฝากเลี้ยงเมื่อเจ้าของไปต่างประเทศ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {p.plans.map(pl => {
+                      const v = (n: number | null | undefined) => (n ? baht(n) : '–')
+                      return (
+                        <tr key={pl.plan} className="border-t border-gray-100">
+                          <td className="py-1.5 pr-3 font-semibold">{pl.plan}</td>
+                          <td className="py-1.5 pr-3 tabular-nums">{v(pl.extras?.burial)}</td>
+                          <td className="py-1.5 pr-3 tabular-nums">{v(pl.extras?.death_comp)}</td>
+                          <td className="py-1.5 pr-3 tabular-nums">{v(pl.extras?.vaccine)}</td>
+                          <td className="py-1.5 pr-3 tabular-nums">{v(pl.extras?.lost_ad)}</td>
+                          <td className="py-1.5 tabular-nums">{v(pl.extras?.boarding_abroad)}</td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
           {(p.notes || p.waiting || p.exclusions) && (
             <ul className="text-xs text-gray-500 mt-3 space-y-1">
               {p.notes && <li>• {p.notes}</li>}
