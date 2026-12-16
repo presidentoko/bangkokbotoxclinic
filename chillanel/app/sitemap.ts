@@ -163,5 +163,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
   }
 
+  // 2026-12-17: 공항 근처 마사지 (영어 전용 — hreflang 짝 없음)
+  entries.push({
+    url: `${SITE.origin}/en/near/suvarnabhumi-airport`,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  });
+
   return entries;
 }
