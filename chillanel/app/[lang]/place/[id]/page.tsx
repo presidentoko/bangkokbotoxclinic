@@ -158,6 +158,8 @@ const PLACE_META_EN: Record<string, { head: string; where: string }> = {
   "0x3051bf00603d0a09_0x6ce86051aede06c8": { head: "AMALA Massage Reviews, Ao Nang Krabi", where: "Ao Nang, Mueang Krabi District, Krabi" },
   // 2026-12-14 GSC 28일: "รีวิวของ terra nail spa" 노출103·4.9위·클릭0, "terra nail spa" 27/9.8. 주소는 페이지 JSON-LD 의 값.
   "0x30da3bd44331548f_0xfaab3f4b55f6ed1d": { head: "Terra Nail Spa Reviews รีวิว, Old City Chiang Mai", where: "98, 8 Rachadamnoen Rd, Old City, Si Phum, Mueang Chiang Mai District, Chiang Mai" },
+  // 2026-12-16 GSC 28일: 페이지 노출162·7.1위·클릭0, "alina massage chiang mai" 37/0, "alina massage" 8/0. 주소는 페이지 JSON-LD 의 값.
+  "0x30da3b00072e248b_0xb936b87e88e21945": { head: "Alina Massage & Nail Spa Reviews, Nimman Chiang Mai", where: "64 Siri Mangkalajarn Rd, Nimmanhaemin, Chiang Mai 50200" },
 };
 
 export async function generateMetadata({
