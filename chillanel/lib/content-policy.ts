@@ -89,3 +89,20 @@ export function compareForRanking(
   const sb = isSpaMassagePlace(b) ? 0 : 1;
   return sa - sb || (b.rating ?? 0) - (a.rating ?? 0) || (b.reviewCount ?? 0) - (a.reviewCount ?? 0);
 }
+
+
+// ---------- 업소 요청으로 내린 곳 (2026-12-17) ----------
+// 업소(또는 그 예약 플랫폼)가 삭제를 요청한 곳. 데이터 단계에서 빼서 모든 언어판의
+// 페이지·목록·지도·검색·사이트맵 어디에도 나오지 않게 한다. 다시 올리려면 업소 허락을 먼저 받는다.
+// - AThai&massage(by aspa), Sukhumvit Soi 18 — SeeU(seeu.io) 채팅으로 요청, 2026-12-17 삭제.
+export const OPTED_OUT_PLACE_IDS = new Set([
+  "0x30e29fd598875f7f_0x2da9d2f332cb52ac",
+  "0x30e29f1d502487ff_0xbf0f0c45f2490881", // A Spa & Massage, Sukhumvit Soi 18 — 같은 aspa 계열, 사장 결정 2026-12-17
+]);
+const OPTED_OUT_NAMES = new Set(["athai&massage(by aspa)", "a spa & massage"]);
+
+export function isOptedOutPlace(p: { id?: string | null; place_id?: string | null; name?: string | null }): boolean {
+  const id = p.id ?? p.place_id ?? "";
+  if (id && OPTED_OUT_PLACE_IDS.has(id)) return true;
+  return OPTED_OUT_NAMES.has(String(p.name ?? "").trim().toLowerCase());
+}

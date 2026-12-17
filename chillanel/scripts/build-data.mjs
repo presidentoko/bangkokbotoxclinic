@@ -14,7 +14,7 @@ import { placeInsights } from "./extract-insights.mjs";
 import { normalizeAddress } from "./normalize-address.mjs";
 // lib 의 의존성 없는 .ts 두 개는 node 가 직접 import 한다(테스트와 같은 방식).
 import { countComplaints } from "../lib/complaints.ts";
-import { isAdultPlace, isLodgingPlace, isExplicitText } from "../lib/content-policy.ts";
+import { isAdultPlace, isLodgingPlace, isExplicitText, isOptedOutPlace } from "../lib/content-policy.ts";
 
 function argValue(flag, fallback) {
   const i = process.argv.indexOf(flag);
@@ -85,6 +85,8 @@ function buildPlaces() {
     .filter((r) => (num(r.total_reviews, 0) || 0) >= DISPLAY_MIN_REVIEWS)
     // 2026-11-17: 성서비스 업소(에로틱·소피·게이사우나·이름에 nuru/soapy/sensual 등)는
     // 싣지 않는다 — 페이지·목록·지도·검색 어디에도. lib/content-policy.ts isAdultPlace.
+    // 2026-12-17: 업소가 삭제를 요청한 곳 (lib/content-policy.ts isOptedOutPlace).
+    .filter((r) => !isOptedOutPlace({ place_id: r.place_id, name: r.name }))
     .filter((r) => {
       if (!isAdultPlace({ name: r.name, primaryType: r.primary_type })) return true;
       adultExcluded.push(r.name);
@@ -193,7 +195,7 @@ const allCityFiles = fs
 const indexPlaces = allCityFiles.flatMap((f) => {
   const cityData = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), "utf-8"));
   return (cityData.places ?? [])
-    .filter((p) => (p.reviewCount ?? 0) >= DISPLAY_MIN_REVIEWS && !isAdultPlace(p))
+    .filter((p) => (p.reviewCount ?? 0) >= DISPLAY_MIN_REVIEWS && !isAdultPlace(p) && !isOptedOutPlace(p))
     .map((p) => ({ ...p, reviews: [] }));
 });
 fs.mkdirSync(path.dirname(INDEX_FILE), { recursive: true });
