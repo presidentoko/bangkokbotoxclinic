@@ -108,13 +108,12 @@ const nextConfig = {
     // 2026-11-16: Cloudflare Worker 는 apex·www 둘 다 같은 Worker 로 서빙한다.
     // Vercel 시절엔 도메인 설정이 apex → www 를 해줬지만 이제는 아무도 안 해서
     // thaifacialclinic.com 이 200 으로 중복 서빙됐다(canonical 은 www).
-    const apexToWww = {
-      source: "/:path*",
-      has: [{ type: "host", value: "thaifacialclinic.com" }],
-      destination: "https://www.thaifacialclinic.com/:path*",
-      permanent: true,
-    };
-    return [apexToWww, ...(await staleSlugRedirects()), ...changedTailRedirects()];
+    // OpenNext 는 has host 값을 앵커 없는 정규식으로 검사하므로 ^…$ 로 앵커(안 하면 www 에도 걸려 루프).
+    // "/" 는 :path* 가 비어 치환이 안 되므로 규칙을 둘로 나눈다. 쿼리스트링은 Next 가 유지한다.
+    const apexHost = [{ type: "host", value: "^thaifacialclinic\\.com$" }];
+    const apexRoot = { source: "/", has: apexHost, destination: "https://www.thaifacialclinic.com/", permanent: true };
+    const apexPath = { source: "/:path+", has: apexHost, destination: "https://www.thaifacialclinic.com/:path+", permanent: true };
+    return [apexRoot, apexPath, ...(await staleSlugRedirects()), ...changedTailRedirects()];
   },
   images: {
     remotePatterns: [
