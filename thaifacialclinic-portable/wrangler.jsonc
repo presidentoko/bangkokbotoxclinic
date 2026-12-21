@@ -17,8 +17,9 @@
   // routes 를 넣으면 workers_dev 기본값이 false 가 되므로 명시한다.
   "workers_dev": true,
   "routes": [
-    { "pattern": "www.thaifacialclinic.com/*", "zone_name": "thaifacialclinic.com" },
-    { "pattern": "thaifacialclinic.com/*", "zone_name": "thaifacialclinic.com" }
+    // 2026-12-21: apex 는 thaifacialclinic-apex-redirect Worker(캐시 앞단 없음, 301 → www)가 맡는다.
+    // 이 Worker 의 캐시가 apex "/" 와 "/en/" 를 호스트 구분 없이 얼려서 리다이렉트가 안 나갔다.
+    { "pattern": "www.thaifacialclinic.com/*", "zone_name": "thaifacialclinic.com" }
   ],
 
   // Worker 앞 캐시. Workers Free 는 요청당 CPU 10ms 라 캐시 없이 HTML 을 매번
