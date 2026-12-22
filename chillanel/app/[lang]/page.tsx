@@ -25,7 +25,9 @@ export async function generateMetadata({
   if (!isLang(lang)) return {};
   const t = tFor(lang);
   return {
-    title: `${SITE.name} — ${t.home.heroTitle}`,
+    title: lang === "en"
+      ? { absolute: "Thailand massage & spa guide — what real reviews say | chillanel" }
+      : `${SITE.name} — ${t.home.heroTitle}`,
     description: t.home.heroSub,
     alternates: { canonical: `/${lang}`, languages: hreflangAlternates((l) => `/${l}`) },
     openGraph: { url: `${SITE.origin}/${lang}`, siteName: SITE.name, locale: ogLocale(lang), type: "website", images: [`${SITE.origin}/opengraph-image`] },

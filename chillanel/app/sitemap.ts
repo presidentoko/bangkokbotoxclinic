@@ -126,7 +126,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // paragraph above warns about.
   // 2026-12-03: 같은 장소가 두 도시 데이터에 들어 있으면 URL 이 두 번 나간다.
   const uniquePlaces = new Map(submittablePlaces.map((e) => [e.place.id, e]));
-  for (const { place } of uniquePlaces.values()) {
+  for (const { city, place } of uniquePlaces.values()) {
     // 2026-08-23: 장소 상세는 **en 한 벌만** 제출한다 (3언어 → 1언어).
     // 사이트맵 17,115 개 중 17,681 이 "크롤 후 미색인" 이었다 — 구글이 전부 보고
     // 전부 거부했다는 뜻이다. 원인은 th/ko 장소 페이지가 사실상 en 의 복제라는
@@ -137,7 +137,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 허브(도시·지역·서비스·가이드)는 실제로 번역돼 있으므로 3언어를 유지한다.
     entries.push({
       url: `${SITE.origin}/en/place/${place.id}`,
-      lastModified: PLACE_TEMPLATE_REVISED,
+      // 2026-12-22: 장소 페이지에 "Data updated" 로 보이는 날짜(도시 데이터 생성일)와 같은 값.
+      lastModified: cityDates.get(city) ?? PLACE_TEMPLATE_REVISED,
       changeFrequency: "weekly",
       priority: 0.6,
     });

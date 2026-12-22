@@ -244,7 +244,7 @@ export async function generateMetadata({
     ),
     alternates: {
       canonical: `/en/place/${id}`,
-      ...(indexable ? { languages: hreflangAlternates((l) => `/${l}/place/${id}`) } : {}),
+      // 2026-12-22 감사: th/ko 장소는 noindex + canonical→en 이라 hreflang 으로 가리키면 신호가 충돌한다.
     },
     ...(indexable ? {} : { robots: { index: false, follow: true } }),
     openGraph: { url: `${SITE.origin}/${lang}/place/${id}`, siteName: SITE.name, locale: ogLocale(lang), type: "website", images: [`${SITE.origin}/opengraph-image`] },
