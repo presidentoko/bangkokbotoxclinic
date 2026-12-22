@@ -27,7 +27,7 @@ export async function generateMetadata(
   if (!g) return { title: "Guide not found" };
   const hasKo = !!findGuideKo(slug);
   const hasTh = !!findGuideTh(slug);
-  const langs: Record<string, string> = { "en-US": `/guide/${slug}` };
+  const langs: Record<string, string> = { "x-default": `/guide/${slug}`, "en-US": `/guide/${slug}` };
   if (hasKo) langs["ko-KR"] = `/ko/guide/${slug}`;
   if (hasTh) langs["th-TH"] = `/th/guide/${slug}`;
   return {

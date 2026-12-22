@@ -24,6 +24,12 @@ export const POSTS: Post[] = [...POSTS_MANUAL, ...POSTS_AUTO].sort(
   (a, b) => (a.published < b.published ? 1 : -1),
 );
 
+// 2026-12-22 감사: 자동 생성 "top-*" 순위 글은 자료가 깨져 있어(리뷰 0개·"nan"·골프장 아닌 곳)
+// 다시 만들 때까지 noindex + 사이트맵 제외. 페이지·주소는 그대로 둔다. 다시 만들면 이 함수만 false 로.
+export function isHeldPost(slug: string): boolean {
+  return slug.startsWith("top-");
+}
+
 export function findPost(slug: string): Post | null {
   return POSTS.find((p) => p.slug === slug) ?? null;
 }

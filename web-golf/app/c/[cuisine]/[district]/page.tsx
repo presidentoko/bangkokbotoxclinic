@@ -86,7 +86,7 @@ export default async function CategoryDistrictPage(
         <span>{districtName}</span>
       </nav>
       <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">
-        {label}s in {districtName}
+        {`${label}s in ${districtName}`}
       </h1>
       <p className="text-[var(--muted)] mb-8">
         {filtered.length} {label.toLowerCase()}s in {districtName} — sorted by Trust Score.

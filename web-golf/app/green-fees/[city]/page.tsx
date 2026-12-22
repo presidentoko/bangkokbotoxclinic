@@ -6,6 +6,7 @@ import { providerNames, formatScrapeDate } from "@/lib/providers";
 import { indexableCities } from "@/lib/crawlGate";
 import { BreadcrumbJsonLd, ItemListJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
+import { koFeeAreas } from "@/lib/koCourse";
 import { coursePath } from "@/lib/courseSlug";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
@@ -56,7 +57,13 @@ export async function generateMetadata(
   return {
     title: `Golf Green Fees in ${display} 2026 — Price Comparison`,
     description: `Weekday and weekend green fees for golf courses in ${display}, Thailand, compared across the booking sites that publish them. Scraped rates only — no estimates.`,
-    alternates: { canonical: `/green-fees/${name}` },
+    alternates: {
+      canonical: `/green-fees/${name}`,
+      // 한국어판(/ko/green-fees/<area>)이 있는 도시만 묶는다 — 그쪽 hreflang 과 같은 규칙.
+      ...(koFeeAreas(db.restaurants).some((a) => a.slug === name)
+        ? { languages: { "x-default": `/green-fees/${name}`, "en-US": `/green-fees/${name}`, "ko-KR": `/ko/green-fees/${name}` } }
+        : {}),
+    },
     openGraph: {
       title: `Golf Green Fees in ${display} 2026 — Price Comparison`,
       description: `Weekday and weekend green fees for golf courses in ${display}, compared across booking sites.`,

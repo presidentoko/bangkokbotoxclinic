@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { POSTS, findPost, renderBody, inlineMd } from "@/lib/posts";
+import { POSTS, findPost, renderBody, inlineMd, isHeldPost } from "@/lib/posts";
 import { findPostKo } from "@/lib/posts_ko";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
@@ -22,6 +22,7 @@ export async function generateMetadata(
   return {
     title: p.metaTitle,
     description: p.metaDescription,
+    ...(isHeldPost(slug) ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: `/blog/${slug}`,
       languages: {

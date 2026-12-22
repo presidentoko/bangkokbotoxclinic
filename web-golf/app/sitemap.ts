@@ -9,7 +9,7 @@ import { buildComparePairs } from "@/lib/comparePairs";
 import { GUIDES } from "@/lib/guides";
 import { GUIDES_KO } from "@/lib/guides_ko";
 import { GUIDES_TH } from "@/lib/guides_th";
-import { POSTS } from "@/lib/posts";
+import { POSTS, isHeldPost } from "@/lib/posts";
 import { POSTS_KO, findPostKo } from "@/lib/posts_ko";
 import { coursePath } from "@/lib/courseSlug";
 import { hasKoPage, koCoursePath, koFeeAreas } from "@/lib/koCourse";
@@ -68,6 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   for (const p of POSTS) {
+    if (isHeldPost(p.slug)) continue; // noindex 중 — lib/posts isHeldPost
     const koPost = findPostKo(p.slug);
     items.push({
       url: `${SITE}/blog/${p.slug}`,
@@ -132,6 +133,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     alternates: { languages: { "x-default": `${SITE}/blog`, "en-US": `${SITE}/blog`, "ko-KR": `${SITE}/ko/blog` } },
   });
   for (const p of POSTS_KO) {
+    if (isHeldPost(p.slug)) continue; // noindex 중 — lib/posts isHeldPost
+    const enTwin = POSTS.some((e) => e.slug === p.slug);
     items.push({
       url: `${SITE}/ko/blog/${p.slug}`,
       lastModified: isoNoMs(p.updated ?? p.published),
@@ -139,7 +142,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       alternates: {
         languages: {
-          "x-default": `${SITE}/ko/blog/${p.slug}`,
+          // 페이지의 hreflang 과 같은 규칙: 영어판이 있으면 x-default=영어, 없으면 한국어만.
+          ...(enTwin ? { "x-default": `${SITE}/blog/${p.slug}`, "en-US": `${SITE}/blog/${p.slug}` } : {}),
           "ko-KR": `${SITE}/ko/blog/${p.slug}`,
         },
       },

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "태국 골프 한국어 가이드 — 예약, 그린피, 한국 투어",
   description:
     "태국 골프 실용 가이드 (한국어): 예약, 그린피, 캐디 팁, 한국 투어 정보, 자유여행 한국 골퍼 팁.",
-  alternates: { canonical: "/ko/guide", languages: { "en-US": "/guide", "ko-KR": "/ko/guide", "th-TH": "/th/guide" } },
+  alternates: { canonical: "/ko/guide", languages: { "x-default": "/guide", "en-US": "/guide", "ko-KR": "/ko/guide", "th-TH": "/th/guide" } },
 };
 
 export const dynamic = "force-static";

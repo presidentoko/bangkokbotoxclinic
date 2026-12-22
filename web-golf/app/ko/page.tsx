@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "태국 골프장 디렉토리. 인플루언서 협찬 없이 실제 Google 리뷰 분석으로 신뢰도 점수. 방콕·파타야·후아힌·치앙마이·푸켓 코스. 한국어 캐디·한국인 그룹 인기 코스 표시.",
   alternates: {
     canonical: "/ko",
-    languages: { "ko-KR": "/ko", "th-TH": "/th", "en-US": "/" },
+    languages: { "x-default": "/", "en-US": "/", "ko-KR": "/ko", "th-TH": "/th" },
     // 네이버 서치어드바이저가 RSS 를 자동으로 찾아가도록 <link rel="alternate"> 로 건다.
     types: { "application/rss+xml": [{ url: "/ko/feed.xml", title: "태국 골프 가이드 - 한국어" }] },
   },

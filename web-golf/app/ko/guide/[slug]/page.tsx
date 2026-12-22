@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { GUIDES_KO, findGuideKo } from "@/lib/guides_ko";
+import { GUIDES } from "@/lib/guides";
+import { GUIDES_TH } from "@/lib/guides_th";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { loadMasterDb, topByTrust } from "@/lib/data";
@@ -27,9 +29,11 @@ export async function generateMetadata(
     alternates: {
       canonical: `/ko/guide/${slug}`,
       languages: {
-        "en-US": `/guide/${slug}`,
+        ...(GUIDES.some((e) => e.slug === slug)
+          ? { "x-default": `/guide/${slug}`, "en-US": `/guide/${slug}` }
+          : {}),
         "ko-KR": `/ko/guide/${slug}`,
-        "th-TH": `/th/guide/${slug}`,
+        ...(GUIDES_TH.some((t) => t.slug === slug) ? { "th-TH": `/th/guide/${slug}` } : {}),
       },
     },
     openGraph: {

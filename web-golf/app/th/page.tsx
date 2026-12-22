@@ -15,7 +15,7 @@ import { coursePath, courseSlug } from "@/lib/courseSlug";
 export const metadata: Metadata = {
   title: "สนามกอล์ฟไทย — รีวิวและคะแนนความน่าเชื่อถือ",
   description: "ไดเรกทอรีสนามกอล์ฟทั่วไทย กรุงเทพ พัทยา หัวหิน เชียงใหม่ ภูเก็ต จัดอันดับด้วยคะแนนความน่าเชื่อถือจากรีวิว Google จริง",
-  alternates: { canonical: "/th", languages: { "th-TH": "/th", "ko-KR": "/ko", "en-US": "/" } },
+  alternates: { canonical: "/th", languages: { "x-default": "/", "en-US": "/", "ko-KR": "/ko", "th-TH": "/th" } },
   openGraph: { locale: "th_TH" },
 };
 

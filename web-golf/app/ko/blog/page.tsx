@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "방콕·파타야·후아힌·치앙마이·푸켓 골프장 한국 골퍼 후기와 추천. 그린피, 한국어 캐디, 패키지 vs 자유여행 비교. Google 리뷰 데이터 기반 주간 업데이트.",
   alternates: {
     canonical: "/ko/blog",
-    languages: { "en-US": "/blog", "ko-KR": "/ko/blog" },
+    languages: { "x-default": "/blog", "en-US": "/blog", "ko-KR": "/ko/blog" },
   },
 };
 

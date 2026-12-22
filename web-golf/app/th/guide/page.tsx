@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "คู่มือกอล์ฟไทย — จองสนาม กรีนฟี ทิปแคดดี้",
   description:
     "คู่มือใช้งานจริงสำหรับการเล่นกอล์ฟในไทย: การจอง ค่ากรีนฟี ทิปแคดดี้ การเปรียบเทียบภูมิภาค.",
-  alternates: { canonical: "/th/guide", languages: { "en-US": "/guide", "ko-KR": "/ko/guide", "th-TH": "/th/guide" } },
+  alternates: { canonical: "/th/guide", languages: { "x-default": "/guide", "en-US": "/guide", "ko-KR": "/ko/guide", "th-TH": "/th/guide" } },
 };
 
 export const dynamic = "force-static";

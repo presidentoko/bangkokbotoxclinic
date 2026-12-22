@@ -29,7 +29,7 @@ export async function generateMetadata(
     alternates: {
       canonical: `/th/guide/${slug}`,
       languages: {
-        ...(findGuide(slug) ? { "en-US": `/guide/${slug}` } : {}),
+        ...(findGuide(slug) ? { "x-default": `/guide/${slug}`, "en-US": `/guide/${slug}` } : {}),
         ...(GUIDES_KO.some((k) => k.slug === slug) ? { "ko-KR": `/ko/guide/${slug}` } : {}),
         "th-TH": `/th/guide/${slug}`,
       },

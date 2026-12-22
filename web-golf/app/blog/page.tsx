@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Blog — Thailand Golf Insights & Course Rankings",
   description:
     "Short reads on Thai golf — Top-ranked courses by city, booking practice, driving range and indoor studio rankings. Updated weekly from public Google review data.",
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: "/blog", languages: { "x-default": "/blog", "en-US": "/blog", "ko-KR": "/ko/blog" } },
 };
 
 export default function BlogIndex() {
