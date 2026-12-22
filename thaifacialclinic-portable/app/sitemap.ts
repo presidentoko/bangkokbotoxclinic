@@ -47,7 +47,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   items.push({ url: u("/en/hair-transplant-cost"), lastModified: updated, changeFrequency: "monthly", priority: 0.85 });
   items.push({ url: u("/th/hair-transplant-cost"), lastModified: updated, changeFrequency: "monthly", priority: 0.85 });
   items.push({ url: u("/th/guide/hair-shedding"), lastModified: updated, changeFrequency: "monthly", priority: 0.7 });
+  // 2026-12-22: 클리닉 3곳 미만 도시는 noindex 라 사이트맵에서도 뺀다(city/[city]/page.tsx 와 같은 기준).
   const citySlugs = [...new Set(clinics.map((c) => c.city).filter(Boolean))]
+    .filter((city) => clinics.filter((c) => c.city === city).length >= 3)
     .map((c) => c.toLowerCase().replace(/\s+/g, "-"));
   for (const slug of citySlugs) {
     items.push({ url: u(`/en/city/${slug}`), lastModified: updated, changeFrequency: "weekly", priority: 0.88 });

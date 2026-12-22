@@ -47,6 +47,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: canonicalUrl },
+    // 2026-12-22 감사: 클리닉 3곳 미만 도시(현재 Pattaya 2곳)는 얇은 쪽이라 색인 요청을 하지 않는다.
+    ...(count < 3 && { robots: { index: false, follow: true } }),
     // 2026-09-02: siteName 은 페이지마다 다시 넣어야 한다 — Next 는 openGraph 를
     // 객체 단위로 교체해서, 루트 layout 에 있어도 페이지가 정의하면 사라진다.
     openGraph: { siteName: SITE.name, title, description, url },

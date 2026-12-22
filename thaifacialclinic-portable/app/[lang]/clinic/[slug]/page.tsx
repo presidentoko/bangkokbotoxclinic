@@ -107,8 +107,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
     description,
     alternates: {
       canonical: url,
+      // 2026-12-22 감사: 번역이 없는 템플릿이라 영어판만 선언한다(비영어판은 noindex).
       languages: {
-        ...Object.fromEntries(SUPPORTED_LANGS.map((l) => [l, `${SITE.origin}/${l}/clinic/${c.slug}/`])),
+        en: `${SITE.origin}/en/clinic/${c.slug}/`,
         "x-default": `${SITE.origin}/en/clinic/${c.slug}/`,
       },
     },
