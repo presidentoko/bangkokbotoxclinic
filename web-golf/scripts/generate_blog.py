@@ -93,12 +93,43 @@ def collect_existing_slugs() -> set[str]:
 SKIP_CATEGORIES_FROZEN = frozenset(SKIP_CATEGORIES)
 
 
+# --- 2026-12-24 regen: 순위 글에 넣을 수 있는 곳만 (리뷰 없음·골프장 아닌 곳·nan 제외) ---
+_NOT_GOLF = re.compile(r"pump\s*track|golf\s*shop|pro\s*shop|shop|store|ร้าน|숍", re.I)
+MIN_REVIEWS = 10
+
+
+def rankable(s: dict) -> bool:
+    if (s.get("rating") or 0) <= 0 or (s.get("total_reviews") or 0) < MIN_REVIEWS:
+        return False
+    if str(s.get("business_status") or "").upper().startswith("CLOSED"):
+        return False
+    if _NOT_GOLF.search(s.get("name") or ""):
+        return False
+    return True
+
+
+def clean_site(v) -> str:
+    v = str(v or "").strip()
+    return "" if v.lower() in ("nan", "none", "null") or not v.startswith("http") else v
+
+
+def write_released(lang: str, slugs: list[str]) -> None:
+    import json as _j
+    p = ROOT / "lib" / "posts_released.json"
+    d = _j.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    d[lang] = sorted(slugs)
+    p.write_text(_j.dumps(d, indent=1), encoding="utf-8")
+
+
+
 def build_matrix(db: dict, min_count: int = 5) -> list[tuple[str, str, int, list[dict]]]:
     courses = db.get("courses") or db.get("restaurants") or []
     by_pair: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for s in courses:
         city_slug = city_to_slug(s.get("city", ""))
         if not city_slug:
+            continue
+        if not rankable(s):
             continue
         for cat in s.get("categories", []):
             by_pair[(city_slug, cat)].append(s)
@@ -121,7 +152,7 @@ def fmt_course_line(rank: int, s: dict) -> str:
     rating = s.get("rating") or 0
     reviews = s.get("total_reviews") or 0
     district = s.get("district") or ""
-    site = (s.get("website") or "").strip()
+    site = clean_site(s.get("website"))
     maps = s.get("maps_url") or ""
 
     bits = [f"**{rank}. {name}** — Trust {trust}, ★ {rating:.1f} ({reviews:,} reviews)"]
@@ -253,12 +284,13 @@ def main() -> None:
     ap.add_argument("-n", "--num", type=int, default=5)
     ap.add_argument("--min-count", type=int, default=5)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--regen", action="store_true", help="기존 top-* 글을 걸러낸 자료로 다시 만든다")
     args = ap.parse_args()
 
     db = json.loads(DATA.read_text(encoding="utf-8"))
 
     matrix = build_matrix(db, min_count=args.min_count)
-    existing = collect_existing_slugs()
+    existing = set() if args.regen else collect_existing_slugs()
 
     cat_rank_by_city: dict[str, dict[str, int]] = defaultdict(dict)
     by_city: dict[str, list[tuple[str, int]]] = defaultdict(list)
@@ -276,11 +308,12 @@ def main() -> None:
         slug = post_slug(cat, city_slug)
         if slug in existing:
             continue
-        title = f"Top 10 {CATEGORY_LABELS[cat]} in {city_label(city_slug)} — 2026 Trust Score Rankings"
-        meta_title = f"Top 10 {CATEGORY_LABELS[cat]} {city_label(city_slug)} — Trust Rankings"
+        n = min(10, len(top))
+        title = f"Top {n} {CATEGORY_LABELS[cat]} in {city_label(city_slug)} — 2026 Trust Score Rankings"
+        meta_title = f"Top {n} {CATEGORY_LABELS[cat]} {city_label(city_slug)} — Trust Rankings"
         meta_desc = (
-            f"{count:,} {CATEGORY_LABELS[cat].lower()} indexed in {city_label(city_slug)}. "
-            f"The 10 strongest ranked by independent Trust Score from public Google reviews."
+            f"{count:,} {CATEGORY_LABELS[cat].lower()} with enough Google reviews in {city_label(city_slug)}. "
+            f"The {n} strongest ranked by independent Trust Score from public Google reviews."
         )
         body = build_body(
             city_slug, cat, count, top,
@@ -295,7 +328,7 @@ def main() -> None:
             "published": today,
             "body": body,
         })
-        if len(new_posts) >= args.num:
+        if len(new_posts) >= args.num and not args.regen:
             break
 
     if not new_posts:
@@ -310,7 +343,13 @@ def main() -> None:
 
     existing_auto = read_existing_auto()
     existing_auto_slugs = {p["slug"] for p in existing_auto}
-    merged = existing_auto + [p for p in new_posts if p["slug"] not in existing_auto_slugs]
+    if args.regen:
+        by = {p["slug"]: p for p in new_posts}
+        merged = [ {**p, "body": by[p["slug"]]["body"], "title": by[p["slug"]]["title"], "metaTitle": by[p["slug"]]["metaTitle"], "metaDescription": by[p["slug"]]["metaDescription"], "updated": today} if p["slug"] in by else p for p in existing_auto ]
+        write_released("en", sorted(by))
+        print(f"regen: {len(by)} posts rebuilt and released, {len(existing_auto) - len(by)} stay noindex (too few rankable venues)")
+    else:
+        merged = existing_auto + [p for p in new_posts if p["slug"] not in existing_auto_slugs]
     write_posts_auto(merged)
     print(f"wrote {POSTS_AUTO_TS.name} - total {len(merged)} posts ({len(new_posts)} new this run).")
     for p in new_posts:

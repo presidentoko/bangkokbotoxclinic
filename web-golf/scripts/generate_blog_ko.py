@@ -140,12 +140,43 @@ def collect_existing_slugs() -> set[str]:
     return out
 
 
+# --- 2026-12-24 regen: 순위 글에 넣을 수 있는 곳만 (리뷰 없음·골프장 아닌 곳·nan 제외) ---
+_NOT_GOLF = re.compile(r"pump\s*track|golf\s*shop|pro\s*shop|shop|store|ร้าน|숍", re.I)
+MIN_REVIEWS = 10
+
+
+def rankable(s: dict) -> bool:
+    if (s.get("rating") or 0) <= 0 or (s.get("total_reviews") or 0) < MIN_REVIEWS:
+        return False
+    if str(s.get("business_status") or "").upper().startswith("CLOSED"):
+        return False
+    if _NOT_GOLF.search(s.get("name") or ""):
+        return False
+    return True
+
+
+def clean_site(v) -> str:
+    v = str(v or "").strip()
+    return "" if v.lower() in ("nan", "none", "null") or not v.startswith("http") else v
+
+
+def write_released(lang: str, slugs: list[str]) -> None:
+    import json as _j
+    p = ROOT / "lib" / "posts_released.json"
+    d = _j.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    d[lang] = sorted(slugs)
+    p.write_text(_j.dumps(d, indent=1), encoding="utf-8")
+
+
+
 def build_matrix(db: dict, min_count: int = 5) -> list[tuple[str, str, int, list[dict]]]:
     courses = db.get("courses") or db.get("restaurants") or []
     by_pair: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for s in courses:
         city_slug = city_to_slug(s.get("city", ""))
         if not city_slug:
+            continue
+        if not rankable(s):
             continue
         for cat in s.get("categories", []):
             by_pair[(city_slug, cat)].append(s)
@@ -176,7 +207,7 @@ def fmt_course_line_ko(rank: int, s: dict) -> str:
     rating = s.get("rating") or 0
     reviews = s.get("total_reviews") or 0
     district = s.get("district") or ""
-    site = (s.get("website") or "").strip()
+    site = clean_site(s.get("website"))
     maps = s.get("maps_url") or ""
     is_ko = s.get("is_korean_friendly")
 
@@ -210,7 +241,7 @@ def fmt_course_line_ko(rank: int, s: dict) -> str:
 def build_intro_ko(city: str, label: str, count: int, ko_friendly_count: int, kblog_total: int) -> str:
     parts = [
         f"{city}에서 골프 라운드 알아보다가 정리한 글이에요.",
-        f"태국 골프 가이드 데이터베이스에 {city} {label}만 총 {count:,}곳 등록되어 있는데, 그 중 Google 리뷰 신뢰점수 (별점 + 리뷰 수 가중 평균) 상위 10곳을 추렸습니다.",
+        f"태국 골프 가이드 데이터베이스에 {city} {label} 중 Google 리뷰 10건 이상인 곳이 총 {count:,}곳 있는데, Google 리뷰 신뢰점수 (별점 + 리뷰 수 가중 평균) 순으로 상위 곳을 추렸습니다.",
     ]
     if ko_friendly_count > 0:
         parts.append(
@@ -287,7 +318,7 @@ def build_body_ko(city_slug: str, cat: str, count: int, top: list[dict], cat_ran
     if cat_rank_in_city is not None:
         lines.append(
             f"참고로 {city} 골프 카테고리 중 {label}은 등록 시설 수 기준 **#{cat_rank_in_city}위** ({count:,}곳). "
-            "이 도시에서 가장 큰 카테고리부터 보는 게 보통 SEO 검색량이랑 비슷하게 가요."
+            ""
         )
         lines.append("")
 
@@ -369,12 +400,13 @@ def main() -> None:
     ap.add_argument("-n", "--num", type=int, default=5)
     ap.add_argument("--min-count", type=int, default=5)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--regen", action="store_true", help="기존 top-* 글을 걸러낸 자료로 다시 만든다")
     args = ap.parse_args()
 
     db = json.loads(DATA.read_text(encoding="utf-8"))
 
     matrix = build_matrix(db, min_count=args.min_count)
-    existing = collect_existing_slugs()
+    existing = set() if args.regen else collect_existing_slugs()
 
     cat_rank_by_city: dict[str, dict[str, int]] = defaultdict(dict)
     by_city: dict[str, list[tuple[str, int]]] = defaultdict(list)
@@ -395,10 +427,11 @@ def main() -> None:
         label = CATEGORY_LABEL_KO[cat]
         city = city_label(city_slug)
         naver_q = CATEGORY_NAVER_QUERY.get(cat, label)
-        title = f"{city} {label} TOP 10 — 한국 골퍼 후기 종합 (2026)"
-        meta_title = f"{city} {naver_q} TOP 10 후기 — 신뢰점수 + 한국인 추천"
+        n = min(10, len(top))
+        title = f"{city} {label} TOP {n} — Google 리뷰 신뢰점수 순위 (2026)"
+        meta_title = f"{city} {naver_q} TOP {n} — 신뢰점수 순위"
         meta_desc = (
-            f"{city} {label} {count:,}곳 중 Google 리뷰 신뢰점수 상위 10곳. "
+            f"{city} {label} {count:,}곳 중 Google 리뷰 신뢰점수 상위 {n}곳. "
             f"한국어 캐디 가능 코스, 그린피, 예약 채널 (Golfsavers/Klook/패키지) 정리. 자유여행 한국 골퍼용."
         )
         body = build_body_ko(
@@ -414,7 +447,7 @@ def main() -> None:
             "published": today,
             "body": body,
         })
-        if len(new_posts) >= args.num:
+        if len(new_posts) >= args.num and not args.regen:
             break
 
     if not new_posts:
@@ -429,7 +462,13 @@ def main() -> None:
 
     existing_auto = read_existing_auto()
     existing_auto_slugs = {p["slug"] for p in existing_auto}
-    merged = existing_auto + [p for p in new_posts if p["slug"] not in existing_auto_slugs]
+    if args.regen:
+        by = {p["slug"]: p for p in new_posts}
+        merged = [ {**p, "body": by[p["slug"]]["body"], "title": by[p["slug"]]["title"], "metaTitle": by[p["slug"]]["metaTitle"], "metaDescription": by[p["slug"]]["metaDescription"], "updated": today} if p["slug"] in by else p for p in existing_auto ]
+        write_released("ko", sorted(by))
+        print(f"regen: {len(by)} posts rebuilt and released, {len(existing_auto) - len(by)} stay noindex (too few rankable venues)")
+    else:
+        merged = existing_auto + [p for p in new_posts if p["slug"] not in existing_auto_slugs]
     write_posts_auto_ko(merged)
     print(f"wrote {POSTS_AUTO_KO_TS.name} - total {len(merged)} posts ({len(new_posts)} new this run).")
     for p in new_posts:

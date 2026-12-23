@@ -26,8 +26,12 @@ export const POSTS: Post[] = [...POSTS_MANUAL, ...POSTS_AUTO].sort(
 
 // 2026-12-22 감사: 자동 생성 "top-*" 순위 글은 자료가 깨져 있어(리뷰 0개·"nan"·골프장 아닌 곳)
 // 다시 만들 때까지 noindex + 사이트맵 제외. 페이지·주소는 그대로 둔다. 다시 만들면 이 함수만 false 로.
+// 2026-12-24: generate_blog*.py --regen 으로 걸러낸 자료(리뷰 10건 이상·골프장만)로 다시 만든 글은
+// posts_released.json 에 올라가 noindex 를 푼다. 나머지 top-* 는 계속 noindex.
+import released from "./posts_released.json";
+const RELEASED = new Set<string>([...(released.en ?? []), ...(released.ko ?? [])]);
 export function isHeldPost(slug: string): boolean {
-  return slug.startsWith("top-");
+  return slug.startsWith("top-") && !RELEASED.has(slug);
 }
 
 export function findPost(slug: string): Post | null {

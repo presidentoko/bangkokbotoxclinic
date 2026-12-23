@@ -9,10 +9,11 @@ export const POSTS_AUTO: Post[] = [
     slug: "top-course-in-bangkok",
     title: "Top 10 Golf Courses in Bangkok — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Golf Courses Bangkok — Trust Rankings",
-    metaDescription: "48 golf courses indexed in Bangkok. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "38 golf courses with enough Google reviews in Bangkok. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
-    body: `Bangkok hosts 48 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Bangkok hosts 38 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
@@ -20,22 +21,22 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Golf Courses in Bangkok
 
-- **1. The Royal Golf & Country Club** — Trust 92, ★ 4.7 (3,630 reviews) in Lat Krabang · [theroyalgolf.com](https://theroyalgolf.com/). Reviewers mention: well maintained, scenic.
-- **2. LENGOLF** — Trust 92, ★ 5.0 (642 reviews) in Pathum Wan · [len.golf](http://www.len.golf/). Reviewers mention: affordable, tournament ready.
-- **3. Navatanee Golf Course** — Trust 90, ★ 4.5 (1,451 reviews) in Khan Na Yao · [navatanee.com](http://www.navatanee.com/). Reviewers mention: challenging, well maintained.
-- **4. Panya Indra Golf Club** — Trust 88, ★ 4.3 (1,720 reviews) in Khan Na Yao · [panyagolf.com](http://www.panyagolf.com/). Reviewers mention: challenging, scenic.
-- **5. Royal Thai Army Golf Course** — Trust 87, ★ 4.3 (1,021 reviews) in Bang Khen · [Maps](https://www.google.com/maps/search/?api=1&query=Royal%20Thai%20Army%20Golf%20Course&query_place_id=ChIJeSadyUyd4jARdDjG5zqv9PM). Reviewers mention: affordable, challenging.
-- **6. Krungthep Kreetha Golf Course** — Trust 86, ★ 4.2 (1,024 reviews) in Bang Kapi · [krungthepkreetha.co.th](http://www.krungthepkreetha.co.th/). Reviewers mention: challenging, scenic.
-- **7. Windsor Park & Golf Club** — Trust 86, ★ 4.1 (1,473 reviews) in Nong Chok · [windsorgolf.co.th](http://www.windsorgolf.co.th/). Reviewers mention: challenging, scenic.
-- **8. The Legacy Golf Club** — Trust 85, ★ 4.2 (868 reviews) in Khlong Sam Wa · [Maps](https://www.google.com/maps/search/?api=1&query=The%20Legacy%20Golf%20Club&query_place_id=ChIJ04r80K98HTERwPwLPbMAAQ8). Reviewers mention: challenging, well maintained.
-- **9. The Pine Golf Club** — Trust 84, ★ 4.0 (963 reviews) in Nong Chok · [Maps](https://www.google.com/maps/search/?api=1&query=The%20Pine%20Golf%20Club&query_place_id=ChIJB5lOeultHTERGPG-P1c0v2A). Reviewers mention: affordable, challenging.
-- **10. Phoenix Gold Golf Bangkok** — Trust 84, ★ 4.0 (963 reviews) in Nong Chok · [phoenixgoldgolf.com](https://www.phoenixgoldgolf.com/). Reviewers mention: well maintained, championship.
+- **1. The Royal Golf & Country Club** — Trust 91, ★ 4.8 (4,476 reviews) in Lat Krabang · [theroyalgolf.com](https://theroyalgolf.com/). Reviewers mention: scenic.
+- **2. LENGOLF** — Trust 90, ★ 5.0 (748 reviews) in Pathum Wan · [len.golf](https://www.len.golf/?utm_source=google&utm_medium=organic&utm_campaign=gbp-website-link). Reviewers mention: affordable, tournament ready.
+- **3. Navatanee Golf Course** — Trust 87, ★ 4.5 (1,493 reviews) in Khan Na Yao · [navatanee.com](http://www.navatanee.com/). Reviewers mention: challenging, well maintained.
+- **4. Panya Indra Golf Club** — Trust 86, ★ 4.3 (1,749 reviews) in Khan Na Yao · [panyagolf.com](http://www.panyagolf.com/). Reviewers mention: well maintained, good practice.
+- **5. Mayfair Golf Club TH** — Trust 84, ★ 5.0 (165 reviews) in Phaya Thai · [Maps](https://www.google.com/maps/search/?api=1&query=Mayfair%20Golf%20Club%20TH&query_place_id=ChIJF2GTr0Gf4jAR7OOD0L7_HdQ). Reviewers mention: members only, affordable.
+- **6. Fairway Golf and City Club** — Trust 84, ★ 4.9 (171 reviews) in Khlong Toei · [fairwaygolfandcityclub.com](https://www.fairwaygolfandcityclub.com/). Reviewers mention: tournament ready, members only.
+- **7. Royal Thai Army Golf Course** — Trust 83, ★ 4.3 (1,056 reviews) in Bang Khen · [Maps](https://www.google.com/maps/search/?api=1&query=Royal%20Thai%20Army%20Golf%20Course&query_place_id=ChIJeSadyUyd4jARdDjG5zqv9PM). Reviewers mention: affordable, challenging.
+- **8. Never Fore Golf Center** — Trust 83, ★ 4.9 (151 reviews) in Sathon · [facebook.com](https://www.facebook.com/share/1A5nDYUmYy/?mibextid=wwXIfr). Reviewers mention: affordable, members only.
+- **9. Golfing Ground Performance Center** — Trust 83, ★ 4.9 (130 reviews) in Bang Rak · [golfing-ground.com](https://www.golfing-ground.com/). Reviewers mention: challenging, championship.
+- **10. Windsor Park & Golf Club** — Trust 83, ★ 4.1 (1,489 reviews) in Nong Chok · [facebook.com](https://www.facebook.com/wspgolfclub/). Reviewers mention: challenging, scenic.
 
 ## Local snapshot
 
 Bangkok metro — most international travellers' first stop, with the densest cluster of premium courses and indoor studios near the city centre.
 
-Golf Courses are the **#1 largest** golf category in Bangkok by venue count within our directory, with 48 listed.
+Golf Courses are the **#1 largest** golf category in Bangkok by venue count within our directory, with 38 listed.
 
 ## Where to dig deeper
 
@@ -49,10 +50,11 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-course-in-chon-buri",
     title: "Top 10 Golf Courses in Chon Buri / Pattaya — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Golf Courses Chon Buri / Pattaya — Trust Rankings",
-    metaDescription: "46 golf courses indexed in Chon Buri / Pattaya. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "41 golf courses with enough Google reviews in Chon Buri / Pattaya. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
-    body: `Chon Buri / Pattaya hosts 46 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Chon Buri / Pattaya hosts 41 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
@@ -60,22 +62,22 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Golf Courses in Chon Buri / Pattaya
 
-- **1. Amata Spring Country Club** — Trust 89, ★ 4.6 (1,492 reviews) in Chon Buri District · [amataspring.com](https://www.amataspring.com/). Reviewers mention: scenic, members only.
-- **2. Siam Country Club Old Course** — Trust 89, ★ 4.6 (1,444 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/). Reviewers mention: championship, scenic.
-- **3. Laem Chabang International Country Club** — Trust 89, ★ 4.5 (1,692 reviews) in Si Racha District · [laemchabanggolf.com](https://www.laemchabanggolf.com/). Reviewers mention: challenging, scenic.
-- **4. Pattana Sports Resort** — Trust 89, ★ 4.4 (3,285 reviews) in Sriracha City, · [pattana.co.th](http://www.pattana.co.th/). Reviewers mention: scenic, championship.
-- **5. Siam Country Club Plantation** — Trust 88, ★ 4.6 (933 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/plantation/). Reviewers mention: challenging, scenic.
-- **6. Chee Chan Golf Resort** — Trust 87, ★ 4.6 (1,205 reviews) in Sattahip District · [cheechangolf.com](http://www.cheechangolf.com/). Reviewers mention: scenic, challenging.
-- **7. Siam Country Club Waterside** — Trust 86, ★ 4.5 (685 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/our-courses/waterside/). Reviewers mention: challenging, scenic.
-- **8. Bangpra Golf Club** — Trust 86, ★ 4.2 (1,687 reviews) in Si Racha District · [facebook.com](https://www.facebook.com/BangpraGolfClubAndResort/?mibextid=ZbWKwL). Reviewers mention: challenging, well maintained.
-- **9. Siam Country Club Rolling Hills** — Trust 85, ★ 4.5 (441 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/rolling-hills/). Reviewers mention: challenging, expensive.
-- **10. Burapha Golf Club** — Trust 85, ★ 4.1 (1,740 reviews) in Si Racha District · [egathailand.com](https://www.egathailand.com/). Reviewers mention: challenging, scenic.
+- **1. Siam Country Club Old Course** — Trust 88, ★ 4.6 (1,469 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/). Reviewers mention: scenic, challenging.
+- **2. Amata Spring Country Club** — Trust 88, ★ 4.6 (1,511 reviews) in Chon Buri District · [amataspring.com](https://www.amataspring.com/). Reviewers mention: scenic.
+- **3. Laem Chabang International Country Club** — Trust 87, ★ 4.5 (1,720 reviews) in Si Racha District · [laemchabanggolf.com](https://www.laemchabanggolf.com/). Reviewers mention: well maintained, challenging.
+- **4. Pattana Sports Resort** — Trust 87, ★ 4.4 (3,361 reviews) in Sriracha City, · [pattana.co.th](http://www.pattana.co.th/). Reviewers mention: scenic, championship.
+- **5. Chee Chan Golf Resort** — Trust 87, ★ 4.6 (1,271 reviews) in Sattahip District · [cheechangolf.com](http://www.cheechangolf.com/). Reviewers mention: well maintained, scenic.
+- **6. Siam Country Club Plantation** — Trust 86, ★ 4.6 (944 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/plantation/). Reviewers mention: scenic, well maintained.
+- **7. Burapha Golf Club** — Trust 85, ★ 4.2 (1,778 reviews) in Si Racha District · [egathailand.com](https://www.egathailand.com/). Reviewers mention: well maintained, poor condition.
+- **8. Bangpra Golf Club** — Trust 84, ★ 4.2 (1,740 reviews) in Si Racha District · [facebook.com](https://www.facebook.com/BangpraGolfClubAndResort/?mibextid=ZbWKwL). Reviewers mention: challenging.
+- **9. Siam Country Club Waterside** — Trust 84, ★ 4.5 (694 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/our-courses/waterside/). Reviewers mention: scenic, expensive.
+- **10. Siam Country Club Rolling Hills** — Trust 83, ★ 4.5 (451 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/rolling-hills/). Reviewers mention: challenging, well maintained.
 
 ## Local snapshot
 
 Eastern Seaboard / Pattaya cluster — favourite weekend destination for Bangkok-based golfers and Korean tour groups, with several Top-100 Asia courses.
 
-Golf Courses are the **#1 largest** golf category in Chon Buri / Pattaya by venue count within our directory, with 46 listed.
+Golf Courses are the **#1 largest** golf category in Chon Buri / Pattaya by venue count within our directory, with 41 listed.
 
 ## Where to dig deeper
 
@@ -89,10 +91,11 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-driving-range-in-bangkok",
     title: "Top 10 Driving Ranges in Bangkok — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Driving Ranges Bangkok — Trust Rankings",
-    metaDescription: "25 driving ranges indexed in Bangkok. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "23 driving ranges with enough Google reviews in Bangkok. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
-    body: `Bangkok hosts 25 driving ranges in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Bangkok hosts 23 driving ranges in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
@@ -100,22 +103,22 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Driving Ranges in Bangkok
 
-- **1. LENGOLF** — Trust 92, ★ 5.0 (642 reviews) in Pathum Wan · [len.golf](http://www.len.golf/). Reviewers mention: affordable, tournament ready.
-- **2. Phothalai Bangkok** — Trust 88, ★ 4.5 (1,130 reviews) in Bang Kapi · [phothalaibangkok.com](https://www.phothalaibangkok.com/). Reviewers mention: expensive, championship.
-- **3. North Park Golf Driving Range** — Trust 84, ★ 4.2 (689 reviews) in Lak Si · [facebook.com](https://www.facebook.com/NorthparkDrivingRange/#.com/pages/North-Park-Driving-Range/182683651759945). Reviewers mention: affordable, well maintained.
-- **4. Never Fore Golf Center** — Trust 83, ★ 4.9 (149 reviews) in Sathon · [facebook.com](https://www.facebook.com/share/1A5nDYUmYy/?mibextid=wwXIfr). Reviewers mention: affordable, members only.
-- **5. Phothalai Driving Range** — Trust 83, ★ 4.7 (201 reviews) in Bang Kapi · [phothalaibangkok.com](http://www.phothalaibangkok.com/). Reviewers mention: good food, members only.
-- **6. 42Tee-Off Driving Range** — Trust 82, ★ 3.8 (915 reviews) in Khlong Toei · [42teeoff.com](https://42teeoff.com/). Reviewers mention: expensive, affordable.
-- **7. Tom Dingwall Golf Academy (Suk 24)** — Trust 82, ★ 4.9 (107 reviews) in Khlong Toei · [tomdingwallgolf.com](http://www.tomdingwallgolf.com/). Reviewers mention: championship, challenging.
-- **8. The Bangna Golf Driving Range** — Trust 81, ★ 4.1 (432 reviews) in Bang Na · [Maps](https://www.google.com/maps/search/?api=1&query=The%20Bangna%20Golf%20Driving%20Range&query_place_id=ChIJqaqqbxSg4jARaH3wrvd-GDw). Reviewers mention: affordable, good food.
-- **9. Srinagarindra Driving Range** — Trust 80, ★ 4.3 (248 reviews) in Prawet · [facebook.com](https://www.facebook.com/SGdrivingrange). Reviewers mention: affordable, expensive.
-- **10. Rama 3 Driving Range** — Trust 78, ★ 3.8 (439 reviews) in Yan Nawa · [facebook.com](https://www.facebook.com/Rama-3-Driving-Range-%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%8B%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B8%AD%E0%B8%A5%E0%B9%8C%E0%B8%9F%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%B2%E0%B8%A1-3-102334298486773). Reviewers mention: affordable, expensive.
+- **1. LENGOLF** — Trust 90, ★ 5.0 (748 reviews) in Pathum Wan · [len.golf](https://www.len.golf/?utm_source=google&utm_medium=organic&utm_campaign=gbp-website-link). Reviewers mention: affordable, tournament ready.
+- **2. Phothalai Bangkok** — Trust 86, ★ 4.5 (1,138 reviews) in Bang Kapi · [phothalaibangkok.com](https://www.phothalaibangkok.com/). Reviewers mention: expensive, championship.
+- **3. Never Fore Golf Center** — Trust 83, ★ 4.9 (151 reviews) in Sathon · [facebook.com](https://www.facebook.com/share/1A5nDYUmYy/?mibextid=wwXIfr). Reviewers mention: affordable, members only.
+- **4. Tom Dingwall Golf Academy (Suk 24)** — Trust 82, ★ 4.9 (107 reviews) in Khlong Toei · [tomdingwallgolf.com](http://www.tomdingwallgolf.com/). Reviewers mention: championship, challenging.
+- **5. Phothalai Driving Range** — Trust 82, ★ 4.6 (223 reviews) in Bang Kapi · [phothalaibangkok.com](http://www.phothalaibangkok.com/). Reviewers mention: good food, members only.
+- **6. North Park Golf Driving Range** — Trust 81, ★ 4.2 (703 reviews) in Lak Si · [facebook.com](https://www.facebook.com/NorthparkDrivingRange/#.com/pages/North-Park-Driving-Range/182683651759945). Reviewers mention: expensive.
+- **7. Srinagarindra Driving Range** — Trust 80, ★ 4.3 (259 reviews) in Prawet · [facebook.com](https://www.facebook.com/SGdrivingrange). Reviewers mention: well maintained.
+- **8. The Bangna Golf Driving Range** — Trust 80, ★ 4.1 (438 reviews) in Bang Na · [Maps](https://www.google.com/maps/search/?api=1&query=The%20Bangna%20Golf%20Driving%20Range&query_place_id=ChIJqaqqbxSg4jARaH3wrvd-GDw). Reviewers mention: affordable.
+- **9. 42Tee-Off Driving Range** — Trust 79, ★ 3.8 (944 reviews) in Khlong Toei · [42teeoff.com](https://42teeoff.com/). Reviewers mention: championship, affordable.
+- **10. The Master Golf Bangkok** — Trust 78, ★ 4.7 (88 reviews) in Chatuchak · [facebook.com](https://www.facebook.com/share/15VBftqrL6/?mibextid=wwXIfr). Reviewers mention: well maintained, affordable.
 
 ## Local snapshot
 
 Bangkok metro — most international travellers' first stop, with the densest cluster of premium courses and indoor studios near the city centre.
 
-Driving Ranges are the **#2 largest** golf category in Bangkok by venue count within our directory, with 25 listed.
+Driving Ranges are the **#2 largest** golf category in Bangkok by venue count within our directory, with 23 listed.
 
 ## Where to dig deeper
 
@@ -129,10 +132,11 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-course-in-chiang-mai",
     title: "Top 10 Golf Courses in Chiang Mai — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Golf Courses Chiang Mai — Trust Rankings",
-    metaDescription: "25 golf courses indexed in Chiang Mai. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "15 golf courses with enough Google reviews in Chiang Mai. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
-    body: `Chiang Mai hosts 25 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Chiang Mai hosts 15 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
@@ -140,22 +144,22 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Golf Courses in Chiang Mai
 
-- **1. Alpine Golf Resort Chiangmai** — Trust 92, ★ 4.5 (1,579 reviews) in Huayyab · [alpinegolfresort.com](http://www.alpinegolfresort.com/). Reviewers mention: scenic, challenging.
-- **2. Chiang Mai Highlands Golf and Spa Resort.** — Trust 88, ★ 4.4 (1,316 reviews) in Mae On District · [chiangmaihighlands.com](http://www.chiangmaihighlands.com/). Reviewers mention: challenging, scenic.
-- **3. Summit Green Valley Chiangmai** — Trust 87, ★ 4.3 (1,015 reviews) in Mae Rim District · [summitgreenvalley.com](http://www.summitgreenvalley.com/). Reviewers mention: well maintained, scenic.
-- **4. Lanna Golf Course** — Trust 84, ★ 4.0 (969 reviews) in Mueang Chiang Mai District · [golflannachiangmai.com](http://www.golflannachiangmai.com/). Reviewers mention: affordable, scenic.
-- **5. Mae Jo Golf Resort & Spa** — Trust 84, ★ 4.1 (760 reviews) in San Sai District · [maejogolfclub.com](http://www.maejogolfclub.com/). Reviewers mention: expensive, challenging.
-- **6. The Green Oasis Resort** — Trust 81, ★ 4.6 (175 reviews) in San Kamphaeng District · [facebook.com](http://www.facebook.com/theminigolfcnx). Reviewers mention: scenic, tournament ready.
-- **7. Hansa Minigolf** — Trust 80, ★ 4.8 (92 reviews) in San Sai District · [Maps](https://www.google.com/maps/search/?api=1&query=Hansa%20Minigolf&query_place_id=ChIJtb2NS-0j2jARWIP529lPXFs). Reviewers mention: scenic, tournament ready.
-- **8. The Golf Club CNX** — Trust 80, ★ 5.0 (60 reviews) in San Sai District · [thegolfclubcnx.com](https://www.thegolfclubcnx.com/). Reviewers mention: affordable, well maintained.
-- **9. Hang Dong Golf Club** — Trust 78, ★ 4.0 (338 reviews) in Hang Dong District · [Maps](https://www.google.com/maps/search/?api=1&query=Hang%20Dong%20Golf%20Club&query_place_id=ChIJ3ZFXbaM22jARgDaz2cZGAw8). Reviewers mention: affordable, challenging.
-- **10. The Royal Chiang Mai Golf Resort** — Trust 77, ★ 3.9 (326 reviews) in San Sai District · [royalchiangmai.com](http://www.royalchiangmai.com/). Reviewers mention: affordable, challenging.
+- **1. Alpine Golf Resort Chiangmai** — Trust 88, ★ 4.5 (1,595 reviews) in Ban Thi District · [alpinegolfresort.com](http://www.alpinegolfresort.com/). Reviewers mention: scenic, championship.
+- **2. Chiang Mai Highlands Golf and Spa Resort.** — Trust 85, ★ 4.4 (1,342 reviews) in Mae On District · [chiangmaihighlands.com](http://www.chiangmaihighlands.com/). Reviewers mention: scenic, well maintained.
+- **3. Summit Green Valley Chiangmai** — Trust 83, ★ 4.3 (1,046 reviews) in Mae Rim District · [summitgreenvalley.com](http://www.summitgreenvalley.com/). Reviewers mention: challenging, well maintained.
+- **4. The Green Oasis Resort** — Trust 81, ★ 4.6 (175 reviews) in San Kamphaeng District · [facebook.com](http://www.facebook.com/theminigolfcnx). Reviewers mention: scenic, tournament ready.
+- **5. The Golf Club CNX** — Trust 81, ★ 5.0 (78 reviews) in San Sai District · [thegolfclubcnx.com](https://www.thegolfclubcnx.com/). Reviewers mention: championship, affordable.
+- **6. Lanna Golf Course** — Trust 80, ★ 4.0 (984 reviews) in Mueang Chiang Mai District · [golflannachiangmai.com](http://www.golflannachiangmai.com/). Reviewers mention: affordable, well maintained.
+- **7. Mae Jo Golf Resort & Spa** — Trust 80, ★ 4.2 (781 reviews) in San Sai District · [maejogolfclub.com](http://www.maejogolfclub.com/). Reviewers mention: expensive, challenging.
+- **8. Hansa Minigolf** — Trust 80, ★ 4.8 (93 reviews) in San Sai District · [Maps](https://www.google.com/maps/search/?api=1&query=Hansa%20Minigolf&query_place_id=ChIJtb2NS-0j2jARWIP529lPXFs). Reviewers mention: tournament ready, challenging.
+- **9. Hang Dong Golf Club** — Trust 78, ★ 4.0 (348 reviews) in Hang Dong District · [Maps](https://www.google.com/maps/search/?api=1&query=Hang%20Dong%20Golf%20Club&query_place_id=ChIJ3ZFXbaM22jARgDaz2cZGAw8). Reviewers mention: challenging.
+- **10. Bamboo Balls Mini Golf** — Trust 76, ★ 4.9 (37 reviews) in Mueang Chiang Mai District · [facebook.com](https://www.facebook.com/share/1AuFJ4pe2g/). Reviewers mention: challenging, good food.
 
 ## Local snapshot
 
 Northern Thailand cool-season golf hub — mountain courses, lower humidity, Japanese and Korean retiree concentration.
 
-Golf Courses are the **#1 largest** golf category in Chiang Mai by venue count within our directory, with 25 listed.
+Golf Courses are the **#1 largest** golf category in Chiang Mai by venue count within our directory, with 15 listed.
 
 ## Where to dig deeper
 
@@ -169,10 +173,11 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-indoor-in-bangkok",
     title: "Top 10 Indoor Golf Studios in Bangkok — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Indoor Golf Studios Bangkok — Trust Rankings",
-    metaDescription: "24 indoor golf studios indexed in Bangkok. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "21 indoor golf studios with enough Google reviews in Bangkok. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
-    body: `Bangkok hosts 24 indoor golf studios in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Bangkok hosts 21 indoor golf studios in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
@@ -180,22 +185,22 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Indoor Golf Studios in Bangkok
 
-- **1. LENGOLF** — Trust 92, ★ 5.0 (642 reviews) in Pathum Wan · [len.golf](http://www.len.golf/). Reviewers mention: affordable, tournament ready.
-- **2. Fairway Golf and City Club** — Trust 84, ★ 4.9 (171 reviews) in Khlong Toei · [fairwaygolfandcityclub.com](https://www.fairwaygolfandcityclub.com/). Reviewers mention: championship, members only.
-- **3. Never Fore Golf Center** — Trust 83, ★ 4.9 (149 reviews) in Sathon · [facebook.com](https://www.facebook.com/share/1A5nDYUmYy/?mibextid=wwXIfr). Reviewers mention: affordable, members only.
-- **4. Golfing Ground Performance Center** — Trust 83, ★ 4.9 (129 reviews) in Bang Rak · [golfing-ground.com](https://www.golfing-ground.com/). Reviewers mention: challenging, championship.
-- **5. Tom Dingwall Golf Academy (Suk 24)** — Trust 82, ★ 4.9 (107 reviews) in Khlong Toei · [tomdingwallgolf.com](http://www.tomdingwallgolf.com/). Reviewers mention: championship, challenging.
-- **6. Golf Swing Bangkok (ゴルフスクール バンコク)** — Trust 82, ★ 4.9 (111 reviews) in Khlong Toei · [facebook.com](https://www.facebook.com/golfswingsimulator). Reviewers mention: championship.
-- **7. Swing Zone** — Trust 80, ★ 5.0 (73 reviews) in Yan Nawa · [swingzone.co](http://www.swingzone.co/).
-- **8. Flow Golf - โฟล กอล์ฟ Indoor Golf Simulator** — Trust 80, ★ 5.0 (71 reviews) in Bang Khen · [facebook.com](https://www.facebook.com/profile.php?id=61576940462380).
-- **9. Mayfair Golf Club TH** — Trust 80, ★ 5.0 (66 reviews) in Phaya Thai · [Maps](https://www.google.com/maps/search/?api=1&query=Mayfair%20Golf%20Club%20TH&query_place_id=ChIJF2GTr0Gf4jAR7OOD0L7_HdQ). Reviewers mention: tournament ready, championship.
-- **10. The Golf Town Bangkok** — Trust 79, ★ 4.6 (120 reviews) in Lat Phrao · [instagram.com](https://www.instagram.com/thegolftownbkk?igsh=MWVienNtbXc4NmI1OQ==). Reviewers mention: championship.
+- **1. LENGOLF** — Trust 90, ★ 5.0 (748 reviews) in Pathum Wan · [len.golf](https://www.len.golf/?utm_source=google&utm_medium=organic&utm_campaign=gbp-website-link). Reviewers mention: affordable, tournament ready.
+- **2. Mayfair Golf Club TH** — Trust 84, ★ 5.0 (165 reviews) in Phaya Thai · [Maps](https://www.google.com/maps/search/?api=1&query=Mayfair%20Golf%20Club%20TH&query_place_id=ChIJF2GTr0Gf4jAR7OOD0L7_HdQ). Reviewers mention: members only, affordable.
+- **3. Fairway Golf and City Club** — Trust 84, ★ 4.9 (171 reviews) in Khlong Toei · [fairwaygolfandcityclub.com](https://www.fairwaygolfandcityclub.com/). Reviewers mention: tournament ready, members only.
+- **4. Never Fore Golf Center** — Trust 83, ★ 4.9 (151 reviews) in Sathon · [facebook.com](https://www.facebook.com/share/1A5nDYUmYy/?mibextid=wwXIfr). Reviewers mention: affordable, members only.
+- **5. Golfing Ground Performance Center** — Trust 83, ★ 4.9 (130 reviews) in Bang Rak · [golfing-ground.com](https://www.golfing-ground.com/). Reviewers mention: challenging, championship.
+- **6. Tom Dingwall Golf Academy (Suk 24)** — Trust 82, ★ 4.9 (107 reviews) in Khlong Toei · [tomdingwallgolf.com](http://www.tomdingwallgolf.com/). Reviewers mention: championship, challenging.
+- **7. Golf Swing Bangkok (ゴルフスクール バンコク)** — Trust 81, ★ 4.9 (112 reviews) in Khlong Toei · [facebook.com](https://www.facebook.com/golfswingsimulator). Reviewers mention: championship.
+- **8. Swing Zone** — Trust 80, ★ 5.0 (76 reviews) in Yan Nawa · [swingzone.co](http://www.swingzone.co/).
+- **9. Flow Golf - โฟล กอล์ฟ Indoor Golf Simulator** — Trust 79, ★ 4.9 (75 reviews) in Bang Khen · [facebook.com](https://www.facebook.com/profile.php?id=61576940462380).
+- **10. The Master Golf Bangkok** — Trust 78, ★ 4.7 (88 reviews) in Chatuchak · [facebook.com](https://www.facebook.com/share/15VBftqrL6/?mibextid=wwXIfr). Reviewers mention: well maintained, affordable.
 
 ## Local snapshot
 
 Bangkok metro — most international travellers' first stop, with the densest cluster of premium courses and indoor studios near the city centre.
 
-Indoor Golf Studios are the **#3 largest** golf category in Bangkok by venue count within our directory, with 24 listed.
+Indoor Golf Studios are the **#3 largest** golf category in Bangkok by venue count within our directory, with 21 listed.
 
 ## Where to dig deeper
 
@@ -209,9 +214,10 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-course-in-nakhon-ratchasima",
     title: "Top 10 Golf Courses in Nakhon Ratchasima (Korat) — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Golf Courses Nakhon Ratchasima (Korat) — Trust Rankings",
-    metaDescription: "17 golf courses indexed in Nakhon Ratchasima (Korat). The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "17 golf courses with enough Google reviews in Nakhon Ratchasima (Korat). The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
+    updated: "2026-12-23",
     body: `Nakhon Ratchasima (Korat) hosts 17 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -220,16 +226,16 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Golf Courses in Nakhon Ratchasima (Korat)
 
-- **1. Rancho Charnvee Resort and Country Club** — Trust 90, ★ 4.5 (2,053 reviews) in Pak Chong District · [charnveeresortkhaoyai.com](https://www.charnveeresortkhaoyai.com/). Reviewers mention: scenic, expensive.
-- **2. Kirimaya Golf Resort & Spa** — Trust 90, ★ 4.5 (2,009 reviews) in Pak Chong District · [kirimaya.com](http://www.kirimaya.com/resorts/kirimaya-resort). Reviewers mention: scenic, well maintained.
-- **3. Toscana Valley** — Trust 89, ★ 4.6 (1,453 reviews) in Pak Chong District · [toscanavalley.com](http://www.toscanavalley.com/). Reviewers mention: scenic, challenging.
-- **4. Rancho Charnvee Golf Course** — Trust 85, ★ 4.5 (476 reviews) in Pak Chong District · [charnveeresortkhaoyai.com](https://www.charnveeresortkhaoyai.com/golf-course/). Reviewers mention: challenging, scenic.
-- **5. Khao Yai Country Club** — Trust 83, ★ 4.3 (475 reviews) in Pak Chong District · [facebook.com](https://www.facebook.com/share/15TjFP4mB1/?mibextid=wwXIfr). Reviewers mention: scenic, challenging.
-- **6. Mountain Creek Golf Resort and Residences** — Trust 81, ★ 4.1 (507 reviews) in Sikhio District · [mountaincreekthailand.com](http://www.mountaincreekthailand.com/). Reviewers mention: scenic, challenging.
-- **7. Panorama Golf And Country Club** — Trust 81, ★ 4.1 (450 reviews) in Sikhio District · [Maps](https://www.google.com/maps/search/?api=1&query=Panorama%20Golf%20And%20Country%20Club&query_place_id=ChIJUQ3iojCzHjERGR_R63lTIMA). Reviewers mention: challenging, scenic.
-- **8. Swing Society Khaoyai Driving Range & Mini Golf Park** — Trust 81, ★ 4.8 (118 reviews) in Pak Chong District · [Maps](https://www.google.com/maps/search/?api=1&query=Swing%20Society%20Khaoyai%20Driving%20Range%20%26%20Mini%20Golf%20Park&query_place_id=ChIJ2Zh0L60vHDERPFTZlydgWR0). Reviewers mention: scenic, championship.
-- **9. Starry Valley Golf Club** — Trust 80, ★ 4.4 (227 reviews) in Pak Chong District · [stellaozone.com](https://stellaozone.com/en/). Reviewers mention: scenic, championship.
-- **10. Bonanza Golf & Country Club** — Trust 80, ★ 4.0 (534 reviews) in Pak Chong District · [Maps](https://www.google.com/maps/search/?api=1&query=Bonanza%20Golf%20%26%20Country%20Club&query_place_id=ChIJrZIQkXQuHDERithODtaPUlY). Reviewers mention: challenging, scenic.
+- **1. Rancho Charnvee Resort and Country Club** — Trust 89, ★ 4.5 (2,132 reviews) in Pak Chong District · [charnveeresortkhaoyai.com](https://www.charnveeresortkhaoyai.com/). Reviewers mention: scenic.
+- **2. Kirimaya Golf Resort & Spa** — Trust 88, ★ 4.5 (2,053 reviews) in Pak Chong District · [kirimaya.com](http://www.kirimaya.com/resorts/kirimaya-resort). Reviewers mention: scenic, well maintained.
+- **3. Toscana Valley** — Trust 88, ★ 4.6 (1,476 reviews) in Pak Chong District · [toscanavalley.com](http://www.toscanavalley.com/). Reviewers mention: scenic.
+- **4. Swing Society Khaoyai Driving Range & Mini Golf Park** — Trust 83, ★ 4.9 (136 reviews) in Pak Chong District · [Maps](https://www.google.com/maps/search/?api=1&query=Swing%20Society%20Khaoyai%20Driving%20Range%20%26%20Mini%20Golf%20Park&query_place_id=ChIJ2Zh0L60vHDERPFTZlydgWR0). Reviewers mention: championship, expensive.
+- **5. Rancho Charnvee Golf Course** — Trust 82, ★ 4.5 (484 reviews) in Pak Chong District · [charnveeresortkhaoyai.com](https://www.charnveeresortkhaoyai.com/golf-course/). Reviewers mention: championship, challenging.
+- **6. Khao Yai Country Club** — Trust 81, ★ 4.3 (495 reviews) in Pak Chong District · [facebook.com](https://www.facebook.com/share/15TjFP4mB1/?mibextid=wwXIfr). Reviewers mention: challenging, well maintained.
+- **7. Stella Ozone Khao Yai** — Trust 79, ★ 4.5 (241 reviews) in Pak Chong District · [stellaozone.com](https://stellaozone.com/). Reviewers mention: scenic, good food.
+- **8. Mountain Creek Golf Resort and Residences** — Trust 79, ★ 4.1 (511 reviews) in Sikhio District · [mountaincreekthailand.com](http://www.mountaincreekthailand.com/). Reviewers mention: poor condition.
+- **9. Panorama Golf And Country Club** — Trust 78, ★ 4.2 (455 reviews) in Sikhio District · [Maps](https://www.google.com/maps/search/?api=1&query=Panorama%20Golf%20And%20Country%20Club&query_place_id=ChIJUQ3iojCzHjERGR_R63lTIMA). Reviewers mention: championship.
+- **10. Bonanza Golf & Country Club** — Trust 77, ★ 4.0 (548 reviews) in Pak Chong District · [Maps](https://www.google.com/maps/search/?api=1&query=Bonanza%20Golf%20%26%20Country%20Club&query_place_id=ChIJrZIQkXQuHDERithODtaPUlY). Reviewers mention: challenging, scenic.
 
 ## Local snapshot
 
@@ -247,10 +253,11 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-course-in-pathum-thani",
     title: "Top 10 Golf Courses in Pathum Thani — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Golf Courses Pathum Thani — Trust Rankings",
-    metaDescription: "15 golf courses indexed in Pathum Thani. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "14 golf courses with enough Google reviews in Pathum Thani. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
-    body: `Pathum Thani hosts 15 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Pathum Thani hosts 14 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
@@ -258,22 +265,22 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Golf Courses in Pathum Thani
 
-- **1. Alpine Golf & Sports Club** — Trust 90, ★ 4.6 (1,924 reviews) in Khlong Luang District · [alpinegolfclub.com](http://www.alpinegolfclub.com/). Reviewers mention: challenging, well maintained.
-- **2. THE RG CITY GOLF CLUB** — Trust 88, ★ 4.6 (1,522 reviews) in Thanyaburi District · [royalgemsgolfcity.com](http://www.royalgemsgolfcity.com/). Reviewers mention: well maintained, scenic.
-- **3. Riverdale Golf Club** — Trust 87, ★ 4.4 (1,174 reviews) in Mueang Pathum Thani District · [mbkgolf.com](https://www.mbkgolf.com/). Reviewers mention: challenging, scenic.
-- **4. Pinehurst golf club and hotel** — Trust 87, ★ 4.2 (3,173 reviews) in Khlong Luang District · [pinehurst.co.th](https://www.pinehurst.co.th/). Reviewers mention: scenic, challenging.
-- **5. Bangkok Golf Club** — Trust 86, ★ 4.3 (1,403 reviews) in Mueang Pathum Thani District · [mbkgolf.com](https://www.mbkgolf.com/bangkok-golf/). Reviewers mention: challenging, well maintained.
-- **6. Flora Ville Golf & Country Club** — Trust 86, ★ 4.3 (1,340 reviews) in Mueang Pathum Thani District · [floragolfcourse.com](https://www.floragolfcourse.com/). Reviewers mention: challenging, scenic.
-- **7. Lam Luk Ka Country Club** — Trust 85, ★ 4.3 (933 reviews) in Lam Luk Ka District · [lamlukkacc.com](http://www.lamlukkacc.com/contact.html). Reviewers mention: scenic, challenging.
-- **8. Robinswood Golf Club** — Trust 85, ★ 4.7 (271 reviews) in Lam Luk Ka District · [robinswoodclub.com](https://robinswoodclub.com/). Reviewers mention: challenging, scenic.
-- **9. Dhupatemiya Golf Course** — Trust 83, ★ 4.2 (816 reviews) in Lam Luk Ka District · [Maps](https://www.google.com/maps/search/?api=1&query=Dhupatemiya%20Golf%20Course&query_place_id=ChIJf_mZgwd-HTERkP3af4Hr1UA). Reviewers mention: challenging, affordable.
-- **10. Thanya Golf Club** — Trust 80, ★ 3.9 (818 reviews) in Lam Luk Ka District · [thanyagolf.com](https://www.thanyagolf.com/). Reviewers mention: challenging, affordable.
+- **1. Alpine Golf & Sports Club** — Trust 89, ★ 4.6 (1,987 reviews) in Khlong Luang District · [alpinegolfclub.com](http://www.alpinegolfclub.com/). Reviewers mention: challenging, well maintained.
+- **2. THE RG CITY GOLF CLUB** — Trust 88, ★ 4.6 (1,576 reviews) in Thanyaburi District · [rggolfcity.com](https://rggolfcity.com/). Reviewers mention: well maintained, scenic.
+- **3. Pinehurst golf club and hotel** — Trust 85, ★ 4.2 (3,254 reviews) in Khlong Luang District · [pinehurst.co.th](https://www.pinehurst.co.th/). Reviewers mention: scenic, challenging.
+- **4. Flora Ville Golf & Country Club** — Trust 85, ★ 4.3 (1,378 reviews) in Mueang Pathum Thani District · [floragolfcourse.com](https://www.floragolfcourse.com/). Reviewers mention: well maintained, scenic.
+- **5. Riverdale Golf Club** — Trust 85, ★ 4.4 (1,197 reviews) in Mueang Pathum Thani District · [mbkgolf.com](https://www.mbkgolf.com/). Reviewers mention: challenging, scenic.
+- **6. Lam Luk Ka Country Club** — Trust 83, ★ 4.3 (954 reviews) in Lam Luk Ka District · [lamlukkacc.com](http://www.lamlukkacc.com/contact.html). Reviewers mention: affordable, championship.
+- **7. Robinswood Golf Club** — Trust 83, ★ 4.7 (299 reviews) in Lam Luk Ka District · [robinswoodclub.com](https://robinswoodclub.com/). Reviewers mention: championship, members only.
+- **8. Dhupatemiya Golf Course** — Trust 81, ★ 4.2 (842 reviews) in Lam Luk Ka District · [Maps](https://www.google.com/maps/search/?api=1&query=Dhupatemiya%20Golf%20Course&query_place_id=ChIJf_mZgwd-HTERkP3af4Hr1UA). Reviewers mention: challenging, affordable.
+- **9. Bangkok Golf Club** — Trust 81, ★ 4.3 (1,416 reviews) in Mueang Pathum Thani District · [mbkgolf.com](https://www.mbkgolf.com/bangkok-golf/). Reviewers mention: challenging, well maintained.
+- **10. Reignwood Park** — Trust 80, ★ 4.7 (128 reviews) in Lam Luk Ka District · [reignwoodpark.com](http://www.reignwoodpark.com/).
 
 ## Local snapshot
 
 Northern Bangkok belt — closest weekday courses for Bangkok residents, including Alpine and Thai Country Club.
 
-Golf Courses are the **#1 largest** golf category in Pathum Thani by venue count within our directory, with 15 listed.
+Golf Courses are the **#1 largest** golf category in Pathum Thani by venue count within our directory, with 14 listed.
 
 ## Where to dig deeper
 
@@ -287,9 +294,10 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-course-in-phuket",
     title: "Top 10 Golf Courses in Phuket — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Golf Courses Phuket — Trust Rankings",
-    metaDescription: "15 golf courses indexed in Phuket. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "15 golf courses with enough Google reviews in Phuket. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
+    updated: "2026-12-23",
     body: `Phuket hosts 15 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -298,16 +306,16 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Golf Courses in Phuket
 
-- **1. Dino Park Mini Golf & Restaurant** — Trust 90, ★ 4.4 (2,495 reviews) in Muang · [dinopark.com](https://www.dinopark.com/). Reviewers mention: expensive, good food.
-- **2. Blue Canyon Country Club** — Trust 88, ★ 4.4 (1,036 reviews) in Thalang District · [bluecanyonphuket.com](https://www.bluecanyonphuket.com/). Reviewers mention: scenic, challenging.
-- **3. RED MOUNTAIN GOLF CLUB** — Trust 88, ★ 4.5 (637 reviews) in Kathu District · [mbkgolf.com](https://www.mbkgolf.com/red-mountain/). Reviewers mention: scenic, challenging.
-- **4. Laguna Golf Phuket** — Trust 87, ★ 4.4 (701 reviews) in Thalang District · [lagunagolfphuket.com](https://lagunagolfphuket.com/). Reviewers mention: challenging, championship.
-- **5. Loch Palm Golf Club** — Trust 84, ★ 4.4 (451 reviews) in Kathu District · [Maps](https://www.google.com/maps/search/?api=1&query=Loch%20Palm%20Golf%20Club&query_place_id=ChIJjYQhX_AwUDARZnRFbz7xDxc). Reviewers mention: scenic, challenging.
-- **6. Phuket Country Club - Old Course สนามกอล์ฟ ภูเก็ตคันทรีคลับ เฟส 1** — Trust 82, ★ 4.2 (446 reviews) in Kathu District · [phuketcountryclub.com](http://www.phuketcountryclub.com/). Reviewers mention: affordable, challenging.
-- **7. Red Mountain GC Clubhouse** — Trust 81, ★ 4.6 (178 reviews) in Kathu District · [mbkgolf.com](https://www.mbkgolf.com/red-mountain/). Reviewers mention: challenging, scenic.
-- **8. Mission Hills Phuket Golf Resort & Spa** — Trust 81, ★ 4.0 (556 reviews) in Thalang District · [missionhillsphuket.com](https://www.missionhillsphuket.com/). Reviewers mention: scenic, expensive.
-- **9. The Par Phuket** — Trust 80, ★ 4.2 (313 reviews) in Kathu District. Reviewers mention: good food, championship.
-- **10. Golfhub Phuket** — Trust 79, ★ 5.0 (53 reviews) in Thalang District · [golfhubphuket.com](https://www.golfhubphuket.com/). Reviewers mention: scenic, championship.
+- **1. Dino Park Mini Golf & Restaurant** — Trust 88, ★ 4.4 (2,572 reviews) in Muang · [dinopark.com](https://www.dinopark.com/). Reviewers mention: scenic, expensive.
+- **2. RED MOUNTAIN GOLF CLUB** — Trust 85, ★ 4.5 (811 reviews) in Kathu District · [mbkgolf.com](https://www.mbkgolf.com/red-mountain/). Reviewers mention: challenging, scenic.
+- **3. Blue Canyon Country Club** — Trust 85, ★ 4.4 (1,079 reviews) in Thalang District · [bluecanyonphuket.com](https://www.bluecanyonphuket.com/). Reviewers mention: challenging, well maintained.
+- **4. Laguna Golf Phuket** — Trust 84, ★ 4.4 (710 reviews) in Thalang District · [lagunagolfphuket.com](https://lagunagolfphuket.com/). Reviewers mention: challenging, well maintained.
+- **5. Loch Palm Golf Club** — Trust 83, ★ 4.4 (463 reviews) in Kathu District · [Maps](https://www.google.com/maps/search/?api=1&query=Loch%20Palm%20Golf%20Club&query_place_id=ChIJjYQhX_AwUDARZnRFbz7xDxc). Reviewers mention: challenging, scenic.
+- **6. Red Mountain GC Clubhouse** — Trust 81, ★ 4.6 (178 reviews) in Kathu District · [mbkgolf.com](https://www.mbkgolf.com/red-mountain/). Reviewers mention: challenging, scenic.
+- **7. Phuket Country Club - Old Course สนามกอล์ฟ ภูเก็ตคันทรีคลับ เฟส 1** — Trust 80, ★ 4.2 (453 reviews) in Kathu District · [phuketcountryclub.com](http://www.phuketcountryclub.com/). Reviewers mention: scenic, championship.
+- **8. Golfhub Phuket** — Trust 80, ★ 5.0 (57 reviews) in Thalang District · [golfhubphuket.com](https://www.golfhubphuket.com/). Reviewers mention: scenic, championship.
+- **9. Mission Hills Phuket Golf Resort & Spa** — Trust 78, ★ 4.0 (570 reviews) in Thalang District · [missionhillsphuket.com](https://www.missionhillsphuket.com/). Reviewers mention: scenic, well maintained.
+- **10. The Par Phuket** — Trust 77, ★ 4.2 (316 reviews) in Kathu District · [Maps](https://www.google.com/maps/search/?api=1&query=The%20Par%20Phuket&query_place_id=ChIJo-ks7kkwUDAR7OaoFW9k85Q). Reviewers mention: challenging, scenic.
 
 ## Local snapshot
 
@@ -327,10 +335,11 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-course-in-samut-prakan",
     title: "Top 10 Golf Courses in Samut Prakan — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Golf Courses Samut Prakan — Trust Rankings",
-    metaDescription: "15 golf courses indexed in Samut Prakan. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "14 golf courses with enough Google reviews in Samut Prakan. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
-    body: `Samut Prakan hosts 15 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Samut Prakan hosts 14 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
@@ -338,22 +347,22 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Golf Courses in Samut Prakan
 
-- **1. Thana City Country Club** — Trust 88, ★ 4.4 (3,347 reviews) in Bang Phli District · [thanacitycountryclub.com](http://www.thanacitycountryclub.com/). Reviewers mention: challenging, well maintained.
-- **2. Summit Windmill Golf Club** — Trust 88, ★ 4.3 (2,169 reviews) in Bang Phli District · [summitwindmillgolfclub.com](http://www.summitwindmillgolfclub.com/). Reviewers mention: well maintained, challenging.
-- **3. Muang Kaew Golf Course** — Trust 85, ★ 4.2 (1,303 reviews) in Bang Phli District · [muangkaewgolf.com](http://www.muangkaewgolf.com/). Reviewers mention: challenging, well maintained.
-- **4. Siam Country Club Bangkok** — Trust 84, ★ 4.5 (369 reviews) in Bang Sao Thong District · [siamcountryclub.com](https://siamcountryclub.com/). Reviewers mention: challenging, well maintained.
-- **5. Green Valley Country Club** — Trust 84, ★ 4.2 (1,183 reviews) in Bang Phli District · [greenvalleybangkok.com](http://www.greenvalleybangkok.com/). Reviewers mention: well maintained, slow pace.
-- **6. Summit Windmill Golf Suite Hotel @Suvarnabhumi** — Trust 84, ★ 4.3 (609 reviews) in Bang Phli District · [summitwindmillgolfsuitehotel.com](http://www.summitwindmillgolfsuitehotel.com/). Reviewers mention: scenic, challenging.
-- **7. The Vintage Club** — Trust 83, ★ 4.2 (909 reviews) in Bang Bo District · [vintagegolfthai.com](http://www.vintagegolfthai.com/). Reviewers mention: challenging, well maintained.
-- **8. Lakewood Country Club** — Trust 83, ★ 4.0 (1,291 reviews) in Bang Phli District · [lakewoodcountryclub.co.th](http://www.lakewoodcountryclub.co.th/). Reviewers mention: expensive, challenging.
-- **9. Bang poo Golf & Sports** — Trust 82, ★ 4.1 (900 reviews) in Mueang Samut Prakan District · [bangpoogolf.com](http://www.bangpoogolf.com/). Reviewers mention: challenging, well maintained.
-- **10. Subhapruek Golf Club** — Trust 80, ★ 3.9 (687 reviews) in Bang Bo District · [subhapruekgolf.com](http://www.subhapruekgolf.com/). Reviewers mention: challenging, well maintained.
+- **1. Thana City Country Club** — Trust 88, ★ 4.4 (3,417 reviews) in Bang Phli District · [thanacitycountryclub.com](http://www.thanacitycountryclub.com/). Reviewers mention: challenging, well maintained.
+- **2. Summit Windmill Golf Club** — Trust 87, ★ 4.3 (2,207 reviews) in Bang Phli District · [summitwindmillgolfclub.com](http://www.summitwindmillgolfclub.com/). Reviewers mention: poor condition, well maintained.
+- **3. Muang Kaew Golf Course** — Trust 84, ★ 4.2 (1,322 reviews) in Bang Phli District · [muangkaewgolf.com](http://www.muangkaewgolf.com/). Reviewers mention: championship, challenging.
+- **4. Green Valley Country Club** — Trust 83, ★ 4.2 (1,221 reviews) in Bang Phli District · [greenvalleybangkok.com](http://www.greenvalleybangkok.com/). Reviewers mention: scenic, slow pace.
+- **5. Siam Country Club Bangkok** — Trust 82, ★ 4.5 (385 reviews) in Bang Sao Thong District · [siamcountryclub.com](https://siamcountryclub.com/). Reviewers mention: well maintained, scenic.
+- **6. Lakewood Country Club** — Trust 81, ★ 4.0 (1,309 reviews) in Bang Phli District · [lakewoodcountryclub.co.th](http://www.lakewoodcountryclub.co.th/). Reviewers mention: scenic, championship.
+- **7. The Vintage Club** — Trust 81, ★ 4.2 (930 reviews) in Bang Bo District · [vintagegolfthai.com](http://www.vintagegolfthai.com/). Reviewers mention: championship, expensive.
+- **8. Summit Windmill Golf Suite Hotel @Suvarnabhumi** — Trust 81, ★ 4.3 (626 reviews) in Bang Phli District · [summitwindmillgolfsuitehotel.com](http://www.summitwindmillgolfsuitehotel.com/). Reviewers mention: scenic.
+- **9. Bang poo Golf & Sports** — Trust 80, ★ 4.1 (914 reviews) in Mueang Samut Prakan District · [bangpoogolf.com](http://www.bangpoogolf.com/). Reviewers mention: challenging.
+- **10. Subhapruek Golf Club** — Trust 77, ★ 3.9 (701 reviews) in Bang Bo District · [subhapruekgolf.com](http://www.subhapruekgolf.com/). Reviewers mention: well maintained, scenic.
 
 ## Local snapshot
 
 Southeast Bangkok metro — close to Suvarnabhumi airport, often used by Korean tour groups on arrival/departure days.
 
-Golf Courses are the **#1 largest** golf category in Samut Prakan by venue count within our directory, with 15 listed.
+Golf Courses are the **#1 largest** golf category in Samut Prakan by venue count within our directory, with 14 listed.
 
 ## Where to dig deeper
 
@@ -367,10 +376,11 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-course-in-prachuap-khiri-khan",
     title: "Top 10 Golf Courses in Hua Hin — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Golf Courses Hua Hin — Trust Rankings",
-    metaDescription: "12 golf courses indexed in Hua Hin. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "10 golf courses with enough Google reviews in Hua Hin. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-18",
-    body: `Hua Hin hosts 12 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Hua Hin hosts 10 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
@@ -378,62 +388,58 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Golf Courses in Hua Hin
 
-- **1. Pineapple Valley Golf Club Hua Hin** — Trust 92, ★ 4.6 (1,246 reviews) in Hua Hin District · [pineapplevalleygolfclub.com](http://www.pineapplevalleygolfclub.com/). Reviewers mention: scenic, challenging.
-- **2. Black Mountain Golf Club** — Trust 88, ★ 4.5 (1,593 reviews) in Hua Hin District · [blackmountainhuahin.com](http://www.blackmountainhuahin.com/). Reviewers mention: scenic, championship.
-- **3. Mini Golf World (glow in the dark) Restaurant and Golf Simulator** — Trust 86, ★ 4.9 (217 reviews) in Hua Hin District · [minigolfinhuahin.com](http://www.minigolfinhuahin.com/). Reviewers mention: good food, tournament ready.
-- **4. Majestic Creek Country Club.** — Trust 82, ★ 4.2 (397 reviews) in Hua Hin District · [majesticcreekcc.com](http://www.majesticcreekcc.com/). Reviewers mention: challenging, affordable.
-- **5. Suan Son Pradipat Golf Course** — Trust 82, ★ 4.1 (623 reviews) in Hua Hin District · [seapine.co.th](https://www.seapine.co.th/golf-course/). Reviewers mention: scenic, challenging.
-- **6. Sunflower Café & Mini Golf** — Trust 81, ★ 4.9 (94 reviews) in Hua Hin District · [Maps](https://www.google.com/maps/search/?api=1&query=Sunflower%20Caf%C3%A9%20%26%20Mini%20Golf&query_place_id=ChIJ7xZBZcFV_DARiJ5aiFLX9bQ). Reviewers mention: scenic, challenging.
-- **7. Royal Hua Hin Golf Course** — Trust 80, ★ 3.9 (574 reviews) in Hua Hin District · [royalhuahingolfcourse.com](https://www.royalhuahingolfcourse.com/). Reviewers mention: challenging, championship.
+- **1. Black Mountain Golf Club** — Trust 88, ★ 4.5 (1,626 reviews) in Hua Hin District · [blackmountainhuahin.com](http://www.blackmountainhuahin.com/). Reviewers mention: scenic, challenging.
+- **2. Pineapple Valley Golf Club Hua Hin** — Trust 88, ★ 4.6 (1,266 reviews) in Hua Hin District · [pineapplevalleygolfclub.com](http://www.pineapplevalleygolfclub.com/). Reviewers mention: scenic, well maintained.
+- **3. Mini Golf World (glow in the dark) Restaurant and Golf Simulator** — Trust 86, ★ 4.9 (244 reviews) in Hua Hin District · [minigolfinhuahin.com](http://www.minigolfinhuahin.com/). Reviewers mention: good food, tournament ready.
+- **4. Sunflower Café & Mini Golf** — Trust 82, ★ 4.9 (101 reviews) in Hua Hin District · [Maps](https://www.google.com/maps/search/?api=1&query=Sunflower%20Caf%C3%A9%20%26%20Mini%20Golf&query_place_id=ChIJ7xZBZcFV_DARiJ5aiFLX9bQ). Reviewers mention: scenic, challenging.
+- **5. Suan Son Pradipat Golf Course** — Trust 81, ★ 4.1 (632 reviews) in Hua Hin District · [seapine.co.th](https://www.seapine.co.th/golf-course/). Reviewers mention: scenic, challenging.
+- **6. Majestic Creek Country Club.** — Trust 79, ★ 4.2 (412 reviews) in Hua Hin District · [majesticcreekcc.com](http://www.majesticcreekcc.com/). Reviewers mention: scenic, affordable.
+- **7. Royal Hua Hin Golf Course** — Trust 78, ★ 3.9 (591 reviews) in Hua Hin District · [royalhuahingolfcourse.com](https://www.royalhuahingolfcourse.com/). Reviewers mention: easy course, poor condition.
 - **8. MahaSamutr Country Club & Luxury Villas Hua Hin** — Trust 72, ★ 4.3 (49 reviews) in Hua Hin District · [mahasamutr.com](http://mahasamutr.com/). Reviewers mention: scenic, tournament ready.
 - **9. สนามไดร์ฟปราณบุรีใกล้ฉัน SSF5** — Trust 70, ★ 5.0 (11 reviews) in Pran Buri District · [facebook.com](https://www.facebook.com/share/18gFGYTN8y/). Reviewers mention: affordable.
-- **10. Dynamic golf Academy thailand @Hua Hin** — Trust 66, ★ 5.0 (5 reviews) in Hua Hin District · [Maps](https://www.google.com/maps/search/?api=1&query=Dynamic%20golf%20Academy%20thailand%20%40Hua%20Hin&query_place_id=ChIJAwVD4vVV_DAR6mtWvKylqew). Reviewers mention: championship.
+- **10. 후아힌 코리아 골프클럽** — Trust 63, ★ 3.4 (46 reviews) in Pran Buri District · [facebook.com](https://www.facebook.com/HUAHINKOREAGOLFCLUB). Reviewers mention: affordable, challenging.
 
 ## Local snapshot
 
 Hua Hin coast — Thailand's original royal golf destination. Strong package culture, English- and Korean-speaking caddies, drivable from Bangkok in ~2.5h.
 
-Golf Courses are the **#1 largest** golf category in Hua Hin by venue count within our directory, with 12 listed.
+Golf Courses are the **#1 largest** golf category in Hua Hin by venue count within our directory, with 10 listed.
 
 ## Where to dig deeper
 
 - [All golf courses across Thailand](/c/course)
-- [Every golf venue in Hua Hin](/city/hua_hin)
+- [Every golf venue in Hua Hin](/city/prachuap_khiri_khan)
 - [Booking guide — packages, lead times, what's included](/guide/booking-thai-golf)
 
 Booking note: green fees on this list reflect a recent snapshot of Google business data; confirm tee time availability and current rates directly with the course or through a booking partner (Golfsavers, Sawasdee Bangkok Golf, Klook).`,
   },
   {
     slug: "top-club-in-bangkok",
-    title: "Top 10 Golf Clubs in Bangkok — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Clubs Bangkok — Trust Rankings",
-    metaDescription: "12 golf clubs indexed in Bangkok. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 5 Golf Clubs in Bangkok — 2026 Trust Score Rankings",
+    metaTitle: "Top 5 Golf Clubs Bangkok — Trust Rankings",
+    metaDescription: "5 golf clubs with enough Google reviews in Bangkok. The 5 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
-    body: `Bangkok hosts 12 golf clubs in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Bangkok hosts 5 golf clubs in our verified directory — these are the top 5 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
 Trust Score is computed from public Google review data — rating, review count, coverage, and average review length. Sponsored slots are clearly badged separately and never displace organic ranking. See our [methodology guide](/guide/booking-thai-golf) for booking tips.
 
-## Top 10 Golf Clubs in Bangkok
+## Top 5 Golf Clubs in Bangkok
 
-- **1. LENGOLF** — Trust 92, ★ 5.0 (642 reviews) in Pathum Wan · [len.golf](http://www.len.golf/). Reviewers mention: affordable, tournament ready.
-- **2. Rajpruek Club** — Trust 88, ★ 4.5 (1,345 reviews) in Lak Si. Reviewers mention: scenic, members only.
-- **3. Windsor Park & Golf Club** — Trust 86, ★ 4.1 (1,473 reviews) in Nong Chok · [windsorgolf.co.th](http://www.windsorgolf.co.th/). Reviewers mention: challenging, scenic.
-- **4. SO GOLF สาขา ชาน แอท ดิ อเวนิว แจ้งวัฒนะ** — Trust 84, ★ 5.0 (161 reviews) in Lak Si · [facebook.com](https://www.facebook.com/profile.php?id=61578489999178). Reviewers mention: members only.
-- **5. Never Fore Golf Center** — Trust 83, ★ 4.9 (149 reviews) in Sathon · [facebook.com](https://www.facebook.com/share/1A5nDYUmYy/?mibextid=wwXIfr). Reviewers mention: affordable, members only.
-- **6. KANTARAT GOLF COURSE CLUB HOUSE** — Trust 65, ★ 4.6 (9 reviews) in Don Mueang · [Maps](https://www.google.com/maps/search/?api=1&query=KANTARAT%20GOLF%20COURSE%20CLUB%20HOUSE&query_place_id=ChIJi5c3ZCqD4jARsMdBsO6KLiY).
-- **7. UDI Golf** — Trust 55, ★ 4.8 (4 reviews) · [lin.ee](https://lin.ee/G034oft).
-- **8. บริษัท ริเวอร์เดล กอล์ฟ แอนด์ คันทรี่ คลับ จำกัด** — Trust 55, ★ 4.8 (4 reviews) · [nan](nan).
-- **9. TRUSTGOLF** — Trust 54, ★ 4.7 (4 reviews) · [nan](nan).
-- **10. บ้านคนรักกอล์ฟ** — Trust 54, ★ 4.5 (2 reviews) in Lak Si · [Maps](https://www.google.com/maps/search/?api=1&query=%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%99%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%AD%E0%B8%A5%E0%B9%8C%E0%B8%9F&query_place_id=ChIJLVzwiD2D4jAR5wG4PbtSND4).
+- **1. LENGOLF** — Trust 90, ★ 5.0 (748 reviews) in Pathum Wan · [len.golf](https://www.len.golf/?utm_source=google&utm_medium=organic&utm_campaign=gbp-website-link). Reviewers mention: affordable, tournament ready.
+- **2. Rajpruek Club** — Trust 86, ★ 4.5 (1,356 reviews) in Lak Si · [Maps](https://www.google.com/maps/search/?api=1&query=Rajpruek%20Club&query_place_id=ChIJy10QGy2D4jARDlYzGMvJV58). Reviewers mention: members only.
+- **3. SO GOLF สาขา ชาน แอท ดิ อเวนิว แจ้งวัฒนะ** — Trust 84, ★ 5.0 (160 reviews) in Lak Si · [facebook.com](https://www.facebook.com/profile.php?id=61578489999178). Reviewers mention: members only.
+- **4. Never Fore Golf Center** — Trust 83, ★ 4.9 (151 reviews) in Sathon · [facebook.com](https://www.facebook.com/share/1A5nDYUmYy/?mibextid=wwXIfr). Reviewers mention: affordable, members only.
+- **5. Windsor Park & Golf Club** — Trust 83, ★ 4.1 (1,489 reviews) in Nong Chok · [facebook.com](https://www.facebook.com/wspgolfclub/). Reviewers mention: challenging, scenic.
 
 ## Local snapshot
 
 Bangkok metro — most international travellers' first stop, with the densest cluster of premium courses and indoor studios near the city centre.
 
-Golf Clubs are the **#4 largest** golf category in Bangkok by venue count within our directory, with 12 listed.
+Golf Clubs are the **#4 largest** golf category in Bangkok by venue count within our directory, with 5 listed.
 
 ## Where to dig deeper
 
@@ -447,9 +453,10 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
     slug: "top-driving-range-in-chon-buri",
     title: "Top 10 Driving Ranges in Chon Buri / Pattaya — 2026 Trust Score Rankings",
     metaTitle: "Top 10 Driving Ranges Chon Buri / Pattaya — Trust Rankings",
-    metaDescription: "12 driving ranges indexed in Chon Buri / Pattaya. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    metaDescription: "12 driving ranges with enough Google reviews in Chon Buri / Pattaya. The 10 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Chon Buri / Pattaya hosts 12 driving ranges in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -458,15 +465,15 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 10 Driving Ranges in Chon Buri / Pattaya
 
-- **1. 300 Yards Driving Range** — Trust 81, ★ 4.5 (306 reviews) in Bang Lamung District · [facebook.com](https://www.facebook.com/300yardsDrivingRange). Reviewers mention: affordable.
-- **2. Diana Golf Driving Range & J Golf Tour** — Trust 80, ★ 4.0 (431 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Diana%20Golf%20Driving%20Range%20%26%20J%20Golf%20Tour&query_place_id=ChIJTSlO0xy-AjERnOZE3moAa18). Reviewers mention: affordable, expensive.
-- **3. Waterside Driving Range by Siam Country Club** — Trust 78, ★ 4.4 (149 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/waterside/). Reviewers mention: scenic, good practice.
-- **4. Green Way Golf Driving Range** — Trust 78, ★ 4.0 (291 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Green%20Way%20Golf%20Driving%20Range&query_place_id=ChIJv8hVyC2UAjERNr4AjMOQM8Y). Reviewers mention: affordable, good food.
-- **5. Pattaya Golf Driving Range** — Trust 76, ★ 3.9 (253 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Pattaya%20Golf%20Driving%20Range&query_place_id=ChIJdfhnigG-AjERzUuP_BIHRK4). Reviewers mention: championship, expensive.
-- **6. Khao wai Driving Range** — Trust 75, ★ 4.5 (79 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Khao%20wai%20Driving%20Range&query_place_id=ChIJP2hEnOrBAjERj7JFx_kBdg4). Reviewers mention: affordable.
+- **1. 300 Yards Driving Range** — Trust 82, ★ 4.5 (320 reviews) in Bang Lamung District · [facebook.com](https://www.facebook.com/300yardsDrivingRange). Reviewers mention: affordable, championship.
+- **2. Waterside Driving Range by Siam Country Club** — Trust 80, ★ 4.5 (159 reviews) in Bang Lamung District · [siamcountryclub.com](https://siamcountryclub.com/waterside/). Reviewers mention: good practice, well maintained.
+- **3. Diana Golf Driving Range & J Golf Tour** — Trust 79, ★ 4.0 (441 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Diana%20Golf%20Driving%20Range%20%26%20J%20Golf%20Tour&query_place_id=ChIJTSlO0xy-AjERnOZE3moAa18). Reviewers mention: championship, affordable.
+- **4. Green Way Golf Driving Range** — Trust 78, ★ 4.0 (300 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Green%20Way%20Golf%20Driving%20Range&query_place_id=ChIJv8hVyC2UAjERNr4AjMOQM8Y). Reviewers mention: affordable.
+- **5. Khao wai Driving Range** — Trust 77, ★ 4.6 (84 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Khao%20wai%20Driving%20Range&query_place_id=ChIJP2hEnOrBAjERj7JFx_kBdg4). Reviewers mention: affordable.
+- **6. Pattaya Golf Driving Range** — Trust 76, ★ 3.9 (260 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Pattaya%20Golf%20Driving%20Range&query_place_id=ChIJdfhnigG-AjERzUuP_BIHRK4). Reviewers mention: affordable, championship.
 - **7. 72 indoor golf lounge** — Trust 75, ★ 4.8 (38 reviews) in Bang Lamung District · [facebook.com](https://www.facebook.com/72indoorgolflounge/). Reviewers mention: challenging, easy course.
 - **8. THE SWING GOLF PATTAYA 스크린 골프** — Trust 75, ★ 4.9 (31 reviews) in Bang Lamung District · [facebook.com](https://www.facebook.com/profile.php?id=61577636302871&sk=about_contact_and_basic_info). Reviewers mention: well maintained, affordable.
-- **9. วังตะโกไดร์ฟวิ่ง เรนจ์ (WANGTAGO Driving Range)** — Trust 74, ★ 4.6 (50 reviews) in Chon Buri District · [Maps](https://www.google.com/maps/search/?api=1&query=%E0%B8%A7%E0%B8%B1%E0%B8%87%E0%B8%95%E0%B8%B0%E0%B9%82%E0%B8%81%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%20%E0%B9%80%E0%B8%A3%E0%B8%99%E0%B8%88%E0%B9%8C%20(WANGTAGO%20Driving%20Range)&query_place_id=ChIJ552e_qbKAjERL-1xx1WbmBg).
+- **9. วังตะโกไดร์ฟวิ่ง เรนจ์ (WANGTAGO Driving Range)** — Trust 74, ★ 4.6 (54 reviews) in Chon Buri District · [Maps](https://www.google.com/maps/search/?api=1&query=%E0%B8%A7%E0%B8%B1%E0%B8%87%E0%B8%95%E0%B8%B0%E0%B9%82%E0%B8%81%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%20%E0%B9%80%E0%B8%A3%E0%B8%99%E0%B8%88%E0%B9%8C%20(WANGTAGO%20Driving%20Range)&query_place_id=ChIJ552e_qbKAjERL-1xx1WbmBg).
 - **10. PSC Golf Centre - Pattaya Golf Lessons - Indoor GC3 Simulators** — Trust 72, ★ 5.0 (15 reviews) in Bang Lamung District · [pattayagolflessons.com](https://www.pattayagolflessons.com/).
 
 ## Local snapshot
@@ -485,33 +492,31 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-course-in-phetchaburi",
-    title: "Top 10 Golf Courses in Phetchaburi — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Courses Phetchaburi — Trust Rankings",
-    metaDescription: "10 golf courses indexed in Phetchaburi. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 7 Golf Courses in Phetchaburi — 2026 Trust Score Rankings",
+    metaTitle: "Top 7 Golf Courses Phetchaburi — Trust Rankings",
+    metaDescription: "7 golf courses with enough Google reviews in Phetchaburi. The 7 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
-    body: `Phetchaburi hosts 10 golf courses in our verified directory — these are the top 10 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Phetchaburi hosts 7 golf courses in our verified directory — these are the top 7 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
 Trust Score is computed from public Google review data — rating, review count, coverage, and average review length. Sponsored slots are clearly badged separately and never displace organic ranking. See our [methodology guide](/guide/booking-thai-golf) for booking tips.
 
-## Top 10 Golf Courses in Phetchaburi
+## Top 7 Golf Courses in Phetchaburi
 
-- **1. Palm Hills Golf Club & Residence** — Trust 84, ★ 4.3 (835 reviews) in Cha-am District · [palmhills-golf.com](https://www.palmhills-golf.com/). Reviewers mention: well maintained, scenic.
-- **2. Springfield Royal Country Club** — Trust 83, ★ 4.3 (387 reviews) in Cha-am District · [springfieldresort.com](http://www.springfieldresort.com/golf/). Reviewers mention: challenging, well maintained.
-- **3. Lake View Resort and Golf Club** — Trust 82, ★ 4.1 (631 reviews) in Cha-am District · [lakeviewgolf.co.th](http://www.lakeviewgolf.co.th/). Reviewers mention: challenging, scenic.
-- **4. Kaeng Krachan Country Club** — Trust 74, ★ 4.1 (135 reviews) in Tha Yang District · [Maps](https://www.google.com/maps/search/?api=1&query=Kaeng%20Krachan%20Country%20Club&query_place_id=ChIJe5Biidbo_DAR3GooX91UuO8). Reviewers mention: international.
+- **1. Palm Hills Golf Club & Residence** — Trust 83, ★ 4.3 (844 reviews) in Cha-am District · [palmhills-golf.com](https://www.palmhills-golf.com/). Reviewers mention: challenging, championship.
+- **2. Springfield Royal Country Club** — Trust 82, ★ 4.3 (399 reviews) in Cha-am District · [springfieldresort.com](http://www.springfieldresort.com/golf/). Reviewers mention: well maintained, scenic.
+- **3. Lake View Resort and Golf Club** — Trust 80, ★ 4.1 (636 reviews) in Cha-am District · [lakeviewgolf.co.th](http://www.lakeviewgolf.co.th/). Reviewers mention: challenging, easy course.
+- **4. Kaeng Krachan Country Club** — Trust 75, ★ 4.1 (142 reviews) in Tha Yang District · [Maps](https://www.google.com/maps/search/?api=1&query=Kaeng%20Krachan%20Country%20Club&query_place_id=ChIJe5Biidbo_DAR3GooX91UuO8). Reviewers mention: international.
 - **5. D** — Trust 69, ★ 4.2 (42 reviews) in Cha-am District · [Maps](https://www.google.com/maps/search/?api=1&query=D&query_place_id=ChIJ4cnUhEod_TARDjTAvdhzj-k). Reviewers mention: tournament ready, members only.
-- **6. Sawang Resort Golf Club** — Trust 68, ★ 3.6 (93 reviews) in Khao Yoi District · [sawangresortgolf.com](http://www.sawangresortgolf.com/).
-- **7. Golf Bungalows Resort Co. Ltd.** — Trust 61, ★ 4.5 (4 reviews) in Cha-am District · [Maps](https://www.google.com/maps/search/?api=1&query=Golf%20Bungalows%20Resort%20Co.%20Ltd.&query_place_id=ChIJSQEgNDMD_TARQcJAs_Rarw0).
-- **8. Kaeng Krachan Dam Golf Course** — Trust 61, ★ 3.9 (16 reviews) in Tha Yang District · [Maps](https://www.google.com/maps/search/?api=1&query=Kaeng%20Krachan%20Dam%20Golf%20Course&query_place_id=ChIJOfHU8Uzk_DAR6zf_OtKmMg4).
-- **9. Power Nine Kaeng Krachan Golf Club** — Trust 57, ★ 4.0 (4 reviews) in Kaeng Krachan District · [m.blog.naver.com](https://m.blog.naver.com/power9kaengkrachan?proxyReferer=https%3A%2F%2Fl.facebook.com%2F). Reviewers mention: scenic, challenging.
-- **10. สนามกอล์ฟ ชะอำโกลบอล วิลเลจ** — Trust 0, ★ 0.0 (0 reviews) in Cha-am District · [Maps](https://www.google.com/maps/search/?api=1&query=%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B8%81%E0%B8%AD%E0%B8%A5%E0%B9%8C%E0%B8%9F%20%E0%B8%8A%E0%B8%B0%E0%B8%AD%E0%B8%B3%E0%B9%82%E0%B8%81%E0%B8%A5%E0%B8%9A%E0%B8%AD%E0%B8%A5%20%E0%B8%A7%E0%B8%B4%E0%B8%A5%E0%B9%80%E0%B8%A5%E0%B8%88&query_place_id=ChIJMXE5pwUd_TARCGMMzXgAFl8).
+- **6. Sawang Resort Golf Club** — Trust 68, ★ 3.6 (94 reviews) in Khao Yoi District · [sawangresortgolf.com](http://www.sawangresortgolf.com/).
+- **7. Kaeng Krachan Dam Golf Course** — Trust 61, ★ 3.9 (16 reviews) in Tha Yang District · [Maps](https://www.google.com/maps/search/?api=1&query=Kaeng%20Krachan%20Dam%20Golf%20Course&query_place_id=ChIJOfHU8Uzk_DAR6zf_OtKmMg4).
 
 ## Local snapshot
 
-Golf Courses are the **#1 largest** golf category in Phetchaburi by venue count within our directory, with 10 listed.
+Golf Courses are the **#1 largest** golf category in Phetchaburi by venue count within our directory, with 7 listed.
 
 ## Where to dig deeper
 
@@ -523,34 +528,33 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-club-in-chon-buri",
-    title: "Top 10 Golf Clubs in Chon Buri / Pattaya — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Clubs Chon Buri / Pattaya — Trust Rankings",
-    metaDescription: "9 golf clubs indexed in Chon Buri / Pattaya. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 7 Golf Clubs in Chon Buri / Pattaya — 2026 Trust Score Rankings",
+    metaTitle: "Top 7 Golf Clubs Chon Buri / Pattaya — Trust Rankings",
+    metaDescription: "7 golf clubs with enough Google reviews in Chon Buri / Pattaya. The 7 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
-    body: `Chon Buri / Pattaya hosts 9 golf clubs in our verified directory — these are the top 9 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Chon Buri / Pattaya hosts 7 golf clubs in our verified directory — these are the top 7 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
 Trust Score is computed from public Google review data — rating, review count, coverage, and average review length. Sponsored slots are clearly badged separately and never displace organic ranking. See our [methodology guide](/guide/booking-thai-golf) for booking tips.
 
-## Top 9 Golf Clubs in Chon Buri / Pattaya
+## Top 7 Golf Clubs in Chon Buri / Pattaya
 
-- **1. The Golden Ferret Restaurant and Golf Society Pattaya** — Trust 84, ★ 4.7 (273 reviews) in Bang Lamung District · [m.facebook.com](https://m.facebook.com/people/Golden-Ferret-Restaurant-Golf-Society/100063446360156/). Reviewers mention: good food, affordable.
-- **2. Phoenix Golf Clubhouse** — Trust 82, ★ 4.3 (388 reviews) in Bang Lamung District · [phoenixgoldgolf.com](https://www.phoenixgoldgolf.com/). Reviewers mention: scenic, challenging.
-- **3. Greenwood Golf Club** — Trust 82, ★ 4.1 (817 reviews) in Ban Bueng District · [gwgolfclub.com](http://www.gwgolfclub.com/). Reviewers mention: well maintained, challenging.
-- **4. Pattavia Century Golf Club** — Trust 81, ★ 4.0 (605 reviews) in Ban Bueng District · [pattaviagolf.com](http://www.pattaviagolf.com/). Reviewers mention: affordable, challenging.
-- **5. Golfzon** — Trust 77, ★ 4.5 (114 reviews) in Bang Lamung District · [m.facebook.com](https://m.facebook.com/golfzonepattaya/). Reviewers mention: scenic, championship.
-- **6. THE SWING GOLF PATTAYA 스크린 골프** — Trust 75, ★ 4.9 (31 reviews) in Bang Lamung District · [facebook.com](https://www.facebook.com/profile.php?id=61577636302871&sk=about_contact_and_basic_info). Reviewers mention: well maintained, affordable.
-- **7. SWING Indoor Golf Simulator** — Trust 71, ★ 4.9 (16 reviews) in Ban Bueng District · [instagram.com](https://www.instagram.com/swing_indoorgolfsimulator). Reviewers mention: members only.
-- **8. Pattaya City Golf** — Trust 65, ★ 3.9 (32 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Pattaya%20City%20Golf&query_place_id=ChIJuwDzRf-VAjERB-wLmbGC1qk). Reviewers mention: affordable.
-- **9. Golf** — Trust 0, ★ 0.0 (0 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Golf&query_place_id=ChIJ9SIe4dmVAjERg1j9PMSuzvY).
+- **1. The Golden Ferret Restaurant and Golf Society Pattaya** — Trust 82, ★ 4.6 (289 reviews) in Bang Lamung District · [m.facebook.com](https://m.facebook.com/people/Golden-Ferret-Restaurant-Golf-Society/100063446360156/). Reviewers mention: old course, scenic.
+- **2. Phoenix Golf Clubhouse** — Trust 81, ★ 4.3 (402 reviews) in Bang Lamung District · [phoenixgoldgolf.com](https://www.phoenixgoldgolf.com/). Reviewers mention: well maintained, affordable.
+- **3. Pattavia Century Golf Club** — Trust 78, ★ 4.0 (612 reviews) in Ban Bueng District · [pattaviagolf.com](http://www.pattaviagolf.com/). Reviewers mention: challenging, expensive.
+- **4. Golfzon** — Trust 77, ★ 4.5 (113 reviews) in Bang Lamung District · [m.facebook.com](https://m.facebook.com/golfzonepattaya/). Reviewers mention: scenic.
+- **5. THE SWING GOLF PATTAYA 스크린 골프** — Trust 75, ★ 4.9 (31 reviews) in Bang Lamung District · [facebook.com](https://www.facebook.com/profile.php?id=61577636302871&sk=about_contact_and_basic_info). Reviewers mention: well maintained, affordable.
+- **6. SWING Indoor Golf Simulator** — Trust 71, ★ 4.9 (16 reviews) in Ban Bueng District · [instagram.com](https://www.instagram.com/swing_indoorgolfsimulator). Reviewers mention: members only.
+- **7. Pattaya City Golf** — Trust 65, ★ 3.9 (32 reviews) in Bang Lamung District · [Maps](https://www.google.com/maps/search/?api=1&query=Pattaya%20City%20Golf&query_place_id=ChIJuwDzRf-VAjERB-wLmbGC1qk). Reviewers mention: affordable.
 
 ## Local snapshot
 
 Eastern Seaboard / Pattaya cluster — favourite weekend destination for Bangkok-based golfers and Korean tour groups, with several Top-100 Asia courses.
 
-Golf Clubs are the **#3 largest** golf category in Chon Buri / Pattaya by venue count within our directory, with 9 listed.
+Golf Clubs are the **#3 largest** golf category in Chon Buri / Pattaya by venue count within our directory, with 7 listed.
 
 ## Where to dig deeper
 
@@ -599,11 +603,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-course-in-nakhon-pathom",
-    title: "Top 10 Golf Courses in Nakhon Pathom — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Courses Nakhon Pathom — Trust Rankings",
-    metaDescription: "8 golf courses indexed in Nakhon Pathom. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 8 Golf Courses in Nakhon Pathom — 2026 Trust Score Rankings",
+    metaTitle: "Top 8 Golf Courses Nakhon Pathom — Trust Rankings",
+    metaDescription: "8 golf courses with enough Google reviews in Nakhon Pathom. The 8 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Nakhon Pathom hosts 8 golf courses in our verified directory — these are the top 8 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -612,14 +617,14 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 8 Golf Courses in Nakhon Pathom
 
-- **1. Nikanti Golf Club** — Trust 91, ★ 4.7 (1,622 reviews) in Mueang Nakhon Pathom District. Reviewers mention: challenging, championship.
-- **2. Dynasty Golf & Country Club Co., Ltd.** — Trust 86, ★ 4.5 (844 reviews) in Bang Len District · [dynastygolfclub.com](https://dynastygolfclub.com/). Reviewers mention: scenic, challenging.
-- **3. Suwan Golf & Country Club** — Trust 86, ★ 4.4 (956 reviews) in Nakhon Chai Si District · [suwangolf.com](http://www.suwangolf.com/). Reviewers mention: well maintained, challenging.
-- **4. GolfPeaks** — Trust 85, ★ 5.0 (207 reviews) in Phutthamonthon District · [facebook.com](https://www.facebook.com/profile.php?id=61571081742431&mibextid=ZbWKwL). Reviewers mention: members only.
-- **5. The Royal Gems Golf And Sport Club** — Trust 83, ★ 4.3 (585 reviews) in Phutthamonthon District · [royalgemsgolf.com](http://www.royalgemsgolf.com/). Reviewers mention: well maintained, challenging.
-- **6. The Pomelo Golf Club, Old Course** — Trust 82, ★ 4.1 (614 reviews) in Nakhon Chai Si District · [thepomelogolf.com](http://www.thepomelogolf.com/). Reviewers mention: affordable, well maintained.
-- **7. Navy Sports Centre** — Trust 76, ★ 4.0 (183 reviews) in Phutthamonthon District · [navedu.navy.mi.th](http://www.navedu.navy.mi.th/navalgolfsalaya/index.html). Reviewers mention: affordable, poor condition.
-- **8. The Sampran Golf Courses** — Trust 75, ★ 4.2 (117 reviews) in Sam Phran District · [thai-golfcourse.com](https://www.thai-golfcourse.com/en/golf-course/rose-garden-golf-club-3-eng/). Reviewers mention: challenging, affordable.
+- **1. Nikanti Golf Club** — Trust 90, ★ 4.7 (1,668 reviews) in Mueang Nakhon Pathom District · [Maps](https://www.google.com/maps/search/?api=1&query=Nikanti%20Golf%20Club&query_place_id=ChIJeeHfX8vo4jARL3Ng8BuNYec). Reviewers mention: championship.
+- **2. Suwan Golf & Country Club** — Trust 84, ★ 4.4 (983 reviews) in Nakhon Chai Si District · [suwangolf.com](http://www.suwangolf.com/). Reviewers mention: well maintained, challenging.
+- **3. Dynasty Golf & Country Club Co., Ltd.** — Trust 84, ★ 4.5 (876 reviews) in Bang Len District · [dynastygolf.co.th](https://dynastygolf.co.th/). Reviewers mention: scenic, challenging.
+- **4. GolfPeaks** — Trust 83, ★ 5.0 (250 reviews) in Phutthamonthon District · [facebook.com](https://www.facebook.com/profile.php?id=61571081742431&mibextid=ZbWKwL). Reviewers mention: members only.
+- **5. The Royal Gems Golf And Sport Club** — Trust 81, ★ 4.3 (598 reviews) in Phutthamonthon District · [royalgemsgolf.com](http://www.royalgemsgolf.com/). Reviewers mention: challenging, affordable.
+- **6. The Pomelo Golf Club, Old Course** — Trust 80, ★ 4.1 (626 reviews) in Nakhon Chai Si District · [thepomelogolf.com](http://www.thepomelogolf.com/). Reviewers mention: challenging, scenic.
+- **7. The Sampran Golf Courses** — Trust 74, ★ 4.1 (122 reviews) in Sam Phran District · [thai-golfcourse.com](https://www.thai-golfcourse.com/en/golf-course/rose-garden-golf-club-3-eng/). Reviewers mention: challenging, affordable.
+- **8. Navy Sports Centre** — Trust 73, ★ 4.0 (190 reviews) in Phutthamonthon District · [navedu.navy.mi.th](http://www.navedu.navy.mi.th/navalgolfsalaya/index.html). Reviewers mention: affordable, poor condition.
 
 ## Local snapshot
 
@@ -635,11 +640,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-course-in-phra-nakhon-si-ayutthaya",
-    title: "Top 10 Golf Courses in Ayutthaya — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Courses Ayutthaya — Trust Rankings",
-    metaDescription: "8 golf courses indexed in Ayutthaya. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 8 Golf Courses in Ayutthaya — 2026 Trust Score Rankings",
+    metaTitle: "Top 8 Golf Courses Ayutthaya — Trust Rankings",
+    metaDescription: "8 golf courses with enough Google reviews in Ayutthaya. The 8 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Ayutthaya hosts 8 golf courses in our verified directory — these are the top 8 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -648,14 +654,14 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 8 Golf Courses in Ayutthaya
 
-- **1. Royal Bang Pa-in Golf Club** — Trust 85, ★ 4.5 (709 reviews) in Bang Pa-in District · [royalbpgolf.com](http://www.royalbpgolf.com/). Reviewers mention: well maintained, scenic.
-- **2. Rachakram Golf Club** — Trust 83, ★ 4.2 (1,043 reviews) in Bang Sai District · [rachakramgolfclub.com](http://www.rachakramgolfclub.com/). Reviewers mention: championship, long course.
-- **3. Bangsai Country Club** — Trust 82, ★ 4.2 (999 reviews) in Bang Sai District · [Maps](https://www.google.com/maps/search/?api=1&query=Bangsai%20Country%20Club&query_place_id=ChIJw6it5-d64jARUDw1JDiSAQ8). Reviewers mention: challenging, scenic.
-- **4. Ayutthaya Golf Club** — Trust 82, ★ 4.1 (822 reviews) in Phra Nakhon Si Ayutthaya District · [aygolfclub.com](http://www.aygolfclub.com/2011/index.php). Reviewers mention: challenging, expensive.
-- **5. Ayodhya Links** — Trust 82, ★ 4.6 (208 reviews) in Wangnoi · [ayodhyalinks.com](http://www.ayodhyalinks.com/). Reviewers mention: scenic, championship.
-- **6. Northern Rangsit Golf Club** — Trust 80, ★ 4.1 (807 reviews) in Wang Noi District · [northernrangsit.com](http://www.northernrangsit.com/). Reviewers mention: members only.
-- **7. The Wangnoi** — Trust 80, ★ 4.1 (553 reviews) in Wang Noi District · [Maps](https://www.google.com/maps/search/?api=1&query=The%20Wangnoi&query_place_id=ChIJAQQFx21x4jAR_nYok9yPGJA). Reviewers mention: challenging, scenic.
-- **8. Sai Golf Club** — Trust 76, ★ 4.5 (86 reviews) in Bang Sai District · [saigolfclub.com](http://www.saigolfclub.com/). Reviewers mention: members only, well maintained.
+- **1. Royal Bang Pa-in Golf Club** — Trust 85, ★ 4.5 (734 reviews) in Bang Pa-in District · [royalbpgolf.com](http://www.royalbpgolf.com/). Reviewers mention: well maintained, scenic.
+- **2. Rachakram Golf Club** — Trust 83, ★ 4.2 (1,059 reviews) in Bang Sai District · [rachakramgolfclub.com](http://www.rachakramgolfclub.com/). Reviewers mention: well maintained, championship.
+- **3. Bangsai Country Club** — Trust 82, ★ 4.2 (1,024 reviews) in Bang Sai District · [Maps](https://www.google.com/maps/search/?api=1&query=Bangsai%20Country%20Club&query_place_id=ChIJw6it5-d64jARUDw1JDiSAQ8). Reviewers mention: scenic, challenging.
+- **4. Ayutthaya Golf Club** — Trust 81, ★ 4.2 (852 reviews) in Phra Nakhon Si Ayutthaya District · [aygolfclub.com](http://www.aygolfclub.com/2011/index.php). Reviewers mention: scenic, affordable.
+- **5. Ayodhya Links** — Trust 80, ★ 4.6 (213 reviews) in Wangnoi · [ayodhyalinks.com](http://www.ayodhyalinks.com/). Reviewers mention: championship.
+- **6. Northern Rangsit Golf Club** — Trust 79, ★ 4.1 (819 reviews) in Wang Noi District · [northernrangsit.com](http://www.northernrangsit.com/). Reviewers mention: members only.
+- **7. The Wangnoi** — Trust 78, ★ 4.1 (561 reviews) in Wang Noi District · [Maps](https://www.google.com/maps/search/?api=1&query=The%20Wangnoi&query_place_id=ChIJAQQFx21x4jAR_nYok9yPGJA). Reviewers mention: challenging, scenic.
+- **8. Sai Golf Club** — Trust 76, ★ 4.4 (88 reviews) in Bang Sai District · [saigolfclub.com](http://www.saigolfclub.com/). Reviewers mention: members only, well maintained.
 
 ## Local snapshot
 
@@ -673,33 +679,32 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-course-in-nonthaburi",
-    title: "Top 10 Golf Courses in Nonthaburi — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Courses Nonthaburi — Trust Rankings",
-    metaDescription: "8 golf courses indexed in Nonthaburi. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 6 Golf Courses in Nonthaburi — 2026 Trust Score Rankings",
+    metaTitle: "Top 6 Golf Courses Nonthaburi — Trust Rankings",
+    metaDescription: "6 golf courses with enough Google reviews in Nonthaburi. The 6 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
-    body: `Nonthaburi hosts 8 golf courses in our verified directory — these are the top 8 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Nonthaburi hosts 6 golf courses in our verified directory — these are the top 6 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
 Trust Score is computed from public Google review data — rating, review count, coverage, and average review length. Sponsored slots are clearly badged separately and never displace organic ranking. See our [methodology guide](/guide/booking-thai-golf) for booking tips.
 
-## Top 8 Golf Courses in Nonthaburi
+## Top 6 Golf Courses in Nonthaburi
 
-- **1. SwingTopia365 - The Modern Golf Simulator Studio** — Trust 79, ★ 5.0 (68 reviews) in Pak Kret District · [facebook.com](https://www.facebook.com/swingtopia365). Reviewers mention: tournament ready, members only.
+- **1. SwingTopia365 - The Modern Golf Simulator Studio** — Trust 80, ★ 5.0 (69 reviews) in Pak Kret District · [facebook.com](https://www.facebook.com/swingtopia365). Reviewers mention: tournament ready, members only.
 - **2. Eagle One Indoor Golf** — Trust 77, ★ 5.0 (36 reviews) in Pak Kret District · [facebook.com](https://www.facebook.com/profile.php?id=61553626094283).
-- **3. Golf Course Irrigation** — Trust 76, ★ 4.0 (231 reviews) in Pak Kret District · [ridgolfcourse.com](http://ridgolfcourse.com/). Reviewers mention: affordable.
-- **4. สนามไดร์ฟ 345 เอส กอล์ฟ ไดร์ฟวิ่ง คลับ 345 S Golf Driving Club** — Trust 76, ★ 4.7 (55 reviews) in Bang Bua Thong District · [Maps](https://www.google.com/maps/search/?api=1&query=%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%20345%20%E0%B9%80%E0%B8%AD%E0%B8%AA%20%E0%B8%81%E0%B8%AD%E0%B8%A5%E0%B9%8C%E0%B8%9F%20%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%20%E0%B8%84%E0%B8%A5%E0%B8%B1%E0%B8%9A%20345%20S%20Golf%20Driving%20Club&query_place_id=ChIJ-dyjjY2P4jARE87W8wU0bUQ). Reviewers mention: affordable.
+- **3. สนามไดร์ฟ 345 เอส กอล์ฟ ไดร์ฟวิ่ง คลับ 345 S Golf Driving Club** — Trust 76, ★ 4.7 (63 reviews) in Bang Bua Thong District · [Maps](https://www.google.com/maps/search/?api=1&query=%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%20345%20%E0%B9%80%E0%B8%AD%E0%B8%AA%20%E0%B8%81%E0%B8%AD%E0%B8%A5%E0%B9%8C%E0%B8%9F%20%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%20%E0%B8%84%E0%B8%A5%E0%B8%B1%E0%B8%9A%20345%20S%20Golf%20Driving%20Club&query_place_id=ChIJ-dyjjY2P4jARE87W8wU0bUQ). Reviewers mention: affordable.
+- **4. Golf Course Irrigation** — Trust 73, ★ 4.0 (243 reviews) in Pak Kret District · [ridgolfcourse.com](http://ridgolfcourse.com/). Reviewers mention: affordable.
 - **5. Playground Golf** — Trust 73, ★ 5.0 (17 reviews) in Pak Kret District · [Maps](https://www.google.com/maps/search/?api=1&query=Playground%20Golf&query_place_id=ChIJsQxXtEOD4jAR48tX8qFmifA). Reviewers mention: affordable.
 - **6. The Garden Ratchaphruek** — Trust 68, ★ 4.3 (31 reviews) in Mueang Nonthaburi District · [Maps](https://www.google.com/maps/search/?api=1&query=The%20Garden%20Ratchaphruek&query_place_id=ChIJH6NwXpia4jARCwWLbuGZIZU).
-- **7. birdie•den | Swing Lounge** — Trust 61, ★ 5.0 (2 reviews) in Pak Kret District · [Maps](https://www.google.com/maps/search/?api=1&query=birdie%E2%80%A2den%20%7C%20Swing%20Lounge&query_place_id=ChIJaVGafACD4jARSYhY3AkhqOA). Reviewers mention: scenic.
-- **8. 𝐆𝐎𝐋𝐅 𝐒𝐖𝐈𝐍𝐆 𝐒𝐈𝐌 𝐁𝐀𝐑** — Trust 49, ★ 4.0 (1 reviews) in Pak Kret District · [Maps](https://www.google.com/maps/search/?api=1&query=%F0%9D%90%86%F0%9D%90%8E%F0%9D%90%8B%F0%9D%90%85%20%F0%9D%90%92%F0%9D%90%96%F0%9D%90%88%F0%9D%90%8D%F0%9D%90%86%20%F0%9D%90%92%F0%9D%90%88%F0%9D%90%8C%20%F0%9D%90%81%F0%9D%90%80%F0%9D%90%91&query_place_id=ChIJb1DCpVmD4jARDv8fHRN2A0c).
 
 ## Local snapshot
 
 Western Bangkok metro — convenient weekday rounds for Bangkok residents.
 
-Golf Courses are the **#1 largest** golf category in Nonthaburi by venue count within our directory, with 8 listed.
+Golf Courses are the **#2 largest** golf category in Nonthaburi by venue count within our directory, with 6 listed.
 
 ## Where to dig deeper
 
@@ -711,32 +716,31 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-indoor-in-chon-buri",
-    title: "Top 10 Indoor Golf Studios in Chon Buri / Pattaya — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Indoor Golf Studios Chon Buri / Pattaya — Trust Rankings",
-    metaDescription: "7 indoor golf studios indexed in Chon Buri / Pattaya. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 5 Indoor Golf Studios in Chon Buri / Pattaya — 2026 Trust Score Rankings",
+    metaTitle: "Top 5 Indoor Golf Studios Chon Buri / Pattaya — Trust Rankings",
+    metaDescription: "5 indoor golf studios with enough Google reviews in Chon Buri / Pattaya. The 5 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
-    body: `Chon Buri / Pattaya hosts 7 indoor golf studios in our verified directory — these are the top 7 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
+    updated: "2026-12-23",
+    body: `Chon Buri / Pattaya hosts 5 indoor golf studios in our verified directory — these are the top 5 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
 
 Trust Score is computed from public Google review data — rating, review count, coverage, and average review length. Sponsored slots are clearly badged separately and never displace organic ranking. See our [methodology guide](/guide/booking-thai-golf) for booking tips.
 
-## Top 7 Indoor Golf Studios in Chon Buri / Pattaya
+## Top 5 Indoor Golf Studios in Chon Buri / Pattaya
 
 - **1. KOLF KAFE (Golf simulator and cafe Sriracha)** — Trust 78, ★ 5.0 (49 reviews) in Si Racha District · [Maps](https://www.google.com/maps/search/?api=1&query=KOLF%20KAFE%20(Golf%20simulator%20and%20cafe%20Sriracha)&query_place_id=ChIJPxjmXgjJAjERT5ZSTYOsk1M). Reviewers mention: good food, scenic.
 - **2. 72 indoor golf lounge** — Trust 75, ★ 4.8 (38 reviews) in Bang Lamung District · [facebook.com](https://www.facebook.com/72indoorgolflounge/). Reviewers mention: challenging, easy course.
 - **3. THE SWING GOLF PATTAYA 스크린 골프** — Trust 75, ★ 4.9 (31 reviews) in Bang Lamung District · [facebook.com](https://www.facebook.com/profile.php?id=61577636302871&sk=about_contact_and_basic_info). Reviewers mention: well maintained, affordable.
 - **4. SWING Indoor Golf Simulator** — Trust 71, ★ 4.9 (16 reviews) in Ban Bueng District · [instagram.com](https://www.instagram.com/swing_indoorgolfsimulator). Reviewers mention: members only.
 - **5. Swing golf banbueng** — Trust 70, ★ 4.4 (35 reviews) in Ban Bueng District · [Maps](https://www.google.com/maps/search/?api=1&query=Swing%20golf%20banbueng&query_place_id=ChIJpVldzgQzHTER-9d83wwNef4).
-- **6. Tap In Golf Studio** — Trust 58, ★ 5.0 (1 reviews) in Si Racha District · [instagram.com](https://www.instagram.com/tap.in.golfstudio?igsh=Znc5ajNmcXhha3E2).
-- **7. NARA E-GOLF** — Trust 0, ★ 0.0 (0 reviews) in อ.บ้านบึง · [Maps](https://www.google.com/maps/search/?api=1&query=NARA%20E-GOLF&query_place_id=ChIJtbEcSgC5AjERyovJx7ZgvTs).
 
 ## Local snapshot
 
 Eastern Seaboard / Pattaya cluster — favourite weekend destination for Bangkok-based golfers and Korean tour groups, with several Top-100 Asia courses.
 
-Indoor Golf Studios are the **#4 largest** golf category in Chon Buri / Pattaya by venue count within our directory, with 7 listed.
+Indoor Golf Studios are the **#4 largest** golf category in Chon Buri / Pattaya by venue count within our directory, with 5 listed.
 
 ## Where to dig deeper
 
@@ -748,11 +752,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-course-in-surat-thani",
-    title: "Top 10 Golf Courses in Surat Thani — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Courses Surat Thani — Trust Rankings",
-    metaDescription: "6 golf courses indexed in Surat Thani. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 6 Golf Courses in Surat Thani — 2026 Trust Score Rankings",
+    metaTitle: "Top 6 Golf Courses Surat Thani — Trust Rankings",
+    metaDescription: "6 golf courses with enough Google reviews in Surat Thani. The 6 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Surat Thani hosts 6 golf courses in our verified directory — these are the top 6 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -761,11 +766,11 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 6 Golf Courses in Surat Thani
 
-- **1. Samui Football Golf** — Trust 92, ★ 4.9 (1,358 reviews) in Ko Samui District · [samuifootballgolf.com](http://www.samuifootballgolf.com/). Reviewers mention: scenic, well maintained.
-- **2. Santiburi Samui Country Club** — Trust 86, ★ 4.6 (571 reviews) in Ko Samui District · [santiburigolfsamui.com](https://www.santiburigolfsamui.com/). Reviewers mention: scenic, challenging.
-- **3. Laem Sor Beach Disc Golf & Acoustic Cafe** — Trust 83, ★ 4.9 (125 reviews) in Ko Samui District · [discgolfthailand.com](https://www.discgolfthailand.com/). Reviewers mention: tournament ready, scenic.
-- **4. Ratchaprapha Dam Golf Course** — Trust 82, ★ 4.5 (309 reviews) in Ban Ta Khun District · [rajjaprabhagolfcourse.com](http://www.rajjaprabhagolfcourse.com/). Reviewers mention: challenging, scenic.
-- **5. Royal Samui Golf** — Trust 73, ★ 3.9 (123 reviews) in Ko Samui District · [rsgcc.co.th](http://www.rsgcc.co.th/). Reviewers mention: challenging, scenic.
+- **1. Samui Football Golf** — Trust 91, ★ 4.9 (1,417 reviews) in Ko Samui District · [samuifootballgolf.com](http://www.samuifootballgolf.com/). Reviewers mention: scenic, well maintained.
+- **2. Santiburi Samui Country Club** — Trust 86, ★ 4.6 (587 reviews) in Ko Samui District · [santiburigolfsamui.com](https://www.santiburigolfsamui.com/). Reviewers mention: scenic, challenging.
+- **3. Disc Golf Thailand** — Trust 83, ★ 4.9 (129 reviews) in Ko Samui District · [discgolfthailand.com](https://www.discgolfthailand.com/). Reviewers mention: tournament ready, scenic.
+- **4. Ratchaprapha Dam Golf Course** — Trust 81, ★ 4.5 (316 reviews) in Ban Ta Khun District · [rajjaprabhagolfcourse.com](http://www.rajjaprabhagolfcourse.com/). Reviewers mention: scenic, international.
+- **5. Royal Samui Golf** — Trust 73, ★ 3.9 (129 reviews) in Ko Samui District · [rsgcc.co.th](http://www.rsgcc.co.th/). Reviewers mention: challenging, scenic.
 - **6. Ace Park Phangan Disc Golf** — Trust 70, ★ 4.8 (14 reviews) in Koh Phangan · [instagram.com](https://www.instagram.com/aceparkphangan/). Reviewers mention: short course, tournament ready.
 
 ## Local snapshot
@@ -782,11 +787,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-resort-in-nakhon-ratchasima",
-    title: "Top 10 Golf Resorts in Nakhon Ratchasima (Korat) — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Resorts Nakhon Ratchasima (Korat) — Trust Rankings",
-    metaDescription: "6 golf resorts indexed in Nakhon Ratchasima (Korat). The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 6 Golf Resorts in Nakhon Ratchasima (Korat) — 2026 Trust Score Rankings",
+    metaTitle: "Top 6 Golf Resorts Nakhon Ratchasima (Korat) — Trust Rankings",
+    metaDescription: "6 golf resorts with enough Google reviews in Nakhon Ratchasima (Korat). The 6 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Nakhon Ratchasima (Korat) hosts 6 golf resorts in our verified directory — these are the top 6 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -795,12 +801,12 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 6 Golf Resorts in Nakhon Ratchasima (Korat)
 
-- **1. Rancho Charnvee Resort and Country Club** — Trust 90, ★ 4.5 (2,053 reviews) in Pak Chong District · [charnveeresortkhaoyai.com](https://www.charnveeresortkhaoyai.com/). Reviewers mention: scenic, expensive.
-- **2. Kirimaya Golf Resort & Spa** — Trust 90, ★ 4.5 (2,009 reviews) in Pak Chong District · [kirimaya.com](http://www.kirimaya.com/resorts/kirimaya-resort). Reviewers mention: scenic, well maintained.
-- **3. Mountain Creek Golf Resort and Residences** — Trust 81, ★ 4.1 (507 reviews) in Sikhio District · [mountaincreekthailand.com](http://www.mountaincreekthailand.com/). Reviewers mention: scenic, challenging.
-- **4. Panorama Golf And Country Club** — Trust 81, ★ 4.1 (450 reviews) in Sikhio District · [Maps](https://www.google.com/maps/search/?api=1&query=Panorama%20Golf%20And%20Country%20Club&query_place_id=ChIJUQ3iojCzHjERGR_R63lTIMA). Reviewers mention: challenging, scenic.
-- **5. Starry Valley Golf Club** — Trust 80, ★ 4.4 (227 reviews) in Pak Chong District · [stellaozone.com](https://stellaozone.com/en/). Reviewers mention: scenic, championship.
-- **6. Kirimaya Golf Course** — Trust 71, ★ 3.9 (87 reviews) in Pakchong · [kirimaya.com](http://www.kirimaya.com/). Reviewers mention: challenging, easy course.
+- **1. Rancho Charnvee Resort and Country Club** — Trust 89, ★ 4.5 (2,132 reviews) in Pak Chong District · [charnveeresortkhaoyai.com](https://www.charnveeresortkhaoyai.com/). Reviewers mention: scenic.
+- **2. Kirimaya Golf Resort & Spa** — Trust 88, ★ 4.5 (2,053 reviews) in Pak Chong District · [kirimaya.com](http://www.kirimaya.com/resorts/kirimaya-resort). Reviewers mention: scenic, well maintained.
+- **3. Stella Ozone Khao Yai** — Trust 79, ★ 4.5 (241 reviews) in Pak Chong District · [stellaozone.com](https://stellaozone.com/). Reviewers mention: scenic, good food.
+- **4. Mountain Creek Golf Resort and Residences** — Trust 79, ★ 4.1 (511 reviews) in Sikhio District · [mountaincreekthailand.com](http://www.mountaincreekthailand.com/). Reviewers mention: poor condition.
+- **5. Panorama Golf And Country Club** — Trust 78, ★ 4.2 (455 reviews) in Sikhio District · [Maps](https://www.google.com/maps/search/?api=1&query=Panorama%20Golf%20And%20Country%20Club&query_place_id=ChIJUQ3iojCzHjERGR_R63lTIMA). Reviewers mention: championship.
+- **6. Kirimaya Golf Course** — Trust 71, ★ 3.9 (88 reviews) in Pakchong · [kirimaya.com](http://www.kirimaya.com/). Reviewers mention: challenging, scenic.
 
 ## Local snapshot
 
@@ -816,11 +822,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-course-in-chachoengsao",
-    title: "Top 10 Golf Courses in Chachoengsao — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Courses Chachoengsao — Trust Rankings",
-    metaDescription: "6 golf courses indexed in Chachoengsao. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 6 Golf Courses in Chachoengsao — 2026 Trust Score Rankings",
+    metaTitle: "Top 6 Golf Courses Chachoengsao — Trust Rankings",
+    metaDescription: "6 golf courses with enough Google reviews in Chachoengsao. The 6 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Chachoengsao hosts 6 golf courses in our verified directory — these are the top 6 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -829,12 +836,12 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 6 Golf Courses in Chachoengsao
 
-- **1. Thai Country Club** — Trust 88, ★ 4.5 (1,424 reviews) in Bang Pakong District · [thaicountryclub.com](http://www.thaicountryclub.com/). Reviewers mention: well maintained, scenic.
-- **2. Royal Lakeside Golf Club** — Trust 86, ★ 4.3 (1,378 reviews) in Bang Pakong District · [royallakeside.com](https://www.royallakeside.com/). Reviewers mention: challenging, well maintained.
-- **3. Bangpakong Riverside Country Club.** — Trust 85, ★ 4.3 (1,262 reviews) in Ban Pho · [brc-kycgolf.com](https://brc-kycgolf.com/). Reviewers mention: well maintained, challenging.
-- **4. Lotus Valley Golf Resort** — Trust 85, ★ 4.3 (1,069 reviews) in Bang Nam Priao District · [lotusvalley.co.th](https://www.lotusvalley.co.th/). Reviewers mention: challenging, well maintained.
-- **5. Bangpakong Golf & Country Club** — Trust 79, ★ 4.2 (322 reviews) in Bang Pakong District · [Maps](https://www.google.com/maps/search/?api=1&query=Bangpakong%20Golf%20%26%20Country%20Club&query_place_id=ChIJ90vX68s5HTERrxU52839EcA). Reviewers mention: affordable, challenging.
-- **6. Sunrise Lagoon Country Club** — Trust 75, ★ 4.0 (198 reviews) in Bang Khla District · [sunriselagoonhotelandgolf.com](http://www.sunriselagoonhotelandgolf.com/).
+- **1. Thai Country Club** — Trust 87, ★ 4.5 (1,456 reviews) in Bang Pakong District · [thaicountryclub.com](http://www.thaicountryclub.com/). Reviewers mention: scenic, championship.
+- **2. Royal Lakeside Golf Club** — Trust 85, ★ 4.3 (1,398 reviews) in Bang Pakong District · [royallakeside.com](https://www.royallakeside.com/). Reviewers mention: well maintained, scenic.
+- **3. Lotus Valley Golf Resort** — Trust 84, ★ 4.3 (1,111 reviews) in Bang Nam Priao District · [lotusvalley.co.th](https://www.lotusvalley.co.th/). Reviewers mention: scenic, well maintained.
+- **4. Bangpakong Riverside Country Club.** — Trust 83, ★ 4.3 (1,280 reviews) in Ban Pho · [brc-kycgolf.com](https://brc-kycgolf.com/). Reviewers mention: well maintained, challenging.
+- **5. Bangpakong Golf & Country Club** — Trust 76, ★ 4.2 (327 reviews) in Bang Pakong District · [Maps](https://www.google.com/maps/search/?api=1&query=Bangpakong%20Golf%20%26%20Country%20Club&query_place_id=ChIJ90vX68s5HTERrxU52839EcA). Reviewers mention: affordable, challenging.
+- **6. Sunrise Lagoon Country Club** — Trust 74, ★ 4.0 (204 reviews) in Bang Khla District · [sunriselagoonhotelandgolf.com](http://www.sunriselagoonhotelandgolf.com/).
 
 ## Local snapshot
 
@@ -850,11 +857,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-course-in-lamphun",
-    title: "Top 10 Golf Courses in Lamphun — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Courses Lamphun — Trust Rankings",
-    metaDescription: "6 golf courses indexed in Lamphun. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 6 Golf Courses in Lamphun — 2026 Trust Score Rankings",
+    metaTitle: "Top 6 Golf Courses Lamphun — Trust Rankings",
+    metaDescription: "6 golf courses with enough Google reviews in Lamphun. The 6 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Lamphun hosts 6 golf courses in our verified directory — these are the top 6 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -863,11 +871,11 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 6 Golf Courses in Lamphun
 
-- **1. Gassan Khuntan Golf Resort** — Trust 83, ★ 4.2 (681 reviews) in Mae Tha District · [gassangolf.com](http://www.gassangolf.com/). Reviewers mention: challenging, scenic.
-- **2. Gassan Legacy Golf Club** — Trust 82, ★ 4.1 (901 reviews) in Ban Thi District · [gassangolf.com](https://www.gassangolf.com/gassan-legacy/en). Reviewers mention: challenging, well maintained.
-- **3. Hariphunchai Golf Club** — Trust 81, ★ 4.4 (290 reviews) in Mueang Lamphun District · [hariphunchaigolfclub.com](http://www.hariphunchaigolfclub.com/). Reviewers mention: challenging, affordable.
-- **4. Artitaya Golf&Resort Chiangmai** — Trust 81, ★ 4.4 (261 reviews) in Mueang Lamphun District · [Maps](https://www.google.com/maps/search/?api=1&query=Artitaya%20Golf%26Resort%20Chiangmai&query_place_id=ChIJZVoJebPP2zARUDcGL3m9jCs). Reviewers mention: challenging.
-- **5. Gassan Panorama-Golf club** — Trust 78, ★ 4.0 (364 reviews) in Mueang Lamphun District · [gassangolf.com](http://www.gassangolf.com/). Reviewers mention: challenging, well maintained.
+- **1. Hariphunchai Golf Club** — Trust 82, ★ 4.4 (296 reviews) in Mueang Lamphun District · [hariphunchaigolfclub.com](http://www.hariphunchaigolfclub.com/). Reviewers mention: challenging, scenic.
+- **2. Artitaya Golf&Resort Chiangmai** — Trust 81, ★ 4.4 (269 reviews) in Mueang Lamphun District · [Maps](https://www.google.com/maps/search/?api=1&query=Artitaya%20Golf%26Resort%20Chiangmai&query_place_id=ChIJZVoJebPP2zARUDcGL3m9jCs). Reviewers mention: well maintained, scenic.
+- **3. Gassan Legacy Golf Club** — Trust 81, ★ 4.1 (936 reviews) in Ban Thi District · [gassangolf.com](https://www.gassangolf.com/gassan-legacy/en). Reviewers mention: challenging, well maintained.
+- **4. Gassan Khuntan Golf Resort** — Trust 80, ★ 4.2 (705 reviews) in Mae Tha District · [gassangolf.com](http://www.gassangolf.com/). Reviewers mention: challenging, well maintained.
+- **5. Gassan Panorama-Golf club** — Trust 78, ★ 4.0 (378 reviews) in Mueang Lamphun District · [gassangolf.com](http://www.gassangolf.com/). Reviewers mention: challenging, well maintained.
 - **6. Goldcanyon Golf & Resort Chiangmai** — Trust 66, ★ 4.3 (20 reviews) in อำเภอเมือง · [Maps](https://www.google.com/maps/search/?api=1&query=Goldcanyon%20Golf%20%26%20Resort%20Chiangmai&query_place_id=ChIJz5nQPrLP2zARnHbZZMcsKTQ).
 
 ## Local snapshot
@@ -884,11 +892,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-driving-range-in-nonthaburi",
-    title: "Top 10 Driving Ranges in Nonthaburi — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Driving Ranges Nonthaburi — Trust Rankings",
-    metaDescription: "6 driving ranges indexed in Nonthaburi. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 6 Driving Ranges in Nonthaburi — 2026 Trust Score Rankings",
+    metaTitle: "Top 6 Driving Ranges Nonthaburi — Trust Rankings",
+    metaDescription: "6 driving ranges with enough Google reviews in Nonthaburi. The 6 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Nonthaburi hosts 6 driving ranges in our verified directory — these are the top 6 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -897,18 +906,18 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 6 Driving Ranges in Nonthaburi
 
-- **1. Pines Club Driving Range & Fitness** — Trust 82, ★ 4.5 (309 reviews) in Pak Kret District · [facebook.com](https://www.facebook.com/PinesClubDrivingRange/). Reviewers mention: affordable, scenic.
+- **1. Pines Club Driving Range & Fitness** — Trust 80, ★ 4.5 (322 reviews) in Pak Kret District · [facebook.com](https://www.facebook.com/PinesClubDrivingRange/). Reviewers mention: good food.
 - **2. LEVEL UP GOLF CENTER** — Trust 77, ★ 5.0 (42 reviews) in Pak Kret District · [facebook.com](https://www.facebook.com/Levelupgolfcenter?mibextid=9R9pXO).
-- **3. สนามไดร์ฟ 345 เอส กอล์ฟ ไดร์ฟวิ่ง คลับ 345 S Golf Driving Club** — Trust 76, ★ 4.7 (55 reviews) in Bang Bua Thong District · [Maps](https://www.google.com/maps/search/?api=1&query=%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%20345%20%E0%B9%80%E0%B8%AD%E0%B8%AA%20%E0%B8%81%E0%B8%AD%E0%B8%A5%E0%B9%8C%E0%B8%9F%20%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%20%E0%B8%84%E0%B8%A5%E0%B8%B1%E0%B8%9A%20345%20S%20Golf%20Driving%20Club&query_place_id=ChIJ-dyjjY2P4jARE87W8wU0bUQ). Reviewers mention: affordable.
-- **4. Green Star Driving Range** — Trust 73, ★ 3.9 (145 reviews) in Pak Kret District · [Maps](https://www.google.com/maps/search/?api=1&query=Green%20Star%20Driving%20Range&query_place_id=ChIJN5f_F8aD4jARV9_kpFcnvpU).
-- **5. Playground Golf** — Trust 73, ★ 5.0 (17 reviews) in Pak Kret District · [Maps](https://www.google.com/maps/search/?api=1&query=Playground%20Golf&query_place_id=ChIJsQxXtEOD4jAR48tX8qFmifA). Reviewers mention: affordable.
+- **3. สนามไดร์ฟ 345 เอส กอล์ฟ ไดร์ฟวิ่ง คลับ 345 S Golf Driving Club** — Trust 76, ★ 4.7 (63 reviews) in Bang Bua Thong District · [Maps](https://www.google.com/maps/search/?api=1&query=%E0%B8%AA%E0%B8%99%E0%B8%B2%E0%B8%A1%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%20345%20%E0%B9%80%E0%B8%AD%E0%B8%AA%20%E0%B8%81%E0%B8%AD%E0%B8%A5%E0%B9%8C%E0%B8%9F%20%E0%B9%84%E0%B8%94%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%20%E0%B8%84%E0%B8%A5%E0%B8%B1%E0%B8%9A%20345%20S%20Golf%20Driving%20Club&query_place_id=ChIJ-dyjjY2P4jARE87W8wU0bUQ). Reviewers mention: affordable.
+- **4. Playground Golf** — Trust 73, ★ 5.0 (17 reviews) in Pak Kret District · [Maps](https://www.google.com/maps/search/?api=1&query=Playground%20Golf&query_place_id=ChIJsQxXtEOD4jAR48tX8qFmifA). Reviewers mention: affordable.
+- **5. Green Star Driving Range** — Trust 72, ★ 3.8 (147 reviews) in Pak Kret District · [Maps](https://www.google.com/maps/search/?api=1&query=Green%20Star%20Driving%20Range&query_place_id=ChIJN5f_F8aD4jARV9_kpFcnvpU).
 - **6. Sunshine Golf and Kids Development Centre** — Trust 69, ★ 4.3 (39 reviews) in Pak Kret District · [facebook.com](https://www.facebook.com/share/v/17jB1dbcdG/?mibextid=wwXIfr). Reviewers mention: affordable.
 
 ## Local snapshot
 
 Western Bangkok metro — convenient weekday rounds for Bangkok residents.
 
-Driving Ranges are the **#2 largest** golf category in Nonthaburi by venue count within our directory, with 6 listed.
+Driving Ranges are the **#1 largest** golf category in Nonthaburi by venue count within our directory, with 6 listed.
 
 ## Where to dig deeper
 
@@ -988,11 +997,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-course-in-phang-nga",
-    title: "Top 10 Golf Courses in Phang Nga — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Courses Phang Nga — Trust Rankings",
-    metaDescription: "5 golf courses indexed in Phang Nga. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 5 Golf Courses in Phang Nga — 2026 Trust Score Rankings",
+    metaTitle: "Top 5 Golf Courses Phang Nga — Trust Rankings",
+    metaDescription: "5 golf courses with enough Google reviews in Phang Nga. The 5 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Phang Nga hosts 5 golf courses in our verified directory — these are the top 5 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -1001,11 +1011,11 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 5 Golf Courses in Phang Nga
 
-- **1. Katathong Golf Resort & Spa** — Trust 87, ★ 4.6 (706 reviews) in เมือง · [katathong.com](http://www.katathong.com/). Reviewers mention: scenic, championship.
-- **2. Aquella Golf & Country Club** — Trust 84, ★ 4.7 (232 reviews) in Thai Mueang District · [aquellagolf.com](http://www.aquellagolf.com/). Reviewers mention: well maintained, championship.
-- **3. Khao Lak Mini Golf** — Trust 83, ★ 4.6 (284 reviews) in Takua Pa District · [khaolakminigolf.com](http://www.khaolakminigolf.com/). Reviewers mention: challenging, scenic.
-- **4. Kirinara Golf Course** — Trust 81, ★ 4.6 (162 reviews) in Takua Pa District · [kirinara.com](http://www.kirinara.com/). Reviewers mention: scenic, challenging.
-- **5. Paradis Villa** — Trust 79, ★ 4.8 (75 reviews) in Takua Pa District · [paradisvilla.com](http://www.paradisvilla.com/). Reviewers mention: scenic, well maintained.
+- **1. Katathong Golf Resort & Spa** — Trust 85, ★ 4.6 (726 reviews) in เมือง · [katathong.com](http://www.katathong.com/). Reviewers mention: scenic, challenging.
+- **2. Aquella Golf & Country Club** — Trust 83, ★ 4.6 (261 reviews) in Thai Mueang District · [aquellagolf.com](http://www.aquellagolf.com/). Reviewers mention: scenic, championship.
+- **3. Khao Lak Mini Golf** — Trust 82, ★ 4.6 (290 reviews) in Takua Pa District · [khaolakminigolf.com](http://www.khaolakminigolf.com/). Reviewers mention: well maintained, scenic.
+- **4. Kirinara Golf Course** — Trust 81, ★ 4.6 (166 reviews) in Takua Pa District · [kirinara.com](http://www.kirinara.com/). Reviewers mention: scenic, challenging.
+- **5. Paradis Villa** — Trust 79, ★ 4.8 (75 reviews) in Takua Pa District · [paradisvilla.com](http://www.paradisvilla.com/). Reviewers mention: well maintained, scenic.
 
 ## Local snapshot
 
@@ -1021,11 +1031,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-course-in-nakhon-nayok",
-    title: "Top 10 Golf Courses in Nakhon Nayok — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Golf Courses Nakhon Nayok — Trust Rankings",
-    metaDescription: "5 golf courses indexed in Nakhon Nayok. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 5 Golf Courses in Nakhon Nayok — 2026 Trust Score Rankings",
+    metaTitle: "Top 5 Golf Courses Nakhon Nayok — Trust Rankings",
+    metaDescription: "5 golf courses with enough Google reviews in Nakhon Nayok. The 5 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Nakhon Nayok hosts 5 golf courses in our verified directory — these are the top 5 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -1034,11 +1045,11 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 5 Golf Courses in Nakhon Nayok
 
-- **1. Cascata Golf Club** — Trust 85, ★ 4.3 (1,209 reviews) in Ongkharak District · [cascata.co.th](http://www.cascata.co.th/). Reviewers mention: challenging, well maintained.
-- **2. Watermill Golf And Gardens** — Trust 84, ★ 4.4 (642 reviews) in Ongkharak District · [watermillgolf.com](https://watermillgolf.com/). Reviewers mention: scenic, well maintained.
-- **3. Artitaya Golf & Resort** — Trust 81, ★ 4.1 (548 reviews) in Ongkharak District · [artitaya.com](http://www.artitaya.com/). Reviewers mention: affordable, challenging.
-- **4. Prime City Golf Club** — Trust 76, ★ 4.0 (211 reviews) in Ongkharak District · [Maps](https://www.google.com/maps/search/?api=1&query=Prime%20City%20Golf%20Club&query_place_id=ChIJ3RO4wsWYHTERLRUaajos3PA). Reviewers mention: korean caddy, well maintained.
-- **5. Artitaya Golf Course** — Trust 74, ★ 4.1 (117 reviews) in Ongkharak District · [Maps](https://www.google.com/maps/search/?api=1&query=Artitaya%20Golf%20Course&query_place_id=ChIJi31FpaqZHTERaAM8WffquGs).
+- **1. Cascata Golf Club** — Trust 84, ★ 4.3 (1,238 reviews) in Ongkharak District · [cascata.co.th](http://www.cascata.co.th/). Reviewers mention: challenging.
+- **2. Watermill Golf And Gardens** — Trust 82, ★ 4.4 (665 reviews) in Ongkharak District · [watermillgolf.com](https://watermillgolf.com/). Reviewers mention: well maintained, championship.
+- **3. Artitaya Golf & Resort** — Trust 79, ★ 4.1 (554 reviews) in Ongkharak District · [artitaya.com](http://www.artitaya.com/). Reviewers mention: affordable, challenging.
+- **4. Prime City Golf Club** — Trust 77, ★ 4.1 (212 reviews) in Ongkharak District · [Maps](https://www.google.com/maps/search/?api=1&query=Prime%20City%20Golf%20Club&query_place_id=ChIJ3RO4wsWYHTERLRUaajos3PA). Reviewers mention: well maintained.
+- **5. Artitaya Golf Course** — Trust 75, ★ 4.2 (122 reviews) in Ongkharak District · [facebook.com](https://www.facebook.com/artitaya.nakhon.nayok/).
 
 ## Local snapshot
 
@@ -1192,11 +1203,12 @@ Booking note: green fees on this list reflect a recent snapshot of Google busine
   },
   {
     slug: "top-driving-range-in-pathum-thani",
-    title: "Top 10 Driving Ranges in Pathum Thani — 2026 Trust Score Rankings",
-    metaTitle: "Top 10 Driving Ranges Pathum Thani — Trust Rankings",
-    metaDescription: "5 driving ranges indexed in Pathum Thani. The 10 strongest ranked by independent Trust Score from public Google reviews.",
+    title: "Top 5 Driving Ranges in Pathum Thani — 2026 Trust Score Rankings",
+    metaTitle: "Top 5 Driving Ranges Pathum Thani — Trust Rankings",
+    metaDescription: "5 driving ranges with enough Google reviews in Pathum Thani. The 5 strongest ranked by independent Trust Score from public Google reviews.",
     category: "Rankings",
     published: "2026-05-19",
+    updated: "2026-12-23",
     body: `Pathum Thani hosts 5 driving ranges in our verified directory — these are the top 5 ranked by independent Trust Score (Google rating combined with public review volume, with logarithmic scaling so volume alone doesn't dominate).
 
 ## How we rank
@@ -1205,9 +1217,9 @@ Trust Score is computed from public Google review data — rating, review count,
 
 ## Top 5 Driving Ranges in Pathum Thani
 
-- **1. Yam-Sa-Ard Klong 4 Golf Driving Range** — Trust 74, ★ 4.1 (144 reviews) in Lam Luk Ka District · [facebook.com](https://www.facebook.com/klong4golf). Reviewers mention: championship.
-- **2. T.S.R.Bangpoon Golf Driving Range** — Trust 74, ★ 3.9 (184 reviews) in Mueang Pathum Thani District · [Maps](https://www.google.com/maps/search/?api=1&query=T.S.R.Bangpoon%20Golf%20Driving%20Range&query_place_id=ChIJaVuS0L2B4jARcSFpi-jox6Q). Reviewers mention: affordable, international.
-- **3. Eagle Driving Range** — Trust 74, ★ 4.1 (128 reviews) in Mueang Pathum Thani District · [Maps](https://www.google.com/maps/search/?api=1&query=Eagle%20Driving%20Range&query_place_id=ChIJjQKITBuE4jARID81JDiSAQ8). Reviewers mention: expensive, affordable.
+- **1. Eagle Driving Range** — Trust 75, ★ 4.1 (130 reviews) in Mueang Pathum Thani District · [Maps](https://www.google.com/maps/search/?api=1&query=Eagle%20Driving%20Range&query_place_id=ChIJjQKITBuE4jARID81JDiSAQ8). Reviewers mention: expensive, affordable.
+- **2. Yam-Sa-Ard Klong 4 Golf Driving Range** — Trust 75, ★ 4.1 (143 reviews) in Lam Luk Ka District · [facebook.com](https://www.facebook.com/klong4golf). Reviewers mention: championship.
+- **3. T.S.R.Bangpoon Golf Driving Range** — Trust 73, ★ 3.9 (188 reviews) in Mueang Pathum Thani District · [Maps](https://www.google.com/maps/search/?api=1&query=T.S.R.Bangpoon%20Golf%20Driving%20Range&query_place_id=ChIJaVuS0L2B4jARcSFpi-jox6Q). Reviewers mention: affordable, international.
 - **4. Pathum Driving Range** — Trust 66, ★ 4.1 (29 reviews) in Mueang Pathum Thani District · [Maps](https://www.google.com/maps/search/?api=1&query=Pathum%20Driving%20Range&query_place_id=ChIJy9_foTqH4jARQIIniePR99w).
 - **5. ESC Golf Driving Range** — Trust 63, ★ 4.0 (19 reviews) in Khlong Luang District · [Maps](https://www.google.com/maps/search/?api=1&query=ESC%20Golf%20Driving%20Range&query_place_id=ChIJHe9HRc-B4jARgiHV6G-e4aE).
 
@@ -1215,7 +1227,7 @@ Trust Score is computed from public Google review data — rating, review count,
 
 Northern Bangkok belt — closest weekday courses for Bangkok residents, including Alpine and Thai Country Club.
 
-Driving Ranges are the **#3 largest** golf category in Pathum Thani by venue count within our directory, with 5 listed.
+Driving Ranges are the **#2 largest** golf category in Pathum Thani by venue count within our directory, with 5 listed.
 
 ## Where to dig deeper
 
