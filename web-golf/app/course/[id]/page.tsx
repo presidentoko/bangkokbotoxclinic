@@ -1,7 +1,8 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { loadMasterDb, getRestaurantById, cityPageOf } from "@/lib/data";
 import { CATEGORY_LABELS, CATEGORY_ICONS } from "@/lib/types";
-import { BreadcrumbJsonLd, RestaurantJsonLd, CourseVideosJsonLd, FaqJsonLd, CoursePriceJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, RestaurantJsonLd, CourseVideosJsonLd, FaqJsonLd, CoursePriceJsonLd, WebPageJsonLd } from "@/components/JsonLd";
+import { courseDataIso, ymd, fitTitle, fitDescription } from "@/lib/dataDate";
 import { buildComparePairs } from "@/lib/comparePairs";
 import { TrustDonut } from "@/components/TrustBadge";
 import { MapEmbed } from "@/components/MapEmbed";
@@ -11,7 +12,7 @@ import { isIndexableCourse } from "@/lib/indexable";
 import { indexableDistricts, allDistricts } from "@/lib/crawlGate";
 import { RatingChart } from "@/components/RatingChart";
 import { TopicCluster } from "@/components/TopicCluster";
-import { AIVerifiedBadge, SponsoredBadge, Freshness, RelativeRanking } from "@/components/Badges";
+import { AIVerifiedBadge, SponsoredBadge, RelativeRanking, UpdatedDate } from "@/components/Badges";
 import { sponsoredTier } from "@/lib/sponsored";
 import { drainageStatus, STATUS_EMOJI, STATUS_LABEL } from "@/lib/weather";
 import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
@@ -94,9 +95,9 @@ export async function generateMetadata(
   const where = r.district || r.city_label || "Thailand";
   const englishReview = englishExcerpt(r);
   const generic = `${r.name} in ${where}: ★${r.rating} (${r.total_reviews} reviews). Trust Score ${r.trust_score}. ${cats || "Golf course"}.`;
-  const description = englishReview
+  const description = fitDescription(englishReview
     ? `${englishReview.slice(0, 140).trim()}${englishReview.length > 140 ? "…" : ""} · ★${r.rating} · ${where}`
-    : generic;
+    : generic);
 
   // 색인 자격 판단은 lib/indexable 한 곳에서만 — sitemap 도 같은 함수를 쓴다.
   // 구글 리뷰가 0건이면 쓸 말이 없어 영원히 색인되지 않으므로 noindex 로 내보낸다.
@@ -105,7 +106,8 @@ export async function generateMetadata(
   // og:image is auto-supplied by app/course/[id]/opengraph-image.tsx — we only
   // set title/description here so og:image stays the dynamic per-course PNG.
   return {
-    title: `${r.name} — Reviews & Trust Score`,
+    // <= 60 chars after the "| Thailand Golf Guide" template; drop the suffix first, then the brand.
+    title: fitTitle([`${r.name} — Reviews & Trust Score`, `${r.name} — Reviews`, r.name]),
     description,
     alternates: hasKoPage(r)
       ? { canonical: coursePath(id), languages: { "en-US": coursePath(id), "ko-KR": koCoursePath(id), "x-default": coursePath(id) } }
@@ -223,6 +225,18 @@ export default async function CoursePage(
   // holes / par / length / designer are 0% populated in master_db; the
   // booking providers publish them, so the header pills finally have data.
   const facts = courseFacts(r.id);
+  // Data date (reviews ingest or latest price scrape, whichever is newer) — never the build date.
+  const dataDate = ymd(courseDataIso(db.generated_at, r.id));
+  // One-sentence answer from fields we already hold; missing fields are left out, not guessed.
+  const kind = (r.primary_type || "golf course").toLowerCase();
+  const place = [r.district, r.city_label].filter(Boolean).join(", ");
+  const answer =
+    `${r.name} is ${/^[aeiou]/.test(kind) ? "an" : "a"} ${kind}${place ? ` in ${place}` : ""}` +
+    (r.rating > 0 && r.total_reviews > 0
+      ? `, rated ${r.rating.toFixed(1)} from ${r.total_reviews.toLocaleString("en-US")} Google reviews`
+      : "") +
+    (r.trust_score > 0 ? `${r.rating > 0 && r.total_reviews > 0 ? "," : ""} with a Trust Score of ${r.trust_score}` : "") +
+    ".";
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -270,6 +284,9 @@ export default async function CoursePage(
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div className="min-w-0 flex-1">
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-1">{r.name}</h1>
+            <p className="text-[var(--fg)] mb-1">
+              {answer} <UpdatedDate date={dataDate} />
+            </p>
             <p className="text-[var(--muted)] flex items-center gap-2 flex-wrap">
               <span>{r.primary_type}</span>
               {r.district && (
@@ -331,7 +348,6 @@ export default async function CoursePage(
               💰 {r.green_fee_mentions.length > 40 ? r.green_fee_mentions.slice(0, 40) + "…" : r.green_fee_mentions}
             </span>
           )}
-          <Freshness generatedAt={db.generated_at} mode="detail" />
           {r.golf_score && (
             <span className="bg-blue-50 text-blue-800 px-3 py-1 rounded-full text-sm" title="Golf difficulty score — lower is more forgiving">
               ⛳ Golf Score {r.golf_score.toFixed(1)}
@@ -791,6 +807,7 @@ export default async function CoursePage(
       <div className="md:hidden h-16" aria-hidden />
 
       <RestaurantJsonLd r={r} />
+      <WebPageJsonLd url={coursePath(r.id)} name={r.name} dateModified={dataDate} />
       {priceRow && <CoursePriceJsonLd r={r} priceRow={priceRow} />}
       <CourseVideosJsonLd r={r} />
       <BreadcrumbJsonLd items={[

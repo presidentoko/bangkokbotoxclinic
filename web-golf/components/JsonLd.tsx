@@ -326,3 +326,26 @@ export function ItemListJsonLd({ name, items }: {
     })),
   });
 }
+
+/**
+ * WebPage node carrying dateModified = the data collection date of what the page shows
+ * (lib/dataDate). LocalBusiness / ItemList have no dateModified, so it lives here.
+ */
+export function WebPageJsonLd({ url, name, dateModified, lang = "en" }: {
+  url: string;
+  name: string;
+  dateModified: string;
+  lang?: string;
+}) {
+  if (!dateModified) return null;
+  return tag({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url.startsWith("http") ? url : `${SITE}${url}`,
+    url: url.startsWith("http") ? url : `${SITE}${url}`,
+    name,
+    inLanguage: lang,
+    dateModified,
+    isPartOf: { "@type": "WebSite", name: BRAND, url: SITE },
+  });
+}

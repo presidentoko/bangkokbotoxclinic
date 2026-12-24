@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import { loadMasterDb, getRestaurantById, cityPageOf } from "@/lib/data";
 import { buildComparePairs } from "@/lib/comparePairs";
 import { CATEGORY_LABELS } from "@/lib/types";
-import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, FaqJsonLd, WebPageJsonLd } from "@/components/JsonLd";
+import { UpdatedDate } from "@/components/Badges";
+import { ymd, fitTitle, fitDescription } from "@/lib/dataDate";
 import { TravelStackAffiliate } from "@/components/TravelStackAffiliate";
 import { AdSlot } from "@/components/AffiliateSlot";
 import type { Metadata } from "next";
@@ -37,8 +39,8 @@ export async function generateMetadata(
   if (!data) return { title: "Comparison not found" };
   const { a, b, pair } = data;
   return {
-    title: `${a.name} vs ${b.name} — Side-by-side Comparison`,
-    description: `${a.name} vs ${b.name}: Trust Score, ratings, reviews, holes, par, location. Both ${pair.cityLabel} golf courses compared with real Google review data.`,
+    title: fitTitle([`${a.name} vs ${b.name} — Side-by-side Comparison`, `${a.name} vs ${b.name} — Compared`, `${a.name} vs ${b.name}`]),
+    description: fitDescription(`${a.name} vs ${b.name}: Trust Score, ratings, reviews, holes, par, location. Both ${pair.cityLabel} golf courses compared with real Google review data.`),
     alternates: { canonical: `/compare/${slug}` },
     openGraph: {
       type: "article",
@@ -55,6 +57,8 @@ export default async function ComparePage(
   const data = await getPair(slug);
   if (!data) notFound();
   const { a, b, pair } = data;
+  // Compare pages show only review-derived numbers, so the review ingest date is the data date.
+  const dataDate = ymd((await loadMasterDb()).generated_at);
 
   // Computed "winner" markers per metric
   const trustWinner = a.trust_score === b.trust_score ? "tie" : (a.trust_score > b.trust_score ? "a" : "b");
@@ -109,7 +113,8 @@ export default async function ComparePage(
           {a.name} <span className="text-[var(--muted)] font-light">vs</span> {b.name}
         </h1>
         <p className="text-base text-[var(--muted)] leading-relaxed">
-          Side-by-side comparison from real Google review data — Trust Score, rating, reviews, holes, par, language support, Korean tourist popularity. No editorial bias, no paid placement.
+          Side-by-side comparison from real Google review data — Trust Score, rating, reviews, holes, par, language support, Korean tourist popularity. No editorial bias, no paid placement.{" "}
+          <UpdatedDate date={dataDate} />
         </p>
       </header>
 
@@ -196,6 +201,7 @@ export default async function ComparePage(
         </div>
       </section>
 
+      <WebPageJsonLd url={`/compare/${slug}`} name={`${a.name} vs ${b.name}`} dateModified={dataDate} />
       <BreadcrumbJsonLd items={[
         { name: "Home", url: "/" },
         { name: cityPageOf(a).label, url: `/city/${cityPageOf(a).slug}` },

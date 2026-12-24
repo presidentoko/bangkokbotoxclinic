@@ -13,6 +13,7 @@ import { POSTS, isHeldPost } from "@/lib/posts";
 import { POSTS_KO, findPostKo } from "@/lib/posts_ko";
 import { coursePath } from "@/lib/courseSlug";
 import { hasKoPage, koCoursePath, koFeeAreas } from "@/lib/koCourse";
+import { setDataIso } from "@/lib/dataDate";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 const CUISINES = Object.keys(CUISINE_LABELS);
@@ -174,22 +175,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 목적지 별칭(/city/hua_hin 등)을 포함하고, 별칭에 코스를 다 빼앗겨 비어버린 도(道)는 뺀다.
   const citySlugs = indexableCities(db.restaurants, Object.keys(db.city_counts));
   for (const c of citySlugs) {
-    items.push({ url: `${SITE}/city/${c}`, lastModified: updated, changeFrequency: "daily", priority: 0.85 });
+    // 페이지에 보이는 "Updated" 와 같은 값: 그 도시 코스들의 리뷰 집계일·가격 수집일 중 최신.
+    const cityIso = setDataIso(db.generated_at, filterByCityOrAlias(db.restaurants, c).map((r) => r.id));
+    items.push({ url: `${SITE}/city/${c}`, lastModified: isoNoMs(cityIso), changeFrequency: "daily", priority: 0.85 });
   }
 
   // /green-fees/[city] — "hua hin golf green fees" 류의 상업적 의도 쿼리를 노린다.
   // 가격이 실린 코스가 하나도 없는 도시는 그 라우트가 발행하지 않으므로 여기서도 뺀다
   // (조건이 어긋나면 sitemap 이 404 를 가리킨다).
   const priceMatrix = await loadPriceMatrix();
-  const pricedIds = new Set(
-    toPriceRows(priceMatrix)
-      .filter((r) => r.weekday_greenfee !== null || r.weekend_greenfee !== null)
-      .map((r) => r.course_id),
-  );
+  const pricedRows = toPriceRows(priceMatrix)
+    .filter((r) => r.weekday_greenfee !== null || r.weekend_greenfee !== null);
+  const pricedIds = new Set(pricedRows.map((r) => r.course_id));
+  const scrapedById = new Map(pricedRows.map((r) => [r.course_id, r.scraped_at]));
   const golf = golfOnly(db.restaurants);
   for (const c of citySlugs) {
-    if (!filterByCityOrAlias(golf, c).some((r) => pricedIds.has(r.id))) continue;
-    items.push({ url: `${SITE}/green-fees/${c}`, lastModified: updated, changeFrequency: "weekly", priority: 0.8 });
+    const inCity = filterByCityOrAlias(golf, c).filter((r) => pricedIds.has(r.id));
+    if (inCity.length === 0) continue;
+    // 그린피 페이지의 데이터 날짜 = 실린 가격 중 가장 최근 수집 시각 (페이지의 "Updated" 와 같다).
+    const feeIso = inCity.map((r) => scrapedById.get(r.id) ?? "").filter(Boolean).sort().at(-1);
+    items.push({ url: `${SITE}/green-fees/${c}`, lastModified: feeIso ? isoNoMs(feeIso) : updated, changeFrequency: "weekly", priority: 0.8 });
   }
 
   for (const c of CUISINES) {
@@ -272,7 +277,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 한국어 지역별 그린피 비교.
   for (const a of koFeeAreas(db.restaurants)) {
-    items.push({ url: `${SITE}/ko/green-fees/${a.slug}`, lastModified: updated, changeFrequency: "weekly", priority: 0.85 });
+    const koFeeIso = a.rows.map((r) => r.scrapedAt ?? "").filter(Boolean).sort().at(-1);
+    items.push({ url: `${SITE}/ko/green-fees/${a.slug}`, lastModified: koFeeIso ? isoNoMs(koFeeIso) : updated, changeFrequency: "weekly", priority: 0.85 });
   }
 
   return items;

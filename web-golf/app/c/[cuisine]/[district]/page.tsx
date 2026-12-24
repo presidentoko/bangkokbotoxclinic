@@ -2,7 +2,9 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { loadMasterDb, filterByCuisine, filterByDistrict } from "@/lib/data";
 import { RestaurantCard } from "@/components/RestaurantCard";
 import { CATEGORY_LABELS } from "@/lib/types";
-import { BreadcrumbJsonLd, ItemListJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, ItemListJsonLd, WebPageJsonLd } from "@/components/JsonLd";
+import { UpdatedDate } from "@/components/Badges";
+import { ymd, fitTitle } from "@/lib/dataDate";
 import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { sortWithSponsored } from "@/lib/sponsored";
 import { indexableCategoryDistricts, retiredCategoryDistricts, allDistricts } from "@/lib/crawlGate";
@@ -53,7 +55,7 @@ export async function generateMetadata(
   ));
   const districtName = districtFromSlug(district, allDistricts) ?? district;
   return {
-    title: `${label}s in ${districtName}, Thailand`,
+    title: fitTitle([`${label}s in ${districtName}, Thailand`, `${label}s in ${districtName}`]),
     description: `${label}s in ${districtName}. Verified Trust Scores from real Google review analysis. Caddy quality and course conditions.`,
     alternates: { canonical: `/c/${cuisine}/${district}` },
   };
@@ -89,7 +91,8 @@ export default async function CategoryDistrictPage(
         {`${label}s in ${districtName}`}
       </h1>
       <p className="text-[var(--muted)] mb-8">
-        {filtered.length} {label.toLowerCase()}s in {districtName} — sorted by Trust Score.
+        {filtered.length} {label.toLowerCase()}s in {districtName} — sorted by Trust Score.{" "}
+        <UpdatedDate date={ymd(db.generated_at)} />
       </p>
 
       {filtered.length === 0 ? (
@@ -111,6 +114,7 @@ export default async function CategoryDistrictPage(
         </>
       )}
 
+      <WebPageJsonLd url={`/c/${cuisine}/${district}`} name={`${label}s in ${districtName}`} dateModified={ymd(db.generated_at)} />
       <BreadcrumbJsonLd items={[
         { name: "Home", url: "/" },
         { name: label, url: `/c/${cuisine}` },

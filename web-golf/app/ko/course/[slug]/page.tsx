@@ -7,7 +7,9 @@ import {
   baht, koDate,
 } from "@/lib/koCourse";
 import { courseFacts } from "@/lib/providers";
-import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, WebPageJsonLd } from "@/components/JsonLd";
+import { UpdatedDate } from "@/components/Badges";
+import { courseDataIso, ymd, fitTitle, fitDescription } from "@/lib/dataDate";
 import type { Metadata } from "next";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
@@ -37,13 +39,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const feeText = fee.weekday !== null
     ? `평일 그린피 ${baht(fee.weekday)}부터`
     : fee.weekend !== null ? `주말 그린피 ${baht(fee.weekend)}부터` : null;
-  const title = `${c.name} 그린피·후기 — ${area} 골프장`;
-  const description = [
+  const title = fitTitle([`${c.name} 그린피·후기 — ${area} 골프장`, `${c.name} 그린피·후기`, c.name]);
+  const description = fitDescription([
     `${area} ${c.name}`,
     feeText,
     c.rating ? `구글 평점 ★${c.rating} (리뷰 ${c.total_reviews.toLocaleString("en-US")}개)` : null,
     "예약 사이트별 그린피·캐디피·카트비를 나란히 비교합니다.",
-  ].filter(Boolean).join(" · ");
+  ].filter(Boolean).join(" · "));
+  const ogTitle = typeof title === "string" ? title : title.absolute;
   return {
     title,
     description,
@@ -51,7 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       canonical: koCoursePath(c.id),
       languages: { "ko-KR": koCoursePath(c.id), "en-US": coursePath(c.id), "x-default": coursePath(c.id) },
     },
-    openGraph: { title, description, locale: "ko_KR", url: `${SITE}${koCoursePath(c.id)}` },
+    openGraph: { title: ogTitle, description, locale: "ko_KR", url: `${SITE}${koCoursePath(c.id)}` },
   };
 }
 
@@ -78,6 +81,15 @@ export default async function KoCoursePage({ params }: { params: Promise<{ slug:
   const checked = koDate(fee.scrapedAt);
   const priced = hasPublishedFee(c.id);
   const hub = koFeeAreas(db.restaurants).find((a) => a.slug === areaSlug);
+  const dataDate = ymd(courseDataIso(db.generated_at, c.id));
+  // 한 문장 답 — 이미 가진 값만. 없는 칸은 문장에서 뺀다.
+  const answer =
+    `${[area, c.district].filter(Boolean).join(" ")}에 있는 골프장 ${c.name}` +
+    (c.rating && c.total_reviews
+      ? ` — 구글 리뷰 ${c.total_reviews.toLocaleString("en-US")}개 기준 평점 ${c.rating.toFixed(1)}`
+      : "") +
+    (c.trust_score > 0 ? `${c.rating && c.total_reviews ? "," : " —"} Trust Score ${c.trust_score}` : "") +
+    ".";
   const neighbours = (hub?.rows ?? []).filter((r) => r.course.id !== c.id).slice(0, 8);
   const koReviews = c.sample_reviews_ko ?? [];
   const lb = c.language_breakdown;
@@ -111,6 +123,9 @@ export default async function KoCoursePage({ params }: { params: Promise<{ slug:
           {area}{c.district ? ` · ${c.district}` : ""}
         </p>
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">{c.name} 그린피·후기</h1>
+        <p className="mb-1">
+          {answer} <UpdatedDate date={dataDate} lang="ko" />
+        </p>
         <p className="text-[var(--muted)]">
           {c.rating
             ? <>구글 평점 <Stars n={c.rating} /> {c.rating} · 리뷰 {c.total_reviews.toLocaleString("en-US")}개</>
@@ -234,6 +249,7 @@ export default async function KoCoursePage({ params }: { params: Promise<{ slug:
         </section>
       )}
 
+      <WebPageJsonLd url={koCoursePath(c.id)} name={`${c.name} 그린피·후기`} dateModified={dataDate} lang="ko" />
       <BreadcrumbJsonLd items={[
         { name: "한국어 홈", url: "/ko" },
         ...(hub ? [{ name: `${area} 그린피 비교`, url: `/ko/green-fees/${areaSlug}` }] : []),

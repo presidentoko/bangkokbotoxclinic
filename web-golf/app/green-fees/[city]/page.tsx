@@ -4,7 +4,9 @@ import { loadMasterDb, filterByCityOrAlias, resolveCityAlias, golfOnly, getCours
 import { loadPriceMatrix, toPriceRows, sortRowsByCheapest, medianWeekendPremiumPct } from "@/lib/priceMatrix";
 import { providerNames, formatScrapeDate } from "@/lib/providers";
 import { indexableCities } from "@/lib/crawlGate";
-import { BreadcrumbJsonLd, ItemListJsonLd, FaqJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, ItemListJsonLd, FaqJsonLd, WebPageJsonLd } from "@/components/JsonLd";
+import { UpdatedDate } from "@/components/Badges";
+import { ymd, fitTitle, fitDescription } from "@/lib/dataDate";
 import type { Metadata } from "next";
 import { koFeeAreas } from "@/lib/koCourse";
 import { coursePath } from "@/lib/courseSlug";
@@ -55,8 +57,12 @@ export async function generateMetadata(
     ?? Object.keys(db.city_counts).find((k) => citySlug(k) === name);
   const display = displayKey ?? name.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   return {
-    title: `Golf Green Fees in ${display} 2026 — Price Comparison`,
-    description: `Weekday and weekend green fees for golf courses in ${display}, Thailand, compared across the booking sites that publish them. Scraped rates only — no estimates.`,
+    title: fitTitle([
+      `Golf Green Fees in ${display} 2026 — Price Comparison`,
+      `Golf Green Fees in ${display} 2026`,
+      `${display} Golf Green Fees`,
+    ]),
+    description: fitDescription(`Weekday and weekend green fees for golf courses in ${display}, Thailand, compared across the booking sites that publish them. Scraped rates only — no estimates.`),
     alternates: {
       canonical: `/green-fees/${name}`,
       // 한국어판(/ko/green-fees/<area>)이 있는 도시만 묶는다 — 그쪽 hreflang 과 같은 규칙.
@@ -97,6 +103,8 @@ export default async function GreenFeesCityPage(
 
   const latestScrape = matrix.find((m) => courseIds.has(m.course_id))?.scraped_at;
   const scraped_at = formatScrapeDate(latestScrape ?? null);
+  // Price page: its data date is the newest price scrape among the rows shown.
+  const dataDate = ymd(rows.map((r) => r.scraped_at).filter(Boolean).sort().at(-1) ?? null);
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
@@ -116,7 +124,8 @@ export default async function GreenFeesCityPage(
           Green fees for {sorted.length} {display} golf course{sorted.length === 1 ? "" : "s"} with a
           published rate, cheapest weekday first, compared across {providerNames()}. Only figures the
           booking sites state — a dash means that number is not published.
-          {multi > 0 ? ` ${multi} of them are listed by more than one site.` : ""}
+          {multi > 0 ? ` ${multi} of them are listed by more than one site.` : ""}{" "}
+          <UpdatedDate date={dataDate} />
         </p>
         {scraped_at && (
           <p className="text-xs text-[var(--muted)] mt-2">Rates checked {scraped_at}. Confirm on the booking site before you travel.</p>
@@ -176,6 +185,7 @@ export default async function GreenFeesCityPage(
         or browse all <a href={`/city/${name}`} className="text-emerald-700 hover:underline">{display} golf courses</a>.
       </p>
 
+      <WebPageJsonLd url={`/green-fees/${name}`} name={`Golf Green Fees in ${display}`} dateModified={dataDate} />
       <BreadcrumbJsonLd items={[
         { name: "Home", url: "/" },
         { name: display, url: `/city/${name}` },

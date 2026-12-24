@@ -88,3 +88,18 @@ function relativeTimeFromIso(iso: string): string {
   const day = Math.floor(hr / 24);
   return `${day}d ago`;
 }
+
+/** Visible data date: "Updated 2026-11-08" / "업데이트 2026-11-08" / bare date for th. */
+export function UpdatedDate({ date, lang = "en", className = "" }: {
+  date: string;
+  lang?: "en" | "ko" | "th";
+  className?: string;
+}) {
+  if (!date) return null;
+  const label = lang === "ko" ? "업데이트 " : lang === "th" ? "" : "Updated ";
+  return (
+    <span className={`text-xs text-[var(--muted)] ${className}`}>
+      {label}<time dateTime={date}>{date}</time>
+    </span>
+  );
+}

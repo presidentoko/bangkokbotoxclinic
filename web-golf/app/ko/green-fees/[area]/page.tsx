@@ -4,7 +4,9 @@
 import { notFound } from "next/navigation";
 import { loadMasterDb } from "@/lib/data";
 import { koFeeAreas, koCoursePath, baht, koDate } from "@/lib/koCourse";
-import { BreadcrumbJsonLd, ItemListJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, ItemListJsonLd, WebPageJsonLd } from "@/components/JsonLd";
+import { UpdatedDate } from "@/components/Badges";
+import { ymd, fitTitle, fitDescription } from "@/lib/dataDate";
 import type { Metadata } from "next";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
@@ -26,9 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ area: str
   const a = await load(area);
   if (!a) return {};
   const cheapest = a.rows.find((r) => r.weekday !== null);
-  const title = `${a.name} 골프장 그린피 비교 — ${a.rows.length}곳 실제 가격`;
-  const description = `${a.name} 골프장 ${a.rows.length}곳의 평일·주말 그린피, 캐디피, 카트비를 예약 사이트 공개가 그대로 비교합니다.`
-    + (cheapest ? ` 평일 최저 ${baht(cheapest.weekday)} (${cheapest.course.name}).` : "");
+  const title = fitTitle([`${a.name} 골프장 그린피 비교 — ${a.rows.length}곳 실제 가격`, `${a.name} 골프장 그린피 비교`]);
+  const ogTitle = typeof title === "string" ? title : title.absolute;
+  const description = fitDescription(`${a.name} 골프장 ${a.rows.length}곳의 평일·주말 그린피, 캐디피, 카트비를 예약 사이트 공개가 그대로 비교합니다.`
+    + (cheapest ? ` 평일 최저 ${baht(cheapest.weekday)} (${cheapest.course.name}).` : ""));
   return {
     title,
     description,
@@ -36,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ area: str
       canonical: `/ko/green-fees/${a.slug}`,
       languages: { "ko-KR": `/ko/green-fees/${a.slug}`, "en-US": `/green-fees/${a.slug}`, "x-default": `/green-fees/${a.slug}` },
     },
-    openGraph: { title, description, locale: "ko_KR", url: `${SITE}/ko/green-fees/${a.slug}` },
+    openGraph: { title: ogTitle, description, locale: "ko_KR", url: `${SITE}/ko/green-fees/${a.slug}` },
   };
 }
 
@@ -47,6 +50,7 @@ export default async function KoGreenFeesPage({ params }: { params: Promise<{ ar
 
   const withWeekday = a.rows.filter((r) => r.weekday !== null);
   const latest = koDate(a.rows.map((r) => r.scrapedAt ?? "").sort().at(-1) || null);
+  const dataDate = ymd(a.rows.map((r) => r.scrapedAt ?? "").sort().at(-1) || null);
   const premiums = a.rows
     .filter((r) => r.weekday !== null && r.weekend !== null && r.weekday > 0)
     .map((r) => (r.weekend! - r.weekday!) / r.weekday!)
@@ -68,7 +72,8 @@ export default async function KoGreenFeesPage({ params }: { params: Promise<{ ar
           사이트가 공개한 금액 그대로이고, 대시(—)는 그 금액이 공개되지 않았다는 뜻입니다.
           {medianPremium !== null && medianPremium > 0
             ? ` 평일과 주말 가격이 둘 다 나온 곳만 보면 주말이 중간값 기준 ${medianPremium}% 비쌉니다.`
-            : ""}
+            : ""}{" "}
+          <UpdatedDate date={dataDate} lang="ko" />
         </p>
         {latest && <p className="text-xs text-[var(--muted)] mt-2">{latest} 확인. 예약 전에 최종 금액을 다시 확인하세요.</p>}
       </header>
@@ -111,6 +116,7 @@ export default async function KoGreenFeesPage({ params }: { params: Promise<{ ar
         캐디 팁은 별도입니다. 골프장별 예약 사이트 비교는 각 골프장 페이지에 있습니다.
       </p>
 
+      <WebPageJsonLd url={`/ko/green-fees/${a.slug}`} name={`${a.name} 골프장 그린피 비교`} dateModified={dataDate} lang="ko" />
       <ItemListJsonLd
         name={`${a.name} 골프장 그린피 비교`}
         items={withWeekday.slice(0, 20).map((r) => ({ name: r.course.name, url: koCoursePath(r.course.id) }))}

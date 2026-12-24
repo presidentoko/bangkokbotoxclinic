@@ -2,7 +2,9 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { loadMasterDb, filterByDistrict } from "@/lib/data";
 import { RestaurantCard } from "@/components/RestaurantCard";
 import { CompactCourseList } from "@/components/CompactCourseList";
-import { BreadcrumbJsonLd, ItemListJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, ItemListJsonLd, WebPageJsonLd } from "@/components/JsonLd";
+import { UpdatedDate } from "@/components/Badges";
+import { ymd, fitTitle } from "@/lib/dataDate";
 import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { sortWithSponsored } from "@/lib/sponsored";
 import { indexableDistricts, retiredDistricts, allDistricts } from "@/lib/crawlGate";
@@ -53,7 +55,7 @@ export async function generateMetadata(
   ));
   const districtName = districtFromSlug(district, allDistricts) ?? district;
   return {
-    title: `Golf Courses in ${districtName}`,
+    title: fitTitle([`Golf Courses in ${districtName}`, `${districtName} Golf`]),
     description: `Golf courses, driving ranges, and country clubs in ${districtName} with verified Google review analysis and Trust Scores.`,
     alternates: { canonical: `/d/${district}` },
   };
@@ -84,7 +86,8 @@ export default async function DistrictPage(
         Golf Courses in {districtName}
       </h1>
       <p className="text-[var(--muted)] mb-8">
-        {filtered.length} courses across all types in {districtName}.
+        {filtered.length} courses across all types in {districtName}.{" "}
+        <UpdatedDate date={ymd(db.generated_at)} />
       </p>
 
       <div className="grid gap-3">
@@ -111,6 +114,7 @@ export default async function DistrictPage(
         </div>
       )}
 
+      <WebPageJsonLd url={`/d/${district}`} name={`Golf Courses in ${districtName}`} dateModified={ymd(db.generated_at)} />
       <BreadcrumbJsonLd items={[
         { name: "Home", url: "/" },
         { name: districtName, url: `/d/${district}` },

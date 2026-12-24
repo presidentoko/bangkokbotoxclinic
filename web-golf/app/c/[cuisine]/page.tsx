@@ -3,7 +3,9 @@ import { loadMasterDb, filterByCuisine } from "@/lib/data";
 import { RestaurantCard } from "@/components/RestaurantCard";
 import { CompactCourseList } from "@/components/CompactCourseList";
 import { CATEGORY_LABELS, CATEGORY_ICONS } from "@/lib/types";
-import { BreadcrumbJsonLd, FaqJsonLd, ItemListJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, FaqJsonLd, ItemListJsonLd, WebPageJsonLd } from "@/components/JsonLd";
+import { UpdatedDate } from "@/components/Badges";
+import { ymd, fitTitle, fitDescription } from "@/lib/dataDate";
 import { CUISINE_FAQS } from "@/lib/faq";
 import { AffiliateInline, AdSlot } from "@/components/AffiliateSlot";
 import { StatsBar } from "@/components/StatsBar";
@@ -34,12 +36,12 @@ export async function generateMetadata(
   const isCourse = cuisine === "course";
   return {
     title: isCourse
-      ? `Golf Courses in Thailand 2026 — ${count2 || "600"}+ Ranked by Real Reviews`
+      ? fitTitle([`Golf Courses in Thailand 2026 — ${count2 || "600"}+ Ranked by Real Reviews`, `Golf Courses in Thailand 2026 — ${count2 || "600"}+ Ranked`])
       // 브랜드명은 app/layout.tsx 의 title.template 이 붙인다 — 여기서 또 붙이면 중복된다.
-      : `Best ${label}s in Thailand 2026${count2 ? ` — ${count2} Ranked` : ""}`,
-    description: isCourse
+      : fitTitle([`Best ${label}s in Thailand 2026${count2 ? ` — ${count2} Ranked` : ""}`, `Best ${label}s in Thailand 2026`]),
+    description: fitDescription(isCourse
       ? `Compare ${count2 || "600"}+ golf courses in Thailand ranked by real Google reviews. Bangkok, Pattaya, Hua Hin, Phuket — caddy quality, green fees & conditions verified by golfers.`
-      : `Best ${label.toLowerCase()}s across Thailand ranked by Trust Score from real Google reviews. Caddy quality, course conditions, English/Korean support — verified.`,
+      : `Best ${label.toLowerCase()}s across Thailand ranked by Trust Score from real Google reviews. Caddy quality, course conditions, English/Korean support — verified.`),
     alternates: { canonical: `/c/${cuisine}` },
   };
 }
@@ -101,7 +103,8 @@ export default async function CategoryPage(
           {cuisine === "course"
             ? `${filtered.length} golf courses across Thailand — Bangkok, Pattaya, Hua Hin, Phuket, Chiang Mai — ranked by Trust Score from real Google reviews. Compare caddy quality, green fees & conditions.`
             : `${filtered.length} ${label.toLowerCase()}s nationwide, ranked by Trust Score from real Google reviews.`
-          }
+          }{" "}
+          <UpdatedDate date={ymd(db.generated_at)} />
         </p>
 
         {cities.length > 1 && (
@@ -195,6 +198,7 @@ export default async function CategoryPage(
           </section>
         )}
 
+        <WebPageJsonLd url={`/c/${cuisine}`} name={cuisine === "course" ? "Golf Courses in Thailand" : `${label}s in Thailand`} dateModified={ymd(db.generated_at)} />
         <BreadcrumbJsonLd items={[
           { name: "Home", url: "/" },
           { name: label, url: `/c/${cuisine}` },

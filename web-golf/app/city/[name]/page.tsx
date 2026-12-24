@@ -5,7 +5,9 @@ import { indexableCities, indexableDistricts, allDistricts } from "@/lib/crawlGa
 import { RestaurantCard } from "@/components/RestaurantCard";
 import { CompactCourseList } from "@/components/CompactCourseList";
 import { CATEGORY_LABELS, CATEGORY_ICONS } from "@/lib/types";
-import { BreadcrumbJsonLd, ItemListJsonLd, FaqJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, ItemListJsonLd, FaqJsonLd, WebPageJsonLd } from "@/components/JsonLd";
+import { UpdatedDate } from "@/components/Badges";
+import { setDataIso, ymd, fitTitle, fitDescription } from "@/lib/dataDate";
 import { sortWithSponsored } from "@/lib/sponsored";
 import { AdSlot } from "@/components/AffiliateSlot";
 import { TravelStackAffiliate } from "@/components/TravelStackAffiliate";
@@ -48,8 +50,12 @@ export async function generateMetadata(
   return {
     // 브랜드명은 app/layout.tsx 의 title.template 이 붙인다 — 여기서 또 붙이면
     // "… | Thailand Golf Guide | Thailand Golf Guide" 가 되어 SERP 에서 잘린다.
-    title: `Best Golf Courses in ${display} 2026${count ? ` — ${count} Ranked` : ""}`,
-    description: `The best ${display} golf courses ranked by Trust Score from real Google reviews. Compare caddy quality, green fees & conditions — country clubs, driving ranges & resorts verified.`,
+    title: fitTitle([
+      `Best Golf Courses in ${display} 2026${count ? ` — ${count} Ranked` : ""}`,
+      `Best Golf Courses in ${display} 2026`,
+      `${display} Golf Courses`,
+    ]),
+    description: fitDescription(`The best ${display} golf courses ranked by Trust Score from real Google reviews. Compare caddy quality, green fees & conditions — country clubs, driving ranges & resorts verified.`),
     alternates: { canonical: `/city/${name}` },
   };
 }
@@ -95,6 +101,7 @@ export default async function CityPage(
       ? Math.round(filtered.reduce((s, c) => s + c.trust_score, 0) / filtered.length)
       : 0;
   const content = getCityContent(name, display);
+  const dataDate = ymd(setDataIso(db.generated_at, filtered.map((c) => c.id)));
 
   // /green-fees/[city] 가 이 도시에 대해 실제로 발행되는지 — 그 라우트의
   // generateStaticParams 와 같은 조건(골프 시설 + 가격 보유)을 본다.
@@ -127,7 +134,8 @@ export default async function CityPage(
         {display} Golf Courses
       </h1>
       <p className="text-[var(--muted)] mb-4">
-        {filtered.length} courses in {display}, ranked by Trust Score from real Google reviews.
+        {filtered.length} courses in {display}, ranked by Trust Score from real Google reviews.{" "}
+        <UpdatedDate date={dataDate} />
       </p>
       <p className="text-base leading-relaxed text-[var(--fg)] mb-6 max-w-3xl">
         {content.intro}
@@ -273,6 +281,7 @@ export default async function CityPage(
         </section>
       )}
 
+      <WebPageJsonLd url={`/city/${name}`} name={`${display} Golf Courses`} dateModified={dataDate} />
       <BreadcrumbJsonLd items={[
         { name: "Home", url: "/" },
         { name: display, url: `/city/${name}` },
