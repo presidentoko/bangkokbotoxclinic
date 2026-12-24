@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { loadMasterDb, filterByCityOrAlias, golfOnly } from "@/lib/data";
 import { loadPriceMatrix, toPriceRows } from "@/lib/priceMatrix";
-import { indexableCategoryDistricts, indexableDistricts, indexableCities } from "@/lib/crawlGate";
+import { indexableCategoryDistricts, indexableDistricts, indexableCities, MIN_FEE_PAGE_COURSES } from "@/lib/crawlGate";
 import { isIndexableCourse } from "@/lib/indexable";
 import { BEST_FOR } from "@/lib/bestFor";
 import { CUISINE_LABELS } from "@/lib/types";
@@ -54,6 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/about`, lastModified: updated, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/contact`, lastModified: updated, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/privacy`, lastModified: updated, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE}/terms`, lastModified: updated, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE}/for-courses`, lastModified: updated, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/methodology`, lastModified: updated, changeFrequency: "monthly", priority: 0.75 },
     { url: `${SITE}/compare`, lastModified: updated, changeFrequency: "weekly", priority: 0.7 },
@@ -191,7 +192,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const golf = golfOnly(db.restaurants);
   for (const c of citySlugs) {
     const inCity = filterByCityOrAlias(golf, c).filter((r) => pricedIds.has(r.id));
-    if (inCity.length === 0) continue;
+    if (inCity.length < MIN_FEE_PAGE_COURSES) continue; // 얇은 그린피 페이지는 noindex (페이지 쪽과 같은 기준)
     // 그린피 페이지의 데이터 날짜 = 실린 가격 중 가장 최근 수집 시각 (페이지의 "Updated" 와 같다).
     const feeIso = inCity.map((r) => scrapedById.get(r.id) ?? "").filter(Boolean).sort().at(-1);
     items.push({ url: `${SITE}/green-fees/${c}`, lastModified: feeIso ? isoNoMs(feeIso) : updated, changeFrequency: "weekly", priority: 0.8 });

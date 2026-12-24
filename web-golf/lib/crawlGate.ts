@@ -22,6 +22,11 @@ import { CITY_DESTINATIONS } from "./cityAliases";
 // 크롤 표면이 350페이지 가까이 줄어든다.
 export const MIN_DISTRICT_COURSES = 3;
 
+// /green-fees/[city] 를 색인할 최소 코스 수 (2026-12-25 애드센스 점검: 코스 1~2곳짜리 그린피 페이지가
+// 표 한두 줄뿐인 얇은 페이지로 잡힘). 미달 페이지는 200 으로 두되 noindex,follow + sitemap 제외.
+// 페이지 robots 와 sitemap 이 반드시 이 값을 같이 쓴다.
+export const MIN_FEE_PAGE_COURSES = 3;
+
 /** 라틴 문자가 없는 슬러그 — 태국어 지역명은 퍼센트 인코딩된 URL이 되고 검색 대상 언어도 아니다. */
 function isNonLatinSlug(slug: string): boolean {
   return !/[a-z0-9]/i.test(slug);

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { loadMasterDb, filterByCityOrAlias, resolveCityAlias, golfOnly, getCourseById } from "@/lib/data";
 import { loadPriceMatrix, toPriceRows, sortRowsByCheapest, medianWeekendPremiumPct } from "@/lib/priceMatrix";
 import { providerNames, formatScrapeDate } from "@/lib/providers";
-import { indexableCities } from "@/lib/crawlGate";
+import { indexableCities, MIN_FEE_PAGE_COURSES } from "@/lib/crawlGate";
 import { BreadcrumbJsonLd, ItemListJsonLd, FaqJsonLd, WebPageJsonLd } from "@/components/JsonLd";
 import { UpdatedDate } from "@/components/Badges";
 import { ymd, fitTitle, fitDescription } from "@/lib/dataDate";
@@ -52,11 +52,19 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { city: rawName } = await params;
   const name = decodeURIComponent(rawName);
-  const db = await loadMasterDb();
+  const [db, matrix] = await Promise.all([loadMasterDb(), loadPriceMatrix()]);
+  // sitemap 과 같은 기준: 가격이 실린 코스 수가 MIN_FEE_PAGE_COURSES 미만이면 noindex.
+  const cityIds = new Set(filterByCityOrAlias(golfOnly(db.restaurants), name).map((c) => c.id));
+  const pricedCount = new Set(
+    toPriceRows(matrix)
+      .filter((r) => cityIds.has(r.course_id) && (r.weekday_greenfee !== null || r.weekend_greenfee !== null))
+      .map((r) => r.course_id)
+  ).size;
   const displayKey = resolveCityAlias(name)?.label
     ?? Object.keys(db.city_counts).find((k) => citySlug(k) === name);
   const display = displayKey ?? name.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   return {
+    ...(pricedCount < MIN_FEE_PAGE_COURSES ? { robots: { index: false, follow: true } } : {}),
     title: fitTitle([
       `Golf Green Fees in ${display} 2026 — Price Comparison`,
       `Golf Green Fees in ${display} 2026`,
