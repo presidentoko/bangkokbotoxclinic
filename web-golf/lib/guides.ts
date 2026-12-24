@@ -292,8 +292,8 @@ export const GUIDES: Guide[] = [
     title: "Caddy Tipping in Thailand — How Much, When, Why",
     metaTitle: "Thailand Golf Caddy Tipping Guide — How Much in 2026",
     metaDescription:
-      "Caddy tipping etiquette in Thailand golf: typical amounts by tier, when and how to pay, what's included in the caddy fee, and Korean tipping norms.",
-    updated: "2026-05-06",
+      "Caddy tipping etiquette in Thailand golf: typical amounts by tier, when and how to pay, what's included in the caddy fee, why most caddies are women, and Korean tipping norms.",
+    updated: "2026-12-20",
     intro:
       "Caddy tipping is universal at Thailand golf courses and the etiquette differs from North American or European norms. This guide covers what you'll pay and why.",
     sections: [
@@ -340,8 +340,16 @@ export const GUIDES: Guide[] = [
         q: "Why do Korean tipping amounts differ?",
         a: "Korean tour groups historically tip more generously, and Korean-speaking caddies have built their economic model around that. If you're Korean and visiting independently, tipping at Korean rates is the expected courtesy.",
       },
+      {
+        q: "Are caddies in Thailand mostly women?",
+        a: "Yes — travel and golf press (GolfAdvisor, GolfPass, Tourism Authority of Thailand news) describe Thai caddies as predominantly women, and the caddy is usually assigned to your group at the clubhouse. The job is professional: club and yardage advice, reading greens, carrying or managing the bag, cleaning clubs. Treat your caddy as a working colleague — be polite, tip in cash at the end, and report any problem to the clubhouse. There is no official count on our side; sources differ on how universal it is.",
+      },
     ],
     related: ["booking-thai-golf", "korean-golf-tour-thailand"],
+    sources: [
+      { label: "GolfAdvisor — Why is Thai golf so popular? Look who is holding your club", url: "https://golfadvisor.com/articles/thailand-golf-female-caddies-10710.htm" },
+      { label: "GolfPass — Female caddies give the Thailand golf experience a leg up", url: "https://www.golfpass.com/travel-advisor/articles/little-help-female-caddies-give-the-thailand-golf-experience-a-leg-up" },
+    ],
   },
   {
     slug: "bangkok-vs-pattaya-golf",
