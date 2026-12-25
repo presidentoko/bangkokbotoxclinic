@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { tFor } from "@/lib/i18n";
 import { isLang, SITE, hreflangAlternates, cityLabel, localeFor, ogLocale } from "@/lib/site";
-import { listCities, getAllPlaces } from "@/lib/data";
+import { listCities, getAllPlaces, loadCity } from "@/lib/data";
 import { aggregateThemeCounts } from "@/lib/theme-stats";
 import { PlaceCard } from "@/components/PlaceCard";
 import { Faq } from "@/components/Faq";
@@ -43,6 +43,8 @@ export default async function HomePage({
   if (!isLang(lang)) notFound();
   const t = tFor(lang);
   const cities = listCities();
+  const latestMs = Math.max(0, ...cities.map((c) => new Date(loadCity(c).generatedAt).getTime()));
+  const latestData = latestMs > 0 ? new Date(latestMs) : null;
   // Aggregated across every city with data, not just the first one
   // alphabetically — chillanel now ingests spa_output/{city}/ for multiple
   // cities, and a Bangkok-only homepage would never surface another city's
@@ -109,6 +111,15 @@ export default async function HomePage({
           <p className="mt-6 text-lg sm:text-xl text-on-ink-muted max-w-xl leading-relaxed">
             {t.home.heroSub}
           </p>
+          {/* 2026-12-25: 갱신일 표시 (GPT 인용 점검). 도시 데이터 중 가장 최근 빌드 시각. */}
+          {latestData && (
+            <p className="mt-3 text-xs text-on-ink-muted/80">
+              {t.place.dataUpdatedLabel.replace(
+                "{date}",
+                latestData.toLocaleDateString(localeFor(lang), { year: "numeric", month: "long", day: "numeric" })
+              )}
+            </p>
+          )}
           {cities.length > 0 && (
             <div className="flex flex-wrap items-center gap-4 mt-10">
               <Link

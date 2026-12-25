@@ -125,6 +125,12 @@ export default async function CityPage({
             {t.city.listTitle.replace("{city}", label)}
           </h1>
           <p className="text-on-ink-muted max-w-2xl leading-relaxed">{t.city.intro.replace("{city}", label)}</p>
+          <p className="text-on-ink-muted/80 text-xs mt-3">
+            {t.place.dataUpdatedLabel.replace(
+              "{date}",
+              new Date(loadCity(city).generatedAt).toLocaleDateString(localeFor(lang), { year: "numeric", month: "long", day: "numeric" })
+            )}
+          </p>
         </div>
       </section>
 
