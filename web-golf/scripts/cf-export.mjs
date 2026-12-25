@@ -110,7 +110,18 @@ walk(
     if (status !== 200) throw new Error(`${rel}: unexpected status ${status}`);
 
     if (isHtml) {
-      put(base === "index" ? "index.html" : base + ".html", p);
+      // The root layout is shared, so Next writes <html lang="en"> on every
+      // page. /ko and /th are Korean and Thai pages; search engines and AI
+      // answer engines read the lang attribute to pick the answer language.
+      const lang = base === "ko" || base.startsWith("ko/") ? "ko" : base === "th" || base.startsWith("th/") ? "th" : null;
+      let data;
+      if (lang) {
+        const html = fs.readFileSync(p, "utf8");
+        if (!html.includes('<html lang="en"')) throw new Error(`${rel}: no <html lang="en"> to localise`);
+        data = html.replace('<html lang="en"', `<html lang="${lang}"`);
+        counts.lang = (counts.lang ?? 0) + 1;
+      }
+      put(base === "index" ? "index.html" : base + ".html", p, data);
       counts.html++;
     } else {
       const type = String(meta.headers?.["content-type"] ?? "");
@@ -172,7 +183,7 @@ put("_headers", "(generated)", headers);
 fs.writeFileSync(path.join(ROOT, "cloudflare", "redirects.json"), JSON.stringify(redirects));
 
 console.log(
-  `assets ${files} (html ${counts.html}, bodies ${counts.body}) · redirects ${counts.redirect} · header rules ${byPattern.size}`,
+  `assets ${files} (html ${counts.html}, bodies ${counts.body}) · lang-fixed ${counts.lang ?? 0} · redirects ${counts.redirect} · header rules ${byPattern.size}`,
 );
 for (const [p, t] of byPattern) console.log(`  ${p}  ${t}`);
 if (files > MAX_ASSETS) {

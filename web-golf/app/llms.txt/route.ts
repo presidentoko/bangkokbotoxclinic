@@ -2,6 +2,9 @@ import { loadMasterDb } from "@/lib/data";
 import { BEST_FOR } from "@/lib/bestFor";
 import { CATEGORY_LABELS } from "@/lib/types";
 import { coursePath } from "@/lib/courseSlug";
+import { GUIDES_KO } from "@/lib/guides_ko";
+import { GUIDES_TH } from "@/lib/guides_th";
+import { koFeeAreas } from "@/lib/koCourse";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 const BRAND = process.env.NEXT_PUBLIC_BRAND || "Thailand Golf Guide";
@@ -68,6 +71,17 @@ export async function GET() {
   for (const c of BEST_FOR) {
     lines.push(`- [${c.title}](${SITE}/best/${c.slug})`);
   }
+
+  // Korean and Thai pages are separate URLs, not machine translations of the
+  // English ones — list them so an assistant answering in those languages can
+  // cite a page written in that language.
+  lines.push("", "## 한국어 (Korean pages)", "", `- [태국 골프 가이드 (한국어 홈)](${SITE}/ko)`);
+  for (const g of GUIDES_KO) lines.push(`- [${g.title}](${SITE}/ko/guide/${g.slug})`);
+  for (const a of koFeeAreas(db.restaurants)) {
+    lines.push(`- [${a.name} 골프장 그린피 비교 — ${a.rows.length}곳](${SITE}/ko/green-fees/${a.slug})`);
+  }
+  lines.push("", "## ภาษาไทย (Thai pages)", "", `- [Thailand Golf Guide (Thai home)](${SITE}/th)`);
+  for (const g of GUIDES_TH) lines.push(`- [${g.title}](${SITE}/th/guide/${g.slug})`);
 
   lines.push(
     "",

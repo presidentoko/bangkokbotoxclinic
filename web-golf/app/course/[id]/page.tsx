@@ -94,9 +94,11 @@ export async function generateMetadata(
   const cats = r.categories.map((c) => CATEGORY_LABELS[c] ?? c).join(", ");
   const where = r.district || r.city_label || "Thailand";
   const englishReview = englishExcerpt(r);
-  const generic = `${r.name} in ${where}: ★${r.rating} (${r.total_reviews} reviews). Trust Score ${r.trust_score}. ${cats || "Golf course"}.`;
+  const generic = `${r.name} in ${where}: ★${r.rating} (${r.total_reviews.toLocaleString("en-US")} reviews). Trust Score ${r.trust_score}. ${cats || "Golf course"}.`;
+  // Facts first, review quote after: search snippets and AI answers lift the
+  // opening clause, and a bare review excerpt never said what or where the place is.
   const description = fitDescription(englishReview
-    ? `${englishReview.slice(0, 140).trim()}${englishReview.length > 140 ? "…" : ""} · ★${r.rating} · ${where}`
+    ? `${r.name}, ${where}: ★${r.rating} from ${r.total_reviews.toLocaleString("en-US")} Google reviews, Trust Score ${r.trust_score}. Golfers say: "${englishReview.slice(0, 90).trim()}${englishReview.length > 90 ? "…" : ""}"`
     : generic);
 
   // 색인 자격 판단은 lib/indexable 한 곳에서만 — sitemap 도 같은 함수를 쓴다.
