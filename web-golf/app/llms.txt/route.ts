@@ -77,6 +77,7 @@ export async function GET() {
   // cite a page written in that language.
   lines.push("", "## 한국어 (Korean pages)", "", `- [태국 골프 가이드 (한국어 홈)](${SITE}/ko)`);
   for (const g of GUIDES_KO) lines.push(`- [${g.title}](${SITE}/ko/guide/${g.slug})`);
+  lines.push(`- [태국 골프장 그린피 비교표 — 방콕·파타야·후아힌·치앙마이](${SITE}/ko/green-fees)`);
   for (const a of koFeeAreas(db.restaurants)) {
     lines.push(`- [${a.name} 골프장 그린피 비교 — ${a.rows.length}곳](${SITE}/ko/green-fees/${a.slug})`);
   }

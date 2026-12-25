@@ -117,3 +117,17 @@ export function koFeeAreas(courses: Course[]): { slug: string; name: string; row
     }))
     .sort((a, b) => b.rows.length - a.rows.length);
 }
+
+/** /ko/green-fees 비교표의 우선 지역 — 한국 골퍼가 가장 많이 가는 4곳. */
+export const KO_FEE_PRIORITY = ["bangkok", "pattaya", "hua_hin", "chiang_mai"] as const;
+
+/** 우선 지역별로 가격이 공개된 코스를 모은다. 지역당 최소 코스 수 제한 없음(적으면 적은 대로 보여준다). */
+export function koFeeCompare(courses: Course[]): { slug: string; name: string; rows: KoFeeRow[] }[] {
+  return KO_FEE_PRIORITY.map((slug) => {
+    const rows = courses
+      .filter((c) => isIndexableCourse(c) && hasPublishedFee(c.id) && koAreaSlug(c) === slug)
+      .map(koFeeRow)
+      .sort((a, b) => (a.weekday ?? a.weekend ?? Infinity) - (b.weekday ?? b.weekend ?? Infinity));
+    return { slug, name: koAreaName(slug), rows };
+  });
+}

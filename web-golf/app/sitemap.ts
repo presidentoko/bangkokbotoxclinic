@@ -276,7 +276,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // 한국어 지역별 그린피 비교.
+  // 한국어 그린피 비교표(방콕·파타야·후아힌·치앙마이) + 지역별 상세.
+  items.push({
+    url: `${SITE}/ko/green-fees`, lastModified: updated, changeFrequency: "weekly", priority: 0.9,
+    alternates: { languages: { "x-default": `${SITE}/price-compare`, "en-US": `${SITE}/price-compare`, "ko-KR": `${SITE}/ko/green-fees` } },
+  });
   for (const a of koFeeAreas(db.restaurants)) {
     const koFeeIso = a.rows.map((r) => r.scrapedAt ?? "").filter(Boolean).sort().at(-1);
     items.push({ url: `${SITE}/ko/green-fees/${a.slug}`, lastModified: koFeeIso ? isoNoMs(koFeeIso) : updated, changeFrequency: "weekly", priority: 0.85 });

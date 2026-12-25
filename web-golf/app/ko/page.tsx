@@ -111,6 +111,7 @@ export default async function KoHomePage() {
         hero="인플루언서 말고 진짜 후기로 태국 골프장 찾자"
         heroSub={`${db.total_restaurants.toLocaleString()}개 코스 · ${totalReviews.toLocaleString()}개 Google 리뷰 분석 · ${koCourses}개 코스에 한국어 리뷰`}
         popularSearches={[
+          { label: "그린피 비교표", href: "/ko/green-fees" },
           { label: "방콕 그린피", href: "/ko/green-fees/bangkok" },
           { label: "파타야 그린피", href: "/ko/green-fees/pattaya" },
           { label: "후아힌 그린피", href: "/ko/green-fees/hua_hin" },
@@ -132,7 +133,9 @@ export default async function KoHomePage() {
       <div className="max-w-5xl mx-auto px-4 py-8">
         {feeAreas.length > 0 && (
           <section className="mb-10">
-            <h2 className="text-xl font-bold mb-1">지역별 골프장 그린피 비교</h2>
+            <h2 className="text-xl font-bold mb-1">
+              <a href="/ko/green-fees" className="hover:text-emerald-700 hover:underline">지역별 골프장 그린피 비교 →</a>
+            </h2>
             <p className="text-sm text-[var(--muted)] mb-4">
               예약 사이트가 공개한 실제 평일·주말 그린피를 골프장별로 나란히 놓았습니다. 추정치 없음.
             </p>

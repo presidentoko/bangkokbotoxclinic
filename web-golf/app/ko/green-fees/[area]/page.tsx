@@ -62,6 +62,8 @@ export default async function KoGreenFeesPage({ params }: { params: Promise<{ ar
       <nav className="text-sm text-[var(--muted)] mb-4">
         <a href="/ko" className="hover:text-[var(--fg)]">한국어 홈</a>
         <span className="mx-2">›</span>
+        <a href="/ko/green-fees" className="hover:text-[var(--fg)]">그린피 비교표</a>
+        <span className="mx-2">›</span>
         <span>{a.name} 그린피 비교</span>
       </nav>
 
@@ -123,6 +125,7 @@ export default async function KoGreenFeesPage({ params }: { params: Promise<{ ar
       />
       <BreadcrumbJsonLd items={[
         { name: "한국어 홈", url: "/ko" },
+        { name: "그린피 비교표", url: "/ko/green-fees" },
         { name: `${a.name} 그린피 비교`, url: `/ko/green-fees/${a.slug}` },
       ]} />
     </div>
