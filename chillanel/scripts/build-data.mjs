@@ -168,7 +168,9 @@ fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
 fs.writeFileSync(
   OUT_FILE,
   JSON.stringify(
-    { city: CITY, generatedAt: new Date().toISOString(), places, themeAggregate, moodAggregate },
+    // 2026-12-25: 빌드 시각이 아니라 원본 수집 파일(clinics.csv)의 수정 시각. 화면의 "Data updated"와
+    // 사이트맵 lastmod 가 이 값을 쓰는데, 빌드 시각이면 10월 수집 데이터를 "오늘 갱신"이라고 말하게 된다.
+    { city: CITY, generatedAt: fs.statSync(CLINICS_CSV).mtime.toISOString(), places, themeAggregate, moodAggregate },
     null,
     2
   ),
