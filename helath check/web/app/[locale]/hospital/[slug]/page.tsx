@@ -74,8 +74,8 @@ export async function generateMetadata({
       // form that fits, then the name alone, then the name cut at 60.
       title: fitTitle([
         fmt(loc, priced ? "hosp_meta_title_priced" : "hosp_meta_title", vars),
-        `${hospital.name}, ${cityLabel} — ${priced ? "Check-Up Prices" : "Hours & Address"}`,
-        `${hospital.name} — ${priced ? "Check-Up Prices" : "Hours & Address"}`,
+        fmt(loc, priced ? "hosp_meta_title_priced_s" : "hosp_meta_title_s", vars),
+        fmt(loc, priced ? "hosp_meta_title_priced_m" : "hosp_meta_title_m", vars),
         `${hospital.name}, ${cityLabel}`,
         hospital.name,
       ]),

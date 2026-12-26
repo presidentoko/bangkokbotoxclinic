@@ -294,6 +294,40 @@ const STRINGS: Record<string, Record<Locale, string>> = {
     th: "{name} {city} — เวลาทำการ ที่ตั้ง เบอร์โทร และข้อมูลที่ตรวจสอบแล้ว",
     ko: "{name}({city}) — 진료시간·주소·전화·공식 인증정보",
   },
+  // Shorter forms for names too long for the full title (Bing flags >60 chars).
+  // `_s` keeps the city, `_m` is name-only; the page picks the fullest that fits.
+  hosp_meta_title_s: {
+    en: "{name}, {city} — Hours & Address",
+    zh: "{name}（{city}）— 营业时间与地址",
+    ar: "{name}، {city} — ساعات العمل والعنوان",
+    ja: "{name}（{city}）— 診療時間・住所",
+    th: "{name} {city} — เวลาทำการ ที่ตั้ง",
+    ko: "{name}({city}) — 진료시간·주소",
+  },
+  hosp_meta_title_m: {
+    en: "{name} — Hours & Address",
+    zh: "{name} — 营业时间与地址",
+    ar: "{name} — ساعات العمل والعنوان",
+    ja: "{name} — 診療時間・住所",
+    th: "{name} — เวลาทำการ ที่ตั้ง",
+    ko: "{name} — 진료시간·주소",
+  },
+  hosp_meta_title_priced_s: {
+    en: "{name}, {city} — Check-Up Prices",
+    zh: "{name}（{city}）— 体检价格",
+    ar: "{name}، {city} — أسعار الفحص",
+    ja: "{name}（{city}）— 健診料金",
+    th: "{name} {city} — ราคาตรวจสุขภาพ",
+    ko: "{name}({city}) — 검진 가격",
+  },
+  hosp_meta_title_priced_m: {
+    en: "{name} — Check-Up Prices",
+    zh: "{name} — 体检价格",
+    ar: "{name} — أسعار الفحص",
+    ja: "{name} — 健診料金",
+    th: "{name} — ราคาตรวจสุขภาพ",
+    ko: "{name} — 검진 가격",
+  },
   hosp_meta_title_priced: {
     en: "{name}, {city} — Check-Up Prices, Hours & Verified Details",
     zh: "{name}（{city}）— 体检价格、营业时间与官方资质",
