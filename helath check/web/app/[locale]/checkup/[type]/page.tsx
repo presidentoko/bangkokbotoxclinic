@@ -42,7 +42,12 @@ export async function generateMetadata({
   const stats = await getStatsForHome();
   const n = Math.floor(stats.hospitalCount / 10) * 10;
   return {
-    title: `${label} Health Check-Up in Thailand — Compare Prices (2026)`,
+    title: (() => {
+      const full = `${label} Health Check-Up in Thailand — Compare Prices (2026)`;
+      if (full.length <= 60) return full;
+      const mid = `${label} Health Check-Up Thailand — Compare Prices`;
+      return mid.length <= 60 ? mid : `${label} Check-Up in Thailand — Prices (2026)`;
+    })(),
     description: `Compare ${label.toLowerCase()} health check-up packages across Thailand. Real prices from ${n}+ hospitals in Bangkok, Chiang Mai, Phuket and more. JCI-accredited options available.`,
     alternates: localeAlternates(locale, `/checkup/${type}`),
   };

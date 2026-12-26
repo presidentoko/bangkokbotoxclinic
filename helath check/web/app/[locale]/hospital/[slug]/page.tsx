@@ -38,6 +38,13 @@ export async function generateStaticParams() {
 // requires an entry in SLUG_REDIRECTS (below), which is the correct trade.
 export const dynamicParams = false;
 
+function fitTitle(candidates: string[]): string {
+  const ok = candidates.find((c) => c.length <= 60);
+  if (ok) return ok;
+  const last = candidates[candidates.length - 1];
+  return last.slice(0, 59).trimEnd() + "…";
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -63,7 +70,15 @@ export async function generateMetadata({
     const priced = hospital.package_count > 0 && !!hospital.min_price;
     const match = registryMatch(slug);
     return {
-      title: fmt(loc, priced ? "hosp_meta_title_priced" : "hosp_meta_title", vars),
+      // Bing flags titles over 60 characters (2026-12-26): take the fullest
+      // form that fits, then the name alone, then the name cut at 60.
+      title: fitTitle([
+        fmt(loc, priced ? "hosp_meta_title_priced" : "hosp_meta_title", vars),
+        `${hospital.name}, ${cityLabel} — ${priced ? "Check-Up Prices" : "Hours & Address"}`,
+        `${hospital.name} — ${priced ? "Check-Up Prices" : "Hours & Address"}`,
+        `${hospital.name}, ${cityLabel}`,
+        hospital.name,
+      ]),
       description:
         fmt(loc, "hosp_meta_desc", vars) +
         (match ? " " + haBadge(match.ha_level).label + "." : "") +

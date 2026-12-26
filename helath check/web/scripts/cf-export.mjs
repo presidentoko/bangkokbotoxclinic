@@ -24,7 +24,7 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const APP = path.join(ROOT, ".next", "server", "app");
-const OUT = path.join(ROOT, ".cf-dist");
+const OUT = path.join(ROOT, process.env.CF_EXPORT_OUT || ".cf-dist");
 const MAX_ASSETS = 20_000; // Workers free plan
 const MAX_FILE = 25 * 1024 * 1024;
 
@@ -156,7 +156,7 @@ if (!owner.has("404.html")) throw new Error("no _not-found.html — the 404 page
 //     but the bundled data, so render each once from a local `next start` and
 //     ship the result as a file.
 {
-  const PORT = 3917;
+  const PORT = Number(process.env.CF_EXPORT_PORT) || 3917;
   const wanted = new Set();
   for (const rel of owner.keys()) {
     if (!rel.endsWith(".html")) continue;
