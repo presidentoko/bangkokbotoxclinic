@@ -1,4 +1,5 @@
 import { loadMasterDb, topByTrust } from "@/lib/data";
+import { autoTitle } from "@/lib/dataDate";
 import { RestaurantCard } from "@/components/RestaurantCard";
 import { CATEGORY_LABELS, CATEGORY_ICONS } from "@/lib/types";
 import { FaqJsonLd, ItemListJsonLd } from "@/components/JsonLd";
@@ -13,7 +14,7 @@ import { indexableDistricts, allDistricts, indexableCities } from "@/lib/crawlGa
 import { coursePath, courseSlug } from "@/lib/courseSlug";
 
 export const metadata: Metadata = {
-  title: "สนามกอล์ฟไทย — รีวิวและคะแนนความน่าเชื่อถือ",
+  title: autoTitle("สนามกอล์ฟไทย — รีวิวและคะแนนความน่าเชื่อถือ"),
   description: "ไดเรกทอรีสนามกอล์ฟทั่วไทย กรุงเทพ พัทยา หัวหิน เชียงใหม่ ภูเก็ต จัดอันดับด้วยคะแนนความน่าเชื่อถือจากรีวิว Google จริง",
   alternates: { canonical: "/th", languages: { "x-default": "/", "en-US": "/", "ko-KR": "/ko", "th-TH": "/th" } },
   openGraph: { locale: "th_TH" },

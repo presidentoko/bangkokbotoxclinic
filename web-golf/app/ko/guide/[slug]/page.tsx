@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { autoTitle } from "@/lib/dataDate";
 import { GUIDES_KO, findGuideKo } from "@/lib/guides_ko";
 import { GUIDES } from "@/lib/guides";
 import { GUIDES_TH } from "@/lib/guides_th";
@@ -24,7 +25,7 @@ export async function generateMetadata(
   const g = findGuideKo(slug);
   if (!g) return { title: "Guide not found" };
   return {
-    title: g.metaTitle,
+    title: autoTitle(g.metaTitle),
     description: g.metaDescription,
     alternates: {
       canonical: `/ko/guide/${slug}`,

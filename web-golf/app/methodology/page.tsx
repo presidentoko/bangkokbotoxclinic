@@ -1,4 +1,5 @@
 import { loadMasterDb } from "@/lib/data";
+import { autoTitle } from "@/lib/dataDate";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 
@@ -7,7 +8,7 @@ export const dynamic = "force-static";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
 
 export const metadata: Metadata = {
-  title: "Methodology — How Trust Score & Korean-friendly Are Computed",
+  title: autoTitle("Methodology — How Trust Score & Korean-friendly Are Computed"),
   description:
     "Full transparency on how Thailand Golf Guide ranks courses. Trust Score formula, Korean-friendly scoring signals, data sources, refresh cadence, and what we deliberately don't measure.",
   alternates: { canonical: "/methodology" },

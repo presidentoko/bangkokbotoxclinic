@@ -1,4 +1,5 @@
 import { loadMasterDb, getRestaurantById } from "@/lib/data";
+import { autoTitle } from "@/lib/dataDate";
 import { buildComparePairs } from "@/lib/comparePairs";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
@@ -6,7 +7,7 @@ import type { Metadata } from "next";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Compare Thailand Golf Courses — Head-to-Head Trust Score Scorecards",
+  title: autoTitle("Compare Thailand Golf Courses — Head-to-Head Trust Score Scorecards"),
   description:
     "Side-by-side comparisons of top Thailand golf courses by city. Trust Score, ratings, holes, par, Korean-friendly verification — all in one scan.",
   alternates: { canonical: "/compare" },

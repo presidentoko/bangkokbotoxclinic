@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { autoTitle } from "@/lib/dataDate";
 import { POSTS_KO, findPostKo } from "@/lib/posts_ko";
 import { renderBody, inlineMd, POSTS, isHeldPost } from "@/lib/posts";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
@@ -22,7 +23,7 @@ export async function generateMetadata(
   const p = findPostKo(slug);
   if (!p) return { title: "글을 찾을 수 없습니다" };
   return {
-    title: p.metaTitle,
+    title: autoTitle(p.metaTitle),
     description: p.metaDescription,
     ...(isHeldPost(slug) ? { robots: { index: false, follow: true } } : {}),
     alternates: {

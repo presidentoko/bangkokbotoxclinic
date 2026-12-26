@@ -1,9 +1,10 @@
 import { POSTS_KO } from "@/lib/posts_ko";
+import { autoTitle } from "@/lib/dataDate";
 import { BreadcrumbJsonLd, ItemListJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "태국 골프 블로그 — 한국 골퍼 후기, 코스 추천, 예약 팁",
+  title: autoTitle("태국 골프 블로그 — 한국 골퍼 후기, 코스 추천, 예약 팁"),
   description:
     "방콕·파타야·후아힌·치앙마이·푸켓 골프장 한국 골퍼 후기와 추천. 그린피, 한국어 캐디, 패키지 vs 자유여행 비교. Google 리뷰 데이터 기반 주간 업데이트.",
   alternates: {

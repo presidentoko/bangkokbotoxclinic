@@ -1,9 +1,10 @@
 import { POSTS } from "@/lib/posts";
+import { autoTitle } from "@/lib/dataDate";
 import { BreadcrumbJsonLd, ItemListJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog — Thailand Golf Insights & Course Rankings",
+  title: autoTitle("Blog — Thailand Golf Insights & Course Rankings"),
   description:
     "Short reads on Thai golf — Top-ranked courses by city, booking practice, driving range and indoor studio rankings. Updated weekly from public Google review data.",
   alternates: { canonical: "/blog", languages: { "x-default": "/blog", "en-US": "/blog", "ko-KR": "/ko/blog" } },

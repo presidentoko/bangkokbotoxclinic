@@ -1,9 +1,10 @@
 import { GUIDES } from "@/lib/guides";
+import { autoTitle } from "@/lib/dataDate";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Thailand Golf Travel Guides 2026 — Complete Planning Handbook",
+  title: autoTitle("Thailand Golf Travel Guides 2026 — Complete Planning Handbook"),
   description:
     "Complete Thailand golf travel guides: booking tee times, green fees, caddy tipping, best time to visit, Bangkok vs Pattaya, dress code — everything you need to plan your trip.",
   alternates: {

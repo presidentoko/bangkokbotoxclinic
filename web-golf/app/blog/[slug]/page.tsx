@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { autoTitle } from "@/lib/dataDate";
 import { POSTS, findPost, renderBody, inlineMd, isHeldPost } from "@/lib/posts";
 import { findPostKo } from "@/lib/posts_ko";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
@@ -20,7 +21,7 @@ export async function generateMetadata(
   const p = findPost(slug);
   if (!p) return { title: "Post not found" };
   return {
-    title: p.metaTitle,
+    title: autoTitle(p.metaTitle),
     description: p.metaDescription,
     ...(isHeldPost(slug) ? { robots: { index: false, follow: true } } : {}),
     alternates: {

@@ -5,6 +5,7 @@
 // total that added a constant caddy and cart fee to a weekend price invented
 // as weekday x 1.30, and it rendered Korean copy on a page served as lang="en".
 import { loadMasterDb, getCourseById } from "@/lib/data";
+import { autoTitle } from "@/lib/dataDate";
 import { loadPriceMatrix, toPriceRows, sortRowsByCheapest, medianWeekendPremiumPct } from "@/lib/priceMatrix";
 import { providerStats, providerNames, formatScrapeDate } from "@/lib/providers";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
@@ -14,7 +15,7 @@ import { coursePath } from "@/lib/courseSlug";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Thailand Green Fee Comparison — Every Course, Every Booking Site",
+  title: autoTitle("Thailand Green Fee Comparison — Every Course, Every Booking Site"),
   description:
     "Weekday and weekend green fees for Thai golf courses, compared across the booking sites that publish them. Scraped rates only — no estimates, no markups.",
   alternates: { canonical: "/price-compare" },

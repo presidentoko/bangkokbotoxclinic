@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { autoTitle } from "@/lib/dataDate";
 import { loadMasterDb } from "@/lib/data";
 import { RestaurantCard } from "@/components/RestaurantCard";
 import { BreadcrumbJsonLd, ItemListJsonLd } from "@/components/JsonLd";
@@ -24,7 +25,7 @@ export async function generateMetadata(
   const cfg = findBestFor(criterion);
   if (!cfg) return { title: "Not found" };
   return {
-    title: cfg.metaTitle,
+    title: autoTitle(cfg.metaTitle),
     description: cfg.metaDescription,
     alternates: {
       canonical: `/best/${cfg.slug}`,

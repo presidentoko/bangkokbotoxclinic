@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { autoTitle } from "@/lib/dataDate";
 import { GUIDES, findGuide } from "@/lib/guides";
 import { findGuideKo } from "@/lib/guides_ko";
 import { findGuideTh } from "@/lib/guides_th";
@@ -31,7 +32,7 @@ export async function generateMetadata(
   if (hasKo) langs["ko-KR"] = `/ko/guide/${slug}`;
   if (hasTh) langs["th-TH"] = `/th/guide/${slug}`;
   return {
-    title: g.metaTitle,
+    title: autoTitle(g.metaTitle),
     description: g.metaDescription,
     alternates: { canonical: `/guide/${slug}`, languages: langs },
     openGraph: {

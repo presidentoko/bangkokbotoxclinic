@@ -61,3 +61,23 @@ export function fitDescription(s: string, max = 160): string {
   const sp = cut.lastIndexOf(" ");
   return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,.;:·—-]+$/, "")}…`;
 }
+
+/**
+ * Title with automatic shorter fallbacks: the full phrase first, then the part
+ * before " — " / ": " / " (", so the page title stays <= 60 chars with the brand.
+ * Whole phrases only; nothing is cut mid-word.
+ */
+export function autoTitle(t: string): string | { absolute: string } {
+  const c = [t];
+  for (const sep of [" — ", ": ", " ("]) {
+    const i = t.indexOf(sep);
+    if (i > 15) c.push(t.slice(0, i).trim());
+  }
+  const uniq = c.filter((x, i) => c.indexOf(x) === i);
+  const fit = fitTitle(uniq);
+  // fitTitle falls back to the shortest candidate even if still long; keep the
+  // full title instead of a stub when nothing fits.
+  const shortest = uniq.reduce((a, b) => (b.length < a.length ? b : a), uniq[0]);
+  if (typeof fit === "object" && fit.absolute.length > 60 && shortest.length > 60) return { absolute: t };
+  return fit;
+}

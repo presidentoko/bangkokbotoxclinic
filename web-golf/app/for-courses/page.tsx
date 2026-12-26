@@ -1,4 +1,5 @@
 import { loadMasterDb } from "@/lib/data";
+import { autoTitle } from "@/lib/dataDate";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { getSiteConfig } from "@/lib/site";
 import type { Metadata } from "next";
@@ -6,7 +7,7 @@ import type { Metadata } from "next";
 const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "umma@xx.gg";
 
 export const metadata: Metadata = {
-  title: "For Golf Clubs — Featured Listings & Lead Generation",
+  title: autoTitle("For Golf Clubs — Featured Listings & Lead Generation"),
   description:
     "Featured placement, Korean tourist marketing, weekly competitor intelligence for Thai golf clubs.",
   alternates: { canonical: "/for-courses" },
