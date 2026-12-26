@@ -6,6 +6,7 @@ import { koFeeAreas, koFeeCompare, koCoursePath, hasKoPage, baht, koDate } from 
 import { BreadcrumbJsonLd, ItemListJsonLd, WebPageJsonLd } from "@/components/JsonLd";
 import { UpdatedDate } from "@/components/Badges";
 import { ymd } from "@/lib/dataDate";
+import { officialFee, type OfficialFee } from "@/lib/officialFees";
 import type { Metadata } from "next";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://www.thailandgolfguide.com";
@@ -25,6 +26,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const PENDING = <span className="text-[var(--muted)]">확인 중</span>;
+function Official({ f }: { f?: OfficialFee }) {
+  if (!f) return PENDING;
+  return (
+    <span className="block text-xs text-left leading-snug">
+      {f.value}{" "}
+      <a href={f.sourceUrl} rel="nofollow noopener" target="_blank" className="underline text-[var(--muted)]">공식 출처 · {f.checkedDate}</a>
+    </span>
+  );
+}
 
 export default async function KoGreenFeesIndex() {
   const db = await loadMasterDb();
@@ -98,9 +108,14 @@ export default async function KoGreenFeesIndex() {
                       </td>
                       <td className="p-3 text-right font-bold">{r.weekday === null ? PENDING : baht(r.weekday)}</td>
                       <td className="p-3 text-right font-bold">{r.weekend === null ? PENDING : baht(r.weekend)}</td>
-                      <td className="p-3 text-right">{r.caddy === null ? PENDING : baht(r.caddy)}</td>
-                      <td className="p-3 text-right">{r.cart === null ? PENDING : baht(r.cart)}</td>
-                      <td className="p-3">{PENDING}</td>
+                      <td className="p-3 text-right">{r.caddy !== null ? baht(r.caddy) : <Official f={officialFee(r.course.name, "캐디피")} />}</td>
+                      <td className="p-3 text-right">{r.cart !== null ? baht(r.cart) : <Official f={officialFee(r.course.name, "카트비")} />}</td>
+                      <td className="p-3">
+                        {(["시즌별 요금", "외국인 요금"] as const).map((k) => {
+                          const f = officialFee(r.course.name, k);
+                          return <div key={k} className="mb-1 last:mb-0"><span className="text-xs text-[var(--muted)]">{k}: </span>{f ? <Official f={f} /> : PENDING}</div>;
+                        })}
+                      </td>
                       <td className="p-3 text-xs text-[var(--muted)]">
                         {r.offers.map((o) => (
                           <span key={o.provider} className="block">
@@ -124,7 +139,7 @@ export default async function KoGreenFeesIndex() {
         <ul className="list-disc pl-5 space-y-1">
           <li>평일·주말 금액은 해당 골프장을 올린 예약 사이트 중 가장 낮은 값이고, 캐디피·카트비는 평일 최저가를 낸 사이트가 밝힌 값입니다. 사이트마다 항목이 달라서 섞지 않았습니다.</li>
           <li>금액은 태국 바트(฿)이고 환율 환산은 하지 않았습니다. 캐디 팁은 별도입니다.</li>
-          <li><strong>시즌별 요금·외국인 요금</strong>은 수집한 예약 사이트 데이터에 구분이 없어 전부 확인 중입니다. 골프장 공식 페이지에서 확인되는 대로 채웁니다.</li>
+          <li><strong>공식 출처</strong> 표시가 붙은 값은 골프장 공식 홈페이지에서 확인일에 직접 읽은 값입니다(예약 사이트 값과 섞지 않았습니다). 공식 요금표를 찾지 못했거나 공개되지 않은 칸은 <strong>확인 중</strong>으로 두고, 확인되는 대로 채웁니다.</li>
           <li>그린피에 캐디·카트가 포함되는지는 골프장마다 다르므로 예약 사이트 상세에서 포함 내역을 확인하세요.</li>
         </ul>
       </section>
