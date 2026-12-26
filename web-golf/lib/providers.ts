@@ -103,13 +103,18 @@ export function withTracking(url: string, medium = "compare"): string {
   return `${url}${sep}${trackingParams("thailandgolf", medium)}`;
 }
 
+/** 주말 요금이 평일보다 싼 값은 예약 사이트가 다른 시즌/할인 요금을 섞어 올린 것으로 보고 표시하지 않는다(확인 중). */
+function weekendOrNull(wd: number | null, we: number | null): number | null {
+  return wd !== null && we !== null && we < wd ? null : we;
+}
+
 function offerFromGolfdigg(c: GolfdiggCourse, scrapedAt: string): ProviderOffer {
   return {
     provider: "golfdigg",
     providerLabel: PROVIDER_LABEL.golfdigg,
     url: withTracking(c.url),
     weekday: c.weekday_greenfee,
-    weekend: c.weekend_greenfee,
+    weekend: weekendOrNull(c.weekday_greenfee, c.weekend_greenfee),
     caddy: null,
     cart: null,
     inclusions: c.inclusions ?? [],
@@ -124,7 +129,7 @@ function offerFromTgb(c: TgbCourse, scrapedAt: string): ProviderOffer {
     providerLabel: PROVIDER_LABEL.thaigolfbooking,
     url: withTracking(c.url),
     weekday: c.weekday_greenfee,
-    weekend: c.weekend_greenfee,
+    weekend: weekendOrNull(c.weekday_greenfee, c.weekend_greenfee),
     caddy: c.caddy_fee,
     cart: c.cart_fee,
     inclusions: c.golf_set_fee ? [`Club set rental ฿${c.golf_set_fee.toLocaleString()}`] : [],
