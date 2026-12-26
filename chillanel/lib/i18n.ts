@@ -482,7 +482,7 @@ const en: Dict = {
   },
   cities: {
     title: "Cities",
-    intro: "Pick a city to browse real, review-backed massage & spa listings.",
+    intro: "Pick a city to browse real, review-backed massage & spa listings — ranked by Google rating and review count, with prices and moods mined from what customers actually wrote.",
   },
   city: {
     listTitle: "Massage & spa in {city}",
@@ -915,7 +915,7 @@ const th: Dict = {
   },
   cities: {
     title: "เลือกเมือง",
-    intro: "เลือกเมืองเพื่อดูรายชื่อร้านนวดและสปาที่รวบรวมจากรีวิว Google จริง",
+    intro: "เลือกเมืองเพื่อดูรายชื่อร้านนวดและสปาที่รวบรวมจากรีวิว Google จริง เรียงตามคะแนนและจำนวนรีวิว พร้อมราคาและบรรยากาศที่ลูกค้าเล่าไว้",
   },
   city: {
     listTitle: "ร้านนวดและสปาใน {city}",
@@ -1339,7 +1339,7 @@ const ko: Dict = {
   },
   prices: {
     title: "마사지·스파 가격 가이드",
-    intro: "실제 리뷰에서 뽑아낸 서비스별·도시별 평균 가격이에요 — 정가표가 아니라 이용객들이 실제로 냈다고 말한 가격이에요.",
+    intro: "실제 리뷰에서 뽑아낸 서비스별·도시별 평균 가격이에요 — 정가표가 아니라 이용객들이 실제로 냈다고 말한 가격이에요. 서비스와 도시별로 비교해 보세요.",
     themeColumnLabel: "서비스",
     priceColumnLabel: "평균 가격",
     sampleSizeLabel: "{n}곳 데이터 기준",
@@ -1350,7 +1350,7 @@ const ko: Dict = {
   },
   cities: {
     title: "도시 선택",
-    intro: "실제 구글 리뷰 기반 마사지·스파 업체를 도시별로 둘러보세요.",
+    intro: "실제 구글 리뷰 기반 마사지·스파 업체를 도시별로 둘러보세요. 별점과 리뷰 수 순으로 정렬했고, 이용객이 직접 쓴 가격과 분위기까지 정리했어요.",
   },
   city: {
     listTitle: "{city}의 마사지 & 스파",
@@ -1426,7 +1426,7 @@ const ko: Dict = {
   },
   guide: {
     indexTitle: "가이드",
-    indexDescription: "태국 마사지 스타일·가격·팁 문화, 믿을 만한 곳을 알아보는 법까지. 광고 문구가 아니라 실제 리뷰를 근거로 씁니다.",
+    indexDescription: "태국 마사지 스타일·가격·팁 문화, 믿을 만한 곳을 알아보는 법까지 한곳에 모았어요. 광고 문구가 아니라 실제 이용객 리뷰를 근거로 씁니다.",
     relatedGuidesTitle: "관련 가이드",
     browseLinksTitle: "더 둘러보기",
   },
