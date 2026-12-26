@@ -38,6 +38,32 @@ export async function generateStaticParams() {
 // requires an entry in SLUG_REDIRECTS (below), which is the correct trade.
 export const dynamicParams = false;
 
+// Thai wording for the register's HA level, used only on /th descriptions.
+// The level itself still comes from the register match — nothing is asserted
+// here that haBadge() would not.
+const HA_TH: Record<string, string> = {
+  advanced: "ได้รับการรับรอง HA ระดับก้าวหน้า",
+  standard: "ได้รับการรับรองคุณภาพ HA",
+  step2: "HA ขั้นที่ 2 (กำลังพัฒนา)",
+  step1: "HA ขั้นที่ 1 (กำลังพัฒนา)",
+  renewing: "อยู่ระหว่างต่ออายุการรับรอง HA",
+  "in-progress": "อยู่ระหว่างขอรับรอง HA",
+  none: "อยู่ในทะเบียน แต่ยังไม่ได้รับการรับรอง HA",
+};
+
+// "Bangkok Hospital Phitsanulok" + city "Phitsanulok" must not read
+// "... Phitsanulok Phitsanulok": drop the separate city when the name has it.
+function withoutDupCity(text: string, name: string, city: string): string {
+  if (!city || !name.toLowerCase().includes(city.toLowerCase())) return text;
+  // Plain string replaces (no regex), and only where the city directly follows
+  // the name, so the name's own trailing city is never touched.
+  for (const [open, close] of [["（", "）"], ["(", ")"], [", ", ""], ["، ", ""], [" ", ""]]) {
+    const dup = `${name}${open}${city}${close}`;
+    if (text.includes(dup)) return text.replace(dup, name);
+  }
+  return text;
+}
+
 function fitTitle(candidates: string[]): string {
   const ok = candidates.find((c) => c.length <= 60);
   if (ok) return ok;
@@ -72,16 +98,20 @@ export async function generateMetadata({
     return {
       // Bing flags titles over 60 characters (2026-12-26): take the fullest
       // form that fits, then the name alone, then the name cut at 60.
-      title: fitTitle([
-        fmt(loc, priced ? "hosp_meta_title_priced" : "hosp_meta_title", vars),
-        fmt(loc, priced ? "hosp_meta_title_priced_s" : "hosp_meta_title_s", vars),
-        fmt(loc, priced ? "hosp_meta_title_priced_m" : "hosp_meta_title_m", vars),
-        `${hospital.name}, ${cityLabel}`,
-        hospital.name,
-      ]),
+      title: fitTitle(
+        [
+          fmt(loc, priced ? "hosp_meta_title_priced" : "hosp_meta_title", vars),
+          fmt(loc, priced ? "hosp_meta_title_priced_s" : "hosp_meta_title_s", vars),
+          fmt(loc, priced ? "hosp_meta_title_priced_m" : "hosp_meta_title_m", vars),
+          `${hospital.name}, ${cityLabel}`,
+          hospital.name,
+        ].map((c) => withoutDupCity(c, hospital.name, cityLabel)),
+      ),
       description:
         fmt(loc, "hosp_meta_desc", vars) +
-        (match ? " " + haBadge(match.ha_level).label + "." : "") +
+        (match
+          ? " " + (loc === "th" && HA_TH[match.ha_level] ? HA_TH[match.ha_level] : haBadge(match.ha_level).label) + "."
+          : "") +
         (hospital.jci ? t(loc, "hosp_meta_jci") : "") +
         (priced ? fmt(loc, "hosp_meta_desc_packages", vars) + minPrice : ""),
       alternates: localeAlternates(locale, `/hospital/${slug}`),

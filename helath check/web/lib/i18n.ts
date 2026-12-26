@@ -291,7 +291,7 @@ const STRINGS: Record<string, Record<Locale, string>> = {
     zh: "{name}（{city}）— 营业时间、地址、电话与官方资质",
     ar: "{name}، {city} — ساعات العمل والعنوان والهاتف والبيانات الموثقة",
     ja: "{name}（{city}）— 診療時間・住所・電話・公式認定情報",
-    th: "{name} {city} — เวลาทำการ ที่ตั้ง เบอร์โทร และข้อมูลที่ตรวจสอบแล้ว",
+    th: "{name} {city} — เวลาทำการและที่ตั้ง เบอร์โทร และข้อมูลที่ตรวจสอบแล้ว",
     ko: "{name}({city}) — 진료시간·주소·전화·공식 인증정보",
   },
   // Shorter forms for names too long for the full title (Bing flags >60 chars).
@@ -301,7 +301,7 @@ const STRINGS: Record<string, Record<Locale, string>> = {
     zh: "{name}（{city}）— 营业时间与地址",
     ar: "{name}، {city} — ساعات العمل والعنوان",
     ja: "{name}（{city}）— 診療時間・住所",
-    th: "{name} {city} — เวลาทำการ ที่ตั้ง",
+    th: "{name} {city} — เวลาทำการและที่ตั้ง",
     ko: "{name}({city}) — 진료시간·주소",
   },
   hosp_meta_title_m: {
@@ -309,7 +309,7 @@ const STRINGS: Record<string, Record<Locale, string>> = {
     zh: "{name} — 营业时间与地址",
     ar: "{name} — ساعات العمل والعنوان",
     ja: "{name} — 診療時間・住所",
-    th: "{name} — เวลาทำการ ที่ตั้ง",
+    th: "{name} — เวลาทำการและที่ตั้ง",
     ko: "{name} — 진료시간·주소",
   },
   hosp_meta_title_priced_s: {
@@ -355,7 +355,7 @@ const STRINGS: Record<string, Record<Locale, string>> = {
     ko: " 검진 패키지 {n}개 비교.",
   },
   hosp_meta_jci:     { en: " JCI accredited.", zh: " 通过 JCI 认证。", ar: " معتمد من JCI.", ja: " JCI認証取得。", th: " ได้รับการรับรอง JCI", ko: " JCI 인증." },
-  hosp_meta_from:    { en: " Packages from ฿{price}.", zh: " 套餐起价 ฿{price}。", ar: " الباقات تبدأ من {price} بات.", ja: " パッケージは฿{price}から。", th: " แพ็กเกจเริ่มต้น ฿{price}", ko: " 패키지 ฿{price}부터." },
+  hosp_meta_from:    { en: " Packages from ฿{price}.", zh: " 套餐起价 ฿{price}。", ar: " الباقات تبدأ من {price} بات.", ja: " パッケージは฿{price}から。", th: " แพ็กเกจเริ่มต้นที่ ฿{price}", ko: " 패키지 ฿{price}부터." },
   hosp_og_title:     {
     en: "{name} — {city} Health Check-Up Packages",
     zh: "{name} — {city}体检套餐",

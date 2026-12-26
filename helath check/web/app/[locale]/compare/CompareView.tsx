@@ -22,6 +22,20 @@ export function categoryHref(locale: string, cat: string): string {
   return cat === "executive" ? `/${locale}/compare` : `/${locale}/compare/${cat}`;
 }
 
+// Bare /compare is the package list, not the "executive" category it happens to
+// default to, so it gets a list title. Thai labels such as หัวใจ / พื้นฐาน /
+// มาตรฐาน mean nothing alone, so they are completed to "ตรวจสุขภาพ…".
+function compareTitle(loc: Locale, label: string, isList: boolean): string {
+  if (loc === "th") {
+    if (isList) return "เปรียบเทียบแพ็กเกจตรวจสุขภาพในไทย ราคาจริง 2026";
+    const vague = ["ครบวงจร", "เอ็กเซกคิวทีฟ", "หัวใจ", "พื้นฐาน", "มาตรฐาน", "ตามอายุ", "ผู้สูงอายุ"];
+    const name = vague.includes(label) ? `ตรวจสุขภาพ${label}` : label.startsWith("ตรวจ") ? label : `ตรวจ${label}`;
+    return `${name} ในไทย — เปรียบเทียบราคา 2026`;
+  }
+  if (isList) return "Compare Health Check-Up Packages in Thailand — Prices 2026";
+  return `${label} Health Check-Up Thailand — Compare Prices 2026`;
+}
+
 export function buildCompareMetadata(locale: string, category: string | null): Metadata {
   const cat = category ?? "executive";
   const loc = locale as Locale;
@@ -31,7 +45,7 @@ export function buildCompareMetadata(locale: string, category: string | null): M
   // let hreflangMap re-apply it — that keeps x-default in one place.
   const languages = hreflangMap((l) => categoryHref(l, cat).replace(`/${l}`, ""));
   return {
-    title: `${label} Health Check-Up Thailand — Compare Prices 2026`,
+    title: compareTitle(loc, label, category === null),
     description: `Compare ${label.toLowerCase()} health check-up packages across Bangkok, Phuket, Chiang Mai hospitals. Real scraped prices, JCI status, MRI/CT/cancer marker inclusion filters. Updated weekly.`,
     alternates: { canonical: canonicalPath, languages },
     openGraph: {
