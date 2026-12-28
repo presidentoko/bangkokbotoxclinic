@@ -56,7 +56,10 @@ export default async function GuidePage(
   const db = await loadMasterDb();
   const focused = applySiteFilter(db.clinics, cfg);
   const featured = topByTrust(focused, 3);
-  const related = (g.related ?? []).map((s) => findGuide(s)).filter(Boolean);
+  // related 도 이 사이트 focus 안 가이드만 — generateStaticParams 가 focus 밖 가이드를
+  // 만들지 않으므로(dynamicParams=false) 걸러내지 않으면 404 링크가 된다(GSC 12/28).
+  const allowedSlugs = new Set(guidesForFocus(cfg.focus).map((x) => x.slug));
+  const related = (g.related ?? []).map((s) => findGuide(s)).filter((r) => r && allowedSlugs.has(r.slug));
 
   const PROC_LABELS: Record<string, string> = {
     implants:  "Dental Implants",
