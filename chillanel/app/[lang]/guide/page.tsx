@@ -45,7 +45,13 @@ export default async function GuideIndexPage({
             href={`/${lang}/guide/${g.slug}`}
             className="block rounded-xl border border-border bg-bg-elev p-5 hover:border-accent hover:shadow-sm transition font-semibold"
           >
-            {g.title[lang]}
+            <span className="block">{g.title[lang]}</span>
+            {/* 2026-12-29 애드센스 준비: 목록이 제목만이라 본문 164~352자였다. 각 글의 기존 첫 문단(라이브 문장 그대로)을 붙인다. */}
+            {(g.seoDescription?.[lang] ?? g.body[lang]) && (
+              <span className="block mt-2 text-sm font-normal text-muted leading-relaxed">
+                {g.seoDescription?.[lang] ?? g.body[lang]}
+              </span>
+            )}
           </Link>
         ))}
       </div>

@@ -65,6 +65,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   return {
     title,
     description,
+    // 2026-12-29 애드센스 준비: 클리닉 3곳 미만 시술 페이지(빈 목록)는 noindex — city 페이지·사이트맵과 같은 기준.
+    ...(count < 3 ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: canonicalUrl,
       // 두 로케일이 각자 색인되므로 서로를 가리키는 클러스터가 필요하다.

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { loadClinics } from "@/lib/data";
 import { SUPPORTED_LANGS, SITE as SITE_CFG } from "@/lib/i18n";
 import { GUIDES } from "@/lib/guides";
+import { PROC_MAP } from "@/lib/procedures";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || SITE_CFG.origin;
 const PROCEDURES = ["fue", "dhi", "fut", "prp", "smp", "stem-cell", "eyebrow", "beard", "scalp-care"];
@@ -54,7 +55,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of citySlugs) {
     items.push({ url: u(`/en/city/${slug}`), lastModified: updated, changeFrequency: "weekly", priority: 0.88 });
   }
-  for (const p of PROCEDURES) {
+  // 2026-12-29: 클리닉 3곳 미만 시술 페이지는 noindex 라 사이트맵에서도 뺀다(c/[procedure]/page.tsx 와 같은 기준).
+  const procCount = (p: string) => {
+    const m = PROC_MAP[p]?.match;
+    return m ? clinics.filter((c) => c.procedures.some((x) => m.test(x)) || m.test(c.category) || m.test(c.name)).length : 0;
+  };
+  const indexedProcedures = PROCEDURES.filter((p) => procCount(p) >= 3);
+  for (const p of indexedProcedures) {
     items.push({ url: u(`/en/c/${p}`), lastModified: updated, changeFrequency: "weekly", priority: 0.8 });
   }
   for (const g of GUIDES) {
