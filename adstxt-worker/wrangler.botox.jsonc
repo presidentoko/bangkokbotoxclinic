@@ -1,0 +1,9 @@
+{
+  // 계정 Yunminwilldoit (422d8366…), OAuth 로그인 XDG_CONFIG_HOME=C:/Users/yn/.wrangler-botox
+  "name": "bangkokbotoxclinic-adstxt",
+  "main": "worker.js",
+  "account_id": "422d83661aee2c16bab92a8981fd605e",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "www.bangkokbotoxclinic.com/ads.txt*", "zone_name": "bangkokbotoxclinic.com" }]
+}

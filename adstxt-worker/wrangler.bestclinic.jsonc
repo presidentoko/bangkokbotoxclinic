@@ -1,0 +1,9 @@
+{
+  // 계정 yunmincandoit (3d28cf6f…). 배포: cf.ps1 -Account yunmincandoit -Rest @('deploy','-c','wrangler.bestclinic.jsonc')
+  "name": "bangkokbestclinic-adstxt",
+  "main": "worker.js",
+  "account_id": "3d28cf6f0ed4990f1a002e412bed374d",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "www.bangkokbestclinic.com/ads.txt*", "zone_name": "bangkokbestclinic.com" }]
+}
