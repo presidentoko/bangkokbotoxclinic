@@ -47,6 +47,9 @@ export function Footer({ lang }: { lang: Lang }) {
             <Link href={`/${lang}/advertise`} className="hover:text-accent transition-colors">
               {t.advertise.title}
             </Link>
+            <Link href={`/${lang}/contact`} className="hover:text-accent transition-colors">
+              {lang === "th" ? "ติดต่อเรา" : lang === "ko" ? "연락처" : "Contact"}
+            </Link>
             <Link href={`/${lang}/privacy`} className="hover:text-accent transition-colors">
               {t.privacy.title}
             </Link>

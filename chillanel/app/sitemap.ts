@@ -65,6 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   entries.push(...entriesFor((l) => `/${l}`, { changeFrequency: "weekly", priority: 1 }));
   entries.push(...entriesFor((l) => `/${l}/about`, { changeFrequency: "monthly", priority: 0.3 }));
+  entries.push(...entriesFor((l) => `/${l}/contact`, { changeFrequency: "yearly", priority: 0.2 }));
   entries.push(...entriesFor((l) => `/${l}/guide`, { changeFrequency: "monthly", priority: 0.5 }));
   entries.push(...entriesFor((l) => `/${l}/city`, { changeFrequency: "weekly", priority: 0.6 }));
   entries.push(...entriesFor((l) => `/${l}/prices`, { changeFrequency: "weekly", priority: 0.6 }));

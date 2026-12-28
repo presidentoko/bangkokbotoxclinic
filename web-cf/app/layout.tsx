@@ -64,6 +64,8 @@ export const metadata: Metadata = {
   // — 레이아웃 metadata 는 Next.js가 자체 metadata 없는 하위 페이지에 그대로
   // 상속시키므로, 여기 두면 /saved, /pay, /onboarding/* 등이 전부 홈으로
   // canonical 잡히는 버그가 생김 (2026-07-17 감사).
+  // 애드센스 사이트 확인(2026-12-29): 다른 사이트와 같은 게시자 번호
+  other: { "google-adsense-account": "ca-pub-7308941037330924" },
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
     other: process.env.NEXT_PUBLIC_BING_VERIFICATION

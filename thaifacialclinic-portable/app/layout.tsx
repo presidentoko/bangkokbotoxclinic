@@ -34,6 +34,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const { total } = loadClinics();
   return {
   metadataBase: new URL(SITE.origin),
+  // 애드센스 사이트 확인(2026-12-29): 다른 사이트와 같은 게시자 번호
+  other: { "google-adsense-account": "ca-pub-7308941037330924" },
   title: {
     default: "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Google Reviews 2026",
     template: `%s — ${SITE.name}`,

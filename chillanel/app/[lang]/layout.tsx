@@ -49,6 +49,8 @@ export function generateStaticParams() {
 // hardcoded to "en" and patched client-side after hydration.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.origin),
+  // 애드센스 사이트 확인(2026-12-29): 다른 사이트와 같은 게시자 번호
+  other: { "google-adsense-account": "ca-pub-7308941037330924" },
   title: "chillanel — Find your massage & spa vibe",
   description:
     "A Thailand massage & spa guide that reads real Google reviews to surface each place's actual mood — quiet & relaxing, strong pressure, good value — not just a star rating.",
