@@ -257,6 +257,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/enquiry", priority: 0.7, changeFrequency: "monthly" },
     { path: "/compare-hospitals", priority: 0.6, changeFrequency: "monthly" },
     { path: "/about", priority: 0.5, changeFrequency: "yearly" },
+    { path: "/contact", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
     { path: "/editorial", priority: 0.6, changeFrequency: "monthly" },
     // /for-clinics is deliberately noindex (B2B pitch page) — listing a
     // noindexed URL here is a contradictory signal, so it stays out.

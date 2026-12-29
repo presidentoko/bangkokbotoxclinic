@@ -181,6 +181,8 @@ function Footer({ locale }: { locale: Locale }) {
               page a quality rater looks for first, and it had none. */}
           <Link href={`${base}/editorial`} className="block hover:text-blue-600 py-0.5 text-xs">Editorial policy &amp; sources</Link>
           <Link href={`${base}/privacy`} className="block hover:text-blue-600 py-0.5 text-xs">Privacy</Link>
+          <Link href={`${base}/terms`} className="block hover:text-blue-600 py-0.5 text-xs">Terms</Link>
+          <Link href={`${base}/contact`} className="block hover:text-blue-600 py-0.5 text-xs">Contact</Link>
           <Link href={`${base}/enquiry`} className="block hover:text-blue-600 py-0.5 text-xs">Book / Enquire</Link>
         </div>
       </div>
