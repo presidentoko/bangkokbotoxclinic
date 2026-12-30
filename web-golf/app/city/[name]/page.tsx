@@ -101,6 +101,10 @@ export default async function CityPage(
       ? Math.round(filtered.reduce((s, c) => s + c.trust_score, 0) / filtered.length)
       : 0;
   const content = getCityContent(name, display);
+  // 답 먼저(AEO): 이 도시 골프장 중 Trust Score 1·2위. 스폰서 정렬과 무관하게 점수로 고른다.
+  const topGolf = [...golfOnly(filtered)]
+    .sort((x, y) => y.trust_score - x.trust_score || y.total_reviews - x.total_reviews)
+    .slice(0, 2);
   const dataDate = ymd(setDataIso(db.generated_at, filtered.map((c) => c.id)));
 
   // /green-fees/[city] 가 이 도시에 대해 실제로 발행되는지 — 그 라우트의
@@ -137,6 +141,20 @@ export default async function CityPage(
         {filtered.length} courses in {display}, ranked by Trust Score from real Google reviews.{" "}
         <UpdatedDate date={dataDate} />
       </p>
+      {topGolf.length > 0 && (
+        <p className="text-base leading-relaxed text-[var(--fg)] mb-3 max-w-3xl">
+          <strong>Short answer:</strong> the highest-rated golf course in {display} is{" "}
+          <a href={coursePath(topGolf[0].id)} className="underline font-semibold">{topGolf[0].name}</a>
+          {topGolf[0].rating > 0 && <> (Google {topGolf[0].rating.toFixed(1)}★ from {topGolf[0].total_reviews.toLocaleString("en-US")} reviews)</>}
+          {topGolf[1] && (
+            <>
+              , followed by{" "}
+              <a href={coursePath(topGolf[1].id)} className="underline">{topGolf[1].name}</a>
+            </>
+          )}
+          .{hasGreenFees && <> See <a href={`/green-fees/${name}`} className="underline">{display} green fees</a> before you book.</>}
+        </p>
+      )}
       <p className="text-base leading-relaxed text-[var(--fg)] mb-6 max-w-3xl">
         {content.intro}
       </p>
