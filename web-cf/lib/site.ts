@@ -119,9 +119,10 @@ const CONFIGS: Record<SiteFocus, SiteConfig> = {
     // 2026-10-30: 근거 없던 가격("Implants from ฿35,000 · Veneers ฿12,000", "Save up to 70% vs
     // Western prices")을 뺐다. 가격은 /prices 가이드가 출처·날짜와 함께 말한다. "dentist bangkok"
     // (경쟁 Low, 1K–10K) 을 제목 앞에 둔다.
-    title: "Best Dentists & Dental Clinics in Bangkok — Prices Compared",
+    // 2026-12-31: GSC 홈 432노출·71위·클릭0 — 최상급 "Best" 빼고 60자 안(몰티즈 통과 12/30).
+    title: "Dentists in Bangkok — Compare 1,800+ Clinics by Reviews",
     description:
-      "1,800+ Bangkok dental clinics ranked by Trust Score from real patient reviews. Compare listed prices for implants, veneers, whitening and Invisalign.",
+      "Compare 1,800+ Bangkok dental clinics by Trust Score from real patient reviews. See listed prices for implants, veneers, whitening and Invisalign; confirm with the clinic.",
     hero: "Bangkok Dental Clinics — Verified by Reviews",
     heroSub: "1,800+ dental clinics in Bangkok, Pattaya and beyond, ranked by Trust Score from real reviews. Compare listed prices for implants, veneers and Invisalign.",
     themeAccent: "#10b981",

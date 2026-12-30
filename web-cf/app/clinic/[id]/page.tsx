@@ -105,6 +105,17 @@ export async function generateStaticParams() {
   });
 }
 
+const TITLE_OVERRIDES: Record<string, { title: (stars: string) => string; desc?: (rating: number, n: number) => string }> = {
+  "dentease-dental-clinic-sai-mai": {
+    title: (st) => `DentEase Dental Clinic Sai Mai — Reviews ${st} & Prices`,
+    desc: (r, n) => `DentEase dental clinic (เดนท์อีส) in Sai Mai, Bangkok: ★${r} from ${n} Google reviews. See listed prices and contact details.`,
+  },
+  "bmoc-mueang-nonthaburi": {
+    title: (st) => `BMOC คลินิกจัดฟัน ราชพฤกษ์ นนทบุรี — รีวิว ${st}`,
+    desc: (r, n) => `คลินิกจัดฟัน BMOC สาขาราชพฤกษ์ เมืองนนทบุรี: ★${r} จาก ${n} รีวิวบน Google ดูรีวิว ที่อยู่ และราคาที่ระบุก่อนติดต่อคลินิก`,
+  },
+};
+
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> }
 ): Promise<Metadata> {
@@ -132,7 +143,11 @@ export async function generateMetadata(
   // 2026-09-02: "Reviews & Prices" 추가 (web/ 과 동일). 검증 검색에서 사람들이
   // 실제로 넣는 단어는 "review" 다. th/ko 라우트는 이미 "รีวิว"·"후기" 를
   // 넣고 있었는데 영어판만 빠져 있었다.
-  const title = `${dispName} — Reviews & Prices ★${c.rating} (${c.total_reviews.toLocaleString()})`;
+  const autoTitle = `${dispName} — Reviews & Prices ★${c.rating} (${c.total_reviews.toLocaleString()})`;
+  // 2026-12-31 GSC(12/1~28): 5~19위인데 클릭 0, 제목이 키워드 나열/지역 오류였던 곳만 손으로 고친 제목(몰티즈 통과 12/30).
+  const _ov = c.url_slug ? TITLE_OVERRIDES[c.url_slug] : undefined;
+  const _stars = `★${c.rating} (${c.total_reviews.toLocaleString()})`;
+  const title = _ov ? _ov.title(_stars) : autoTitle;
   // 2026-09-23: 스니펫에 실제 정보를 넣는다. GSC 에서 업체명 쿼리
   // (thantakit reviews 621노출 8.7위, ic smile 569노출 4.6위)가 노출은 나는데
   // 클릭이 0이었다 — 1페이지권에서 클릭이 0이면 순위가 아니라 스니펫 문제다.
@@ -168,7 +183,7 @@ export async function generateMetadata(
     : "";
   const fullDescription = `${c.name} in ${c.district || "Bangkok"}: ★${c.rating} from ${c.total_reviews} Google reviews.${_insBit}${_hoursBit}${_licBit} ${cats || "Aesthetic clinic"}.`.replace(/\s+/g, " ").trim();
   // 2026-10-25: 155자 안으로 — 실측 210자라 검색 결과에서 잘렸다.
-  const description = fitSentences(fullDescription, 155);
+  const description = _ov?.desc ? fitSentences(_ov.desc(c.rating, c.total_reviews), 155) : fitSentences(fullDescription, 155);
 
   // 이 사이트 소관이 아닌 클리닉이면 (예: 덴탈 사이트에 뜬 보톡스 전용 클리닉)
   // 절대 URL로 진짜 소유 도메인을 캐노니컬로 지정 + noindex — 두 도메인 동시 색인 방지.
