@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { loadFoods, foodSlug } from '@/lib/petfood'
-import { isIndexableFood, isIndexableHospital } from '@/lib/indexing'
+import { isIndexableFood, isIndexableHospital, INDEXABLE_DISTRICT_PAGES, INDEXABLE_BRAND_PAGES, INDEXABLE_CITY_24H_PAGES, isIndexableCityHub } from '@/lib/indexing'
 import { loadHospitals, hospitalSlug } from '@/lib/hospitals'
 import { getIndexableDistricts } from '@/lib/districts'
 import { CITY_META } from '@/lib/cityHub'
@@ -48,7 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/hospital/license`,         priority: 0.9,  changeFrequency: 'monthly' },
     { url: `${BASE}/vet-license`,              priority: 0.9,  changeFrequency: 'monthly' },
     { url: `${BASE}/mri`,                      priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/compare`,                  priority: 0.7,  changeFrequency: 'weekly'  },
     { url: `${BASE}/adopt`,                    priority: 0.8,  changeFrequency: 'weekly'  },
     { url: `${BASE}/cost`,                     priority: 0.7,  changeFrequency: 'monthly' },
     { url: `${BASE}/tips`,                     priority: 0.8,  changeFrequency: 'monthly' },
@@ -113,6 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/contact`,                  priority: 0.5,  changeFrequency: 'yearly'  },
     { url: `${BASE}/about`,                    priority: 0.6,  changeFrequency: 'monthly' },
     { url: `${BASE}/privacy`,                  priority: 0.3,  changeFrequency: 'yearly'  },
+    { url: `${BASE}/terms`,                    priority: 0.3,  changeFrequency: 'yearly'  },
     { url: `${BASE}/advertise`,                priority: 0.5,  changeFrequency: 'monthly' },
     { url: `${BASE}/for-clinics`,              priority: 0.5,  changeFrequency: 'monthly' },
   ]
@@ -130,7 +130,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
     }))
 
-  const districtPages: MetadataRoute.Sitemap = getIndexableDistricts().map(d => ({
+  const districtPages: MetadataRoute.Sitemap = (INDEXABLE_DISTRICT_PAGES ? getIndexableDistricts() : []).map(d => ({
     url: `${BASE}/hospital/area/${d.district.slug}`,
     lastModified: BUILD_DATE,
     changeFrequency: 'weekly' as const,
@@ -139,7 +139,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }))
 
-  const cityHubPages: MetadataRoute.Sitemap = Object.values(CITY_META).map(c => ({
+  const cityHubPages: MetadataRoute.Sitemap = Object.values(CITY_META).filter(c => isIndexableCityHub(c.slug)).map(c => ({
     url: `${BASE}/hospital/${c.slug}`,
     lastModified: BUILD_DATE,
     changeFrequency: 'weekly' as const,
@@ -148,7 +148,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // "โรงพยาบาลสัตว์ 24 ชั่วโมง <city>" — only the cities with enough clinics
   // open around the clock to be worth a page of their own (lib/city24h.tsx).
-  const city24hPages: MetadataRoute.Sitemap = cities24h().map(c => ({
+  const city24hPages: MetadataRoute.Sitemap = (INDEXABLE_CITY_24H_PAGES ? cities24h() : []).map(c => ({
     url: `${BASE}/hospital/${CITY_META[c].slug}/24h`,
     lastModified: BUILD_DATE,
     changeFrequency: 'weekly' as const,
@@ -177,7 +177,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Brand pages: the whole range measured, only for brands past the data gate
   // in lib/brandStats.ts. These, not the product pages, are how the catalogue
   // asks to be indexed.
-  const brandPages: MetadataRoute.Sitemap = allBrandStats().map(b => ({
+  const brandPages: MetadataRoute.Sitemap = (INDEXABLE_BRAND_PAGES ? allBrandStats() : []).map(b => ({
     url: `${BASE}/food/brand/${b.slug}`,
     lastModified: BUILD_DATE,
     changeFrequency: 'weekly' as const,

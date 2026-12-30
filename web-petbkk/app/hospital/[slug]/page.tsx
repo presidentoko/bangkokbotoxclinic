@@ -384,17 +384,6 @@ function LocalBusinessJsonLd({ h, slug }: { h: Hospital; slug: string }) {
     currenciesAccepted: 'THB',
     ...(priceRange ? { priceRange } : {}),
     ...(availableService.length > 0 ? { availableService } : {}),
-    // Google forbids inventing a reviewCount, so omit aggregateRating entirely
-    // unless both the rating and a real (non-zero) count exist.
-    ...(h.google_rating != null && h.google_review_count != null && h.google_review_count > 0 ? {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: h.google_rating,
-        reviewCount: h.google_review_count,
-        bestRating: 5,
-        worstRating: 1,
-      }
-    } : {}),
   }
   return (
     <script

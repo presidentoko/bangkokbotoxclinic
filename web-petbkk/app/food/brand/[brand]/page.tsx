@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { INDEXABLE_BRAND_PAGES, NOINDEX } from '@/lib/indexing'
 import { notFound } from 'next/navigation'
 import { allBrandStats, getBrandStats, type NutritionSummary } from '@/lib/brandStats'
 import { foodSlug } from '@/lib/petfood'
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
       `${b.brand}: อาหารแมว ${b.cat} สูตร อาหารสุนัข ${b.dog} สูตร${graded} ` +
       'เทียบโปรตีนแบบ dry matter และส่วนผสมที่ควรระวังที่พบบ่อย จากฉลากจริงของทุกสูตร',
     alternates: { canonical: `${SITE}/food/brand/${b.slug}` },
+    ...(INDEXABLE_BRAND_PAGES ? {} : NOINDEX),
   }
 }
 

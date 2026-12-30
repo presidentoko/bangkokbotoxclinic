@@ -202,6 +202,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className="mx-2">·</span>
             <a href="/privacy" className="hover:text-orange-500 transition-colors">นโยบายความเป็นส่วนตัว</a>
             <span className="mx-2">·</span>
+            <a href="/terms" className="hover:text-orange-500 transition-colors">ข้อกำหนดการใช้งาน</a>
+            <span className="mx-2">·</span>
             <a href="/advertise" className="hover:text-orange-500 transition-colors">ลงโฆษณา</a>
             <span className="mx-2">·</span>
             <a href="/for-clinics" className="hover:text-orange-500 transition-colors">สำหรับคลินิก</a>

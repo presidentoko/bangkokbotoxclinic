@@ -72,10 +72,6 @@ export function isIndexableFood(food: PetFood, slug: string): boolean {
  * ------------------------------------------------------------------------ */
 
 import type { Hospital } from './types'
-import { getLicense } from './licenses'
-import { getProfile } from './hospitalProfiles'
-import { getClinicPrices } from './clinicPrices'
-import hoursFile from '../data/hospital-hours.json'
 import earningFile from '../data/hospital-gsc-earning.json'
 
 /**
@@ -109,7 +105,6 @@ const EARNING_SLUGS: ReadonlySet<string> = new Set(
   Object.keys((earningFile as { slugs: Record<string, unknown> }).slugs),
 )
 
-const HOURS_IDS: ReadonlySet<string> = new Set(Object.keys(hoursFile as Record<string, unknown>))
 
 /**
  * 2026-10-23: the content test is now "does this site have its own analysis of
@@ -121,10 +116,28 @@ const HOURS_IDS: ReadonlySet<string> = new Set(Object.keys(hoursFile as Record<s
  * that is not a copy of its Google listing.
  */
 export function isIndexableHospital(h: Hospital, slug: string): boolean {
-  if (EARNING_SLUGS.has(slug)) return true
-  if (getLicense(h.id)) return true
-  if (HOURS_IDS.has(h.id)) return true
-  if (getProfile(h.id)) return true
-  if (getClinicPrices(h.id)) return true
-  return false
+  // 2026-12-29: AdSense returned "low value content" again (seen 12-29). The
+  // gate is now traffic, not data: a clinic page is offered to Search only if
+  // Search Console has shown it at least once — Oct 2026 exports or the
+  // 2026-09-27 → 12-26 window (scripts/gsc_hospital_2026-12-26.txt). The
+  // ~390 clinics with a licence/hours/profile but no impression in either
+  // window stay live, linked and usable, with noindex. Same move as the
+  // 2026-09-23 product-page cut, which raised daily impressions.
+  return EARNING_SLUGS.has(slug)
 }
+
+/**
+ * Template hub pages with no Search Console impression in 2026-09-27 → 12-26.
+ * District pages (since 08-18), brand pages (since 10-31), the city hubs other
+ * than Chiang Mai and every city 24h page: all zero. They stay live and
+ * linked (follow), are dropped from the sitemap and carry noindex.
+ */
+export const INDEXABLE_DISTRICT_PAGES = false
+export const INDEXABLE_BRAND_PAGES = false
+export const INDEXABLE_CITY_24H_PAGES = false
+const INDEXABLE_CITY_HUBS: ReadonlySet<string> = new Set(['chiangmai'])
+export function isIndexableCityHub(city: string): boolean {
+  return INDEXABLE_CITY_HUBS.has(city)
+}
+
+export const NOINDEX = { robots: { index: false, follow: true } } as const

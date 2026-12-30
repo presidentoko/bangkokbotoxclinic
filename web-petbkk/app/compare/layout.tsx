@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://www.thailandpethub.com/compare',
   },
+  // Empty without ?ids= — a tool, not a page to offer Search (0 impressions in 3 months).
+  robots: { index: false, follow: true },
   openGraph: {
     images: ['/opengraph-image'],
     title: 'เปรียบเทียบอาหารสัตว์เลี้ยง 3 ยี่ห้อ',

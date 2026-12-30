@@ -1,6 +1,6 @@
 {
- "source": "thailandpethub.com-Performance-on-Search-2026-10-22.xlsx, thailandpethub.com-Performance-on-Search-2026-10-15.xlsx",
- "window": "three months to each export date; per-slug maximum across exports",
+ "source": "thailandpethub.com-Performance-on-Search-2026-10-22.xlsx, thailandpethub.com-Performance-on-Search-2026-10-15.xlsx, Search Console Performance (pages, */hospital/) 2026-09-27 → 2026-12-26 read 2026-12-29",
+ "window": "three months to each export date; per-slug maximum across exports (Oct exports + Dec 2026 window)",
  "note": "Clinic slugs with at least one Search Console impression, including impressions recorded against a legacy place-id URL that now 308s to the slug. Used only as a veto in lib/indexing.ts: a page listed here is never dropped from the index by the thinness gate, because it has already demonstrated it can rank. Regenerate from a fresh export before pruning again.",
  "slugs": {
   "krinweth-sattawaphaet": {
@@ -61,7 +61,7 @@
   },
   "khliniknangleingraksa-sat": {
    "clicks": 4,
-   "impressions": 132
+   "impressions": 282
   },
   "rong-phayaban-sat-thraphybuychay": {
    "clicks": 0,
@@ -97,7 +97,7 @@
   },
   "rong-phayaban-sat-soy18": {
    "clicks": 3,
-   "impressions": 106
+   "impressions": 115
   },
   "rong-phayaban-sat-pheuensathr": {
    "clicks": 0,
@@ -465,7 +465,7 @@
   },
   "pet-khaersenter-rong-phayaban-sat-24-chm": {
    "clicks": 0,
-   "impressions": 30
+   "impressions": 54
   },
   "rong-phayaban-sat-kestrnwminthr": {
    "clicks": 1,
@@ -657,11 +657,11 @@
   },
   "rong-phayaban-sat-nkhrwech": {
    "clicks": 0,
-   "impressions": 20
+   "impressions": 22
   },
   "suchritraksa-sat": {
    "clicks": 2,
-   "impressions": 19
+   "impressions": 31
   },
   "tladphlu-sattawaphaet-clinic": {
    "clicks": 1,
@@ -729,7 +729,7 @@
   },
   "mitrthaeraksa-sat": {
    "clicks": 0,
-   "impressions": 17
+   "impressions": 46
   },
   "24-uvet-animal-hospital-kaset": {
    "clicks": 0,
@@ -865,11 +865,11 @@
   },
   "soy-9-rak-sat": {
    "clicks": 0,
-   "impressions": 13
+   "impressions": 22
   },
   "rong-phayaban-sat-satwmitr": {
    "clicks": 0,
-   "impressions": 13
+   "impressions": 32
   },
   "drive-in-animal-hospital": {
    "clicks": 2,
@@ -909,7 +909,7 @@
   },
   "clinic-payyraks-sattawaphaet": {
    "clicks": 0,
-   "impressions": 11
+   "impressions": 18
   },
   "pet-prime-animal-hospital": {
    "clicks": 0,
@@ -1033,7 +1033,7 @@
   },
   "paw-and-pal": {
    "clicks": 0,
-   "impressions": 8
+   "impressions": 12
   },
   "petclub": {
    "clicks": 0,
@@ -1049,7 +1049,7 @@
   },
   "clinic-raksa-sat": {
    "clicks": 0,
-   "impressions": 8
+   "impressions": 15
   },
   "meow-samosorn-vet-clinic": {
    "clicks": 0,
@@ -1109,11 +1109,11 @@
   },
   "kulphngs-sattawaphaet": {
    "clicks": 0,
-   "impressions": 6
+   "impressions": 9
   },
   "rong-phayaban-sat-hanni": {
    "clicks": 0,
-   "impressions": 6
+   "impressions": 9
   },
   "pak-nam-animal-hospital": {
    "clicks": 0,
@@ -1141,7 +1141,7 @@
   },
   "sukhothai-animal-hospital": {
    "clicks": 0,
-   "impressions": 5
+   "impressions": 8
   },
   "pet-veterinary-home-animal-hospital": {
    "clicks": 0,
@@ -1201,11 +1201,11 @@
   },
   "first-care-animal-hospital": {
    "clicks": 0,
-   "impressions": 4
+   "impressions": 7
   },
   "sathon-animal-hospital": {
    "clicks": 0,
-   "impressions": 4
+   "impressions": 5
   },
   "rong-phayaban-sat-dea-pet-sukhumwith76": {
    "clicks": 0,
@@ -1213,7 +1213,7 @@
   },
   "mee-sook-animal-hospital": {
    "clicks": 0,
-   "impressions": 4
+   "impressions": 20
   },
   "mahasin-vet-hospital": {
    "clicks": 0,
@@ -1229,7 +1229,7 @@
   },
   "thedthairaksa-sat": {
    "clicks": 0,
-   "impressions": 4
+   "impressions": 44
   },
   "ginkgo-plus-animal-hospital": {
    "clicks": 0,
@@ -1261,7 +1261,7 @@
   },
   "clinic-leif-sat-sat": {
    "clicks": 0,
-   "impressions": 4
+   "impressions": 5
   },
   "bangkhunnon-vet-clinic": {
    "clicks": 0,
@@ -1317,11 +1317,11 @@
   },
   "rong-phayaban-sat-aphaphirmy": {
    "clicks": 0,
-   "impressions": 3
+   "impressions": 22
   },
   "24-pridephat-pet-hospital": {
    "clicks": 0,
-   "impressions": 3
+   "impressions": 5
   },
   "suan-luang-animal-hospital": {
    "clicks": 0,
@@ -1337,7 +1337,7 @@
   },
   "charoen-nakhon-animal-hospital": {
    "clicks": 0,
-   "impressions": 3
+   "impressions": 5
   },
   "thonglor-international-pet-hospital-rama9": {
    "clicks": 0,
@@ -1345,7 +1345,7 @@
   },
   "rong-phayaban-sat-phothikaewraksa-sat": {
    "clicks": 0,
-   "impressions": 3
+   "impressions": 5
   },
   "50-animal-clinic": {
    "clicks": 0,
@@ -1373,11 +1373,11 @@
   },
   "animal-hospital-samakki": {
    "clicks": 0,
-   "impressions": 2
+   "impressions": 10
   },
   "rachakru-animal-hospital": {
    "clicks": 0,
-   "impressions": 2
+   "impressions": 3
   },
   "watsai-animal-hospital": {
    "clicks": 0,
@@ -1429,7 +1429,7 @@
   },
   "animal-hospital-suwannachad": {
    "clicks": 0,
-   "impressions": 2
+   "impressions": 4
   },
   "phromphong-veterinary-hospital": {
    "clicks": 0,
@@ -1453,7 +1453,7 @@
   },
   "hmoartraks-sat": {
    "clicks": 0,
-   "impressions": 2
+   "impressions": 39
   },
   "rama-9-animal-clinic": {
    "clicks": 0,
@@ -1461,7 +1461,7 @@
   },
   "rong-phayaban-sat-nakhniwas": {
    "clicks": 0,
-   "impressions": 2
+   "impressions": 8
   },
   "aplus-animal-hospital": {
    "clicks": 0,
@@ -1481,7 +1481,7 @@
   },
   "arun-animal-hospital-yaowarat": {
    "clicks": 0,
-   "impressions": 2
+   "impressions": 3
   },
   "kachavet-pet-hospital": {
    "clicks": 0,
@@ -1497,7 +1497,7 @@
   },
   "brisath-rong-phayaban-sat-phyathai-7-chamkad": {
    "clicks": 0,
-   "impressions": 2
+   "impressions": 6
   },
   "ladphraw-pheth-homstey": {
    "clicks": 0,
@@ -1505,7 +1505,7 @@
   },
   "mhankhr-rph-sat": {
    "clicks": 0,
-   "impressions": 2
+   "impressions": 4
   },
   "ratchada-pet-hospital": {
    "clicks": 0,
@@ -1585,7 +1585,7 @@
   },
   "rong-phayaban-sat-wansairaksa-sat": {
    "clicks": 0,
-   "impressions": 1
+   "impressions": 4
   },
   "dr-chulas-small-animal-clinic": {
    "clicks": 0,
@@ -1597,7 +1597,7 @@
   },
   "rong-phayaban-sat-diraks": {
    "clicks": 0,
-   "impressions": 1
+   "impressions": 11
   },
   "rong-phayaban-sat-shaswrrs": {
    "clicks": 0,
@@ -1613,7 +1613,7 @@
   },
   "jp-animal-hospital": {
    "clicks": 0,
-   "impressions": 1
+   "impressions": 4
   },
   "petstopia": {
    "clicks": 0,
@@ -1645,7 +1645,7 @@
   },
   "pawtier-animal-hospital": {
    "clicks": 0,
-   "impressions": 1
+   "impressions": 3
   },
   "petxotic-pet-hospital": {
    "clicks": 0,
@@ -1657,7 +1657,7 @@
   },
   "pradiphat-vet-clinic": {
    "clicks": 0,
-   "impressions": 1
+   "impressions": 2
   },
   "rong-phayaban-sat-nathsuda": {
    "clicks": 0,
@@ -1669,7 +1669,7 @@
   },
   "phyathai-7-animal-hospital": {
    "clicks": 0,
-   "impressions": 1
+   "impressions": 8
   },
   "animal-care-hospital-care": {
    "clicks": 0,
@@ -1704,6 +1704,50 @@
    "impressions": 1
   },
   "itsaraphap-veterinary-clinic": {
+   "clicks": 0,
+   "impressions": 1
+  },
+  "mulnithi-sattawaphaet": {
+   "clicks": 0,
+   "impressions": 2
+  },
+  "phlapphla-chai-animal-hospital": {
+   "clicks": 0,
+   "impressions": 10
+  },
+  "rong-phayaban-sat-sentmos": {
+   "clicks": 0,
+   "impressions": 6
+  },
+  "lat-ya-pet-clinic": {
+   "clicks": 0,
+   "impressions": 5
+  },
+  "all-about-pet": {
+   "clicks": 0,
+   "impressions": 4
+  },
+  "pradiphat-animal-hospital": {
+   "clicks": 0,
+   "impressions": 2
+  },
+  "ran-sattawaphaet-khlinikh": {
+   "clicks": 0,
+   "impressions": 2
+  },
+  "rong-phayaban-sat-wethmi-24-chawmong": {
+   "clicks": 0,
+   "impressions": 2
+  },
+  "nnthwi-raksa-sat": {
+   "clicks": 0,
+   "impressions": 1
+  },
+  "suksamai-animal-hospital": {
+   "clicks": 0,
+   "impressions": 1
+  },
+  "rak-na-chan-animal-hospital": {
    "clicks": 0,
    "impressions": 1
   }

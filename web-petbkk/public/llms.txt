@@ -1,0 +1,23 @@
+# ThailandPetHub
+
+> Thai-language public directory and guide for pet owners in Thailand: veterinary hospitals and clinics (Bangkok, Nonthaburi, Samut Prakan, Chiang Mai, Pattaya, Phuket) with address, phone, opening hours and review scores, plus an ingredient-label analysis of pet foods sold in Thailand. Free, no account needed. Information only, not veterinary advice.
+
+## How the data is made
+- Hospitals: names, ratings and review counts from Google Maps searches; Bangkok entries re-checked through the Google Places API for coordinates, full address, phone and daily hours. Non-veterinary places returned by map searches are removed.
+- Licences: matched against the Department of Livestock Development list of animal clinics nationwide, only when the Thai name and district match without ambiguity.
+- Pet food grades (A-F): computed only from the order and type of ingredients on the label. No grade is given when less than half of the label could be read.
+- Treatment prices are not collected.
+
+## Main sections
+- [Vet hospitals and clinics](https://www.thailandpethub.com/hospital)
+- [Pet food ingredient check](https://www.thailandpethub.com/food)
+- [Pet insurance](https://www.thailandpethub.com/insurance)
+- [Emergency and first aid](https://www.thailandpethub.com/emergency)
+- [Adopt instead of buying](https://www.thailandpethub.com/adopt)
+- [Bringing a dog to Thailand (English)](https://www.thailandpethub.com/en/bring-dog-to-thailand)
+
+## About the site
+- [About and method](https://www.thailandpethub.com/about)
+- [Privacy policy](https://www.thailandpethub.com/privacy)
+- [Terms of use](https://www.thailandpethub.com/terms)
+- [Contact](https://www.thailandpethub.com/contact)

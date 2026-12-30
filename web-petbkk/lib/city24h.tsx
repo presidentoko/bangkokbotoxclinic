@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { INDEXABLE_CITY_24H_PAGES, NOINDEX } from './indexing'
 import { loadHospitals, hospitalSlug, toLightHospital } from './hospitals'
 import { getHours, summarizeHours } from './hospitalHours'
 import { getLicense, LICENSE_CLASS } from './licenses'
@@ -52,6 +53,7 @@ export function city24hMetadata(city: CityKey): Metadata {
       `สัตวแพทย์ฉุกเฉิน ${th}`,
     ],
     alternates: { canonical: `${SITE}/hospital/${slug}/24h` },
+    ...(INDEXABLE_CITY_24H_PAGES ? {} : NOINDEX),
     openGraph: { title, description, url: `${SITE}/hospital/${slug}/24h`, type: 'website' },
   }
 }

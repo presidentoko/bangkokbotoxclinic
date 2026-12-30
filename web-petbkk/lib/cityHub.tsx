@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { isIndexableCityHub, NOINDEX } from './indexing'
 import { loadHospitals, hospitalSlug } from './hospitals'
 import { cities24h } from './city24h'
 import type { Hospital } from './types'
@@ -36,6 +37,7 @@ export function cityMetadata(city: CityKey): Metadata {
     description,
     keywords: CITY_META[city].keywords,
     alternates: { canonical: `${SITE}/hospital/${slug}` },
+    ...(isIndexableCityHub(city) ? {} : NOINDEX),
     openGraph: { title, description, url: `${SITE}/hospital/${slug}`, type: 'website' },
   }
 }

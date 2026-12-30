@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'ไม่พบหน้านี้',
   robots: { index: false, follow: true },
+  // Root layout canonicals every page to the home page; a 404 must not claim that.
+  alternates: {},
 }
 
 const POPULAR_LINKS = [

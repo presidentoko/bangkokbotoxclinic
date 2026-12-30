@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { INDEXABLE_DISTRICT_PAGES, NOINDEX } from '@/lib/indexing'
 import HospitalCard from '@/components/HospitalCard'
 import RelatedGuides from '@/components/RelatedGuides'
 import { getDistrictBySlug, getIndexableDistricts } from '@/lib/districts'
@@ -37,6 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ district:
       `สัตวแพทย์ ${th}`, `vet ${en} Bangkok`, `animal hospital ${en}`,
     ],
     alternates: { canonical: url },
+    ...(INDEXABLE_DISTRICT_PAGES ? {} : NOINDEX),
     openGraph: {
       images: ['/opengraph-image'],
       title: `โรงพยาบาลสัตว์ เขต${th} — ${count} แห่ง`,
