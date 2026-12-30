@@ -386,7 +386,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
                 </div>
                 <span className="text-xs muted">Sample of {(c.review_count ?? c.reviews_sample.length).toLocaleString()} Google reviews</span>
               </div>
-              <ul className="grid gap-4 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* 2026-11-17: 환자 본인 리뷰 먼저 — "안 가봤다"·"친구 따라갔다" 리뷰는 뒤로(지우진 않는다). */}
                 {[...c.reviews_sample].sort((a, b) => Number(!!a.not_firsthand) - Number(!!b.not_firsthand)).slice(0, 3).map((r, i) => (
                   <li key={i} className="card p-5">
@@ -550,7 +550,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
           {relatedGuides.length > 0 && (
             <section className="mt-12">
               <h2 className="font-display text-2xl font-bold tracking-tighter-display mb-4">Related guides</h2>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {relatedGuides.map((g) => (
                   <Link key={g.slug} href={`/${lang}/guide/${g.slug}/`} className="card card-hover p-4">
                     <div className="font-display text-base font-bold leading-tight">📖 {g.title}</div>
@@ -567,7 +567,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ lang: L
               <h2 className="font-display text-2xl font-bold tracking-tighter-display mb-4">
                 More hair transplant clinics in {c.city}
               </h2>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {nearbyClinics.map((n) => (
                   <Link
                     key={n.slug}
