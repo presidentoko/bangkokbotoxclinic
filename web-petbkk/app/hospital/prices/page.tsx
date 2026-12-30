@@ -65,6 +65,31 @@ export default function PricesPage() {
   const mismatch = billMismatches()
   const catFClinics = catF ? catF.items.filter(r => !byId.get(r.hospital)?.name_th.startsWith('โรงพยาบาล')).length : 0
 
+  // Answer-first summary (Maltese-reviewed 2026-12-31): ranges come from the tables on this page.
+  const rng = (k: string): [number, number, number] | null => {
+    const r = rows[k]
+    return r?.length ? [r[0].it.price, r[r.length - 1].it.price, r.length] : null
+  }
+  const dogM = rng('neuter_dog_m')
+  const dogF = rng('neuter_dog_f')
+  const dogReviews = paid.filter(([k]) => k.startsWith('neuter_dog')).map(([, v]) => v)
+  const dogRevN = dogReviews.reduce((a, v) => a + v.n, 0)
+  const dogRevMin = Math.min(...dogReviews.map(v => v.min))
+  const dogRevMax = Math.max(...dogReviews.map(v => v.max))
+  const th = (n: number) => n.toLocaleString('th-TH')
+  const dogSummary = dogM && dogF && dogRevN > 0
+  const dogRevText = `${dogRevN} รีวิวที่ระบุราคาที่จ่ายจริง อยู่ที่ ${th(dogRevMin)}–${th(dogRevMax)} บาท`
+  const FAQ = dogSummary ? [
+    {
+      q: 'ทำหมันสุนัขราคาเท่าไหร่?',
+      a: `ราคาที่โรงพยาบาลสัตว์ประกาศบนเว็บ ตัวผู้เริ่มต้น ${th(dogM[0])} ถึง ${th(dogM[1])} บาท ตัวเมีย ${th(dogF[0])}–${th(dogF[1])} บาท ขึ้นอยู่กับน้ำหนักและสิ่งที่รวมในราคา ส่วนรีวิวของเจ้าของสัตว์ ${dogRevText} ควรสอบถามราคารวมกับสถานพยาบาลก่อนนัด`,
+    },
+    {
+      q: 'ราคาทำหมันที่ประกาศรวมอะไรบ้าง?',
+      a: 'บางแห่งรวมตรวจเลือดและดมยาสลบแล้ว บางแห่งไม่รวมการตรวจเลือดก่อนผ่าตัด ภาษีมูลค่าเพิ่ม (VAT 7%) หรือค่าบริการโรงพยาบาล ให้ดูช่อง “รวม” และ “ไม่รวม” ในตารางก่อนเทียบราคา',
+    },
+  ] : []
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -75,6 +100,10 @@ export default function PricesPage() {
         author: { '@type': 'Organization', name: 'ThailandPetHub', url: SITE },
         mainEntityOfPage: `${SITE}/hospital/prices`,
       },
+      ...(FAQ.length ? [{
+        '@type': 'FAQPage',
+        mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      }] : []),
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -100,6 +129,14 @@ export default function PricesPage() {
       <h1 className="text-3xl font-black text-gray-900 leading-tight mb-4">
         ค่าทำหมัน ค่าวัคซีน ค่าตรวจสุขภาพ: ราคาที่โรงพยาบาลสัตว์ประกาศเอง
       </h1>
+      {dogSummary && (
+        <div className="bg-green-50 border border-green-100 rounded-2xl p-4 mb-4 text-sm text-green-900 leading-relaxed">
+          <strong>สรุปสั้น:</strong> ค่าทำหมันสุนัขตัวผู้ที่โรงพยาบาลสัตว์ประกาศบนเว็บ เริ่มต้น {th(dogM[0])} ถึง {th(dogM[1])} บาท ({dogM[2]} แห่ง)
+          ตัวเมีย {th(dogF[0])}–{th(dogF[1])} บาท ({dogF[2]} แห่ง) ราคาขึ้นอยู่กับน้ำหนักและสิ่งที่รวมในราคา
+          ส่วนจากรีวิวของเจ้าของสัตว์ {dogRevN} รีวิวที่ระบุราคาที่จ่ายจริง (ทั้งตัวผู้ ตัวเมีย และไม่ระบุเพศ) อยู่ที่ {th(dogRevMin)}–{th(dogRevMax)} บาท
+          {' '}<a href="#paid" className="text-blue-600 hover:underline">ดูราคาจากรีวิว</a> · <a href="/neutering" className="text-blue-600 hover:underline">คู่มือทำหมัน</a>
+        </div>
+      )}
       <p className="text-gray-600 leading-relaxed mb-3">
         โรงพยาบาลสัตว์ในไทยส่วนใหญ่ไม่ประกาศราคา เราเปิดเว็บไซต์ของคลินิกทุกแห่งที่มีเว็บไซต์ของตัวเอง
         แล้วพบว่ามี <strong>{sources.length} แห่ง</strong> (ครอบคลุม {covered} สาขา) ที่ประกาศราคาไว้
@@ -242,6 +279,18 @@ export default function PricesPage() {
             <li>ค่าตัดไหม ค่าฝากอดอาหาร และค่านอกเวลาคิดแยกหรือไม่</li>
             <li>ถ้าต้องแอดมิต มัดจำเท่าไร และคิดรายวันอย่างไร</li>
           </ul>
+        </section>
+      )}
+
+      {FAQ.length > 0 && (
+        <section className="mb-8">
+          <h2 className="text-2xl font-black text-gray-900 mb-3">คำถามที่พบบ่อย</h2>
+          {FAQ.map(f => (
+            <div key={f.q} className="mb-3">
+              <h3 className="font-bold text-gray-900">{f.q}</h3>
+              <p className="text-gray-600 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
         </section>
       )}
 
