@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import retiredSlugs from "@/data/legacy_old_slugs.json";
 
 /**
  * Catch the doctor URL shape this site stopped generating on 2026-07-31.
@@ -29,8 +30,26 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const CURRENT_SHAPE = /-at-[0-9a-f]{12}$/i;
 
+// Place-id clinic URLs (the shape until 2026-09-30) under /ko/clinic 404:
+// the KO route prerenders slugs only. app/legacy-clinic redirects them.
+const CLINIC_PATH = /^\/(ko)\/clinic\/(0x[0-9a-f]+_0x[0-9a-f]+)\/?$/i;
+
+// Retired clinic slugs (district correction, renamed pin) — same redirector.
+const SLUG_PATH = /^\/(?:(th|ko)\/)?clinic\/([^/]+)\/?$/;
+const RETIRED = new Set<string>(retiredSlugs as string[]);
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (!pathname.startsWith("/doctor/")) {
+    const s = SLUG_PATH.exec(pathname);
+    const m = CLINIC_PATH.exec(pathname) ?? (s && RETIRED.has(s[2]) ? s : null);
+    if (!m) return NextResponse.next();
+    const url = request.nextUrl.clone();
+    url.pathname = `/legacy-clinic/${m[1] ?? "en"}/${m[2]}`;
+    return NextResponse.rewrite(url);
+  }
+
   const rest = pathname.slice("/doctor/".length).replace(/\/+$/, "");
 
   if (!rest || rest.includes("/") || !rest.includes("-at-") || CURRENT_SHAPE.test(rest)) {
@@ -48,5 +67,7 @@ export function middleware(request: NextRequest) {
 export const config = {
   // Nothing outside /doctor/* is touched — this must not become a per-request
   // cost on the clinic pages, which are where the traffic is.
-  matcher: ["/doctor/:path*"],
+  // 2026-12-04: + clinic pages — one regex, so current
+  // slugs fall straight through.
+  matcher: ["/doctor/:path*", "/clinic/:path*", "/th/clinic/:path*", "/ko/clinic/:path*"],
 };
