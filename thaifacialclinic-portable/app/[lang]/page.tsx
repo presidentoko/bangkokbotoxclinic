@@ -46,8 +46,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   // 최소한 로케일별로 구분되고 검색어를 담은 제목/설명은 낼 수 있다.
   const LOCALIZED: Partial<Record<Lang, { title: string; desc: string }>> = {
     th: {
-      title: `ปลูกผมประเทศไทย — เปรียบเทียบคลินิกปลูกผม ${total} แห่ง FUE DHI`,
-      desc: `เปรียบเทียบคลินิกปลูกผมในกรุงเทพฯ และทั่วไทย ${total} แห่ง จัดอันดับด้วยคะแนนความน่าเชื่อถือจากการวิเคราะห์รีวิว Google จริง ครอบคลุม FUE, DHI และ SMP`,
+      // 2026-12-31: GSC 'ปลูกผม dhi กรุงเทพ' 247노출·33위 → DHI·กรุงเทพ 를 앞으로. 몰티즈 검수 통과(12/30).
+      title: `ปลูกผม DHI FUE กรุงเทพ — เปรียบเทียบ ${total} คลินิกจากรีวิว Google`,
+      desc: `เปรียบเทียบคลินิกปลูกผม DHI, FUE, FUT ในกรุงเทพฯ และทั่วไทย ${total} แห่ง เรียงตามคะแนน Trust Score จากรีวิว Google ไม่ใช่การรับรองคุณภาพ สอบถามราคากับคลินิกโดยตรง`,
     },
     ko: {
       title: `태국 모발이식 — 방콕 클리닉 ${total}곳 비교 (FUE·DHI)`,
@@ -62,8 +63,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
       desc: `قارن ${total} عيادة لزراعة الشعر في بانكوك وتايلاند، مرتبة حسب درجة الثقة المحسوبة من تحليل تقييمات Google الحقيقية. تشمل FUE وDHI وSMP.`,
     },
   };
-  const EN_TITLE = "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Google Reviews 2026";
-  const EN_DESC = `Compare ${total} hair transplant clinics in Bangkok and Thailand by Trust Score — each ranked from its own Google rating and review count. FUE, DHI and FUT.`;
+  // 2026-12-31: GSC 상위 질의가 "hair transplant (clinic) bangkok" — 몰티즈 검수 통과(12/30).
+  const EN_TITLE = `Hair Transplant Bangkok — Compare ${total} Clinics: FUE, DHI, FUT`;
+  const EN_DESC = `Compare ${total} hair transplant clinics in Bangkok and Thailand. Each is ranked by Trust Score from its own Google rating and reviews. Ask clinics for a quote.`;
   const title = lang === "en" ? EN_TITLE : (LOCALIZED[lang]?.title ?? EN_TITLE);
   const description = lang === "en" ? EN_DESC : (LOCALIZED[lang]?.desc ?? EN_DESC);
 
@@ -84,7 +86,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
       // og:site_name 태그가 아예 없었다.
       siteName: SITE.name,
       title: lang === "en"
-        ? "Hair Transplant Thailand — Bangkok Clinics, FUE, DHI & Google Reviews 2026"
+        ? EN_TITLE
         : `${SITE.name} — Thai Hair Transplant Clinics`,
       description: lang === "en"
         ? `Compare ${total} hair transplant clinics in Bangkok and Thailand by Trust Score — each ranked from its own Google rating and review count.`

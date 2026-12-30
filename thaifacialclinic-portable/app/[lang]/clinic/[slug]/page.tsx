@@ -47,6 +47,12 @@ export function generateStaticParams() {
   return SUPPORTED_LANGS.flatMap((lang) => clinics.map((c) => ({ lang, slug: c.slug })));
 }
 
+// 2026-12-31 GSC(12/1~28): 노출 상위 클리닉 중 60자가 넘어 잘리던 제목. 별점·리뷰수는 데이터에서 붙인다.
+const TITLE_OVERRIDES: Record<string, { title: string; descName?: string }> = {
+  "max-hair-clinic-by-dr-mac-89-9414e3": { title: "MAX HAIR CLINIC Ladprao 89 — Reviews", descName: "MAX HAIR CLINIC by Dr.Mac, Ladprao 89, Bangkok" },
+  "3m-hairtransplant-by-masterpiece-hospital-ccdfc6": { title: "Masterpiece Hospital Bangkok 3M HairTransplant", descName: "3M HairTransplant at Masterpiece Hospital, Bangkok" },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
   const c = getClinicBySlug(slug);
@@ -89,18 +95,26 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
     ? shortName
     : `${shortName.slice(0, 52).replace(/\s+\S*$/, "")}…`;
   const fullTitle = `${c.name} Reviews — ${kind}${c.city}${stars}`;
+  // 2026-12-31: GSC 노출 상위인데 제목이 60자를 넘어 잘리던 곳만 손으로 고친 제목(몰티즈 통과 12/30).
+  const override = TITLE_OVERRIDES[c.slug];
   const title =
-    fullTitle.length <= 70 ? fullTitle
+    override ? `${override.title}${stars}`
+    : fullTitle.length <= 70 ? fullTitle
     : `${c.name} Reviews${stars}`.length <= 70 ? `${c.name} Reviews${stars}`
     : `${clippedName} Reviews${stars}`;
   const procList = (c.procedures ?? []).slice(0, 3).join(", ");
-  const description = [
+  // 2026-12-31: "not an endorsement" 를 붙이고(몰티즈 통과), 155자를 넘으면 시술 문장부터 뺀다
+  // (예전엔 .slice(0,155) 로 문장 중간이 잘렸다).
+  const descName = override?.descName ?? c.name;
+  const descParts = [
     hasStars
-      ? `${c.name} reviews: ★${c.rating} from ${(c.review_count ?? 0).toLocaleString("en")} Google reviews.`
-      : `${c.name} reviews.`,
+      ? `${descName} reviews: ★${c.rating} from ${(c.review_count ?? 0).toLocaleString("en")} Google reviews.`
+      : `${descName} reviews.`,
     procList ? `${procList} in ${c.city}, Thailand.` : `${kind.trim() || "Hair transplant"} in ${c.city}, Thailand.`,
-    `Trust Score ${c.trust_score}/100 — independent ranking.`,
-  ].join(" ").slice(0, 155);
+    `Trust Score ${c.trust_score}/100 — independent ranking, not an endorsement.`,
+  ];
+  const fullDesc = descParts.join(" ");
+  const description = (fullDesc.length <= 155 ? fullDesc : [descParts[0], descParts[2]].join(" ")).slice(0, 155);
   const og = c.top_photo_url || `${SITE.origin}/opengraph-image`;
   return {
     title: { absolute: title },

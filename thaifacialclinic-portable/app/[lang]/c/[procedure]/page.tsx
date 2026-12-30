@@ -58,12 +58,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: Lan
   const isTh = lang === "th" && !!thName;
   const title = isTh
     ? `${thName} ในไทย — เปรียบเทียบ ${count} คลินิกจากรีวิวจริง`
-    : `${proc.name} in Thailand — ${count} Clinics Ranked by Real Reviews`;
+    // 2026-12-31: 레이아웃 template 이 브랜드를 붙여 90자+로 잘렸다 → absolute, 60자 안. 몰티즈 통과(12/30).
+    : `${proc.name} Thailand — ${count} Clinics Compared by Reviews`;
   const description = isTh
     ? `เปรียบเทียบคลินิก${thName} ${count} แห่งในกรุงเทพฯ และทั่วไทย จัดอันดับด้วยคะแนนความน่าเชื่อถือจากรีวิว Google จริงของแต่ละคลินิก`
-    : `Compare ${count} ${proc.name} clinics in Bangkok & Thailand, ranked by Trust Score from each clinic's own Google reviews.`;
+    : `Compare ${count} clinics offering ${proc.name} in Bangkok and Thailand, ranked by Trust Score from Google reviews. Results vary by person; ask the clinic.`;
   return {
-    title,
+    title: isTh ? title : { absolute: title },
     description,
     // 2026-12-29 애드센스 준비: 클리닉 3곳 미만 시술 페이지(빈 목록)는 noindex — city 페이지·사이트맵과 같은 기준.
     ...(count < 3 ? { robots: { index: false, follow: true } } : {}),
