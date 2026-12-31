@@ -180,6 +180,48 @@ export default async function ProcedurePage({
             </div>
           </header>
 
+          {lang === "en" && sorted.length >= 3 && (
+            <section id="answer" className="rounded-2xl border p-6 sm:p-8" style={{ borderColor: "rgb(var(--border))" }}>
+              <h2 className="font-display text-2xl font-bold tracking-tighter-display">
+                Which {proc.name} clinics have the strongest Google reviews?
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed">
+                Of the {sorted.length} clinics listed here, the highest Trust Scores are{" "}
+                {sorted.slice(0, 3).map((c, i) => (
+                  <span key={c.id}>
+                    {i > 0 ? (i === 2 ? ", and " : ", ") : ""}
+                    <Link href={`/${lang}/clinic/${c.slug}/`} className="font-semibold underline">{c.name}</Link>
+                    {" "}({c.trust_score}{c.rating != null && c.review_count != null ? `, ★${c.rating} from ${c.review_count} Google reviews` : ""})
+                  </span>
+                ))}
+                . Trust Score (0–100) combines each clinic&apos;s own Google rating with how many reviews back it up. It is an independent ranking, not an endorsement or a guarantee of results; read recent reviews and ask the clinic for a written quote.
+              </p>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full min-w-[420px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b" style={{ borderColor: "rgb(var(--border))" }}>
+                      <th className="py-2 pr-3 font-semibold">Clinic</th>
+                      <th className="py-2 pr-3 font-semibold">Trust</th>
+                      <th className="py-2 pr-3 font-semibold">Google rating</th>
+                      <th className="py-2 font-semibold">Reviews</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sorted.slice(0, 5).map((c) => (
+                      <tr key={c.id} className="border-b" style={{ borderColor: "rgb(var(--border))" }}>
+                        <td className="py-2 pr-3"><Link href={`/${lang}/clinic/${c.slug}/`} className="underline">{c.name}</Link></td>
+                        <td className="py-2 pr-3">{c.trust_score}</td>
+                        <td className="py-2 pr-3">{c.rating != null ? `★${c.rating}` : "—"}</td>
+                        <td className="py-2">{c.review_count ?? "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-xs muted">Source: each clinic&apos;s public Google rating and review count as collected for this site; counts change over time.</p>
+            </section>
+          )}
+
           {sorted.length === 0 ? (
             <div className="rounded-2xl border border-dashed py-20 text-center" style={{ borderColor: "rgb(var(--border))" }}>
               <p className="text-base font-semibold">No clinics matched</p>
