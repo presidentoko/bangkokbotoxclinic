@@ -78,6 +78,10 @@ export default function PricesPage() {
   const dogRevMax = Math.max(...dogReviews.map(v => v.max))
   const th = (n: number) => n.toLocaleString('th-TH')
   const dogSummary = dogM && dogF && dogRevN > 0
+  // Cat answer-first summary (DRAFT 2026-12-31, Thai pending Maltese review; ranges from the same tables)
+  const catM = rng('neuter_cat_m')
+  const catFr = rng('neuter_cat_f')
+  const catSummary = !!(catM && catFr && catF?.median)
   const dogRevText = `${dogRevN} รีวิวที่ระบุราคาที่จ่ายจริง อยู่ที่ ${th(dogRevMin)}–${th(dogRevMax)} บาท`
   const FAQ = dogSummary ? [
     {
@@ -89,6 +93,13 @@ export default function PricesPage() {
       a: 'บางแห่งรวมตรวจเลือดและดมยาสลบแล้ว บางแห่งไม่รวมการตรวจเลือดก่อนผ่าตัด ภาษีมูลค่าเพิ่ม (VAT 7%) หรือค่าบริการโรงพยาบาล ให้ดูช่อง “รวม” และ “ไม่รวม” ในตารางก่อนเทียบราคา',
     },
   ] : []
+
+  if (catSummary && catM && catFr && catF?.median) {
+    FAQ.push({
+      q: 'ทำหมันแมวราคาเท่าไหร่?',
+      a: `ราคาที่โรงพยาบาลสัตว์ประกาศบนเว็บ ตัวผู้เริ่มต้น ${th(catM[0])} ถึง ${th(catM[1])} บาท ตัวเมีย ${th(catFr[0])}–${th(catFr[1])} บาท ขึ้นอยู่กับสิ่งที่รวมในราคา ส่วนเจ้าของแมวตัวเมีย ${catF.n} คนที่รีวิวว่าจ่ายจริง อยู่ที่ ${th(catF.min)}–${th(catF.max)} บาท (ตรงกลาง ${th(catF.median)} บาท) ซึ่งส่วนใหญ่เป็นคลินิก ควรสอบถามราคารวมกับสถานพยาบาลก่อนนัด`,
+    })
+  }
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -129,6 +140,14 @@ export default function PricesPage() {
       <h1 className="text-3xl font-black text-gray-900 leading-tight mb-4">
         ค่าทำหมัน ค่าวัคซีน ค่าตรวจสุขภาพ: ราคาที่โรงพยาบาลสัตว์ประกาศเอง
       </h1>
+      {catSummary && catM && catFr && catF?.median && (
+        <div className="bg-green-50 border border-green-100 rounded-2xl p-4 mb-4 text-sm text-green-900 leading-relaxed">
+          <strong>สรุปสั้น:</strong> ค่าทำหมันแมวตัวผู้ที่โรงพยาบาลสัตว์ประกาศบนเว็บ เริ่มต้น {th(catM[0])} ถึง {th(catM[1])} บาท ({catM[2]} แห่ง)
+          ตัวเมีย {th(catFr[0])}–{th(catFr[1])} บาท ({catFr[2]} แห่ง) ราคาขึ้นอยู่กับสิ่งที่รวมในราคา
+          ส่วนเจ้าของแมวตัวเมีย {catF.n} คนที่รีวิวว่าจ่ายจริง อยู่ที่ {th(catF.min)}–{th(catF.max)} บาท ตรงกลาง {th(catF.median)} บาท
+          {' '}<a href="#paid" className="text-blue-600 hover:underline">ดูราคาจากรีวิว</a>
+        </div>
+      )}
       {dogSummary && (
         <div className="bg-green-50 border border-green-100 rounded-2xl p-4 mb-4 text-sm text-green-900 leading-relaxed">
           <strong>สรุปสั้น:</strong> ค่าทำหมันสุนัขตัวผู้ที่โรงพยาบาลสัตว์ประกาศบนเว็บ เริ่มต้น {th(dogM[0])} ถึง {th(dogM[1])} บาท ({dogM[2]} แห่ง)
