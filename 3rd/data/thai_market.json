@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-24",
-  "listing_count": 2905,
+  "generated": "2026-12-31",
+  "listing_count": 2924,
   "sources": [
     {
       "id": "usedbrand88",
       "label": "UsedBrand88",
       "url": "https://usedbrand88.com",
       "focus": "handbags",
-      "listings": 148,
+      "listings": 154,
       "ok": true,
       "complete": true,
       "buys": true,
@@ -29,7 +29,7 @@
       "label": "Time Thai by TAG",
       "url": "https://www.timethaibytag.com",
       "focus": "watches",
-      "listings": 73,
+      "listings": 74,
       "ok": true,
       "complete": true,
       "buys": true,
@@ -40,7 +40,7 @@
       "label": "Conrad Time",
       "url": "https://conradtime.com",
       "focus": "watches",
-      "listings": 685,
+      "listings": 697,
       "ok": true,
       "complete": true,
       "buys": true,
@@ -81,6 +81,14 @@
           "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-in-Very-Good-Condition-Chanel-Classic-10-Red-Caviar-Holo29-Full-Set-1-300x300.jpg"
         },
         {
+          "title": "Used Like New Chanel Classic 10” Caviar Holo23 Full Set no receipt",
+          "price": 185000,
+          "url": "https://usedbrand88.com/product/used-like-new-chanel-classic-10-caviar-holo23-full-set-no-receipt/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Chanel-Classic-10-Caviar-Holo23-Full-Set-no-receipt-1-300x300.jpg"
+        },
+        {
           "title": "Used in Very Good Chanel Classic 10” Ivory Caviar Holo30 SHW Full Set",
           "price": 185000,
           "url": "https://usedbrand88.com/product/used-in-very-good-chanel-classic-10-ivory-caviar-holo30-shw-full-set/",
@@ -103,14 +111,6 @@
           "source": "usedbrand88",
           "in_stock": true,
           "image": "https://usedbrand88.com/wp-content/uploads/2026/08/Used-Like-New-Chanel-Classic-10-Beige-Caviar-Holo30-Full-Set-%E0%B8%9B%E0%B8%B520-1-300x300.jpg"
-        },
-        {
-          "title": "Used Like New Chanel Classic 10”Caviar SHW Microchip Full Set",
-          "price": 239000,
-          "url": "https://usedbrand88.com/product/used-like-new-chanel-classic-10caviar-shw-microchip-full-set/",
-          "source": "usedbrand88",
-          "in_stock": true,
-          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Chanel-Classic-10Caviar-SHW-Microchip-Full-Set-1-300x300.png"
         }
       ],
       "variant": {
@@ -121,9 +121,9 @@
       },
       "by_condition": {
         "excellent": {
-          "n": 11,
-          "min": 215000,
-          "median": 249900,
+          "n": 12,
+          "min": 185000,
+          "median": 247450,
           "max": 269900
         },
         "very_good": {
@@ -195,13 +195,13 @@
         }
       ],
       "variant": {
-        "n": 8,
+        "n": 9,
         "min": 79900,
-        "median": 116950,
+        "median": 119000,
         "max": 239000
       },
       "family": {
-        "n": 28,
+        "n": 31,
         "min": 55900,
         "median": 109000,
         "max": 239000,
@@ -209,10 +209,10 @@
       },
       "by_condition": {
         "excellent": {
-          "n": 3,
+          "n": 4,
           "min": 114900,
           "median": 119900,
-          "max": 119900
+          "max": 159000
         },
         "very_good": {
           "n": 3,
@@ -224,7 +224,7 @@
       "aliases": [
         {
           "name": "Boy 10",
-          "count": 8
+          "count": 9
         }
       ]
     },
@@ -266,24 +266,24 @@
           "image": ""
         },
         {
+          "title": "LOUIS VUITTON   NEVERFULL",
+          "price": 22900,
+          "url": "https://brandnamevoyage.com/product/louis-vuitton-neverfull-37/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/12/CLV2603M12P75-2-324x324.jpg"
+        },
+        {
           "title": "LOUIS VUITTON NEVERFULL",
           "price": 25900,
           "url": "https://brandnamevoyage.com/product/louis-vuitton-neverfull-33/",
           "source": "brandnamevoyage",
           "in_stock": false,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/10/LV2602M10P33-2-324x324.jpg"
-        },
-        {
-          "title": "LOUIS VUITTON NEVERFULL",
-          "price": 27900,
-          "url": "https://brandnamevoyage.com/product/louis-vuitton-neverfull-31/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/08/LV2602M7P95-2-324x324.jpg"
         }
       ],
       "variant": {
-        "n": 19,
+        "n": 21,
         "min": 18900,
         "median": 29900,
         "max": 45900
@@ -344,11 +344,66 @@
         }
       ],
       "family": {
-        "n": 52,
+        "n": 51,
         "min": 15900,
-        "median": 22900,
+        "median": 23900,
         "max": 59900,
         "label": "Speedy"
+      }
+    },
+    "hermes/kelly-28": {
+      "sources": [
+        "brandnamevoyage",
+        "usedbrand88"
+      ],
+      "listings": [
+        {
+          "title": "HERMES KELLY",
+          "price": 49900,
+          "url": "https://brandnamevoyage.com/product/hermeskelly/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CH2602M9P81-2-324x324.jpg"
+        },
+        {
+          "title": "HERMES KELLY DEPECHES",
+          "price": 139000,
+          "url": "https://brandnamevoyage.com/product/hermeskelly-depeches/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CH2603M7P67-2-324x324.jpg"
+        },
+        {
+          "title": "Used very good condition Hermès Kelly 28 Togo GHW สี Gris T (ปี 2015) #T",
+          "price": 399000,
+          "url": "https://usedbrand88.com/product/used-very-good-condition-hermes-kelly-28-togo-ghw-%e0%b8%aa%e0%b8%b5-gris-t-%e0%b8%9b%e0%b8%b5-2015-t/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-very-good-condition-Hermes-Kelly-28-Togo-GHW-%E0%B8%AA%E0%B8%B5-Gris-T-%E0%B8%9B%E0%B8%B5-2015-T-%E0%B8%AD%E0%B8%9B%E0%B8%81.-%E0%B8%81%E0%B8%A5%E0%B9%88%E0%B8%AD%E0%B8%87-%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%9C%E0%B9%89%E0%B8%B2-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%81%E0%B8%B8-300x300.png"
+        },
+        {
+          "title": "Used Like New Hermès Kelly 25 Sellier Gold GHW Stamp Z | Year 2021 Full Set เว้นถุงกระดาษ",
+          "price": 675000,
+          "url": "https://usedbrand88.com/product/used-like-new-hermes-kelly-25-sellier-gold-ghw-stamp-z-year-2021-full-set-%e0%b9%80%e0%b8%a7%e0%b9%89%e0%b8%99%e0%b8%96%e0%b8%b8%e0%b8%87%e0%b8%81%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b2%e0%b8%a9/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Hermes-Kelly-25-Sellier-Gold-GHW-Stamp-Z-Year-2021-Full-Set-%E0%B9%80%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9-1-300x300.png"
+        },
+        {
+          "title": "Used Like New Hermès Kelly 25 Sellier Gold GHW Stamp K | Year 2025 Full Set เว้นถุงกระดาษ",
+          "price": 749000,
+          "url": "https://usedbrand88.com/product/used-like-new-hermes-kelly-25-sellier-gold-ghw-stamp-k-year-2025-full-set-%e0%b9%80%e0%b8%a7%e0%b9%89%e0%b8%99%e0%b8%96%e0%b8%b8%e0%b8%87%e0%b8%81%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b2%e0%b8%a9/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Hermes-Kelly-25-Sellier-Gold-GHW-Stamp-K-Year-2025-Full-Set-%E0%B9%80%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9-1-300x300.png"
+        }
+      ],
+      "family": {
+        "n": 4,
+        "min": 139000,
+        "median": 537000,
+        "max": 749000,
+        "label": "Kelly"
       }
     },
     "prada/re-edition-2005": {
@@ -412,7 +467,7 @@
         "max": 49900
       },
       "family": {
-        "n": 29,
+        "n": 30,
         "min": 19900,
         "median": 29900,
         "max": 49900,
@@ -475,7 +530,7 @@
         }
       ],
       "variant": {
-        "n": 110,
+        "n": 113,
         "min": 229000,
         "median": 429000,
         "max": 1649000
@@ -537,13 +592,13 @@
         }
       ],
       "variant": {
-        "n": 35,
+        "n": 36,
         "min": 249000,
-        "median": 419000,
+        "median": 414000,
         "max": 709000
       },
       "family": {
-        "n": 200,
+        "n": 205,
         "min": 139000,
         "median": 309000,
         "max": 999000,
@@ -668,9 +723,9 @@
         }
       ],
       "family": {
-        "n": 19,
+        "n": 20,
         "min": 579000,
-        "median": 1049000,
+        "median": 1064000,
         "max": 2449000,
         "label": "Royal Oak"
       }
@@ -788,6 +843,56 @@
         }
       ]
     },
+    "chanel/classic-flap-small": {
+      "sources": [
+        "usedbrand88"
+      ],
+      "listings": [
+        {
+          "title": "Used Like New Chanel Classic 9” GHW Caviar Microchip Full Set ปี21",
+          "price": 209900,
+          "url": "https://usedbrand88.com/product/used-like-new-chanel-classic-9-ghw-caviar-microchip-full-set-%e0%b8%9b%e0%b8%b521/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Chanel-Classic-9-GHW-Caviar-Microchip-Full-Set-209900-%E0%B8%9B%E0%B8%B521-300x300.png"
+        },
+        {
+          "title": "Used Like New Chanel Classic 9”Caviar SHW Holo31 Full Set  ปี21",
+          "price": 217000,
+          "url": "https://usedbrand88.com/product/used-like-new-chanel-classic-9caviar-shw-holo31-full-set-%e0%b8%9b%e0%b8%b521/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/11/Used-Like-New-Chanel-Classic-9Caviar-SHW-Holo31-Full-Set-1-300x300.jpg"
+        },
+        {
+          "title": "New Chanel Classic 9”Beige Clair Caviar GHW Microchip Full Set no rec.",
+          "price": 249900,
+          "url": "https://usedbrand88.com/product/new-chanel-classic-9beige-clair-caviar-ghw-microchip-full-set-no-rec/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/New-Chanel-Classic-9Beige-Clair-Caviar-GHW-Microchip-Full-Set-no-rec.-1-300x300.png"
+        }
+      ],
+      "variant": {
+        "n": 3,
+        "min": 209900,
+        "median": 217000,
+        "max": 249900
+      },
+      "family": {
+        "n": 6,
+        "min": 69900,
+        "median": 89900,
+        "max": 139900,
+        "label": "Classic Flap"
+      },
+      "aliases": [
+        {
+          "name": "Classic 9",
+          "count": 3
+        }
+      ]
+    },
     "chanel/19-bag-small": {
       "sources": [
         "usedbrand88"
@@ -863,6 +968,52 @@
         }
       ]
     },
+    "chanel/gabrielle-hobo-small": {
+      "sources": [
+        "brandnamevoyage"
+      ],
+      "listings": [
+        {
+          "title": "CHANEL GABRIELLE HOBO BAG",
+          "price": 55900,
+          "url": "https://brandnamevoyage.com/product/chanelgabrielle-hobo-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/08/CC2602M8P39-2-324x324.jpg"
+        },
+        {
+          "title": "CHANEL GABRIELLE HOBO BAG",
+          "price": 59900,
+          "url": "https://brandnamevoyage.com/product/chanelgabrielle-hobo-bag-2/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CCC2602M9P63-2-324x324.jpg"
+        },
+        {
+          "title": "CHANEL\t GABRIELLE HOBO BAG",
+          "price": 65900,
+          "url": "https://brandnamevoyage.com/product/chanel-gabrielle-hobo-bag/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/12/CCC2603M12P50-2-324x324.jpg"
+        },
+        {
+          "title": "CHANEL GABRIELLE",
+          "price": 69900,
+          "url": "https://brandnamevoyage.com/product/chanelgabrielle/",
+          "source": "brandnamevoyage",
+          "in_stock": false,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/08/CCC2602M7P36-1-324x324.jpg"
+        }
+      ],
+      "family": {
+        "n": 4,
+        "min": 55900,
+        "median": 62900,
+        "max": 69900,
+        "label": "Gabrielle Hobo"
+      }
+    },
     "louis-vuitton/speedy-25": {
       "sources": [
         "brandnamevoyage"
@@ -918,9 +1069,9 @@
         }
       ],
       "family": {
-        "n": 52,
+        "n": 51,
         "min": 15900,
-        "median": 22900,
+        "median": 23900,
         "max": 59900,
         "label": "Speedy"
       }
@@ -980,9 +1131,9 @@
         }
       ],
       "family": {
-        "n": 52,
+        "n": 51,
         "min": 15900,
-        "median": 22900,
+        "median": 23900,
         "max": 59900,
         "label": "Speedy"
       }
@@ -1033,18 +1184,18 @@
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/02/CLV2602M1P200-324x324.png"
         },
         {
-          "title": "LOUIS VUITTON ALMA",
+          "title": "LOUIS VUITTON    ALMA",
           "price": 25900,
-          "url": "https://brandnamevoyage.com/product/louis-vuitton-alma-32/",
+          "url": "https://brandnamevoyage.com/product/louis-vuitton-alma-37/",
           "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/CLV2602M7P46-2-324x324.jpg"
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/12/CLV2602M12P63-2-324x324.jpg"
         }
       ],
       "family": {
-        "n": 17,
+        "n": 18,
         "min": 17900,
-        "median": 27900,
+        "median": 27400,
         "max": 38900,
         "label": "Alma"
       }
@@ -1095,18 +1246,18 @@
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/02/CLV2602M1P200-324x324.png"
         },
         {
-          "title": "LOUIS VUITTON ALMA",
+          "title": "LOUIS VUITTON    ALMA",
           "price": 25900,
-          "url": "https://brandnamevoyage.com/product/louis-vuitton-alma-32/",
+          "url": "https://brandnamevoyage.com/product/louis-vuitton-alma-37/",
           "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/CLV2602M7P46-2-324x324.jpg"
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/12/CLV2602M12P63-2-324x324.jpg"
         }
       ],
       "family": {
-        "n": 17,
+        "n": 18,
         "min": 17900,
-        "median": 27900,
+        "median": 27400,
         "max": 38900,
         "label": "Alma"
       }
@@ -1222,6 +1373,162 @@
         "min": 42900,
         "median": 50400,
         "max": 85900
+      }
+    },
+    "hermes/kelly-25": {
+      "sources": [
+        "brandnamevoyage",
+        "usedbrand88"
+      ],
+      "listings": [
+        {
+          "title": "HERMES KELLY",
+          "price": 49900,
+          "url": "https://brandnamevoyage.com/product/hermeskelly/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CH2602M9P81-2-324x324.jpg"
+        },
+        {
+          "title": "HERMES KELLY DEPECHES",
+          "price": 139000,
+          "url": "https://brandnamevoyage.com/product/hermeskelly-depeches/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CH2603M7P67-2-324x324.jpg"
+        },
+        {
+          "title": "Used very good condition Hermès Kelly 28 Togo GHW สี Gris T (ปี 2015) #T",
+          "price": 399000,
+          "url": "https://usedbrand88.com/product/used-very-good-condition-hermes-kelly-28-togo-ghw-%e0%b8%aa%e0%b8%b5-gris-t-%e0%b8%9b%e0%b8%b5-2015-t/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-very-good-condition-Hermes-Kelly-28-Togo-GHW-%E0%B8%AA%E0%B8%B5-Gris-T-%E0%B8%9B%E0%B8%B5-2015-T-%E0%B8%AD%E0%B8%9B%E0%B8%81.-%E0%B8%81%E0%B8%A5%E0%B9%88%E0%B8%AD%E0%B8%87-%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%9C%E0%B9%89%E0%B8%B2-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%81%E0%B8%B8-300x300.png"
+        },
+        {
+          "title": "Used Like New Hermès Kelly 25 Sellier Gold GHW Stamp Z | Year 2021 Full Set เว้นถุงกระดาษ",
+          "price": 675000,
+          "url": "https://usedbrand88.com/product/used-like-new-hermes-kelly-25-sellier-gold-ghw-stamp-z-year-2021-full-set-%e0%b9%80%e0%b8%a7%e0%b9%89%e0%b8%99%e0%b8%96%e0%b8%b8%e0%b8%87%e0%b8%81%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b2%e0%b8%a9/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Hermes-Kelly-25-Sellier-Gold-GHW-Stamp-Z-Year-2021-Full-Set-%E0%B9%80%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9-1-300x300.png"
+        },
+        {
+          "title": "Used Like New Hermès Kelly 25 Sellier Gold GHW Stamp K | Year 2025 Full Set เว้นถุงกระดาษ",
+          "price": 749000,
+          "url": "https://usedbrand88.com/product/used-like-new-hermes-kelly-25-sellier-gold-ghw-stamp-k-year-2025-full-set-%e0%b9%80%e0%b8%a7%e0%b9%89%e0%b8%99%e0%b8%96%e0%b8%b8%e0%b8%87%e0%b8%81%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b2%e0%b8%a9/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Hermes-Kelly-25-Sellier-Gold-GHW-Stamp-K-Year-2025-Full-Set-%E0%B9%80%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9-1-300x300.png"
+        }
+      ],
+      "family": {
+        "n": 4,
+        "min": 139000,
+        "median": 537000,
+        "max": 749000,
+        "label": "Kelly"
+      }
+    },
+    "hermes/kelly-32": {
+      "sources": [
+        "brandnamevoyage",
+        "usedbrand88"
+      ],
+      "listings": [
+        {
+          "title": "HERMES KELLY",
+          "price": 49900,
+          "url": "https://brandnamevoyage.com/product/hermeskelly/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CH2602M9P81-2-324x324.jpg"
+        },
+        {
+          "title": "HERMES KELLY DEPECHES",
+          "price": 139000,
+          "url": "https://brandnamevoyage.com/product/hermeskelly-depeches/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/09/CH2603M7P67-2-324x324.jpg"
+        },
+        {
+          "title": "Used very good condition Hermès Kelly 28 Togo GHW สี Gris T (ปี 2015) #T",
+          "price": 399000,
+          "url": "https://usedbrand88.com/product/used-very-good-condition-hermes-kelly-28-togo-ghw-%e0%b8%aa%e0%b8%b5-gris-t-%e0%b8%9b%e0%b8%b5-2015-t/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-very-good-condition-Hermes-Kelly-28-Togo-GHW-%E0%B8%AA%E0%B8%B5-Gris-T-%E0%B8%9B%E0%B8%B5-2015-T-%E0%B8%AD%E0%B8%9B%E0%B8%81.-%E0%B8%81%E0%B8%A5%E0%B9%88%E0%B8%AD%E0%B8%87-%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%9C%E0%B9%89%E0%B8%B2-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%81%E0%B8%B8-300x300.png"
+        },
+        {
+          "title": "Used Like New Hermès Kelly 25 Sellier Gold GHW Stamp Z | Year 2021 Full Set เว้นถุงกระดาษ",
+          "price": 675000,
+          "url": "https://usedbrand88.com/product/used-like-new-hermes-kelly-25-sellier-gold-ghw-stamp-z-year-2021-full-set-%e0%b9%80%e0%b8%a7%e0%b9%89%e0%b8%99%e0%b8%96%e0%b8%b8%e0%b8%87%e0%b8%81%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b2%e0%b8%a9/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Hermes-Kelly-25-Sellier-Gold-GHW-Stamp-Z-Year-2021-Full-Set-%E0%B9%80%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9-1-300x300.png"
+        },
+        {
+          "title": "Used Like New Hermès Kelly 25 Sellier Gold GHW Stamp K | Year 2025 Full Set เว้นถุงกระดาษ",
+          "price": 749000,
+          "url": "https://usedbrand88.com/product/used-like-new-hermes-kelly-25-sellier-gold-ghw-stamp-k-year-2025-full-set-%e0%b9%80%e0%b8%a7%e0%b9%89%e0%b8%99%e0%b8%96%e0%b8%b8%e0%b8%87%e0%b8%81%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b2%e0%b8%a9/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Hermes-Kelly-25-Sellier-Gold-GHW-Stamp-K-Year-2025-Full-Set-%E0%B9%80%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9-1-300x300.png"
+        }
+      ],
+      "family": {
+        "n": 4,
+        "min": 139000,
+        "median": 537000,
+        "max": 749000,
+        "label": "Kelly"
+      }
+    },
+    "hermes/constance-24": {
+      "sources": [
+        "usedbrand88"
+      ],
+      "listings": [
+        {
+          "title": "Used Like New Hermès Constance 18 สี Étoupe #U",
+          "price": 349000,
+          "url": "https://usedbrand88.com/product/used-like-new-hermes-constance-18-%e0%b8%aa%e0%b8%b5-etoupe-u/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Hermes-Constance-18-%E0%B8%AA%E0%B8%B5-Etoupe-U-%E0%B8%81%E0%B8%A5%E0%B9%88%E0%B8%AD%E0%B8%87-%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%9C%E0%B9%89%E0%B8%B2-%E0%B9%83%E0%B8%9A%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B9%87%E0%B8%88-1-300x300.jpg"
+        },
+        {
+          "title": "New Hermès Constance 18 Gris Misty Palladium Hardware Year 2026 Full Set เว้นถุงกระดาษ",
+          "price": 369000,
+          "url": "https://usedbrand88.com/product/new-hermes-constance-18-gris-misty-palladium-hardware-year-2026-full-set-%e0%b9%80%e0%b8%a7%e0%b9%89%e0%b8%99%e0%b8%96%e0%b8%b8%e0%b8%87%e0%b8%81%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b2%e0%b8%a9/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/New-Hermes-Constance-18-Gris-Misty-Palladium-Hardware-Year-2026-Full-Set-1-300x300.png"
+        },
+        {
+          "title": "Used like new condition Hermès Constance 24 Epsom Gold GHW #U (2022)",
+          "price": 399000,
+          "url": "https://usedbrand88.com/product/used-like-new-condition-hermes-constance-24-epsom-gold-ghw-u-2022/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-like-new-condition-Hermes-Constance-24-Epsom-Gold-GHW-U-2022-1-300x300.png"
+        },
+        {
+          "title": "Used Like New Hermès Constance Mini Miroir Ostrich Chai Gold Hardware Year 25 Full Set เว้นถุงกระดาษ",
+          "price": 499000,
+          "url": "https://usedbrand88.com/product/used-like-new-hermes-constance-mini-miroir-ostrich-chai-gold-hardware-year-25-full-set-%e0%b9%80%e0%b8%a7%e0%b9%89%e0%b8%99%e0%b8%96%e0%b8%b8%e0%b8%87%e0%b8%81%e0%b8%a3%e0%b8%b0%e0%b8%94%e0%b8%b2/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Hermes-Constance-Mini-Miroir-Ostrich-Chai-Gold-Hardware-Year-25-Full-Set-%E0%B9%80%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B2%E0%B8%A9-1-300x300.png"
+        }
+      ],
+      "family": {
+        "n": 4,
+        "min": 349000,
+        "median": 384000,
+        "max": 499000,
+        "label": "Constance"
       }
     },
     "gucci/ophidia-gg-medium": {
@@ -1424,6 +1731,14 @@
           "image": "https://brandnamevoyage.com/wp-content/uploads/2025/11/CPR2502M11P69-324x324.jpg"
         },
         {
+          "title": "PRADA\tRE-EDITION 2000",
+          "price": 24900,
+          "url": "https://brandnamevoyage.com/product/pradare-edition-2000-4/",
+          "source": "brandnamevoyage",
+          "in_stock": true,
+          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/12/CPR2602M12P53-2-324x324.jpg"
+        },
+        {
           "title": "PRADA RE-EDITION 2000",
           "price": 24900,
           "url": "https://brandnamevoyage.com/product/prada-re-edition-2000-31/",
@@ -1438,65 +1753,20 @@
           "source": "brandnamevoyage",
           "in_stock": true,
           "image": "https://brandnamevoyage.com/wp-content/uploads/2026/07/PR2602M7P47-2-324x324.jpg"
-        },
-        {
-          "title": "PRADA RE-EDITION 2000",
-          "price": 25900,
-          "url": "https://brandnamevoyage.com/product/prada-re-edition-2000-32/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/06/PR2602M6P27-2-1-324x324.jpg"
         }
       ],
       "variant": {
-        "n": 11,
+        "n": 12,
         "min": 19900,
         "median": 25900,
         "max": 29900
       },
       "family": {
-        "n": 29,
+        "n": 30,
         "min": 19900,
         "median": 29900,
         "max": 49900,
         "label": "Re Edition"
-      }
-    },
-    "bottega-veneta/cassette-bag": {
-      "sources": [
-        "brandnamevoyage"
-      ],
-      "listings": [
-        {
-          "title": "BOTTEGA VENETA PADDED CASSETTE",
-          "price": 37900,
-          "url": "https://brandnamevoyage.com/product/bottegaveneta-padded-cassette/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2025/11/CBOT2502M11P57-324x324.png"
-        },
-        {
-          "title": "BOTTEGA PADDED CASSETTE BAG",
-          "price": 39900,
-          "url": "https://brandnamevoyage.com/product/bottega-padded-cassette-bag-2/",
-          "source": "brandnamevoyage",
-          "in_stock": true,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/08/CBOT2602M8P63-2-324x324.jpg"
-        },
-        {
-          "title": "BOTTEGA CASSETTE",
-          "price": 46900,
-          "url": "https://brandnamevoyage.com/product/bottega-cassette/",
-          "source": "brandnamevoyage",
-          "in_stock": false,
-          "image": "https://brandnamevoyage.com/wp-content/uploads/2026/05/CBOT2602M4P111-324x324.png"
-        }
-      ],
-      "variant": {
-        "n": 3,
-        "min": 37900,
-        "median": 39900,
-        "max": 46900
       }
     },
     "celine/belt-bag-mini": {
@@ -1970,7 +2240,7 @@
         }
       ],
       "variant": {
-        "n": 87,
+        "n": 90,
         "min": 7900,
         "median": 12900,
         "max": 29900
@@ -2154,9 +2424,9 @@
         }
       ],
       "family": {
-        "n": 19,
+        "n": 20,
         "min": 579000,
-        "median": 1049000,
+        "median": 1064000,
         "max": 2449000,
         "label": "Royal Oak"
       }
@@ -2271,7 +2541,7 @@
         "n": 48,
         "min": 14900,
         "median": 49900,
-        "max": 68900,
+        "max": 65900,
         "label": "Horsebit"
       }
     },
@@ -2518,17 +2788,54 @@
         }
       ],
       "variant": {
-        "n": 55,
+        "n": 57,
         "min": 139000,
         "median": 269000,
         "max": 619000
       },
       "family": {
-        "n": 200,
+        "n": 205,
         "min": 139000,
         "median": 309000,
         "max": 999000,
         "label": "Datejust"
+      }
+    },
+    "chanel/22-bag-small": {
+      "sources": [
+        "usedbrand88"
+      ],
+      "listings": [
+        {
+          "title": "Used Like New Chanel 22 Size Small Calfskin Microchip Full Set",
+          "price": 149900,
+          "url": "https://usedbrand88.com/product/used-like-new-chanel-22-size-small-calfskin-microchip-full-set/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Used-Like-New-Chanel-22-Size-Small-Calfskin-Microchip-Full-Set-1-300x300.png"
+        },
+        {
+          "title": "Keep Unused Chanel 22 Small Calfskin Microchip ปี24 Full Set 159,900",
+          "price": 159900,
+          "url": "https://usedbrand88.com/product/keep-unused-chanel-22-small-calfskin-microchip-%e0%b8%9b%e0%b8%b524-full-set-159900/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/12/Keep-Unused-Chanel-22-Small-Calfskin-Microchip-%E0%B8%9B%E0%B8%B524-Full-Set-1-300x300.jpg"
+        },
+        {
+          "title": "New Chanel 22 Small Calfskin Microchip Full Set",
+          "price": 219900,
+          "url": "https://usedbrand88.com/product/new-chanel-22-small-calfskin-microchip-full-set/",
+          "source": "usedbrand88",
+          "in_stock": true,
+          "image": "https://usedbrand88.com/wp-content/uploads/2026/01/New-Chanel-22-Small-Calfskin-Microchip-Full-Set-1-300x300.jpg"
+        }
+      ],
+      "variant": {
+        "n": 3,
+        "min": 149900,
+        "median": 159900,
+        "max": 219900
       }
     },
     "chanel/mini-rectangular-flap": {
@@ -2880,10 +3187,10 @@
         }
       ],
       "family": {
-        "n": 8,
+        "n": 7,
         "min": 12900,
         "median": 25900,
-        "max": 33900,
+        "max": 32900,
         "label": "Pouch"
       }
     },
@@ -2942,7 +3249,7 @@
         }
       ],
       "family": {
-        "n": 27,
+        "n": 24,
         "min": 23900,
         "median": 36900,
         "max": 48900,
@@ -3004,7 +3311,7 @@
         }
       ],
       "family": {
-        "n": 18,
+        "n": 17,
         "min": 18900,
         "median": 28900,
         "max": 36900,
@@ -3275,9 +3582,9 @@
   },
   "brands": {
     "audemars-piguet": {
-      "n": 20,
+      "n": 21,
       "p25": 799000,
-      "median": 1064000,
+      "median": 1079000,
       "p75": 1690000,
       "brand": "Audemars Piguet",
       "sources": [
@@ -3286,7 +3593,7 @@
       ]
     },
     "balenciaga": {
-      "n": 48,
+      "n": 46,
       "p25": 21900,
       "median": 27900,
       "p75": 29900,
@@ -3296,20 +3603,20 @@
       ]
     },
     "bottega-veneta": {
-      "n": 30,
+      "n": 28,
       "p25": 12900,
-      "median": 25400,
-      "p75": 33900,
+      "median": 17400,
+      "p75": 29900,
       "brand": "Bottega Veneta",
       "sources": [
         "brandnamevoyage"
       ]
     },
     "cartier": {
-      "n": 30,
+      "n": 32,
       "p25": 99000,
       "median": 119000,
-      "p75": 189000,
+      "p75": 159000,
       "brand": "Cartier",
       "sources": [
         "brandnamevoyage",
@@ -3318,9 +3625,9 @@
       ]
     },
     "celine": {
-      "n": 124,
+      "n": 119,
       "p25": 23900,
-      "median": 30900,
+      "median": 29900,
       "p75": 37900,
       "brand": "Celine",
       "sources": [
@@ -3328,9 +3635,9 @@
       ]
     },
     "chanel": {
-      "n": 302,
+      "n": 308,
       "p25": 49900,
-      "median": 89900,
+      "median": 92900,
       "p75": 139000,
       "brand": "Chanel",
       "sources": [
@@ -3349,7 +3656,7 @@
       ]
     },
     "gucci": {
-      "n": 445,
+      "n": 435,
       "p25": 19900,
       "median": 27900,
       "p75": 36900,
@@ -3359,10 +3666,10 @@
       ]
     },
     "hermes": {
-      "n": 61,
+      "n": 67,
       "p25": 18900,
-      "median": 33900,
-      "p75": 96900,
+      "median": 39900,
+      "p75": 99900,
       "brand": "Hermès",
       "sources": [
         "brandnamevoyage",
@@ -3370,9 +3677,9 @@
       ]
     },
     "loewe": {
-      "n": 18,
+      "n": 17,
       "p25": 14900,
-      "median": 24400,
+      "median": 29900,
       "p75": 39900,
       "brand": "Loewe",
       "sources": [
@@ -3380,7 +3687,7 @@
       ]
     },
     "louis-vuitton": {
-      "n": 497,
+      "n": 505,
       "p25": 16900,
       "median": 25900,
       "p75": 36900,
@@ -3422,7 +3729,7 @@
       ]
     },
     "prada": {
-      "n": 113,
+      "n": 116,
       "p25": 16900,
       "median": 23900,
       "p75": 29900,
@@ -3432,7 +3739,7 @@
       ]
     },
     "rolex": {
-      "n": 589,
+      "n": 598,
       "p25": 289000,
       "median": 409000,
       "p75": 589000,
@@ -3459,43 +3766,43 @@
       "term": "Jubilee / Oyster / Oysterflex",
       "en": "Rolex bracelets: Jubilee is the five-piece link, Oyster the flatter three-piece, Oysterflex the rubber-over-metal strap. \"Oyster Perpetual\" is a model line, not a bracelet.",
       "th": "สายนาฬิกาโรเล็กซ์ — Jubilee คือสายห้าข้อ Oyster คือสายสามข้อที่แบนกว่า ส่วน Oysterflex เป็นสายยางหุ้มโครงโลหะ ส่วนคำว่า \"Oyster Perpetual\" คือชื่อคอลเลกชัน ไม่ใช่ชื่อสาย",
-      "count": 526
+      "count": 536
     },
     {
       "term": "Classic 10\" / Boy 8\" / 19 Size 26",
       "en": "Thai dealers size Chanel flaps by width rather than by the name Chanel uses. Classic 10 is the Medium, Classic 12 the Jumbo, Boy 8 the Small. The 19 is sized in centimetres instead.",
       "th": "ร้านไทยเรียกขนาดกระเป๋าชาแนลตามความกว้างเป็นนิ้ว แทนชื่อขนาดที่ชาแนลใช้เอง Classic 10 คือไซซ์ Medium, Classic 12 คือ Jumbo, Boy 8 คือ Small ส่วนรุ่น 19 นับเป็นเซนติเมตร",
-      "count": 169
+      "count": 173
     },
     {
       "term": "Full Set",
       "en": "The piece with everything it was sold with — box, dust bag, authenticity card or warranty papers, and usually the receipt. A full set resells for meaningfully more than the item alone.",
       "th": "ของครบชุด — กล่อง ถุงผ้า การ์ดของแท้หรือใบรับประกัน และมักมีใบเสร็จด้วย ของครบชุดขายต่อได้ราคาสูงกว่าตัวสินค้าเปล่าอย่างมีนัยสำคัญ",
-      "count": 121
+      "count": 126
     },
     {
       "term": "WOC (Wallet on Chain)",
       "en": "A wallet with a detachable chain, carried as a small shoulder bag. The cheapest way into most maisons, and priced well below the flap bag it resembles.",
       "th": "กระเป๋าสตางค์ที่มีสายโซ่ถอดได้ ใช้สะพายเป็นกระเป๋าใบเล็ก เป็นรุ่นที่ราคาเข้าถึงง่ายที่สุดของหลายแบรนด์ และถูกกว่ากระเป๋าฝาปิดที่หน้าตาคล้ายกันมาก",
-      "count": 115
+      "count": 117
     },
     {
       "term": "Like New / Unused",
       "en": "The dealer's top condition grade: little or no visible wear. It is the shop's own judgement, not a graded standard — inspect it yourself or ask for corner and hardware photographs.",
       "th": "เกรดสภาพสูงสุดที่ร้านให้ — แทบไม่มีร่องรอยการใช้งาน แต่เป็นการประเมินของร้านเอง ไม่ใช่มาตรฐานกลาง ควรดูของจริงหรือขอรูปมุมกระเป๋าและอะไหล่",
-      "count": 71
+      "count": 78
     },
     {
       "term": "Caviar",
       "en": "Chanel's grained, pebbled calfskin. It resists scratches far better than lambskin and normally carries a higher resale price in the same model and size.",
       "th": "หนังลูกวัวลายเม็ดของชาแนล ทนรอยขีดข่วนกว่าหนังแกะมาก และมักขายต่อได้ราคาสูงกว่าในรุ่นและขนาดเดียวกัน",
-      "count": 63
+      "count": 65
     },
     {
       "term": "Microchip",
       "en": "Chanel replaced its serial sticker with an embedded chip from around 2021. A listing that says microchip is describing a recent bag, not an older one.",
       "th": "ชาแนลเปลี่ยนจากสติกเกอร์ซีเรียลมาเป็นชิปฝังในตัวกระเป๋าตั้งแต่ราวปี 2021 ประกาศที่ระบุ microchip จึงหมายถึงกระเป๋ารุ่นใหม่ ไม่ใช่ของเก่า",
-      "count": 59
+      "count": 62
     },
     {
       "term": "Holo / Hologram",
@@ -3507,13 +3814,13 @@
       "term": "GHW / SHW / RHW / PHW",
       "en": "Gold, silver, rose gold and palladium hardware. Dealers abbreviate it because it changes the price: on some models one finish is materially harder to resell than another.",
       "th": "อะไหล่สีทอง เงิน พิงค์โกลด์ และแพลเลเดียม ตามลำดับ ร้านย่อไว้เพราะมีผลต่อราคา — บางรุ่นสีอะไหล่ต่างกันขายต่อยากง่ายไม่เท่ากัน",
-      "count": 25
+      "count": 28
     },
     {
       "term": "No Receipt",
       "en": "Full set except the original sales slip. Common, and not a warning sign on its own — but it does cost something at resale, so it belongs in the price you negotiate.",
       "th": "ครบชุดแต่ไม่มีใบเสร็จตัวจริง พบบ่อยและไม่ใช่สัญญาณอันตรายในตัวเอง แต่มีผลต่อราคาขายต่อ จึงควรนำมาต่อรองราคา",
-      "count": 23
+      "count": 25
     },
     {
       "term": "Lambskin",
@@ -3522,21 +3829,27 @@
       "count": 16
     },
     {
+      "term": "Clemence / Togo / Epsom",
+      "en": "Hermès leathers. Togo and Clemence are grained and slouch with age; Epsom is stiff and holds its shape. The same Birkin in a different leather is a different price.",
+      "th": "หนังของแอร์เมส — Togo และ Clemence เป็นหนังลายเม็ดที่จะนิ่มลงตามอายุ ส่วน Epsom แข็งและคงทรง เบอร์กินใบเดียวกันแต่คนละหนัง ราคาไม่เท่ากัน",
+      "count": 13
+    },
+    {
       "term": "Vintage",
       "en": "An older piece, typically pre-2000s. Condition varies enormously and so does price — vintage is a date, not a grade.",
       "th": "ของรุ่นเก่า มักหมายถึงก่อนยุค 2000 สภาพและราคาต่างกันมาก คำว่า vintage บอกยุค ไม่ได้บอกสภาพ",
       "count": 12
     },
     {
-      "term": "Clemence / Togo / Epsom",
-      "en": "Hermès leathers. Togo and Clemence are grained and slouch with age; Epsom is stiff and holds its shape. The same Birkin in a different leather is a different price.",
-      "th": "หนังของแอร์เมส — Togo และ Clemence เป็นหนังลายเม็ดที่จะนิ่มลงตามอายุ ส่วน Epsom แข็งและคงทรง เบอร์กินใบเดียวกันแต่คนละหนัง ราคาไม่เท่ากัน",
-      "count": 9
-    },
-    {
       "term": "Chevron",
       "en": "V-shaped quilting instead of the usual diamond. Produced in far smaller numbers, so comparable pieces are thinner on the ground.",
       "th": "การเย็บลายตัว V แทนลายข้าวหลามตัดปกติ ผลิตจำนวนน้อยกว่ามาก ของเทียบเคียงในตลาดจึงหายากกว่า",
+      "count": 5
+    },
+    {
+      "term": "GM / PM / MM",
+      "en": "Louis Vuitton, Goyard and Hermès size suffixes — grand, petit and moyen modèle, so large, small and medium. Note that \"mm\" on a watch listing is a case diameter in millimetres instead.",
+      "th": "ตัวย่อบอกขนาดของ Louis Vuitton, Goyard และ Hermès — grand, petit, moyen modèle คือใหญ่ เล็ก และกลาง ส่วน \"mm\" ในประกาศนาฬิกาคือขนาดหน้าปัดเป็นมิลลิเมตร คนละความหมาย",
       "count": 5
     }
   ]
