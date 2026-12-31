@@ -97,7 +97,7 @@ export default function PricesPage() {
   if (catSummary && catM && catFr && catF?.median) {
     FAQ.push({
       q: 'ทำหมันแมวราคาเท่าไหร่?',
-      a: `ราคาที่โรงพยาบาลสัตว์ประกาศบนเว็บ ตัวผู้เริ่มต้น ${th(catM[0])} ถึง ${th(catM[1])} บาท ตัวเมีย ${th(catFr[0])}–${th(catFr[1])} บาท ขึ้นอยู่กับสิ่งที่รวมในราคา ส่วนเจ้าของแมวตัวเมีย ${catF.n} คนที่รีวิวว่าจ่ายจริง อยู่ที่ ${th(catF.min)}–${th(catF.max)} บาท (ตรงกลาง ${th(catF.median)} บาท) ซึ่งส่วนใหญ่เป็นคลินิก ควรสอบถามราคารวมกับสถานพยาบาลก่อนนัด`,
+      a: `ราคาที่โรงพยาบาลสัตว์ประกาศบนเว็บ ตัวผู้ตั้งแต่ ${th(catM[0])} บาท ไปจนถึง ${th(catM[1])} บาทขึ้นไป ตัวเมีย ${th(catFr[0])}–${th(catFr[1])} บาท ขึ้นอยู่กับสิ่งที่รวมในราคา ส่วนเจ้าของแมวตัวเมีย ${catF.n} คนที่รีวิวว่าจ่ายจริง จ่ายอยู่ที่ ${th(catF.min)}–${th(catF.max)} บาท (ค่ากลาง ${th(catF.median)} บาท) โดยส่วนใหญ่ไปทำที่คลินิก ควรสอบถามราคารวมกับสถานพยาบาลก่อนนัด`,
     })
   }
 
@@ -142,9 +142,9 @@ export default function PricesPage() {
       </h1>
       {catSummary && catM && catFr && catF?.median && (
         <div className="bg-green-50 border border-green-100 rounded-2xl p-4 mb-4 text-sm text-green-900 leading-relaxed">
-          <strong>สรุปสั้น:</strong> ค่าทำหมันแมวตัวผู้ที่โรงพยาบาลสัตว์ประกาศบนเว็บ เริ่มต้น {th(catM[0])} ถึง {th(catM[1])} บาท ({catM[2]} แห่ง)
+          <strong>สรุปสั้น:</strong> ค่าทำหมันแมวตัวผู้ที่โรงพยาบาลสัตว์ประกาศไว้บนเว็บ ตั้งแต่ {th(catM[0])} บาท ไปจนถึง {th(catM[1])} บาทขึ้นไป ({catM[2]} แห่ง)
           ตัวเมีย {th(catFr[0])}–{th(catFr[1])} บาท ({catFr[2]} แห่ง) ราคาขึ้นอยู่กับสิ่งที่รวมในราคา
-          ส่วนเจ้าของแมวตัวเมีย {catF.n} คนที่รีวิวว่าจ่ายจริง อยู่ที่ {th(catF.min)}–{th(catF.max)} บาท ตรงกลาง {th(catF.median)} บาท
+          ส่วนเจ้าของแมวตัวเมีย {catF.n} คนที่รีวิวว่าจ่ายจริง จ่ายอยู่ที่ {th(catF.min)}–{th(catF.max)} บาท ค่ากลาง {th(catF.median)} บาท
           {' '}<a href="#paid" className="text-blue-600 hover:underline">ดูราคาจากรีวิว</a>
         </div>
       )}
